@@ -9,9 +9,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="DepoMetre">
     <meta name="application-name" content="DepoMetre">
-    <link id="app-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1426'/%3E%3Cstop offset='100%25' stop-color='%23070b14'/%3E%3C/linearGradient%3E%3ClinearGradient id='badge' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Crect x='96' y='96' width='320' height='320' rx='76' fill='url(%23badge)'/%3E%3Crect x='172' y='162' width='116' height='184' rx='20' fill='%23070b14'/%3E%3Crect x='194' y='186' width='72' height='48' rx='10' fill='%2334d399'/%3E%3Cpath d='M288 224h30c10 0 16 8 16 20v72c0 14-8 22-20 22s-18-8-18-20v-36M318 192l24 22M156 348h148' stroke='%23070b14' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1426'/%3E%3Cstop offset='100%25' stop-color='%23070b14'/%3E%3C/linearGradient%3E%3ClinearGradient id='badge' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Crect x='96' y='96' width='320' height='320' rx='76' fill='url(%23badge)'/%3E%3Crect x='172' y='162' width='116' height='184' rx='20' fill='%23070b14'/%3E%3Crect x='194' y='186' width='72' height='48' rx='10' fill='%2334d399'/%3E%3Cpath d='M288 224h30c10 0 16 8 16 20v72c0 14-8 22-20 22s-18-8-18-20v-36M318 192l24 22M156 348h148' stroke='%23070b14' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-    <link id="app-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22DepoMetre%22%2C%22short_name%22%3A%22DepoMetre%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070b14%22%2C%22theme_color%22%3A%22%23070b14%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520fill%3D%27%2523070b14%27%2F%253E%253Crect%2520x%3D%2796%27%2520y%3D%2796%27%2520width%3D%27320%27%2520height%3D%27320%27%2520rx%3D%2776%27%2520fill%3D%27%252310b981%27%2F%253E%253Crect%2520x%3D%27172%27%2520y%3D%27162%27%2520width%3D%27116%27%2520height%3D%27184%27%2520rx%3D%2720%27%2520fill%3D%27%2523070b14%27%2F%253E%253Crect%2520x%3D%27194%27%2520y%3D%27186%27%2520width%3D%2772%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%252334d399%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+    <link id="app-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+    <link id="app-favicon" rel="icon" type="image/png" href="./favicon.png">
+    <link id="app-manifest" rel="manifest" href="./manifest.json">
     <title>DepoMetre — Akaryakıt ve Tüketim Takip</title>
     <script type="module" src="/src/native.js"></script>
 </head>
@@ -1840,129 +1840,7 @@
         }
 
         function initAppIcons() {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = 512;
-                canvas.height = 512;
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return;
-
-                // Koyu kokpit + zümrüt yeşili premium arka plan
-                const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
-                bgGrad.addColorStop(0, '#0b1426');
-                bgGrad.addColorStop(1, '#070b14');
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, 512, 512);
-
-                // Üst sağ zümrüt ışık parlaması
-                const glow = ctx.createRadialGradient(380, 120, 20, 380, 120, 340);
-                glow.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
-                glow.addColorStop(1, 'rgba(16, 185, 129, 0)');
-                ctx.fillStyle = glow;
-                ctx.fillRect(0, 0, 512, 512);
-
-                // Merkez zümrüt-turkuaz yuvarlak rozet
-                const badgeGrad = ctx.createLinearGradient(116, 116, 396, 396);
-                badgeGrad.addColorStop(0, '#34d399');
-                badgeGrad.addColorStop(1, '#0d9488');
-                ctx.fillStyle = badgeGrad;
-                ctx.beginPath();
-                ctx.roundRect(106, 106, 300, 300, 76);
-                ctx.fill();
-
-                // İç yakıt pompası silüeti (koyu lacivert)
-                ctx.fillStyle = '#070b14';
-                ctx.strokeStyle = '#070b14';
-                ctx.lineWidth = 18;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-
-                // Pompa gövdesi
-                ctx.beginPath();
-                ctx.roundRect(172, 162, 116, 184, 20);
-                ctx.fill();
-
-                // Pompa ekranı (parlak zümrüt)
-                ctx.fillStyle = '#34d399';
-                ctx.beginPath();
-                ctx.roundRect(194, 186, 72, 48, 10);
-                ctx.fill();
-
-                // Hortum ve tabanca
-                ctx.strokeStyle = '#070b14';
-                ctx.beginPath();
-                ctx.moveTo(288, 224);
-                ctx.lineTo(318, 224);
-                ctx.quadraticCurveTo(334, 224, 334, 244);
-                ctx.lineTo(334, 316);
-                ctx.quadraticCurveTo(334, 338, 314, 338);
-                ctx.quadraticCurveTo(296, 338, 296, 318);
-                ctx.lineTo(296, 282);
-                ctx.stroke();
-
-                // Tabanca ucu
-                ctx.beginPath();
-                ctx.moveTo(318, 192);
-                ctx.lineTo(342, 214);
-                ctx.stroke();
-
-                // Taban çizgisi
-                ctx.beginPath();
-                ctx.moveTo(156, 348);
-                ctx.lineTo(304, 348);
-                ctx.stroke();
-
-                const iconDataUrl = canvas.toDataURL('image/png');
-                const appleIcon = document.getElementById('app-apple-touch-icon');
-                const favIcon = document.getElementById('app-favicon');
-                const manifestLink = document.getElementById('app-manifest');
-
-                if (appleIcon) appleIcon.href = iconDataUrl;
-                if (favIcon) favIcon.href = iconDataUrl;
-
-                if (manifestLink) {
-                    const manifestObj = {
-                        name: 'DepoMetre',
-                        short_name: 'DepoMetre',
-                        start_url: window.location.href,
-                        display: 'standalone',
-                        orientation: 'portrait',
-                        background_color: '#070b14',
-                        theme_color: '#070b14',
-                        icons: [
-                            { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-                            { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-                        ]
-                    };
-                    const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                    manifestLink.href = URL.createObjectURL(blob);
-                }
-
-                // Çevrimdışı (Offline) Tam Uygulama Desteği (Service Worker - yalnızca web için)
-                if (!window.DepoMetreNative?.isNative && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
-                    const swCode = `
-                        const CACHE_NAME = 'depometre-pwa-v1';
-                        self.addEventListener('install', e => {
-                            self.skipWaiting();
-                        });
-                        self.addEventListener('activate', e => {
-                            e.waitUntil(clients.claim());
-                        });
-                        self.addEventListener('fetch', e => {
-                            if (e.request.method !== 'GET') return;
-                            e.respondWith(
-                                fetch(e.request).then(res => {
-                                    const copy = res.clone();
-                                    caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {});
-                                    return res;
-                                }).catch(() => caches.match(e.request))
-                            );
-                        });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-                }
-            } catch (e) {}
+            // Gerçek PNG ikonlar, manifest.json ve Service Worker artık public/ üzerinden sunulur.
         }
 
         function setDashboardFuel(fuel) {

@@ -2,8 +2,6 @@ name: Build DepoMetre Mobile Apps
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main, master ]
 
 jobs:
   build-android-apk:

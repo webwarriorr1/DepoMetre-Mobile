@@ -114,4 +114,18 @@ window.DepoMetreNative = {
     pickReceiptPhoto
 };
 
+function initPwaServiceWorker() {
+    if (isNative || !('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    reg.update().catch(() => {});
+                }
+            });
+        }).catch(() => {});
+    });
+}
+
 initBackButtonHandler();
+initPwaServiceWorker();
