@@ -207,6 +207,26 @@ input[type="date"]::-webkit-datetime-edit {
     animation: refLineFadeOut 0.2s ease-in forwards;
 }
 
+@keyframes paybackOpen {
+    0% { opacity: 0; transform: translateY(-8px) scale(0.98); max-height: 0; }
+    100% { opacity: 1; transform: translateY(0) scale(1); max-height: 280px; }
+}
+
+@keyframes paybackClose {
+    0% { opacity: 1; transform: translateY(0) scale(1); max-height: 280px; }
+    100% { opacity: 0; transform: translateY(-8px) scale(0.98); max-height: 0; }
+}
+
+.payback-panel-enter {
+    overflow: hidden;
+    animation: paybackOpen 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.payback-panel-exit {
+    overflow: hidden;
+    animation: paybackClose 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
 button, .pressable {
     transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }

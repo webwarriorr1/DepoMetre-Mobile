@@ -1520,6 +1520,7 @@
         let tripCalcPeople = 1;
         let editingRefPetrolPrice = false;
         let editingLpgPayback = false;
+        let _animateLpgPayback = false;
         let editingCarId = null;
         let pendingDeleteCarId = null;
         let editingReminderId = null;
@@ -2510,13 +2511,29 @@
         }
 
         function toggleEditLpgPayback() {
+            if (editingLpgPayback) {
+                const formEl = document.getElementById('lpg-payback-form');
+                if (formEl) {
+                    formEl.classList.remove('payback-panel-enter');
+                    formEl.classList.add('payback-panel-exit');
+                    setTimeout(() => {
+                        editingLpgPayback = false;
+                        _animateLpgPayback = true;
+                        renderDetails();
+                        _animateLpgPayback = false;
+                    }, 190);
+                    return;
+                }
+            }
             editingLpgPayback = !editingLpgPayback;
+            _animateLpgPayback = true;
             renderDetails();
+            _animateLpgPayback = false;
             if (editingLpgPayback) {
                 setTimeout(() => {
                     const inp = document.getElementById('lpg-kit-cost-input');
                     if (inp) inp.focus();
-                }, 30);
+                }, 120);
             }
         }
 
@@ -3602,7 +3619,7 @@
 
                         if (editingLpgPayback) {
                             return `
-                                <form onsubmit="saveLpgPaybackSettings(event)" class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2.5">
+                                <form id="lpg-payback-form" onsubmit="saveLpgPaybackSettings(event)" class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2.5 ${_animateLpgPayback ? 'payback-panel-enter' : ''}">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${isEn ? 'LPG Kit Payback Calculator' : 'LPG Kit Amortisman Hesabı'}</span>
                                         <button type="button" onclick="toggleEditLpgPayback()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-extrabold text-rose-500 shrink-0">${isEn ? 'Cancel' : 'Vazgeç'}</button>
@@ -3627,7 +3644,7 @@
 
                         if (kitCost <= 0) {
                             return `
-                                <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06]">
+                                <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] ${_animateLpgPayback ? 'payback-panel-enter' : ''}">
                                     <button type="button" onclick="toggleEditLpgPayback()" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.03] hover:bg-emerald-500/10 border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs font-extrabold text-slate-700 dark:text-slate-200">
                                         <span>${isEn ? 'Calculate LPG Payback Period' : 'LPG Amortisman Süresi Hesapla'}</span>
                                         <span class="text-emerald-600 dark:text-emerald-400 shrink-0">→</span>
@@ -3673,7 +3690,7 @@
                         }
 
                         return `
-                            <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2">
+                            <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2 ${_animateLpgPayback ? 'payback-panel-enter' : ''}">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${isEn ? 'LPG Kit Payback' : 'LPG Kit Amortismanı'}</span>
