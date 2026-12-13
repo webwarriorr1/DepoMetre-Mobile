@@ -430,12 +430,15 @@
 
             <!-- ==================== SEKME 5: GARAJIM ==================== -->
             <section id="tab-garage" class="hidden space-y-4 tab-panel-anim">
-                <div class="flex items-center justify-between">
-                    <div>
+                <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
                         <h2 id="garage-title" class="text-xl font-black text-slate-900 dark:text-white">Garajım</h2>
-                        <p id="garage-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Araçlarını yönet, yeni araç ekle veya geçmişini gör</p>
+                        <p id="garage-subtitle" class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Araçlarını yönet, yeni araç ekle veya geçmişini gör</p>
                     </div>
-                    <button id="garage-add-btn" onclick="openAddCarModal()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20">+ Araç Ekle</button>
+                    <button id="garage-add-btn" onclick="openAddCarModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs shadow-sm">
+                        <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.75]"></i>
+                        <span id="garage-add-btn-text">Araç Ekle</span>
+                    </button>
                 </div>
 
                 <!-- Bulut Hesap & Otomatik Yedekleme Kartı -->
@@ -1779,7 +1782,7 @@
 
             setTxt('garage-title', 'Garajım', 'My Garage');
             setTxt('garage-subtitle', 'Araçlarını yönet, yeni araç ekle veya geçmişini gör', 'Manage your vehicles, add cars, or view history');
-            setTxt('garage-add-btn', '+ Araç Ekle', '+ Add Car');
+            setTxt('garage-add-btn-text', 'Araç Ekle', 'Add Car');
 
             setTxt('lang-toggle-btn', 'TR', 'EN');
             setTxt('header-subtitle', 'Akaryakıt & Tüketim Takibi', 'Fuel & Consumption Tracker');
