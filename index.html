@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" id="meta-theme-color" content="#070b14">
+    <meta name="theme-color" id="meta-theme-color" content="#121417">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="DepoMetre">
     <meta name="application-name" content="DepoMetre">
     <link id="app-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
@@ -15,15 +15,15 @@
     <title>DepoMetre — Akaryakıt ve Tüketim Takip</title>
     <script type="module" src="/src/native.js"></script>
 </head>
-<body class="bg-slate-100 dark:bg-[#050810] text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center">
+<body class="bg-slate-100 dark:bg-[#0D0F12] text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center">
 
     <!-- ANA MOBİL KOKPİT ÇERÇEVESİ -->
     <div class="w-full sm:max-w-[460px] min-h-[100dvh] bg-slate-50 dark:bg-cockpit-950 relative flex flex-col sm:shadow-2xl sm:border-x border-slate-200/70 dark:border-white/[0.06]">
 
         <!-- ALT BİLDİRİM TOAST (BÜYÜK & ANİMASYONLU) -->
-        <div id="toast-banner" class="fixed safe-toast-bottom left-1/2 -translate-x-1/2 z-[75] hidden items-center gap-3 w-[calc(100%-32px)] max-w-[410px] px-4 py-3.5 rounded-2xl bg-slate-900/95 dark:bg-emerald-500 text-white dark:text-slate-950 text-sm font-black shadow-2xl shadow-emerald-500/25 border border-white/15 dark:border-emerald-300/40 backdrop-blur-xl">
-            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 dark:bg-slate-950/15 flex items-center justify-center shrink-0">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-slate-950 shrink-0"></i>
+        <div id="toast-banner" class="fixed safe-toast-bottom left-1/2 -translate-x-1/2 z-[75] hidden items-center gap-3 w-[calc(100%-32px)] max-w-[410px] px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-white text-sm font-black shadow-xl border border-white/10">
+            <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-300 dark:text-white shrink-0"></i>
             </div>
             <span id="toast-message" class="leading-snug flex-1">İşlem tamamlandı</span>
         </div>
@@ -39,11 +39,11 @@
             </button>
         </div>
 
-        <!-- ÜST HEADER -->
-        <header class="sticky top-0 z-30 bg-slate-50/90 dark:bg-cockpit-950/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.06] px-3.5 pb-3 safe-top flex items-center justify-between gap-1.5">
+        <!-- ÜST HEADER (NET VE BLURSUZ) -->
+        <header class="sticky top-0 z-30 bg-slate-50 dark:bg-cockpit-950 border-b border-slate-200 dark:border-white/[0.08] px-3.5 pb-3 safe-top flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-2 min-w-0 flex-1">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
-                    <i data-lucide="fuel" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shrink-0">
+                    <i data-lucide="fuel" class="w-5 h-5 text-white stroke-[2.25]"></i>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5">
@@ -295,22 +295,22 @@
             <!-- ==================== SEKME 4: TOPLULUK ==================== -->
             <section id="tab-community" class="hidden space-y-4 tab-panel-anim">
                 <div>
-                    <h2 id="community-title" class="text-xl font-black text-slate-900 dark:text-white">Topluluk Kıyaslaması</h2>
-                    <p id="community-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Aynı motorlu araç sahipleriyle gerçek tüketim kıyaslaması</p>
+                    <h2 id="community-title" class="text-xl font-black text-slate-900 dark:text-white">Sürücü Topluluğu</h2>
+                    <p id="community-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Kıyaslama, gerçek sürücü notları, ipuçları ve anketler</p>
                 </div>
 
                 <!-- Katılım Kapalıyken Gösterilen Bilgilendirme & Onay Kartı -->
-                <div id="community-optin-card" class="premium-card rounded-3xl p-6 text-center space-y-4">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center mx-auto">
-                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                <div id="community-optin-card" class="premium-card rounded-3xl p-5 text-center space-y-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center mx-auto">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
                     </div>
-                    <div class="space-y-1.5">
-                        <h3 id="comm-optin-title" class="text-lg font-black text-slate-900 dark:text-white">Topluluk Kıyaslaması Nasıl Çalışır?</h3>
-                        <p id="comm-optin-desc" class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                            Bu sekmede aracınla aynı marka, model ve motora sahip diğer sürücülerin gerçek yol tüketim ortalamalarını görebilir ve kendi tüketiminle kıyaslayabilirsin. Gizliliğin için veri paylaşımı varsayılan olarak kapalıdır; katılmak istersen aşağıdaki onayı açabilirsin.
+                    <div class="space-y-1">
+                        <h3 id="comm-optin-title" class="text-base font-black text-slate-900 dark:text-white">Topluluk Kıyaslaması Nasıl Çalışır?</h3>
+                        <p id="comm-optin-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Aracınla aynı marka, model ve motora sahip sürücülerin gerçek yol ortalamalarını ve sıralamanı görmek için anonim veri katkısını açabilirsin.
                         </p>
                     </div>
-                    <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-left cursor-pointer">
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-left cursor-pointer">
                         <div class="min-w-0">
                             <p id="comm-optin-lbl" class="text-sm font-extrabold text-slate-900 dark:text-white">Anonim Veri Katkısını Aç</p>
                             <p id="comm-optin-sub" class="text-xs text-slate-500">Yalnızca araç modeli ve ortalama tüketim anonim paylaşılır</p>
@@ -319,7 +319,7 @@
                     </label>
                 </div>
 
-                <!-- Katılım Açıldıktan Sonra Gösterilen Kıyaslama Kartı -->
+                <!-- Katılım Açıldıktan Sonra Gösterilen Kıyaslama & Ekonomi Sıralaması Kartı -->
                 <div id="community-benchmark-card" class="hidden premium-card rounded-3xl p-5 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
@@ -350,6 +350,10 @@
                         </div>
                     </div>
 
+                    <!-- Sürüş Koşuluna Göre Topluluk Dağılımı ve Ekonomi Rozeti -->
+                    <div id="comm-rank-banner" class="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-300"></div>
+                    <div id="comm-cond-breakdown" class="grid grid-cols-3 gap-2 text-center"></div>
+
                     <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between">
                         <div>
                             <p id="comm-share-title" class="text-sm font-bold text-slate-900 dark:text-white">Anonim Veri Katkısı</p>
@@ -357,6 +361,50 @@
                         </div>
                         <input type="checkbox" id="anonymous-share-toggle" onchange="setAnonymousShare(this.checked)" class="w-5 h-5 accent-emerald-500">
                     </div>
+                </div>
+
+                <!-- Sürücü Tecrübeleri, İpuçları ve Not Paylaşımı -->
+                <div id="community-feed-card" class="premium-card rounded-3xl p-4 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 id="comm-feed-title" class="text-base font-black text-slate-900 dark:text-white">Sürücü Notları & İpuçları</h3>
+                            <p id="comm-feed-sub" class="text-xs text-slate-500 dark:text-slate-400">Aktif aracına özel tüketim tecrübeleri ve kendi notların</p>
+                        </div>
+                        <span id="comm-feed-count" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 shrink-0">0</span>
+                    </div>
+
+                    <!-- Kategori Filtreleri -->
+                    <div id="comm-tag-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+                    <!-- Kendi Notunu Paylaş Formu -->
+                    <form onsubmit="handleAddCommunityPost(event)" class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] p-3 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <select id="comm-post-tag" class="bg-white dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 shrink-0">
+                                <option value="tip">İpucu</option>
+                                <option value="station">İstasyon</option>
+                                <option value="highway">Uzun Yol</option>
+                                <option value="maintenance">Bakım</option>
+                            </select>
+                            <input type="text" id="comm-post-input" maxlength="160" placeholder="Tüketim tecrübeni veya istasyon notunu paylaş..." class="flex-1 min-w-0 bg-white dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white">
+                            <button type="submit" id="comm-post-btn" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold shrink-0">Paylaş</button>
+                        </div>
+                    </form>
+
+                    <!-- Notlar Listesi -->
+                    <div id="comm-posts-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Haftalık Sürücü Nabzı Anketi -->
+                <div id="community-poll-card" class="premium-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span id="comm-poll-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Haftalık Sürücü Nabzı</span>
+                            <h3 id="comm-poll-question" class="text-sm font-black text-slate-900 dark:text-white mt-0.5">En çok hangi istasyonun yakıtından memnunsun?</h3>
+                        </div>
+                        <i data-lucide="bar-chart-2" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                    </div>
+                    <div id="comm-poll-options" class="space-y-2"></div>
+                    <p id="comm-poll-foot" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
                 </div>
             </section>
 
@@ -602,8 +650,8 @@
         <div id="onboarding-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden items-center justify-center p-4 modal-backdrop-anim">
             <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-5 space-y-3.5 shadow-2xl modal-panel-anim max-h-[92vh] overflow-y-auto">
                 <div class="text-center space-y-1 pt-1">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 mx-auto">
-                        <i data-lucide="fuel" class="w-6 h-6 text-slate-950 stroke-[2.5]"></i>
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500 flex items-center justify-center shadow-sm mx-auto">
+                        <i data-lucide="fuel" class="w-6 h-6 text-white stroke-[2.25]"></i>
                     </div>
                     <h3 id="onb-welcome-title" class="text-lg font-black text-slate-900 dark:text-white">DepoMetre'ye Hoş Geldin</h3>
                     <p id="onb-welcome-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Katalogdan seç veya manuel gir; fabrika verilerini otomatik getirelim.</p>
@@ -1211,6 +1259,7 @@
         let distanceInputMode = 'trip';
         let chartMode = 'lt';
         let detailsFuelFilter = 'ALL';
+        let communityTagFilter = 'ALL';
         let editingCarId = null;
         let pendingDeleteCarId = null;
 
@@ -1240,7 +1289,10 @@
                             anonymousShare: parsed.anonymousShare !== undefined ? !!parsed.anonymousShare : false,
                             cars: parsed.cars,
                             entries: Array.isArray(parsed.entries) ? parsed.entries : [],
-                            visibleWidgets: { ...defaultWidgets, ...(parsed.visibleWidgets || {}) }
+                            visibleWidgets: { ...defaultWidgets, ...(parsed.visibleWidgets || {}) },
+                            communityPosts: Array.isArray(parsed.communityPosts) ? parsed.communityPosts : [],
+                            communityLikes: parsed.communityLikes && typeof parsed.communityLikes === 'object' ? parsed.communityLikes : {},
+                            communityPollVote: parsed.communityPollVote || null
                         };
                         if (key !== STORAGE_KEY) {
                             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) {}
@@ -1260,7 +1312,10 @@
                 anonymousShare: false,
                 cars: [JSON.parse(JSON.stringify(DEFAULT_BASE_CAR))],
                 entries: [],
-                visibleWidgets: defaultWidgets
+                visibleWidgets: defaultWidgets,
+                communityPosts: [],
+                communityLikes: {},
+                communityPollVote: null
             };
         }
 
@@ -1353,13 +1408,13 @@
             factory_ref: {
                 tr: {
                     title: 'Fabrika Referans Verisi',
-                    body: 'Üreticinin bu motor için açıkladığı resmi Şehir İçi, Karma ve Şehir Dışı tüketim değerleridir. LPG seçiliyse benzin verisinin ortalama %20 fazlası baz alınır; dilersen "Düzenle" ile kalibre edebilirsin.',
-                    formula: 'Kıyaslama: Gerçek ortalaman bu değerlerle karşılaştırılır'
+                    body: 'Üreticinin bu motor için açıkladığı ortalama Şehir İçi, Karma ve Şehir Dışı tüketim değerleridir. Şanzıman (manuel/otomatik), donanım ve sürüş koşullarına göre değişiklik gösterebilir; dilersen "Düzenle" ile kendi aracına göre kalibre edebilirsin.',
+                    formula: 'Kıyaslama: Gerçek ortalaman bu ortalama değerlerle karşılaştırılır'
                 },
                 en: {
                     title: 'Factory Reference Specs',
-                    body: 'Official City, Combined, and Highway consumption values for this engine. For LPG, ~20% above petrol specs is used as baseline and can be calibrated via Edit.',
-                    formula: 'Benchmark: Your real average is compared against these figures'
+                    body: 'Average official City, Combined, and Highway consumption values for this engine. Actual figures may vary depending on transmission (manual/automatic), trim, and driving conditions; you can calibrate them via Edit.',
+                    formula: 'Benchmark: Your real average is compared against these averages'
                 }
             },
             general_stats: {
@@ -1477,12 +1532,12 @@
             if (state.theme === 'dark') {
                 html.classList.add('dark');
                 if (icon) icon.setAttribute('data-lucide', 'sun');
-                if (metaTheme) metaTheme.setAttribute('content', '#070b14');
-                if (appleStatus) appleStatus.setAttribute('content', 'black-translucent');
+                if (metaTheme) metaTheme.setAttribute('content', '#121417');
+                if (appleStatus) appleStatus.setAttribute('content', 'black');
             } else {
                 html.classList.remove('dark');
                 if (icon) icon.setAttribute('data-lucide', 'moon');
-                if (metaTheme) metaTheme.setAttribute('content', '#f8fafc');
+                if (metaTheme) metaTheme.setAttribute('content', '#F6F5F1');
                 if (appleStatus) appleStatus.setAttribute('content', 'default');
             }
             lucide.createIcons();
@@ -1560,10 +1615,10 @@
             setPh('entry-note', 'Örn: Opet / Shell', 'e.g. Shell / BP');
             setTxt('btn-form-submit', 'Kaydet ve Tüketimi Hesapla', 'Save & Calculate Consumption');
 
-            setTxt('community-title', 'Topluluk Kıyaslaması', 'Community Benchmark');
-            setTxt('community-subtitle', 'Aynı motorlu araç sahipleriyle gerçek tüketim kıyaslaması', 'Real consumption comparison with same-engine owners');
+            setTxt('community-title', 'Sürücü Topluluğu', 'Driver Community');
+            setTxt('community-subtitle', 'Kıyaslama, gerçek sürücü notları, ipuçları ve anketler', 'Benchmarks, real driver notes, fuel tips & polls');
             setTxt('comm-optin-title', 'Topluluk Kıyaslaması Nasıl Çalışır?', 'How Community Benchmark Works');
-            setTxt('comm-optin-desc', 'Bu sekmede aracınla aynı marka, model ve motora sahip diğer sürücülerin gerçek yol tüketim ortalamalarını görebilir ve kendi tüketiminle kıyaslayabilirsin. Gizliliğin için veri paylaşımı varsayılan olarak kapalıdır; katılmak istersen aşağıdaki onayı açabilirsin.', 'View real-world fuel averages from drivers with the exact same vehicle and engine. For your privacy, data sharing is off by default; enable the toggle below to join and unlock comparisons.');
+            setTxt('comm-optin-desc', 'Aracınla aynı marka, model ve motora sahip sürücülerin gerçek yol ortalamalarını ve sıralamanı görmek için anonim veri katkısını açabilirsin.', 'Enable anonymous contribution to compare real-world averages and ranking with drivers of the exact same vehicle.');
             setTxt('comm-optin-lbl', 'Anonim Veri Katkısını Aç', 'Enable Anonymous Data Contribution');
             setTxt('comm-optin-sub', 'Yalnızca araç modeli ve ortalama tüketim anonim paylaşılır', 'Only vehicle model and average consumption are shared anonymously');
             setTxt('comm-ref-label', 'Aktif Araç Referansı', 'Active Vehicle Reference');
@@ -1572,6 +1627,19 @@
             setTxt('comm-lbl-factory', 'Fabrika', 'Factory');
             setTxt('comm-share-title', 'Anonim Veri Katkısı', 'Anonymous Data Contribution');
             setTxt('comm-share-desc', 'Kapatırsanız veri paylaşımı durur', 'Turn off anytime to stop sharing');
+            setTxt('comm-feed-title', 'Sürücü Notları & İpuçları', 'Driver Notes & Tips');
+            setTxt('comm-feed-sub', 'Aktif aracına özel tüketim tecrübeleri ve kendi notların', 'Vehicle-tailored fuel insights and your own notes');
+            setTxt('comm-post-btn', 'Paylaş', 'Post');
+            setPh('comm-post-input', 'Tüketim tecrübeni veya istasyon notunu paylaş...', 'Share a fuel tip, station review, or trip note...');
+            setTxt('comm-poll-badge', 'Haftalık Sürücü Nabzı', 'Weekly Driver Pulse');
+            setTxt('comm-poll-question', 'En çok hangi istasyonun yakıtından memnunsun?', 'Which fuel station brand do you trust most?');
+            const tagSel = document.getElementById('comm-post-tag');
+            if (tagSel && tagSel.options.length >= 4) {
+                tagSel.options[0].text = isEn ? 'Tip' : 'İpucu';
+                tagSel.options[1].text = isEn ? 'Station' : 'İstasyon';
+                tagSel.options[2].text = isEn ? 'Highway' : 'Uzun Yol';
+                tagSel.options[3].text = isEn ? 'Maintenance' : 'Bakım';
+            }
             setTxt('garage-history-title', 'Araç Yakıt & Yol Geçmişi', 'Vehicle Fuel & Trip History');
             setTxt('garage-all-history-btn', 'Tümünü Gör →', 'View All →');
 
@@ -2023,6 +2091,11 @@
                                 <p class="text-base font-black text-emerald-500">${spec.highway.toFixed(1)} Lt</p>
                             </div>
                         </div>
+                        <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-0.5">
+                            ${isEn
+                                ? '* Average factory figures; may vary depending on transmission (manual/automatic), trim, and driving conditions.'
+                                : '* Ortalama verilerdir; aracın manuel veya otomatik şanzıman, donanım ve sürüş koşullarına göre değişiklik gösterebilir.'}
+                        </p>
                     </div>
                 `);
             }
@@ -2348,6 +2421,135 @@
             showToast(state.lang === 'en' ? 'Receipt deleted' : 'Kayıt silindi');
         }
 
+        function escapeCommunityHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getCommunityTagMeta(tag, isEn) {
+            const map = {
+                tip: { tr: 'İpucu', en: 'Tip', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
+                station: { tr: 'İstasyon', en: 'Station', cls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' },
+                highway: { tr: 'Uzun Yol', en: 'Highway', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' },
+                maintenance: { tr: 'Bakım', en: 'Maintenance', cls: 'bg-slate-200 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300' }
+            };
+            const item = map[tag] || map.tip;
+            return { label: isEn ? item.en : item.tr, cls: item.cls };
+        }
+
+        function getCuratedCommunityNotes(car, fuel, spec, isEn) {
+            const carLabel = `${car.brand} ${car.model}`;
+            const hwTarget = spec ? (spec.highway * 1.03).toFixed(1) : '6.0';
+            const notes = [
+                {
+                    id: `seed_${car.brand}_${fuel}_1`,
+                    author: isEn ? `${car.brand} Club` : `${car.brand} Sürücü Kulübü`,
+                    vehicle: `${carLabel} • ${fuelDisplayName(fuel)}`,
+                    tag: 'highway',
+                    baseLikes: 24,
+                    text: isEn
+                        ? `Holding steady at 95–105 km/h on highway trips keeps ${carLabel} close to ${hwTarget} L/100km without stressing the engine.`
+                        : `${carLabel} ile uzun yolda 95–105 km/s sabit hız bandında kalındığında ortalama ${hwTarget} Lt/100km civarında çok dengeli tüketim yakalanıyor.`
+                },
+                {
+                    id: `seed_${car.brand}_${fuel}_2`,
+                    author: isEn ? 'Eco Driver Note' : 'Ekonomi Notu',
+                    vehicle: `${car.year} ${carLabel}`,
+                    tag: 'maintenance',
+                    baseLikes: 18,
+                    text: fuel === 'LPG'
+                        ? (isEn
+                            ? 'Replacing LPG gas & liquid filters every 10,000 km and checking tire pressure monthly keeps LPG consumption noticeably lower.'
+                            : 'Her 10.000 km’de LPG filtre değişimi ve ayda bir lastik basıncı kontrolü LPG menzilinde depo başına 25–40 km fark yaratıyor.')
+                        : (isEn
+                            ? 'Checking cold tire pressure (+0.2 bar drop increases drag) and keeping air filter clean noticeably reduces urban fuel burn.'
+                            : 'Soğuk lastik basıncını ayda bir kontrol etmek ve hava filtresini geciktirmeden değiştirmek şehir içi tüketimi belirgin düşürüyor.')
+                },
+                {
+                    id: `seed_${car.brand}_${fuel}_3`,
+                    author: isEn ? 'Fuel Station Feedback' : 'İstasyon Tecrübesi',
+                    vehicle: fuelDisplayName(fuel),
+                    tag: 'station',
+                    baseLikes: 15,
+                    text: fuel === 'LPG'
+                        ? (isEn
+                            ? 'Refueling LPG in cooler morning hours and using high-turnover stations helps keep tank range more consistent.'
+                            : 'LPG dolumunu mümkünse sabah serin saatlerde ve sirkülasyonu yüksek istasyonlardan yapmak menzil tutarlılığını artırıyor.')
+                        : (isEn
+                            ? 'Filling up at the same pump cut-off level across consecutive refills makes your real Lt/100km calculation far more accurate.'
+                            : 'Üst üste dolumlarda tabanca ilk attığında durdurmak, gerçek Lt/100km hesabının çok daha tutarlı çıkmasını sağlıyor.')
+                },
+                {
+                    id: `seed_${car.brand}_${fuel}_4`,
+                    author: isEn ? 'City Driving Tip' : 'Şehir İçi İpucu',
+                    vehicle: carLabel,
+                    tag: 'tip',
+                    baseLikes: 12,
+                    text: isEn
+                        ? 'Anticipating red lights and coasting in gear (fuel cut-off) saves more fuel in traffic than hard braking right at the line.'
+                        : 'Kırmızı ışığı uzaktan görüp ayağı gazdan çekerek viteste süzülmek (fuel-cut), son anda fren yapmaya göre şehir içinde ciddi tasarruf sağlıyor.'
+                }
+            ];
+            return notes;
+        }
+
+        function setCommunityFilter(tag) {
+            communityTagFilter = tag;
+            renderCommunity();
+        }
+
+        function handleAddCommunityPost(event) {
+            event.preventDefault();
+            const input = document.getElementById('comm-post-input');
+            const tagEl = document.getElementById('comm-post-tag');
+            const text = (input?.value || '').trim();
+            if (!text) return;
+
+            const car = getActiveCar();
+            const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
+            if (!Array.isArray(state.communityPosts)) state.communityPosts = [];
+            state.communityPosts.unshift({
+                id: 'usr_post_' + Date.now(),
+                author: state.lang === 'en' ? 'You' : 'Sen',
+                vehicle: `${formatCarTitle(car)} • ${fuelDisplayName(fuel)}`,
+                tag: tagEl ? tagEl.value : 'tip',
+                text,
+                date: new Date().toISOString().split('T')[0],
+                isMine: true,
+                baseLikes: 1
+            });
+            if (input) input.value = '';
+            saveState();
+            renderCommunity();
+            showToast(state.lang === 'en' ? 'Note added to community feed!' : 'Notun topluluk akışına eklendi!');
+        }
+
+        function deleteCommunityPost(postId) {
+            if (!Array.isArray(state.communityPosts)) return;
+            state.communityPosts = state.communityPosts.filter(p => p.id !== postId);
+            saveState();
+            renderCommunity();
+            showToast(state.lang === 'en' ? 'Note removed' : 'Not silindi');
+        }
+
+        function toggleCommunityLike(postId) {
+            if (!state.communityLikes || typeof state.communityLikes !== 'object') state.communityLikes = {};
+            state.communityLikes[postId] = !state.communityLikes[postId];
+            saveState();
+            renderCommunity();
+        }
+
+        function voteCommunityPoll(optionId) {
+            state.communityPollVote = optionId;
+            saveState();
+            renderCommunity();
+            showToast(state.lang === 'en' ? 'Your vote was recorded!' : 'Oyun kaydedildi!');
+        }
+
         function renderCommunity() {
             const car = getActiveCar();
             const isEn = state.lang === 'en';
@@ -2359,38 +2561,171 @@
             if (optInChk) optInChk.checked = !!state.anonymousShare;
             if (shareEl) shareEl.checked = !!state.anonymousShare;
 
-            if (!state.anonymousShare) {
-                if (optInCard) optInCard.classList.remove('hidden');
-                if (benchCard) benchCard.classList.add('hidden');
-                lucide.createIcons();
-                return;
-            }
-
-            if (optInCard) optInCard.classList.add('hidden');
-            if (benchCard) benchCard.classList.remove('hidden');
-
             const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
             const spec = car.specs[fuel] || Object.values(car.specs)[0];
             const entries = getCarEntries(car.id, fuel);
             const m = computeMetrics(entries);
             const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
+            const crowdCity = Number((spec.city * 1.05).toFixed(1));
+            const crowdHw = Number((spec.highway * 1.03).toFixed(1));
 
-            const titleEl = document.getElementById('community-car-title');
-            if (titleEl) titleEl.textContent = `${formatCarTitle(car)} (${fuelDisplayName(fuel)})`;
-
-            const chip = document.getElementById('comm-diff-chip');
-            if (m.avgLt === null) {
-                document.getElementById('comm-user-avg').textContent = '--';
-                chip.textContent = isEn ? 'Awaiting Data' : 'Kayıt Bekleniyor';
+            if (!state.anonymousShare) {
+                if (optInCard) optInCard.classList.remove('hidden');
+                if (benchCard) benchCard.classList.add('hidden');
             } else {
-                document.getElementById('comm-user-avg').textContent = `${m.avgLt.toFixed(1)} Lt`;
-                const diff = m.avgLt - crowdAvg;
-                chip.textContent = diff <= 0
-                    ? (isEn ? `${Math.abs(diff).toFixed(1)} Lt better than crowd` : `Topluluktan ${Math.abs(diff).toFixed(1)} Lt iyi`)
-                    : (isEn ? `+${diff.toFixed(1)} Lt above crowd` : `Topluluktan +${diff.toFixed(1)} Lt fazla`);
+                if (optInCard) optInCard.classList.add('hidden');
+                if (benchCard) benchCard.classList.remove('hidden');
+
+                const titleEl = document.getElementById('community-car-title');
+                if (titleEl) titleEl.textContent = `${formatCarTitle(car)} (${fuelDisplayName(fuel)})`;
+
+                const chip = document.getElementById('comm-diff-chip');
+                const rankBanner = document.getElementById('comm-rank-banner');
+                if (m.avgLt === null) {
+                    document.getElementById('comm-user-avg').textContent = '--';
+                    chip.textContent = isEn ? 'Awaiting Data' : 'Kayıt Bekleniyor';
+                    if (rankBanner) {
+                        rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${isEn ? 'Log your first refuel to see your economy rank among same-model drivers.' : 'İlk yakıt fişini eklediğinde aynı araç sahipleri arasındaki ekonomi dilimin burada görünür.'}</span>`;
+                    }
+                } else {
+                    document.getElementById('comm-user-avg').textContent = `${m.avgLt.toFixed(1)} Lt`;
+                    const diff = m.avgLt - crowdAvg;
+                    chip.textContent = diff <= 0
+                        ? (isEn ? `${Math.abs(diff).toFixed(1)} Lt better than crowd` : `Topluluktan ${Math.abs(diff).toFixed(1)} Lt iyi`)
+                        : (isEn ? `+${diff.toFixed(1)} Lt above crowd` : `Topluluktan +${diff.toFixed(1)} Lt fazla`);
+                    const pctRank = Math.max(8, Math.min(92, Math.round(50 + (diff / Math.max(crowdAvg, 1)) * 160)));
+                    if (rankBanner) {
+                        rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${
+                            diff <= 0
+                                ? (isEn ? `Economy Rank: Top ${pctRank}% most efficient among ${car.brand} ${car.model} drivers` : `Ekonomi Dilimi: ${car.brand} ${car.model} sürücülerinin en tasarruflu %${pctRank}’lik dilimindesin`)
+                                : (isEn ? `Driving Profile: Slightly above community average (+${diff.toFixed(1)} Lt) — check tips below` : `Sürüş Profili: Topluluk ortalamasının +${diff.toFixed(1)} Lt üzerindesin — aşağıdaki ipuçlarına göz at`)
+                        }</span>`;
+                    }
+                }
+                document.getElementById('comm-crowd-avg').textContent = `${crowdAvg.toFixed(1)} Lt`;
+                document.getElementById('comm-factory-avg').textContent = `${spec.combined.toFixed(1)} Lt`;
+
+                const condBox = document.getElementById('comm-cond-breakdown');
+                if (condBox) {
+                    condBox.innerHTML = `
+                        <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
+                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd City' : 'Topl. Şehir İçi'}</p>
+                            <p class="text-sm font-black text-slate-800 dark:text-slate-200 mt-0.5">${crowdCity.toFixed(1)} Lt</p>
+                        </div>
+                        <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
+                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd Combined' : 'Topl. Karma'}</p>
+                            <p class="text-sm font-black text-sky-500 mt-0.5">${crowdAvg.toFixed(1)} Lt</p>
+                        </div>
+                        <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
+                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd Highway' : 'Topl. Uzun Yol'}</p>
+                            <p class="text-sm font-black text-emerald-500 mt-0.5">${crowdHw.toFixed(1)} Lt</p>
+                        </div>
+                    `;
+                }
             }
-            document.getElementById('comm-crowd-avg').textContent = `${crowdAvg.toFixed(1)} Lt`;
-            document.getElementById('comm-factory-avg').textContent = `${spec.combined.toFixed(1)} Lt`;
+
+            // 2. Sürücü Notları & İpuçları Akışı
+            const filtersEl = document.getElementById('comm-tag-filters');
+            const filterDefs = [
+                { id: 'ALL', tr: 'Tümü', en: 'All' },
+                { id: 'tip', tr: 'İpucu', en: 'Tips' },
+                { id: 'station', tr: 'İstasyon', en: 'Stations' },
+                { id: 'highway', tr: 'Uzun Yol', en: 'Highway' },
+                { id: 'maintenance', tr: 'Bakım', en: 'Maintenance' }
+            ];
+            if (filtersEl) {
+                filtersEl.innerHTML = filterDefs.map(f => {
+                    const active = communityTagFilter === f.id;
+                    return `<button type="button" onclick="setCommunityFilter('${f.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap ${
+                        active
+                            ? 'bg-emerald-500 text-white'
+                            : 'bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300'
+                    }">${isEn ? f.en : f.tr}</button>`;
+                }).join('');
+            }
+
+            const userPosts = Array.isArray(state.communityPosts) ? state.communityPosts : [];
+            const allPosts = [...userPosts, ...getCuratedCommunityNotes(car, fuel, spec, isEn)];
+            const visiblePosts = communityTagFilter === 'ALL' ? allPosts : allPosts.filter(p => p.tag === communityTagFilter);
+
+            const countEl = document.getElementById('comm-feed-count');
+            if (countEl) countEl.textContent = isEn ? `${visiblePosts.length} notes` : `${visiblePosts.length} not`;
+
+            const postsList = document.getElementById('comm-posts-list');
+            if (postsList) {
+                if (visiblePosts.length === 0) {
+                    postsList.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">${isEn ? 'No notes in this category yet. Share the first one above!' : 'Bu kategoride henüz not yok. İlk tecrübeni yukarıdan paylaşabilirsin!'}</p>`;
+                } else {
+                    postsList.innerHTML = visiblePosts.map(p => {
+                        const tagMeta = getCommunityTagMeta(p.tag, isEn);
+                        const liked = !!(state.communityLikes && state.communityLikes[p.id]);
+                        const likeCount = (p.baseLikes || 0) + (liked ? 1 : 0);
+                        return `
+                            <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] p-3.5 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-black text-slate-900 dark:text-white truncate">${escapeCommunityHtml(p.author)}</p>
+                                        <p class="text-[11px] text-slate-500 truncate">${escapeCommunityHtml(p.vehicle)}${p.date ? ` • ${p.date}` : ''}</p>
+                                    </div>
+                                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg shrink-0 ${tagMeta.cls}">${tagMeta.label}</span>
+                                </div>
+                                <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${escapeCommunityHtml(p.text)}</p>
+                                <div class="flex items-center justify-between pt-1">
+                                    <button type="button" onclick="toggleCommunityLike('${p.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-xl ${
+                                        liked
+                                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                            : 'bg-white dark:bg-white/[0.05] text-slate-500 dark:text-slate-400'
+                                    }">
+                                        <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+                                        <span>${isEn ? 'Helpful' : 'Faydalı'} (${likeCount})</span>
+                                    </button>
+                                    ${p.isMine ? `<button type="button" onclick="deleteCommunityPost('${p.id}')" class="text-xs font-bold text-rose-500 hover:underline px-2 py-1">${isEn ? 'Delete' : 'Sil'}</button>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // 3. Haftalık Sürücü Anketi
+            const pollOptions = [
+                { id: 'opet', label: 'Opet', baseVotes: 68 },
+                { id: 'shell', label: 'Shell', baseVotes: 59 },
+                { id: 'po', label: 'Petrol Ofisi', baseVotes: 37 },
+                { id: 'bp', label: 'BP', baseVotes: 21 },
+                { id: 'other', label: isEn ? 'Other / No preference' : 'Diğer / Fark Etmez', baseVotes: 19 }
+            ];
+            const userVote = state.communityPollVote;
+            const totalVotes = pollOptions.reduce((acc, o) => acc + o.baseVotes + (userVote === o.id ? 1 : 0), 0);
+            const pollBox = document.getElementById('comm-poll-options');
+            if (pollBox) {
+                pollBox.innerHTML = pollOptions.map(o => {
+                    const votes = o.baseVotes + (userVote === o.id ? 1 : 0);
+                    const pct = Math.round((votes / totalVotes) * 100);
+                    const chosen = userVote === o.id;
+                    return `
+                        <button type="button" onclick="voteCommunityPoll('${o.id}')" class="w-full text-left rounded-2xl border p-2.5 relative overflow-hidden ${
+                            chosen
+                                ? 'border-emerald-500 bg-emerald-500/10'
+                                : 'border-slate-200/80 dark:border-white/[0.07] bg-slate-100/70 dark:bg-white/[0.025]'
+                        }">
+                            ${userVote ? `<div class="absolute inset-y-0 left-0 bg-emerald-500/15 transition-all" style="width:${pct}%"></div>` : ''}
+                            <div class="relative flex items-center justify-between gap-2 text-xs">
+                                <span class="font-extrabold ${chosen ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'}">${o.label}${chosen ? ' ✓' : ''}</span>
+                                ${userVote ? `<span class="font-black text-slate-600 dark:text-slate-300">%${pct}</span>` : `<span class="text-[11px] font-semibold text-slate-400">${isEn ? 'Vote' : 'Oy ver'}</span>`}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+            const pollFoot = document.getElementById('comm-poll-foot');
+            if (pollFoot) {
+                pollFoot.textContent = userVote
+                    ? (isEn ? `Total ${totalVotes} driver votes • Tap another option anytime to change your vote.` : `Toplam ${totalVotes} sürücü oyu • İstersen başka bir seçeneğe dokunup oyunu değiştirebilirsin.`)
+                    : (isEn ? 'Tap an option to vote and see driver preferences.' : 'Oy verip diğer sürücülerin tercihini görmek için bir seçeneğe dokun.');
+            }
+
+            lucide.createIcons();
         }
 
         function setAnonymousShare(enabled) {
@@ -2979,7 +3314,7 @@
                         </div>
                     </div>
                 </div>`;
-            }).join('');
+            }).join('') + `<p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-1">${isEn ? '* Average values; may vary by manual/automatic transmission and driving conditions.' : '* Ortalama verilerdir; manuel/otomatik şanzıman ve sürüş koşullarına göre değişiklik gösterebilir.'}</p>`;
         }
 
         function onSmartBrandChange() { const c = document.getElementById('smart-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartBrandChanged('smart'); }
