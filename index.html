@@ -71,6 +71,20 @@
             </button>
         </div>
 
+        <!-- YAKLAŞAN MUAYENE / BAKIM UYARI ŞERİDİ -->
+        <div id="reminder-alert-banner" class="hidden bg-rose-500/12 border-b border-rose-500/25 px-4 py-2.5 items-center justify-between gap-2 z-20">
+            <div onclick="goToGarageReminders()" class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                <i data-lucide="bell-ring" class="w-4 h-4 text-rose-500 shrink-0"></i>
+                <span id="reminder-banner-text" class="text-xs font-extrabold text-rose-700 dark:text-rose-300 truncate"></span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="reminder-banner-view-btn" onclick="goToGarageReminders()" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-[11px] font-black">Gör</button>
+                <button type="button" onclick="dismissReminderBanner()" aria-label="Kapat" class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300 flex items-center justify-center">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
         <!-- İÇERİK ALANI (DOĞAL DOKÜMAN KAYDIRMASI - iOS 26 BLUR FİX) -->
         <main class="flex-1 px-4 pt-3.5 pb-28 space-y-4">
 
@@ -201,6 +215,12 @@
 
                 <!-- Derin Analiz & Kıyaslama Kartları -->
                 <div id="details-analytics-container" class="space-y-3"></div>
+
+                <!-- Tam Depo Maliyeti & Menzil Tahmini -->
+                <div id="details-full-tank-container"></div>
+
+                <!-- Aylık Harcama Kıyaslaması -->
+                <div id="details-monthly-container"></div>
 
                 <!-- LPG Tasarruf Sayacı (Sadece LPG'li Araçlarda Görünür) -->
                 <div id="details-lpg-savings-container"></div>
@@ -445,6 +465,25 @@
                 <div id="cloud-account-card" class="premium-card rounded-3xl p-4"></div>
 
                 <div id="garage-cars-list" class="space-y-3"></div>
+
+                <!-- Muayene, Sigorta & Bakım Hatırlatıcıları -->
+                <div id="garage-reminders-card" class="premium-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h3 id="garage-reminders-title" class="text-base font-black text-slate-900 dark:text-white truncate">Muayene & Bakım Hatırlatıcıları</h3>
+                                <button type="button" onclick="openMetricInfo('reminders')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                            </div>
+                            <p id="garage-reminders-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">Seçili araç için kaç gün önceden bildirim alacağını seç</p>
+                        </div>
+                        <button type="button" id="garage-add-reminder-btn" onclick="openReminderModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs">
+                            <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                            <span id="garage-add-reminder-text">Ekle</span>
+                        </button>
+                    </div>
+                    <div id="garage-reminders-list" class="space-y-2.5"></div>
+                    <div id="garage-notif-perm-box" class="hidden"></div>
+                </div>
 
                 <!-- Seçili Aracın Dolum & Yolculuk Geçmişi -->
                 <div class="premium-card rounded-3xl p-4 space-y-3">
@@ -977,6 +1016,70 @@
                 </div>
             </div>
         </div>
+
+        <!-- ==================== MODAL 10: MUAYENE & BAKIM HATIRLATICISI EKLE / DÜZENLE ==================== -->
+        <div id="reminder-modal" onclick="closeReminderModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[63] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 id="rem-modal-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Hatırlatıcı Ekle</h3>
+                            <p id="rem-modal-car-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeReminderModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="handleSaveReminder(event)" class="space-y-3.5">
+                    <!-- Tür Seçimi -->
+                    <div>
+                        <label id="rem-lbl-type" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Hatırlatıcı Türü</label>
+                        <div id="rem-type-chips" class="grid grid-cols-3 gap-1.5"></div>
+                    </div>
+
+                    <!-- Başlık & Tarih -->
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <div>
+                            <label id="rem-lbl-title" for="rem-title-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Başlık</label>
+                            <input type="text" id="rem-title-input" maxlength="50" required placeholder="Örn: TÜVTÜRK Muayene" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-bold text-slate-900 dark:text-white">
+                        </div>
+                        <div>
+                            <label id="rem-lbl-date" for="rem-date-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Son Tarih / Randevu Günü</label>
+                            <input type="date" id="rem-date-input" required class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-bold text-slate-900 dark:text-white">
+                        </div>
+                    </div>
+
+                    <!-- Çoklu Gün Bildirim Seçici -->
+                    <div class="rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] p-3.5 space-y-2.5">
+                        <div>
+                            <p id="rem-lbl-days" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Kaç gün önceden bildirim gelsin?</p>
+                            <p id="rem-lbl-days-hint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">1 veya birden fazla gün seçebilir, istersen özel gün ekleyebilirsin.</p>
+                        </div>
+                        <div id="rem-days-chips" class="flex flex-wrap gap-1.5"></div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <input type="number" id="rem-custom-day-input" min="0" max="365" placeholder="Özel gün (örn: 10)" class="flex-1 h-9 bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 text-xs font-bold text-slate-900 dark:text-white">
+                            <button type="button" id="rem-add-custom-day-btn" onclick="addCustomReminderDay()" class="h-9 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold shrink-0">+ Gün Ekle</button>
+                        </div>
+                        <p id="rem-selected-days-summary" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400"></p>
+                    </div>
+
+                    <!-- Not (Opsiyonel) -->
+                    <div>
+                        <label id="rem-lbl-note" for="rem-note-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Not (Opsiyonel)</label>
+                        <input type="text" id="rem-note-input" maxlength="90" placeholder="Örn: Egzoz emisyon + ilk yardım çantası kontrolü" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-medium text-slate-900 dark:text-white">
+                    </div>
+
+                    <button type="submit" id="rem-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow">
+                        Hatırlatıcıyı Kaydet
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -1418,6 +1521,26 @@
         let editingRefPetrolPrice = false;
         let editingCarId = null;
         let pendingDeleteCarId = null;
+        let editingReminderId = null;
+        let reminderModalType = 'inspection';
+        let reminderModalDays = [30, 7, 1];
+        let reminderBannerDismissed = false;
+
+        function getDefaultTankCapacity(fuel) {
+            if (fuel === 'LPG') return 40;
+            return 50;
+        }
+
+        function getCarTankCapacity(car, fuel) {
+            const cap = car && car.tankCapacity && Number(car.tankCapacity[fuel]);
+            return cap > 0 ? cap : getDefaultTankCapacity(fuel);
+        }
+
+        function getDefaultFuelPrice(fuel) {
+            if (fuel === 'LPG') return 46.60;
+            if (fuel === 'Motorin') return 87.95;
+            return 76.85;
+        }
 
         function loadState() {
             const defaultWidgets = {
@@ -1450,7 +1573,8 @@
                             communityPosts: Array.isArray(parsed.communityPosts) ? parsed.communityPosts : [],
                             communityLikes: parsed.communityLikes && typeof parsed.communityLikes === 'object' ? parsed.communityLikes : {},
                             communityPollVote: parsed.communityPollVote || null,
-                            refPetrolPrice: Number(parsed.refPetrolPrice) > 0 ? Number(parsed.refPetrolPrice) : null
+                            refPetrolPrice: Number(parsed.refPetrolPrice) > 0 ? Number(parsed.refPetrolPrice) : null,
+                            reminders: Array.isArray(parsed.reminders) ? parsed.reminders : []
                         };
                         if (key !== STORAGE_KEY) {
                             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) {}
@@ -1474,7 +1598,8 @@
                 communityPosts: [],
                 communityLikes: {},
                 communityPollVote: null,
-                refPetrolPrice: null
+                refPetrolPrice: null,
+                reminders: []
             };
         }
 
@@ -1493,7 +1618,8 @@
                 communityPosts: state.communityPosts || [],
                 communityLikes: state.communityLikes || {},
                 communityPollVote: state.communityPollVote || null,
-                refPetrolPrice: state.refPetrolPrice || null
+                refPetrolPrice: state.refPetrolPrice || null,
+                reminders: state.reminders || []
             };
         }
 
@@ -1705,6 +1831,42 @@
                     body: 'Separates your real consumption and cost/km across City, Combined, and Highway conditions based on the tags selected on your receipts.',
                     formula: 'Calculated independently from receipts tagged for each condition'
                 }
+            },
+            monthly_compare: {
+                tr: {
+                    title: 'Aylık Harcama Kıyaslaması',
+                    body: 'Aktif aracın için her takvim ayında toplam ne kadar yakıt harcadığını, kaç km yol yaptığını ve bir önceki aya göre harcamanın ne kadar azalıp arttığını gösterir.',
+                    formula: 'Son 6 ayın toplam tutar (₺), mesafe (km) ve dolum sayıları gruplanır'
+                },
+                en: {
+                    title: 'Monthly Spending Comparison',
+                    body: 'Groups your active vehicle fuel spending, distance, and fill count by calendar month so you can compare how much more or less you spent versus last month.',
+                    formula: 'Aggregates total spend (₺), distance (km), and fills for the last 6 months'
+                }
+            },
+            full_tank: {
+                tr: {
+                    title: 'Tam Depo Maliyeti & Menzil Tahmini',
+                    body: 'Aracının depo kapasitesi, en güncel yakıt birim fiyatın ve ortalama tüketimine göre tek bir tam deponun kaça dolacağını ve ortalama kaç km menzil sunacağını hesaplar.',
+                    formula: 'Tam Depo = Depo (Lt) × Fiyat • Menzil = (Depo ÷ Ort. Lt/100km) × 100'
+                },
+                en: {
+                    title: 'Full Tank Cost & Range Estimate',
+                    body: 'Estimates how much one full tank costs and how many kilometers you can drive on a full tank using your tank size, latest pump price, and average consumption.',
+                    formula: 'Full Tank = Tank (Lt) × Price • Range = (Tank ÷ Avg Lt/100km) × 100'
+                }
+            },
+            reminders: {
+                tr: {
+                    title: 'Muayene, Sigorta & Bakım Hatırlatıcıları',
+                    body: 'TÜVTÜRK muayene, trafik sigortası, kasko, yağ veya LPG bakımı gibi önemli tarihleri takip eder. Kaç gün önceden bildirim almak istediğini 1 veya birden fazla gün olarak seçebilirsin.',
+                    formula: 'İpucu: "Takvime Ekle" ile seçtiğin tüm günler iPhone Takvim’e kilit ekranı uyarılı olarak eklenir'
+                },
+                en: {
+                    title: 'Inspection & Maintenance Reminders',
+                    body: 'Tracks important vehicle dates like inspection, insurance, oil change, or LPG service. Choose one or multiple advance reminder days.',
+                    formula: 'Tip: "Add to Calendar" exports all chosen alarm days to your phone Calendar for lock-screen alerts'
+                }
             }
         };
 
@@ -1869,6 +2031,21 @@
             }
             setTxt('garage-history-title', 'Araç Yakıt & Yol Geçmişi', 'Vehicle Fuel & Trip History');
             setTxt('garage-all-history-btn', 'Tümünü Gör →', 'View All →');
+            setTxt('garage-reminders-title', 'Muayene & Bakım Hatırlatıcıları', 'Inspection & Service Reminders');
+            setTxt('garage-reminders-sub', 'Seçili araç için kaç gün önceden bildirim alacağını seç', 'Set custom advance notice days for your vehicle');
+            setTxt('garage-add-reminder-text', 'Ekle', 'Add');
+            setTxt('reminder-banner-view-btn', 'Gör', 'View');
+            setTxt('rem-lbl-type', 'Hatırlatıcı Türü', 'Reminder Type');
+            setTxt('rem-lbl-title', 'Başlık', 'Title');
+            setPh('rem-title-input', 'Örn: TÜVTÜRK Muayene', 'e.g. Annual Inspection');
+            setTxt('rem-lbl-date', 'Son Tarih / Randevu Günü', 'Due Date');
+            setTxt('rem-lbl-days', 'Kaç gün önceden bildirim gelsin?', 'How many days before should we remind you?');
+            setTxt('rem-lbl-days-hint', '1 veya birden fazla gün seçebilir, istersen özel gün ekleyebilirsin.', 'Pick one or multiple days, or add any custom day number.');
+            setPh('rem-custom-day-input', 'Özel gün (örn: 10)', 'Custom days (e.g. 10)');
+            setTxt('rem-add-custom-day-btn', '+ Gün Ekle', '+ Add Day');
+            setTxt('rem-lbl-note', 'Not (Opsiyonel)', 'Note (Optional)');
+            setPh('rem-note-input', 'Örn: Egzoz emisyon + ilk yardım çantası kontrolü', 'e.g. Bring documents & registration');
+            setTxt('rem-submit-btn', 'Hatırlatıcıyı Kaydet', 'Save Reminder');
 
             setTxt('nav-lbl-dashboard', 'Özet', 'Summary');
             setTxt('nav-lbl-details', 'Detaylar', 'Details');
@@ -2441,6 +2618,11 @@
                 }
             }
 
+            const tankCap = getCarTankCapacity(car, fuel);
+            const fullTankCost = tankCap * unitPrice;
+            const fullTankRange = lt100 > 0 ? (tankCap / lt100) * 100 : 0;
+            const tanksNeeded = tankCap > 0 && litersNeeded > 0 ? (litersNeeded / tankCap) : 0;
+
             const resBox = document.getElementById('trip-result-box');
             if (resBox) {
                 resBox.innerHTML = `
@@ -2458,12 +2640,21 @@
                     <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
                             <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Fuel Needed' : 'Gerekli Yakıt'}</p>
-                            <p class="text-sm font-black text-slate-900 dark:text-white">${litersNeeded.toFixed(1)} Lt</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">${litersNeeded.toFixed(1)} Lt${tanksNeeded >= 1 ? ` <span class="text-[11px] font-bold text-slate-400">(${tanksNeeded.toFixed(1)} ${isEn ? 'tank' : 'depo'})</span>` : ''}</p>
                         </div>
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
                             <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Cost / KM' : 'KM Maliyeti'}</p>
                             <p class="text-sm font-black text-emerald-500">${costPerKm.toFixed(2)} ₺/km</p>
                         </div>
+                    </div>
+                    <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <span class="font-bold text-slate-500">${isEn ? `1 Full Tank (${tankCap} Lt):` : `1 Tam Depo (${tankCap} Lt):`}</span>
+                            <strong class="text-slate-900 dark:text-white ml-1">~${Math.round(fullTankCost).toLocaleString('tr-TR')} ₺</strong>
+                            <span class="text-slate-400 mx-1">•</span>
+                            <strong class="text-emerald-600 dark:text-emerald-400">~${Math.round(fullTankRange).toLocaleString('tr-TR')} km</strong>
+                        </div>
+                        <button type="button" onclick="closeTripCalcModal(); openEditSpecsModal('${car.id}');" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">${isEn ? 'Tank ✎' : 'Depo ✎'}</button>
                     </div>
                     ${lpgCompareHtml}
                 `;
@@ -3179,6 +3370,159 @@
                 }
             }
 
+            // Tam Depo Maliyeti & Menzil Tahmini Kartı
+            const fullTankBox = document.getElementById('details-full-tank-container');
+            if (fullTankBox) {
+                const tankFuel = detailsFuelFilter !== 'ALL' && supportedFuels.includes(detailsFuelFilter)
+                    ? detailsFuelFilter
+                    : (supportedFuels.includes(state.activeFuel) ? state.activeFuel : supportedFuels[0]);
+                const tankEntries = getCarEntries(car.id, tankFuel);
+                const tankSpec = car.specs[tankFuel] || Object.values(car.specs)[0];
+                const tankMetrics = computeMetrics(tankEntries);
+                const tankLt = getCarTankCapacity(car, tankFuel);
+                const latestPrice = tankEntries.length > 0 && Number(tankEntries[0].unitPrice) > 0
+                    ? Number(tankEntries[0].unitPrice)
+                    : getDefaultFuelPrice(tankFuel);
+                const estAvgLt = tankMetrics.avgLt || (tankSpec ? tankSpec.combined : 7.0);
+                const estFullCost = tankLt * latestPrice;
+                const estRangeKm = estAvgLt > 0 ? (tankLt / estAvgLt) * 100 : 0;
+                const priceSourceLbl = tankEntries.length > 0
+                    ? (isEn ? 'Last pump price' : 'Son alış fiyatı')
+                    : (isEn ? 'Estimated price' : 'Tahmini fiyat');
+
+                fullTankBox.innerHTML = `
+                    <div class="premium-card rounded-3xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <i data-lucide="fuel" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? `Full Tank & Range (${fuelDisplayName(tankFuel)})` : `Tam Depo & Menzil (${fuelDisplayName(tankFuel)})`}</h3>
+                                <button type="button" onclick="openMetricInfo('full_tank')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                            </div>
+                            <button type="button" onclick="openEditSpecsModal('${car.id}')" class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0">${tankLt} Lt ✎</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Full Tank' : 'Tam Depo'}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">~${Math.round(estFullCost).toLocaleString('tr-TR')} ₺</p>
+                            </div>
+                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Est. Range' : 'Tahmini Menzil'}</p>
+                                <p class="text-base font-black text-emerald-500 mt-0.5 whitespace-nowrap">~${Math.round(estRangeKm).toLocaleString('tr-TR')} km</p>
+                            </div>
+                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-[11px] font-semibold text-slate-500 truncate">${priceSourceLbl}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">${latestPrice.toFixed(2)} ₺</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Aylık Harcama Kıyaslaması Kartı
+            const monthlyBox = document.getElementById('details-monthly-container');
+            if (monthlyBox) {
+                if (entries.length === 0) {
+                    monthlyBox.innerHTML = '';
+                } else {
+                    const monthMap = new Map();
+                    entries.forEach(e => {
+                        const ym = (e.date || '').slice(0, 7);
+                        if (!/^\d{4}-\d{2}$/.test(ym)) return;
+                        if (!monthMap.has(ym)) {
+                            monthMap.set(ym, { ym, totalTl: 0, totalKm: 0, totalLt: 0, count: 0 });
+                        }
+                        const bucket = monthMap.get(ym);
+                        bucket.totalTl += Number(e.totalTl || 0);
+                        bucket.totalKm += Number(e.distanceKm || 0);
+                        bucket.totalLt += Number(e.liters || 0);
+                        bucket.count += 1;
+                    });
+
+                    const months = Array.from(monthMap.values())
+                        .sort((a, b) => b.ym.localeCompare(a.ym))
+                        .slice(0, 6);
+
+                    if (months.length === 0) {
+                        monthlyBox.innerHTML = '';
+                    } else {
+                        const monthNamesTr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+                        const monthNamesEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        const fmtYm = (ym) => {
+                            const [y, mm] = ym.split('-');
+                            const idx = parseInt(mm, 10) - 1;
+                            const mName = (isEn ? monthNamesEn[idx] : monthNamesTr[idx]) || mm;
+                            return `${mName} ${y}`;
+                        };
+
+                        const maxMonthTl = Math.max(...months.map(x => x.totalTl), 1);
+                        let headerDeltaHtml = '';
+                        if (months.length >= 2) {
+                            const curr = months[0];
+                            const prev = months[1];
+                            const diffTl = curr.totalTl - prev.totalTl;
+                            const pct = prev.totalTl > 0 ? Math.abs((diffTl / prev.totalTl) * 100) : 0;
+                            const isDown = diffTl <= 0;
+                            headerDeltaHtml = `
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isDown ? 'bg-emerald-500/15' : 'bg-rose-500/12 text-rose-500'} shrink-0" ${isDown ? `style="${getPositiveGreenStyle(pct)}"` : ''}>
+                                    ${diffTl > 0 ? '+' : ''}${Math.round(diffTl).toLocaleString('tr-TR')} ₺ (${isDown ? (isEn ? `%${Math.round(pct)} less` : `%${Math.round(pct)} az`) : (isEn ? `%${Math.round(pct)} more` : `%${Math.round(pct)} fazla`)})
+                                </span>
+                            `;
+                        } else {
+                            headerDeltaHtml = `<span class="text-[11px] font-bold text-slate-400 shrink-0">${isEn ? '1 month logged' : '1 ay kayıtlı'}</span>`;
+                        }
+
+                        const rowsHtml = months.map((mo, idx) => {
+                            const barPct = Math.max(8, Math.round((mo.totalTl / maxMonthTl) * 100));
+                            const isLatest = idx === 0;
+                            const prevMo = months[idx + 1];
+                            let miniDelta = '';
+                            if (prevMo && prevMo.totalTl > 0) {
+                                const d = mo.totalTl - prevMo.totalTl;
+                                const dPct = Math.abs((d / prevMo.totalTl) * 100);
+                                const down = d <= 0;
+                                miniDelta = `<span class="text-[10px] font-extrabold ml-1.5 ${down ? '' : 'text-rose-500'}" ${down ? `style="${getPositiveGreenStyle(dPct)}"` : ''}>${d > 0 ? '+' : ''}${Math.round(d).toLocaleString('tr-TR')} ₺</span>`;
+                            }
+                            return `
+                                <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] px-3 py-2.5 space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="text-xs font-black text-slate-900 dark:text-white">${fmtYm(mo.ym)}</span>
+                                                ${isLatest ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${isEn ? 'Latest' : 'Son Ay'}</span>` : ''}
+                                            </div>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                                ${mo.count} ${isEn ? 'fills' : 'dolum'} • ${Math.round(mo.totalKm).toLocaleString('tr-TR')} km • ${mo.totalLt.toFixed(1)} Lt
+                                            </p>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <p class="text-sm font-black text-slate-900 dark:text-white">${Math.round(mo.totalTl).toLocaleString('tr-TR')} ₺</p>
+                                            ${miniDelta ? `<p>${miniDelta}</p>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
+                                        <div class="h-full rounded-full ${isLatest ? 'bg-emerald-500' : 'bg-slate-400/70 dark:bg-slate-500/60'}" style="width:${barPct}%;"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+
+                        monthlyBox.innerHTML = `
+                            <div class="premium-card rounded-3xl p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                        <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? 'Monthly Spending' : 'Aylık Harcama Kıyaslaması'}</h3>
+                                        <button type="button" onclick="openMetricInfo('monthly_compare')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                                    </div>
+                                    ${headerDeltaHtml}
+                                </div>
+                                <div class="space-y-2">${rowsHtml}</div>
+                            </div>
+                        `;
+                    }
+                }
+            }
+
             // LPG Tasarruf Sayacı (Detaylar sekmesinde Tüm Dolum Kayıtlarının hemen üstünde)
             const lpgBox = document.getElementById('details-lpg-savings-container');
             if (lpgBox) {
@@ -3668,6 +4012,7 @@
             }
 
             const activeCar = getActiveCar();
+            renderGarageReminders();
             const subEl = document.getElementById('garage-history-car-sub');
             if (subEl) subEl.textContent = formatCarTitle(activeCar);
             const histList = document.getElementById('garage-history-list');
@@ -3747,6 +4092,7 @@
             const carId = pendingDeleteCarId;
             state.cars = state.cars.filter(c => c.id !== carId);
             state.entries = state.entries.filter(e => e.carId !== carId);
+            state.reminders = (state.reminders || []).filter(r => r.carId !== carId);
             if (state.activeCarId === carId) {
                 state.activeCarId = state.cars[0].id;
                 state.activeFuel = state.cars[0].fuels[0];
@@ -4362,9 +4708,17 @@
                 </label>` : ''}
             ` + Object.entries(car.specs).filter(([f]) => f !== 'LPG').map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
+                const tankVal = getCarTankCapacity(car, fuel);
                 return `
                 <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
-                    <p class="text-xs font-extrabold text-emerald-500">${isEn ? `${fName} Reference Values (Lt/100km)` : `${fName} Referans Değerleri (Lt/100km)`}</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-extrabold text-emerald-500">${isEn ? `${fName} Reference Values (Lt/100km)` : `${fName} Referans Değerleri (Lt/100km)`}</p>
+                        <div class="flex items-center gap-1">
+                            <label class="text-[11px] font-bold text-slate-500">${isEn ? 'Tank:' : 'Depo:'}</label>
+                            <input type="number" step="1" min="10" max="200" id="edit-${fuel}-tank" value="${tankVal}" class="w-16 bg-white dark:bg-cockpit-950 rounded-lg px-2 py-1 text-xs font-black text-center">
+                            <span class="text-[11px] font-bold text-slate-400">Lt</span>
+                        </div>
+                    </div>
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</label>
@@ -4382,7 +4736,14 @@
                 </div>`;
             }).join('') + (isPetrolCar ? `
                 <div id="edit-lpg-specs-box" class="${hasLpg ? '' : 'hidden'} p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
-                    <p class="text-xs font-extrabold text-amber-500">${isEn ? 'LPG Reference Values (Lt/100km)' : 'LPG Referans Değerleri (Lt/100km)'}</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-extrabold text-amber-500">${isEn ? 'LPG Reference Values (Lt/100km)' : 'LPG Referans Değerleri (Lt/100km)'}</p>
+                        <div class="flex items-center gap-1">
+                            <label class="text-[11px] font-bold text-slate-500">${isEn ? 'Tank:' : 'Depo:'}</label>
+                            <input type="number" step="1" min="10" max="150" id="edit-LPG-tank" value="${getCarTankCapacity(car, 'LPG')}" class="w-16 bg-white dark:bg-cockpit-950 rounded-lg px-2 py-1 text-xs font-black text-center">
+                            <span class="text-[11px] font-bold text-slate-400">Lt</span>
+                        </div>
+                    </div>
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</label>
@@ -4422,6 +4783,10 @@
             const nickInput = document.getElementById('edit-car-nickname');
             if (nickInput) car.nickname = nickInput.value.trim();
 
+            if (!car.tankCapacity || typeof car.tankCapacity !== 'object') {
+                car.tankCapacity = {};
+            }
+
             const lpgToggle = document.getElementById('edit-car-has-lpg');
             if (lpgToggle) {
                 if (lpgToggle.checked) {
@@ -4429,12 +4794,17 @@
                     const lc = parseFloat(document.getElementById('edit-LPG-city')?.value);
                     const lm = parseFloat(document.getElementById('edit-LPG-combined')?.value);
                     const lh = parseFloat(document.getElementById('edit-LPG-highway')?.value);
+                    const lt = parseFloat(document.getElementById('edit-LPG-tank')?.value);
                     if (!isNaN(lc) && !isNaN(lm) && !isNaN(lh)) {
                         car.specs.LPG = { city: lc, combined: lm, highway: lh };
+                    }
+                    if (!isNaN(lt) && lt >= 10 && lt <= 150) {
+                        car.tankCapacity.LPG = Math.round(lt);
                     }
                 } else {
                     car.fuels = car.fuels.filter(f => f !== 'LPG');
                     delete car.specs.LPG;
+                    delete car.tankCapacity.LPG;
                     if (state.activeFuel === 'LPG' && car.id === state.activeCarId) {
                         state.activeFuel = car.fuels[0] || 'Benzin';
                     }
@@ -4445,8 +4815,12 @@
                 const c = parseFloat(document.getElementById(`edit-${fuel}-city`)?.value);
                 const m = parseFloat(document.getElementById(`edit-${fuel}-combined`)?.value);
                 const h = parseFloat(document.getElementById(`edit-${fuel}-highway`)?.value);
+                const t = parseFloat(document.getElementById(`edit-${fuel}-tank`)?.value);
                 if (!isNaN(c) && !isNaN(m) && !isNaN(h)) {
                     car.specs[fuel] = { city: c, combined: m, highway: h };
+                }
+                if (!isNaN(t) && t >= 10 && t <= 200) {
+                    car.tankCapacity[fuel] = Math.round(t);
                 }
             });
             saveState();
@@ -4460,6 +4834,7 @@
                 state.realBackup = {
                     cars: JSON.parse(JSON.stringify(state.cars)),
                     entries: JSON.parse(JSON.stringify(state.entries)),
+                    reminders: JSON.parse(JSON.stringify(state.reminders || [])),
                     activeCarId: state.activeCarId,
                     activeFuel: state.activeFuel,
                     onboarded: state.onboarded,
@@ -4474,11 +4849,27 @@
             state.isDemoPreview = true;
             state.refPetrolPrice = null;
             editingRefPetrolPrice = false;
+            reminderBannerDismissed = false;
+            const demoDue = new Date();
+            demoDue.setDate(demoDue.getDate() + 14);
+            const demoDueStr = `${demoDue.getFullYear()}-${String(demoDue.getMonth() + 1).padStart(2, '0')}-${String(demoDue.getDate()).padStart(2, '0')}`;
+            state.reminders = [
+                {
+                    id: 'demo_rem_1',
+                    carId: demoCar.id,
+                    type: 'inspection',
+                    title: state.lang === 'en' ? 'Vehicle Inspection' : 'TÜVTÜRK Muayene',
+                    dueDate: demoDueStr,
+                    notifyDays: [30, 15, 7, 1],
+                    note: state.lang === 'en' ? 'Exhaust emission + first aid kit check' : 'Egzoz emisyon + ilk yardım çantası kontrolü'
+                }
+            ];
             state.entries = [
                 { id: 'd1', carId: demoCar.id, fuel: 'LPG', date: '2026-12-10', unitPrice: 46.60, liters: 34.2, totalTl: 1593.72, distanceKm: 455, condition: 'combined', note: 'Opet' },
                 { id: 'd2', carId: demoCar.id, fuel: 'LPG', date: '2026-11-28', unitPrice: 46.20, liters: 33.8, totalTl: 1561.56, distanceKm: 440, condition: 'city', note: 'Shell' },
                 { id: 'd3', carId: demoCar.id, fuel: 'LPG', date: '2026-11-15', unitPrice: 45.80, liters: 35.0, totalTl: 1603.00, distanceKm: 475, condition: 'highway', note: 'BP' },
-                { id: 'd4', carId: demoCar.id, fuel: 'Benzin', date: '2026-11-05', unitPrice: 76.80, liters: 18.0, totalTl: 1382.40, distanceKm: 285, condition: 'combined', note: 'Opet' }
+                { id: 'd4', carId: demoCar.id, fuel: 'Benzin', date: '2026-11-05', unitPrice: 76.80, liters: 18.0, totalTl: 1382.40, distanceKm: 285, condition: 'combined', note: 'Opet' },
+                { id: 'd5', carId: demoCar.id, fuel: 'LPG', date: '2026-10-18', unitPrice: 45.40, liters: 36.1, totalTl: 1638.94, distanceKm: 468, condition: 'combined', note: 'Petrol Ofisi' }
             ];
             saveState(true);
             document.getElementById('onboarding-modal').classList.add('hidden');
@@ -4493,6 +4884,7 @@
             if (backup && Array.isArray(backup.cars) && backup.cars.length > 0) {
                 state.cars = backup.cars;
                 state.entries = Array.isArray(backup.entries) ? backup.entries : [];
+                state.reminders = Array.isArray(backup.reminders) ? backup.reminders : [];
                 state.activeCarId = backup.activeCarId || state.cars[0].id;
                 state.activeFuel = backup.activeFuel || state.cars[0].fuels[0];
                 state.onboarded = backup.onboarded;
@@ -4500,12 +4892,14 @@
             } else {
                 state.cars = [JSON.parse(JSON.stringify(DEFAULT_BASE_CAR))];
                 state.entries = [];
+                state.reminders = [];
                 state.activeCarId = DEFAULT_BASE_CAR.id;
                 state.activeFuel = DEFAULT_BASE_CAR.fuels[0];
                 state.onboarded = false;
                 state.refPetrolPrice = null;
             }
             editingRefPetrolPrice = false;
+            reminderBannerDismissed = false;
             state.isDemoPreview = false;
             state.realBackup = null;
             saveState(true);
@@ -4689,6 +5083,7 @@
                     if (cloudData.communityPollVote) state.communityPollVote = cloudData.communityPollVote;
                     if (cloudData.refPetrolPrice) state.refPetrolPrice = cloudData.refPetrolPrice;
                     if (cloudData.anonymousShare !== undefined) state.anonymousShare = !!cloudData.anonymousShare;
+                    if (Array.isArray(cloudData.reminders)) state.reminders = cloudData.reminders;
 
                     saveState(true);
                     const onb = document.getElementById('onboarding-modal');
@@ -4705,9 +5100,13 @@
                     const entryMap = new Map();
                     cloudEntries.forEach(e => entryMap.set(e.id, e));
                     localEntries.forEach(e => { if (!entryMap.has(e.id)) entryMap.set(e.id, e); });
+                    const remMap = new Map();
+                    (Array.isArray(cloudData.reminders) ? cloudData.reminders : []).forEach(r => remMap.set(r.id, r));
+                    (Array.isArray(state.reminders) ? state.reminders : []).forEach(r => { if (!remMap.has(r.id)) remMap.set(r.id, r); });
 
                     state.cars = Array.from(carMap.values());
                     state.entries = Array.from(entryMap.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                    state.reminders = Array.from(remMap.values());
                     if (!state.cars.some(c => c.id === state.activeCarId)) {
                         state.activeCarId = state.cars[0].id;
                     }
@@ -4802,8 +5201,548 @@
             lucide.createIcons();
         }
 
+        const REMINDER_TYPE_DEFS = [
+            { id: 'inspection', tr: 'TÜVTÜRK Muayene', en: 'Vehicle Inspection', icon: 'shield-check' },
+            { id: 'insurance', tr: 'Trafik Sigortası', en: 'Traffic Insurance', icon: 'shield' },
+            { id: 'kasko', tr: 'Kasko', en: 'Comprehensive Ins.', icon: 'shield' },
+            { id: 'oil', tr: 'Yağ & Filtre', en: 'Oil & Filter', icon: 'wrench' },
+            { id: 'lpg', tr: 'LPG Bakımı', en: 'LPG Service', icon: 'fuel' },
+            { id: 'custom', tr: 'Özel', en: 'Custom', icon: 'bell' }
+        ];
+        const REMINDER_PRESET_DAYS = [60, 30, 15, 7, 3, 1, 0];
+
+        function getDaysUntilDate(dateStr) {
+            if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const target = new Date(y, m - 1, d);
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            return Math.round((target - today) / 86400000);
+        }
+
+        function formatShortDateDisplay(dateStr) {
+            if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '';
+            const [y, m, d] = dateStr.split('-');
+            return `${d}.${m}.${y}`;
+        }
+
+        function formatSingleNotifyDay(day, isEn) {
+            if (day === 0) return isEn ? 'Same day' : 'Aynı gün';
+            return isEn ? `${day}d before` : `${day} gün`;
+        }
+
+        function normalizeNotifyDays(days) {
+            const clean = Array.from(new Set(
+                (Array.isArray(days) ? days : [])
+                    .map(n => parseInt(n, 10))
+                    .filter(n => !isNaN(n) && n >= 0 && n <= 365)
+            )).sort((a, b) => b - a);
+            return clean.length > 0 ? clean : [7, 1];
+        }
+
+        function getCarReminders(carId) {
+            return (Array.isArray(state.reminders) ? state.reminders : [])
+                .filter(r => r.carId === carId)
+                .sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+        }
+
+        function renderReminderAlertBanner() {
+            const banner = document.getElementById('reminder-alert-banner');
+            const textEl = document.getElementById('reminder-banner-text');
+            if (!banner || !textEl) return;
+            if (reminderBannerDismissed) {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+                return;
+            }
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const urgent = getCarReminders(car.id)
+                .map(r => {
+                    const daysLeft = getDaysUntilDate(r.dueDate);
+                    const maxNotify = Math.max(...normalizeNotifyDays(r.notifyDays));
+                    return { ...r, daysLeft, maxNotify };
+                })
+                .filter(r => r.daysLeft !== null && r.daysLeft <= r.maxNotify)
+                .sort((a, b) => a.daysLeft - b.daysLeft);
+
+            if (urgent.length === 0) {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+                return;
+            }
+
+            const top = urgent[0];
+            let msg = '';
+            if (top.daysLeft < 0) {
+                msg = isEn
+                    ? `${top.title}: overdue by ${Math.abs(top.daysLeft)} days!`
+                    : `${top.title}: ${Math.abs(top.daysLeft)} gün geçti!`;
+            } else if (top.daysLeft === 0) {
+                msg = isEn
+                    ? `${top.title}: due TODAY!`
+                    : `${top.title}: BUGÜN son gün!`;
+            } else {
+                msg = isEn
+                    ? `${top.title}: ${top.daysLeft} days left`
+                    : `${top.title} için ${top.daysLeft} gün kaldı`;
+            }
+            if (urgent.length > 1) {
+                msg += isEn ? ` (+${urgent.length - 1} more)` : ` (+${urgent.length - 1} diğer)`;
+            }
+            textEl.textContent = msg;
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+        }
+
+        function dismissReminderBanner() {
+            reminderBannerDismissed = true;
+            renderReminderAlertBanner();
+        }
+
+        function goToGarageReminders() {
+            switchTab('garage');
+            setTimeout(() => {
+                const el = document.getElementById('garage-reminders-card');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+        }
+
+        function renderGarageReminders() {
+            const listEl = document.getElementById('garage-reminders-list');
+            const permBox = document.getElementById('garage-notif-perm-box');
+            if (!listEl) return;
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const reminders = getCarReminders(car.id);
+
+            if (reminders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-dashed border-slate-300 dark:border-white/[0.08] p-4 text-center space-y-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            ${isEn
+                                ? 'No reminders for this car yet. Add TÜVTÜRK inspection, insurance, or oil service and pick how many days in advance you want alerts.'
+                                : 'Bu araç için henüz hatırlatıcı yok. TÜVTÜRK muayene, trafik sigortası, kasko veya bakım tarihini ekleyip kaç gün önceden bildirim istediğini seçebilirsin.'}
+                        </p>
+                        <button type="button" onclick="openReminderModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">
+                            <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                            <span>${isEn ? 'Add First Reminder' : 'İlk Hatırlatıcıyı Ekle'}</span>
+                        </button>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = reminders.map(r => {
+                    const typeDef = REMINDER_TYPE_DEFS.find(t => t.id === r.type) || REMINDER_TYPE_DEFS[5];
+                    const daysLeft = getDaysUntilDate(r.dueDate);
+                    const notifyDays = normalizeNotifyDays(r.notifyDays);
+                    const maxNotify = Math.max(...notifyDays);
+
+                    let badgeCls = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                    let badgeTxt = '';
+                    let iconCls = 'bg-emerald-500/15 text-emerald-500';
+                    if (daysLeft === null) {
+                        badgeTxt = '--';
+                    } else if (daysLeft < 0) {
+                        badgeCls = 'bg-rose-500/15 text-rose-500';
+                        iconCls = 'bg-rose-500/15 text-rose-500';
+                        badgeTxt = isEn ? `${Math.abs(daysLeft)}d overdue` : `${Math.abs(daysLeft)} gün geçti`;
+                    } else if (daysLeft === 0) {
+                        badgeCls = 'bg-rose-500 text-white';
+                        iconCls = 'bg-rose-500/15 text-rose-500';
+                        badgeTxt = isEn ? 'Today!' : 'Bugün!';
+                    } else if (daysLeft <= maxNotify) {
+                        badgeCls = 'bg-amber-500/18 text-amber-600 dark:text-amber-400';
+                        iconCls = 'bg-amber-500/15 text-amber-500';
+                        badgeTxt = isEn ? `${daysLeft} days left` : `${daysLeft} gün kaldı`;
+                    } else {
+                        badgeTxt = isEn ? `${daysLeft} days left` : `${daysLeft} gün kaldı`;
+                    }
+
+                    const daysSummary = notifyDays.map(d => formatSingleNotifyDay(d, isEn)).join(' • ');
+
+                    return `
+                        <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] p-3.5 space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                                    <div class="w-9 h-9 rounded-xl ${iconCls} flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="${typeDef.icon}" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <p class="text-sm font-black text-slate-900 dark:text-white truncate">${escapeCommunityHtml(r.title)}</p>
+                                            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${badgeCls} shrink-0">${badgeTxt}</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                            ${isEn ? 'Due:' : 'Tarih:'} <strong class="text-slate-700 dark:text-slate-200">${formatShortDateDisplay(r.dueDate)}</strong>
+                                        </p>
+                                        <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1 flex-wrap">
+                                            <i data-lucide="bell" class="w-3 h-3 shrink-0"></i>
+                                            <span>${isEn ? 'Alerts:' : 'Bildirimler:'} ${daysSummary}</span>
+                                        </p>
+                                        ${r.note ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeCommunityHtml(r.note)}</p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06]">
+                                <button type="button" onclick="exportReminderIcs('${r.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold">
+                                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span class="truncate">${isEn ? 'Add to Calendar (with Alerts)' : 'Takvime Ekle (Bildirimli)'}</span>
+                                </button>
+                                <button type="button" onclick="openReminderModal('${r.id}')" aria-label="${isEn ? 'Edit' : 'Düzenle'}" class="w-8 h-8 rounded-xl bg-white dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="deleteReminder('${r.id}')" aria-label="${isEn ? 'Delete' : 'Sil'}" class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (permBox) {
+                if (reminders.length > 0 && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+                    permBox.classList.remove('hidden');
+                    permBox.innerHTML = `
+                        <button type="button" onclick="requestReminderNotificationPermission()" class="w-full py-2.5 px-3 rounded-2xl bg-sky-500/10 hover:bg-sky-500/15 border border-sky-500/25 text-sky-600 dark:text-sky-400 text-xs font-extrabold flex items-center justify-center gap-1.5">
+                            <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                            <span>${isEn ? 'Enable Browser Notifications Too' : 'Uygulama Bildirim İznini de Aç'}</span>
+                        </button>
+                    `;
+                } else {
+                    permBox.classList.add('hidden');
+                    permBox.innerHTML = '';
+                }
+            }
+        }
+
+        function openReminderModal(remId = null) {
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const existing = remId ? (state.reminders || []).find(r => r.id === remId) : null;
+            editingReminderId = existing ? existing.id : null;
+
+            const titleHeading = document.getElementById('rem-modal-title');
+            if (titleHeading) {
+                titleHeading.textContent = existing
+                    ? (isEn ? 'Edit Reminder' : 'Hatırlatıcıyı Düzenle')
+                    : (isEn ? 'Add Reminder' : 'Hatırlatıcı Ekle');
+            }
+            const carSub = document.getElementById('rem-modal-car-sub');
+            if (carSub) carSub.textContent = formatCarTitle(car);
+
+            const titleInp = document.getElementById('rem-title-input');
+            const dateInp = document.getElementById('rem-date-input');
+            const noteInp = document.getElementById('rem-note-input');
+            const customInp = document.getElementById('rem-custom-day-input');
+            if (customInp) customInp.value = '';
+
+            if (existing) {
+                reminderModalType = existing.type || 'custom';
+                reminderModalDays = normalizeNotifyDays(existing.notifyDays);
+                if (titleInp) titleInp.value = existing.title || '';
+                if (dateInp) dateInp.value = existing.dueDate || '';
+                if (noteInp) noteInp.value = existing.note || '';
+            } else {
+                reminderModalType = 'inspection';
+                reminderModalDays = [30, 15, 7, 1];
+                const defDef = REMINDER_TYPE_DEFS[0];
+                if (titleInp) titleInp.value = isEn ? defDef.en : defDef.tr;
+                const d = new Date();
+                d.setMonth(d.getMonth() + 3);
+                if (dateInp) dateInp.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                if (noteInp) noteInp.value = '';
+            }
+
+            renderReminderModalChips();
+            const modal = document.getElementById('reminder-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            lucide.createIcons();
+        }
+
+        function closeReminderModal() {
+            editingReminderId = null;
+            const modal = document.getElementById('reminder-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function selectReminderType(typeId) {
+            const isEn = state.lang === 'en';
+            const prevDef = REMINDER_TYPE_DEFS.find(t => t.id === reminderModalType);
+            const nextDef = REMINDER_TYPE_DEFS.find(t => t.id === typeId) || REMINDER_TYPE_DEFS[5];
+            reminderModalType = nextDef.id;
+            const titleInp = document.getElementById('rem-title-input');
+            if (titleInp) {
+                const cur = titleInp.value.trim();
+                const isDefaultTitle = !cur || (prevDef && (cur === prevDef.tr || cur === prevDef.en));
+                if (isDefaultTitle && nextDef.id !== 'custom') {
+                    titleInp.value = isEn ? nextDef.en : nextDef.tr;
+                } else if (nextDef.id === 'custom' && isDefaultTitle) {
+                    titleInp.value = '';
+                    titleInp.focus();
+                }
+            }
+            renderReminderModalChips();
+        }
+
+        function renderReminderModalChips() {
+            const isEn = state.lang === 'en';
+            const typeBox = document.getElementById('rem-type-chips');
+            if (typeBox) {
+                typeBox.innerHTML = REMINDER_TYPE_DEFS.map(t => {
+                    const active = reminderModalType === t.id;
+                    return `
+                        <button type="button" onclick="selectReminderType('${t.id}')" class="px-2 py-2 rounded-xl text-[11px] font-extrabold border transition truncate ${
+                            active
+                                ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                                : 'bg-slate-100 dark:bg-cockpit-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
+                        }">${isEn ? t.en : t.tr}</button>
+                    `;
+                }).join('');
+            }
+
+            const daysBox = document.getElementById('rem-days-chips');
+            const allDays = Array.from(new Set([...REMINDER_PRESET_DAYS, ...reminderModalDays])).sort((a, b) => b - a);
+            if (daysBox) {
+                daysBox.innerHTML = allDays.map(d => {
+                    const selected = reminderModalDays.includes(d);
+                    const lbl = d === 0 ? (isEn ? 'Same day' : 'Aynı gün') : (isEn ? `${d} days` : `${d} gün`);
+                    return `
+                        <button type="button" onclick="toggleReminderDay(${d})" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                            selected
+                                ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                                : 'bg-white dark:bg-cockpit-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
+                        }">${lbl}${selected ? ' ✓' : ''}</button>
+                    `;
+                }).join('');
+            }
+
+            const summaryEl = document.getElementById('rem-selected-days-summary');
+            if (summaryEl) {
+                if (reminderModalDays.length === 0) {
+                    summaryEl.textContent = isEn ? 'Select at least 1 reminder day.' : 'En az 1 bildirim günü seç.';
+                } else {
+                    const sorted = [...reminderModalDays].sort((a, b) => b - a);
+                    const joined = sorted.map(d => formatSingleNotifyDay(d, isEn)).join(', ');
+                    summaryEl.textContent = isEn
+                        ? `Selected (${sorted.length}): ${joined}`
+                        : `Seçili (${sorted.length} gün): ${joined} önce`;
+                }
+            }
+        }
+
+        function toggleReminderDay(day) {
+            const idx = reminderModalDays.indexOf(day);
+            if (idx >= 0) {
+                if (reminderModalDays.length === 1) {
+                    showToast(state.lang === 'en' ? 'Keep at least 1 notification day selected.' : 'En az 1 bildirim günü seçili kalmalıdır.');
+                    return;
+                }
+                reminderModalDays.splice(idx, 1);
+            } else {
+                reminderModalDays.push(day);
+            }
+            reminderModalDays.sort((a, b) => b - a);
+            renderReminderModalChips();
+        }
+
+        function addCustomReminderDay() {
+            const inp = document.getElementById('rem-custom-day-input');
+            const val = parseInt(inp?.value, 10);
+            if (isNaN(val) || val < 0 || val > 365) {
+                showToast(state.lang === 'en' ? 'Enter a number between 0 and 365.' : '0 ile 365 arasında bir gün sayısı gir.');
+                return;
+            }
+            if (!reminderModalDays.includes(val)) {
+                reminderModalDays.push(val);
+                reminderModalDays.sort((a, b) => b - a);
+            }
+            if (inp) inp.value = '';
+            renderReminderModalChips();
+        }
+
+        function handleSaveReminder(e) {
+            e.preventDefault();
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const title = (document.getElementById('rem-title-input')?.value || '').trim();
+            const dueDate = document.getElementById('rem-date-input')?.value || '';
+            const note = (document.getElementById('rem-note-input')?.value || '').trim();
+
+            if (!title || !dueDate) return;
+            const notifyDays = normalizeNotifyDays(reminderModalDays);
+
+            if (!Array.isArray(state.reminders)) state.reminders = [];
+            if (editingReminderId) {
+                const target = state.reminders.find(r => r.id === editingReminderId);
+                if (target) {
+                    target.type = reminderModalType;
+                    target.title = title;
+                    target.dueDate = dueDate;
+                    target.notifyDays = notifyDays;
+                    target.note = note;
+                }
+            } else {
+                state.reminders.push({
+                    id: 'rem_' + Date.now(),
+                    carId: car.id,
+                    type: reminderModalType,
+                    title,
+                    dueDate,
+                    notifyDays,
+                    note
+                });
+            }
+
+            reminderBannerDismissed = false;
+            saveState();
+            closeReminderModal();
+            renderAll();
+            showToast(isEn
+                ? 'Reminder saved! Tap "Add to Calendar" for phone lock-screen alerts.'
+                : 'Hatırlatıcı kaydedildi! Kilit ekranı bildirimi için "Takvime Ekle"ye dokunabilirsin.');
+        }
+
+        function deleteReminder(remId) {
+            state.reminders = (state.reminders || []).filter(r => r.id !== remId);
+            saveState();
+            renderAll();
+            showToast(state.lang === 'en' ? 'Reminder deleted' : 'Hatırlatıcı silindi');
+        }
+
+        function escapeIcsText(str) {
+            return String(str || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/;/g, '\\;')
+                .replace(/,/g, '\\,')
+                .replace(/\r?\n/g, '\\n');
+        }
+
+        function exportReminderIcs(remId) {
+            const rem = (state.reminders || []).find(r => r.id === remId);
+            if (!rem || !rem.dueDate) return;
+            const car = state.cars.find(c => c.id === rem.carId) || getActiveCar();
+            const isEn = state.lang === 'en';
+            const ymd = rem.dueDate.replace(/-/g, '');
+            const nowUtc = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+            const carName = formatCarShortLabel(car);
+            const summary = `${rem.title} — ${carName}`;
+            const descParts = [
+                isEn ? 'DepoMetre Vehicle Reminder' : 'DepoMetre Araç Hatırlatıcısı',
+                `${isEn ? 'Vehicle' : 'Araç'}: ${formatCarTitle(car)}`
+            ];
+            if (rem.note) descParts.push(`${isEn ? 'Note' : 'Not'}: ${rem.note}`);
+            const notifyDays = normalizeNotifyDays(rem.notifyDays);
+
+            const alarms = notifyDays.map(d => {
+                const trigger = d === 0 ? 'PT0M' : `-P${d}D`;
+                const alarmMsg = d === 0
+                    ? (isEn ? `${rem.title} is due today! (${carName})` : `${rem.title} bugün son gün! (${carName})`)
+                    : (isEn ? `${rem.title}: ${d} days left (${carName})` : `${rem.title} için ${d} gün kaldı (${carName})`);
+                return [
+                    'BEGIN:VALARM',
+                    `TRIGGER:${trigger}`,
+                    'ACTION:DISPLAY',
+                    `DESCRIPTION:${escapeIcsText(alarmMsg)}`,
+                    'END:VALARM'
+                ].join('\r\n');
+            }).join('\r\n');
+
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//DepoMetre//Reminders//TR',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'BEGIN:VEVENT',
+                `UID:depometre-${rem.id}@depometre.app`,
+                `DTSTAMP:${nowUtc}`,
+                `DTSTART:${ymd}T090000`,
+                `DTEND:${ymd}T093000`,
+                `SUMMARY:${escapeIcsText(summary)}`,
+                `DESCRIPTION:${escapeIcsText(descParts.join('\n'))}`,
+                alarms,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DepoMetre-${rem.type || 'hatirlatici'}-${rem.dueDate}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+            showToast(isEn
+                ? `Calendar file created with ${notifyDays.length} alert(s)!`
+                : `${notifyDays.length} bildirimli takvim dosyası indirildi — açıp Takvim’e ekle!`);
+        }
+
+        async function requestReminderNotificationPermission() {
+            const isEn = state.lang === 'en';
+            if (typeof Notification === 'undefined') {
+                showToast(isEn ? 'Use "Add to Calendar" for alerts on this device.' : 'Bu cihazda kilit ekranı bildirimi için "Takvime Ekle"yi kullanabilirsin.');
+                return;
+            }
+            try {
+                const res = await Notification.requestPermission();
+                renderGarageReminders();
+                if (res === 'granted') {
+                    showToast(isEn ? 'Browser notifications enabled!' : 'Uygulama bildirimleri açıldı!');
+                    checkAndFireReminderNotifications();
+                } else {
+                    showToast(isEn ? 'Permission denied — Calendar export always works!' : 'İzin verilmedi — Takvime Ekle her zaman çalışır!');
+                }
+            } catch (_) {}
+        }
+
+        function checkAndFireReminderNotifications() {
+            if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+            const todayKey = new Date().toISOString().split('T')[0];
+            let sentMap = {};
+            try { sentMap = JSON.parse(localStorage.getItem('depometre_sent_notifs') || '{}'); } catch (_) {}
+            const isEn = state.lang === 'en';
+            let changed = false;
+
+            (state.reminders || []).forEach(r => {
+                const daysLeft = getDaysUntilDate(r.dueDate);
+                if (daysLeft === null) return;
+                const notifyDays = normalizeNotifyDays(r.notifyDays);
+                if (daysLeft <= 0 || notifyDays.includes(daysLeft)) {
+                    const dedupeKey = `${r.id}_${todayKey}`;
+                    if (sentMap[dedupeKey]) return;
+                    const car = state.cars.find(c => c.id === r.carId);
+                    const carName = car ? formatCarShortLabel(car) : 'DepoMetre';
+                    const body = daysLeft < 0
+                        ? (isEn ? `${r.title} is ${Math.abs(daysLeft)} days overdue (${carName})` : `${r.title} süresi ${Math.abs(daysLeft)} gün geçti (${carName})`)
+                        : (daysLeft === 0
+                            ? (isEn ? `${r.title} is due today! (${carName})` : `${r.title} için bugün son gün! (${carName})`)
+                            : (isEn ? `${r.title} is in ${daysLeft} days (${carName})` : `${r.title} için ${daysLeft} gün kaldı (${carName})`));
+                    try {
+                        new Notification('DepoMetre', { body, icon: 'apple-touch-icon.png' });
+                        sentMap[dedupeKey] = true;
+                        changed = true;
+                    } catch (_) {}
+                }
+            });
+
+            if (changed) {
+                try { localStorage.setItem('depometre_sent_notifs', JSON.stringify(sentMap)); } catch (_) {}
+            }
+        }
+
         function renderAll() {
             applyLanguage();
+            renderReminderAlertBanner();
             renderAddFormFuels();
             renderDashboard();
             renderDetails();
@@ -4829,6 +5768,7 @@
                 onb.classList.add('flex');
             }
             lucide.createIcons();
+            checkAndFireReminderNotifications();
             if (window.DepoMetreCloud && typeof window.DepoMetreCloud.init === 'function') {
                 window.DepoMetreCloud.init(() => {
                     renderCloudAccountCard();
