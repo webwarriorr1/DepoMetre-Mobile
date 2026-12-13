@@ -162,6 +162,46 @@ input[type="date"]::-webkit-datetime-edit {
     animation: toastBounceUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes refLineDraw {
+    0% { opacity: 0; transform: scaleX(0); }
+    100% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes refPillPop {
+    0% { opacity: 0; transform: translateY(6px) scale(0.88); }
+    70% { opacity: 1; transform: translateY(-1px) scale(1.03); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes refPillPopCenter {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.88); }
+    70% { opacity: 1; transform: translate(-50%, -1px) scale(1.03); }
+    100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes refLineFadeOut {
+    0% { opacity: 1; transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(0); }
+}
+
+.ref-line-enter {
+    transform-origin: left center;
+    animation: refLineDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ref-pill-enter {
+    animation: refPillPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.ref-pill-enter-center {
+    animation: refPillPopCenter 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.ref-line-exit {
+    transform-origin: left center;
+    animation: refLineFadeOut 0.2s ease-in forwards;
+}
+
 button, .pressable {
     transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }

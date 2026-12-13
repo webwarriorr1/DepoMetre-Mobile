@@ -1267,6 +1267,7 @@
         let selectedChartEntryId = null;
         let showChartFactoryLine = true;
         let showChartCommunityLine = false;
+        let lastAnimatedChartRef = null;
         let communityTagFilter = 'ALL';
         let editingCarId = null;
         let pendingDeleteCarId = null;
@@ -2281,12 +2282,28 @@
 
         function selectChartBar(entryId) {
             selectedChartEntryId = entryId;
+            lastAnimatedChartRef = null;
             renderDetails();
         }
 
         function toggleChartRefLine(kind, checked) {
+            if (!checked) {
+                const lineEl = document.getElementById(`chart-ref-line-${kind}`);
+                if (lineEl) {
+                    lineEl.classList.remove('ref-line-enter');
+                    lineEl.classList.add('ref-line-exit');
+                    setTimeout(() => {
+                        if (kind === 'factory') showChartFactoryLine = false;
+                        if (kind === 'community') showChartCommunityLine = false;
+                        lastAnimatedChartRef = null;
+                        renderDetails();
+                    }, 190);
+                    return;
+                }
+            }
             if (kind === 'factory') showChartFactoryLine = !!checked;
             if (kind === 'community') showChartCommunityLine = !!checked;
+            lastAnimatedChartRef = checked ? kind : null;
             renderDetails();
         }
 
@@ -2527,14 +2544,14 @@
                                                 </span>
                                             </div>
                                             ${showChartFactoryLine && factoryLineBottomPct !== null ? `
-                                            <div class="absolute inset-x-0 border-t border-dashed border-amber-400/80" style="bottom: ${factoryLineBottomPct.toFixed(1)}%;">
-                                                <span class="absolute -top-4 left-0 text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300">
+                                            <div id="chart-ref-line-factory" class="absolute inset-x-0 border-t border-dashed border-amber-400/80 ${lastAnimatedChartRef === 'factory' ? 'ref-line-enter' : ''}" style="bottom: ${factoryLineBottomPct.toFixed(1)}%;">
+                                                <span class="absolute -top-4 left-0 text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 ${lastAnimatedChartRef === 'factory' ? 'ref-pill-enter' : ''}">
                                                     ${isEn ? 'Factory' : 'Fabrika'} ${factoryRefVal.toFixed(dec)}
                                                 </span>
                                             </div>` : ''}
                                             ${showChartCommunityLine && communityLineBottomPct !== null ? `
-                                            <div class="absolute inset-x-0 border-t border-dashed border-sky-400/85" style="bottom: ${communityLineBottomPct.toFixed(1)}%;">
-                                                <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-black px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-600 dark:text-sky-300 whitespace-nowrap">
+                                            <div id="chart-ref-line-community" class="absolute inset-x-0 border-t border-dashed border-sky-400/85 ${lastAnimatedChartRef === 'community' ? 'ref-line-enter' : ''}" style="bottom: ${communityLineBottomPct.toFixed(1)}%;">
+                                                <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-black px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-600 dark:text-sky-300 whitespace-nowrap ${lastAnimatedChartRef === 'community' ? 'ref-pill-enter-center' : ''}">
                                                     ${isEn ? 'Community' : 'Topluluk'} ${communityRefVal.toFixed(dec)}
                                                 </span>
                                             </div>` : ''}
@@ -2605,6 +2622,7 @@
                             </div>
                         </div>
                     `;
+                    lastAnimatedChartRef = null;
                 }
             }
 
