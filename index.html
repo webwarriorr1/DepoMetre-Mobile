@@ -181,16 +181,16 @@
                     <button id="filter-Motorin" onclick="setDetailsFilter('Motorin')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-cockpit-900 text-slate-500">Motorin</button>
                 </div>
 
-                <!-- Trend Çubuk Grafiği -->
-                <div class="premium-card rounded-3xl p-4">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-1.5">
-                            <span id="details-trend-title" class="text-sm font-bold text-slate-500 dark:text-slate-400">Son Dolumlar Trendi</span>
-                            <button type="button" onclick="openMetricInfo('trend_chart')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                <!-- Trend Grafiği (Zengin, İnteraktif ve Anlamlı Renk Kodlu) -->
+                <div class="premium-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span id="details-trend-title" class="text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">Son Dolumlar Trendi</span>
+                            <button type="button" onclick="openMetricInfo('trend_chart')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                         </div>
-                        <span id="chart-avg-tag" class="text-sm font-extrabold text-emerald-500">Ort: --</span>
+                        <span id="chart-avg-tag" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">Ort: --</span>
                     </div>
-                    <div id="trend-chart-container" class="h-36 flex items-end justify-between gap-2 pt-4 pb-1 px-1"></div>
+                    <div id="trend-chart-container" class="w-full"></div>
                 </div>
 
                 <!-- Derin Analiz & Kıyaslama Kartları -->
@@ -1264,6 +1264,7 @@
         let distanceInputMode = 'trip';
         let chartMode = 'lt';
         let detailsFuelFilter = 'ALL';
+        let selectedChartEntryId = null;
         let communityTagFilter = 'ALL';
         let editingCarId = null;
         let pendingDeleteCarId = null;
@@ -2211,6 +2212,44 @@
             renderDetails();
         }
 
+        function selectChartBar(entryId) {
+            selectedChartEntryId = entryId;
+            renderDetails();
+        }
+
+        function getChartBarPalette(val, refVal, isDark) {
+            const ratio = refVal > 0 ? (val - refVal) / refVal : 0;
+            // Ekonomik (referansın %3+ altında) -> canlı uyumlu zümrüt yeşili
+            if (ratio <= -0.03) {
+                const veryGood = ratio <= -0.10;
+                return {
+                    tier: 'good',
+                    gradStart: isDark ? (veryGood ? '#17B877' : '#1E9B6B') : '#15805B',
+                    gradEnd: isDark ? (veryGood ? '#39F5A7' : '#32D996') : (veryGood ? '#1EC984' : '#2AB881'),
+                    text: isDark ? (veryGood ? '#39F5A7' : '#34D996') : '#0F8A5F',
+                    dot: isDark ? '#34E69E' : '#169668'
+                };
+            }
+            // Yüksek (referansın %4+ üstünde) -> sıcak mercan / kiremit
+            if (ratio >= 0.04) {
+                return {
+                    tier: 'high',
+                    gradStart: isDark ? '#9E3E3E' : '#B54747',
+                    gradEnd: isDark ? '#E87474' : '#DC6565',
+                    text: isDark ? '#F08080' : '#C24646',
+                    dot: isDark ? '#E87474' : '#CC4D4D'
+                };
+            }
+            // Dengeli / Ortalama civarı -> sıcak pirinç / kehribar
+            return {
+                tier: 'mid',
+                gradStart: isDark ? '#A66F20' : '#B57822',
+                gradEnd: isDark ? '#E8B154' : '#DF9E3B',
+                text: isDark ? '#EBB85E' : '#A86D18',
+                dot: isDark ? '#E8B154' : '#C98929'
+            };
+        }
+
         function renderDetails() {
             const car = getActiveCar();
             const isEn = state.lang === 'en';
@@ -2260,22 +2299,193 @@
             const chartBox = document.getElementById('trend-chart-container');
             if (chartBox) {
                 if (entries.length === 0) {
-                    chartBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-xs text-slate-400">${isEn ? 'No data to chart yet' : 'Grafik için henüz kayıt yok'}</div>`;
+                    chartBox.innerHTML = `
+                        <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] border border-dashed border-slate-200 dark:border-white/[0.08] py-8 px-4 text-center space-y-1.5">
+                            <div class="flex items-end justify-center gap-2 h-10 opacity-35 mb-2">
+                                <div class="w-4 h-5 rounded-t-md bg-emerald-500"></div>
+                                <div class="w-4 h-8 rounded-t-md bg-amber-500"></div>
+                                <div class="w-4 h-6 rounded-t-md bg-emerald-400"></div>
+                                <div class="w-4 h-9 rounded-t-md bg-rose-400"></div>
+                                <div class="w-4 h-7 rounded-t-md bg-emerald-500"></div>
+                            </div>
+                            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${isEn ? 'No data to chart yet' : 'Grafik için henüz kayıt yok'}</p>
+                            <p class="text-[11px] text-slate-400">${isEn ? 'Add a fuel receipt to see your live consumption trend.' : 'Yakıt fişi eklediğinde tüketim trendin burada oluşur.'}</p>
+                        </div>
+                    `;
                 } else {
+                    const isDark = state.theme === 'dark';
                     const recent = entries.slice(0, 7).reverse();
                     const vals = recent.map(e => chartMode === 'lt' ? (e.liters / e.distanceKm) * 100 : (e.totalTl / e.distanceKm));
-                    const maxVal = Math.max(...vals, 1);
-                    chartBox.innerHTML = recent.map((e, idx) => {
+                    const avgVal = vals.reduce((a, b) => a + b, 0) / vals.length;
+                    const minVal = Math.min(...vals);
+                    const maxVal = Math.max(...vals);
+
+                    // Ölçek: çubuklar birbirine çok yapışık görünmesin ama farklar net seçilsin
+                    const spread = Math.max(maxVal - minVal, avgVal * 0.28, 0.6);
+                    const yMin = Math.max(0, minVal - spread * 0.45);
+                    const yMax = maxVal + spread * 0.25;
+                    const yRange = Math.max(yMax - yMin, 0.5);
+                    const toYPct = (val) => Math.max(12, Math.min(96, ((val - yMin) / yRange) * 100));
+
+                    const avgLineBottomPct = toYPct(avgVal);
+                    const midGridVal = (yMin + yMax) / 2;
+                    const unit = chartMode === 'lt' ? 'Lt' : '₺';
+                    const dec = chartMode === 'lt' ? 1 : 2;
+
+                    const activeSelected = recent.find(e => e.id === selectedChartEntryId) || recent[recent.length - 1];
+                    const selectedIdx = recent.findIndex(e => e.id === activeSelected.id);
+
+                    // SVG akıcı trend çizgisi noktaları (viewBox 0..100 x 0..100)
+                    const count = recent.length;
+                    const svgPoints = vals.map((v, i) => {
+                        const x = count === 1 ? 50 : ((i + 0.5) / count) * 100;
+                        const y = 100 - toYPct(v);
+                        return { x, y, pal: getChartBarPalette(v, avgVal, isDark) };
+                    });
+                    const polyLineStr = svgPoints.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+                    const areaPathStr = svgPoints.length >= 2
+                        ? `M ${svgPoints[0].x.toFixed(2)},100 L ${svgPoints.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' L ')} L ${svgPoints[svgPoints.length - 1].x.toFixed(2)},100 Z`
+                        : '';
+
+                    // Trend yönü (son dolum vs ilk gösterilen dolum)
+                    let trendBadgeHtml = '';
+                    if (vals.length >= 2) {
+                        const deltaFirstLast = vals[vals.length - 1] - vals[0];
+                        const isImproving = deltaFirstLast <= 0;
+                        const trColor = isImproving
+                            ? (isDark ? 'text-emerald-400 bg-emerald-500/15' : 'text-emerald-600 bg-emerald-500/10')
+                            : (isDark ? 'text-rose-400 bg-rose-500/15' : 'text-rose-600 bg-rose-500/10');
+                        trendBadgeHtml = `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg ${trColor}">${
+                            isImproving
+                                ? (isEn ? `↘ ${Math.abs(deltaFirstLast).toFixed(dec)} ${unit} down` : `↘ ${Math.abs(deltaFirstLast).toFixed(dec)} ${unit} düşüş`)
+                                : (isEn ? `↗ +${deltaFirstLast.toFixed(dec)} ${unit} up` : `↗ +${deltaFirstLast.toFixed(dec)} ${unit} artış`)
+                        }</span>`;
+                    }
+
+                    const barsHtml = recent.map((e, idx) => {
                         const v = vals[idx];
-                        const pct = Math.max(Math.round((v / maxVal) * 100), 14);
+                        const pct = toYPct(v);
+                        const pal = getChartBarPalette(v, avgVal, isDark);
+                        const isSel = idx === selectedIdx;
                         return `
-                            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1">
-                                <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">${v.toFixed(chartMode === 'lt' ? 1 : 2)}</span>
-                                <div class="w-full max-w-[28px] rounded-t-xl bg-gradient-to-t from-emerald-500 to-sky-400 transition-all" style="height:${pct}%"></div>
-                                <span class="text-xs font-semibold text-slate-400">${(e.date || '').slice(5)}</span>
-                            </div>
+                            <button type="button" onclick="selectChartBar('${e.id}')" class="flex-1 flex flex-col items-center h-full relative z-10 focus:outline-none group">
+                                <span class="text-[11px] font-black h-4 leading-4 transition-transform ${isSel ? 'scale-110' : 'opacity-90'}" style="color:${pal.text};">${v.toFixed(dec)}</span>
+                                <div class="w-full flex-1 flex items-end justify-center pt-1 pb-1">
+                                    <div class="w-full max-w-[30px] rounded-t-xl relative transition-all duration-300 ${isSel ? 'ring-2 ring-white/85 dark:ring-white/70 shadow-md' : 'opacity-85 group-hover:opacity-100'}"
+                                         style="height:${pct.toFixed(1)}%; background: linear-gradient(180deg, ${pal.gradEnd} 0%, ${pal.gradStart} 100%);">
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-bold h-4 leading-4 ${isSel ? 'text-slate-900 dark:text-white' : 'text-slate-400'}">${(e.date || '').slice(5)}</span>
+                            </button>
                         `;
                     }).join('');
+
+                    const selVal = vals[selectedIdx];
+                    const selPal = getChartBarPalette(selVal, avgVal, isDark);
+                    const selCondMap = {
+                        city: isEn ? 'City' : 'Şehir İçi',
+                        combined: isEn ? 'Combined' : 'Karma',
+                        highway: isEn ? 'Highway' : 'Uzun Yol'
+                    };
+                    const selCond = selCondMap[activeSelected.condition || 'combined'] || (isEn ? 'Combined' : 'Karma');
+                    const selLt100 = (activeSelected.liters / activeSelected.distanceKm) * 100;
+                    const selTlKm = activeSelected.totalTl / activeSelected.distanceKm;
+
+                    chartBox.innerHTML = `
+                        <div class="space-y-3">
+                            <!-- Grafik Alanı (Izgara + Ortalama Çizgisi + Trend Çizgisi + Sütunlar) -->
+                            <div class="rounded-2xl bg-slate-100/80 dark:bg-cockpit-950/75 border border-slate-200/80 dark:border-white/[0.06] pt-3 pb-2 px-2.5">
+                                <div class="flex gap-2">
+                                    <!-- Sol Y-Ekseni Ölçeği -->
+                                    <div class="flex flex-col justify-between text-[10px] font-bold text-slate-400 py-5 select-none w-7 text-right shrink-0">
+                                        <span>${yMax.toFixed(dec)}</span>
+                                        <span>${midGridVal.toFixed(dec)}</span>
+                                        <span>${yMin.toFixed(dec)}</span>
+                                    </div>
+
+                                    <!-- Çizim Tuvali -->
+                                    <div class="relative flex-1 h-44">
+                                        <!-- Yatay Kılavuz Çizgileri -->
+                                        <div class="absolute inset-x-0 top-5 bottom-5 pointer-events-none flex flex-col justify-between">
+                                            <div class="border-t border-slate-200/90 dark:border-white/[0.06]"></div>
+                                            <div class="border-t border-slate-200/70 dark:border-white/[0.05]"></div>
+                                            <div class="border-t border-slate-200/90 dark:border-white/[0.06]"></div>
+                                        </div>
+
+                                        <!-- Kesikli Ortalama Referans Çizgisi -->
+                                        <div class="absolute inset-x-0 top-5 bottom-5 pointer-events-none z-20">
+                                            <div class="absolute inset-x-0 border-t border-dashed border-amber-500/75 dark:border-amber-400/65" style="bottom: ${avgLineBottomPct.toFixed(1)}%;">
+                                                <span class="absolute -top-4 right-0 text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300">
+                                                    ${isEn ? 'Avg' : 'Ort'} ${avgVal.toFixed(dec)}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- SVG Trend Çizgisi ve Yumuşak Dolgu -->
+                                        ${svgPoints.length >= 2 ? `
+                                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-x-0 top-5 bottom-5 w-full h-[calc(100%-40px)] pointer-events-none z-10 overflow-visible">
+                                            <defs>
+                                                <linearGradient id="trendAreaFill" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stop-color="${isDark ? '#34D996' : '#267D62'}" stop-opacity="0.18"/>
+                                                    <stop offset="100%" stop-color="${isDark ? '#34D996' : '#267D62'}" stop-opacity="0"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="${areaPathStr}" fill="url(#trendAreaFill)"/>
+                                            <polyline fill="none" stroke="${isDark ? 'rgba(255,255,255,0.42)' : 'rgba(25,28,32,0.28)'}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" points="${polyLineStr}"/>
+                                        </svg>` : ''}
+
+                                        <!-- Etkileşimli Sütunlar -->
+                                        <div class="relative h-full flex items-end justify-between gap-1.5">
+                                            ${barsHtml}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Renk Açıklaması + Trend Rozeti -->
+                                <div class="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-slate-200/70 dark:border-white/[0.06] px-1">
+                                    <div class="flex items-center gap-2.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${isEn ? 'Eco' : 'Ekonomik'}</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>${isEn ? 'Average' : 'Ortalama'}</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>${isEn ? 'High' : 'Yüksek'}</span>
+                                    </div>
+                                    ${trendBadgeHtml}
+                                </div>
+                            </div>
+
+                            <!-- Seçili Dolum Detay Şeridi (Sütuna Dokunarak Değişir) -->
+                            <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] px-3 py-2.5 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full shrink-0" style="background:${selPal.dot};"></span>
+                                        <span class="text-xs font-black text-slate-900 dark:text-white truncate">${activeSelected.date}${activeSelected.note ? ` • ${escapeCommunityHtml(activeSelected.note)}` : ''}</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                        ${activeSelected.distanceKm} km • ${activeSelected.liters.toFixed(1)} Lt • ${selCond}
+                                    </p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <p class="text-sm font-black" style="color:${selPal.text};">${selLt100.toFixed(1)} Lt/100</p>
+                                    <p class="text-[11px] font-bold text-slate-500">${selTlKm.toFixed(2)} ₺/km</p>
+                                </div>
+                            </div>
+
+                            <!-- Alt Özet: En İyi / Ortalama / En Yüksek -->
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
+                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Best' : 'En Ekonomik'}</p>
+                                    <p class="text-xs font-black text-emerald-500 mt-0.5">${minVal.toFixed(dec)} ${unit}</p>
+                                </div>
+                                <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
+                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Average' : 'Ortalama'}</p>
+                                    <p class="text-xs font-black text-amber-500 mt-0.5">${avgVal.toFixed(dec)} ${unit}</p>
+                                </div>
+                                <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
+                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Highest' : 'En Yüksek'}</p>
+                                    <p class="text-xs font-black text-rose-400 mt-0.5">${maxVal.toFixed(dec)} ${unit}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
                 }
             }
 
