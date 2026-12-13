@@ -7,10 +7,19 @@
     box-sizing: border-box;
 }
 
+html {
+    background-color: #F6F5F1;
+}
+
+html.dark {
+    background-color: #121417;
+}
+
 html, body {
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior-y: none;
 }
 
 body {
@@ -18,13 +27,24 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-.safe-top-spacer {
-    height: env(safe-area-inset-top, 0px);
-    flex-shrink: 0;
+/* iOS 26 standalone PWA üst kenar Liquid Glass bulanıklığını engelleyen opak koruyucu şerit */
+.top-edge-guard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: max(12px, env(safe-area-inset-top, 0px));
+    background-color: #F6F5F1;
+    z-index: 60;
+    pointer-events: none;
 }
 
-.safe-top {
-    padding-top: max(0.75rem, env(safe-area-inset-top));
+.dark .top-edge-guard {
+    background-color: #121417;
+}
+
+.safe-top-header {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
 }
 
 .safe-bottom-nav {

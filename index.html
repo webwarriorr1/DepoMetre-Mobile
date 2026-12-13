@@ -9,16 +9,21 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="DepoMetre">
     <meta name="application-name" content="DepoMetre">
-    <link id="app-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-    <link id="app-favicon" rel="icon" type="image/png" href="./favicon.png">
-    <link id="app-manifest" rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="manifest" href="manifest.json">
     <title>DepoMetre — Akaryakıt ve Tüketim Takip</title>
     <script type="module" src="/src/native.js"></script>
 </head>
-<body class="bg-slate-100 dark:bg-[#0D0F12] text-slate-900 dark:text-slate-100 h-[100dvh] overflow-hidden flex justify-center">
+<body class="bg-slate-50 dark:bg-cockpit-950 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center">
+
+    <!-- iOS ÜST KENAR OPAK KORUYUCU ŞERİT -->
+    <div class="top-edge-guard" aria-hidden="true"></div>
 
     <!-- ANA MOBİL KOKPİT ÇERÇEVESİ -->
-    <div class="w-full sm:max-w-[460px] h-[100dvh] overflow-hidden bg-slate-50 dark:bg-cockpit-950 relative flex flex-col sm:shadow-2xl sm:border-x border-slate-200/70 dark:border-white/[0.06]">
+    <div class="w-full sm:max-w-[460px] min-h-[100dvh] bg-slate-50 dark:bg-cockpit-950 relative flex flex-col sm:shadow-2xl sm:border-x border-slate-200/70 dark:border-white/[0.06]">
 
         <!-- ALT BİLDİRİM TOAST (BÜYÜK & ANİMASYONLU) -->
         <div id="toast-banner" class="fixed safe-toast-bottom left-1/2 -translate-x-1/2 z-[75] hidden items-center gap-3 w-[calc(100%-32px)] max-w-[410px] px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-white text-sm font-black shadow-xl border border-white/10">
@@ -28,11 +33,8 @@
             <span id="toast-message" class="leading-snug flex-1">İşlem tamamlandı</span>
         </div>
 
-        <!-- iOS / ANDROID DURUM ÇUBUĞU GÜVENLİ BOŞLUĞU (BLURSUZ SABİT ZEMİN) -->
-        <div class="safe-top-spacer bg-slate-50 dark:bg-cockpit-950"></div>
-
-        <!-- ÜST HEADER (SABİT, NET VE BLURSUZ) -->
-        <header class="shrink-0 z-30 bg-slate-50 dark:bg-cockpit-950 border-b border-slate-200 dark:border-white/[0.08] px-3.5 py-3 flex items-center justify-between gap-1.5">
+        <!-- ÜST HEADER (NET, OPAK VE BLURSUZ) -->
+        <header class="sticky top-0 z-40 bg-slate-50 dark:bg-cockpit-950 border-b border-slate-200 dark:border-white/[0.08] px-3.5 pb-3 safe-top-header flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-2 min-w-0 flex-1">
                 <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shrink-0">
                     <i data-lucide="fuel" class="w-5 h-5 text-white stroke-[2.25]"></i>
@@ -59,7 +61,7 @@
         </header>
 
         <!-- ÖRNEK VERİ ÖNİZLEME MODU ŞERİDİ (HEADER ALTINDA, SAAT/PİL İLE ÇAKIŞMAZ) -->
-        <div id="demo-mode-banner" class="hidden shrink-0 bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between gap-2 z-20">
+        <div id="demo-mode-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between gap-2 z-20">
             <div class="flex items-center gap-2 min-w-0">
                 <i data-lucide="eye" class="w-4 h-4 text-amber-500 shrink-0"></i>
                 <span id="demo-banner-text" class="text-xs font-extrabold text-amber-700 dark:text-amber-300 truncate">Örnek Verilerle İnceleniyor</span>
@@ -69,8 +71,8 @@
             </button>
         </div>
 
-        <!-- İÇERİK ALANI (YALNIZCA BU ALAN KAYAR) -->
-        <main class="flex-1 px-4 pt-3.5 pb-28 space-y-4 overflow-y-auto overscroll-y-contain">
+        <!-- İÇERİK ALANI (DOĞAL DOKÜMAN KAYDIRMASI - iOS 26 BLUR FİX) -->
+        <main class="flex-1 px-4 pt-3.5 pb-28 space-y-4">
 
             <!-- ==================== SEKME 1: ÖZET (KOKPİT) ==================== -->
             <section id="tab-dashboard" class="space-y-4 tab-panel-anim">
