@@ -110,7 +110,7 @@
                         </svg>
                         <div class="absolute bottom-2 text-center flex flex-col items-center">
                             <!-- Kasa Tipine Göre Şık Araç Silüeti -->
-                            <div id="hero-car-silhouette" class="w-36 h-11 mb-0.5 text-slate-800 dark:text-slate-100"></div>
+                            <div id="hero-car-silhouette" class="w-44 h-14 mb-0.5 text-slate-800 dark:text-slate-100"></div>
                             <div class="flex items-baseline justify-center gap-1">
                                 <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">--</span>
                                 <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
@@ -1265,6 +1265,8 @@
         let chartMode = 'lt';
         let detailsFuelFilter = 'ALL';
         let selectedChartEntryId = null;
+        let showChartFactoryLine = true;
+        let showChartCommunityLine = false;
         let communityTagFilter = 'ALL';
         let editingCarId = null;
         let pendingDeleteCarId = null;
@@ -1753,86 +1755,151 @@
             }
         }
 
+        let _carSvgUid = 0;
+
         function getCarSilhouetteSVG(bodyType) {
-            if (bodyType === 'suv') {
-                return `<svg viewBox="0 0 180 56" class="w-full h-full overflow-visible">
-                    <defs>
-                        <linearGradient id="suvBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
-                            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18"/>
-                            <stop offset="100%" stop-color="#10b981" stop-opacity="0.12"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 14 40 Q 13 31 20 26 Q 31 23 45 21 L 61 11 Q 71 9 94 9 L 135 9 Q 146 9 154 19 L 164 24 Q 169 28 168 35 L 166 40 L 146 40 A 14 14 0 0 0 118 40 L 62 40 A 14 14 0 0 0 34 40 Z" fill="url(#suvBodyGrad)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-                    <path d="M 52 21 L 65 12 L 94 12 L 94 21 Z M 98 12 L 132 12 L 145 21 L 98 21 Z" fill="currentColor" fill-opacity="0.28"/>
-                    <path d="M 38 25 Q 92 23 150 25" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.1"/>
-                    <path d="M 16 29 L 25 27.5" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/>
-                    <path d="M 161 26 L 167 28.5" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/>
-                    <circle cx="48" cy="40" r="10.5" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                    <circle cx="48" cy="40" r="5.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3"/>
-                    <circle cx="48" cy="40" r="2.2" fill="#10b981"/>
-                    <circle cx="132" cy="40" r="10.5" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                    <circle cx="132" cy="40" r="5.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3"/>
-                    <circle cx="132" cy="40" r="2.2" fill="#10b981"/>
-                </svg>`;
-            }
-            if (bodyType === 'hatchback') {
-                return `<svg viewBox="0 0 180 56" class="w-full h-full overflow-visible">
-                    <defs>
-                        <linearGradient id="hatchBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
-                            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.18"/>
-                            <stop offset="100%" stop-color="#10b981" stop-opacity="0.12"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 13 40 Q 12 33 19 29 Q 31 24 48 22 L 69 11 Q 81 9 104 9 L 128 9 Q 137 9 143 13 L 154 24 Q 161 29 160 36 L 158 40 L 141 40 A 13.5 13.5 0 0 0 114 40 L 62 40 A 13.5 13.5 0 0 0 35 40 Z" fill="url(#hatchBodyGrad)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-                    <path d="M 129 9 L 138 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M 55 21.5 L 72 12 L 96 12 L 96 21.5 Z M 100 12 L 125 12 L 139 21.5 L 100 21.5 Z" fill="currentColor" fill-opacity="0.30"/>
-                    <path d="M 38 26 Q 90 23.5 147 25.5" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.1"/>
-                    <path d="M 16 31 L 25 29.5" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/>
-                    <path d="M 152 26 L 158 28.5" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/>
-                    <circle cx="48.5" cy="40" r="10.2" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                    <circle cx="48.5" cy="40" r="5.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3"/>
-                    <circle cx="48.5" cy="40" r="2.2" fill="#10b981"/>
-                    <circle cx="127.5" cy="40" r="10.2" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                    <circle cx="127.5" cy="40" r="5.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3"/>
-                    <circle cx="127.5" cy="40" r="2.2" fill="#10b981"/>
-                </svg>`;
-            }
-            if (bodyType === 'classic') {
-                return `<svg viewBox="0 0 180 56" class="w-full h-full overflow-visible">
-                    <path d="M 12 40 L 13 28 L 46 26 L 58 13 L 122 13 L 134 26 L 166 27 L 167 40 L 146 40 A 13 13 0 0 0 120 40 L 60 40 A 13 13 0 0 0 34 40 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-                    <path d="M 52 25 L 61 15 L 88 15 L 88 25 Z M 93 15 L 119 15 L 128 25 L 93 25 Z" fill="currentColor" fill-opacity="0.28"/>
-                    <path d="M 14 31 L 21 31" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/>
-                    <path d="M 161 30 L 166 30" stroke="#f43f5e" stroke-width="2.1" stroke-linecap="round"/>
-                    <circle cx="47" cy="40" r="9.8" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                    <circle cx="47" cy="40" r="4.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
-                    <circle cx="47" cy="40" r="2" fill="#10b981"/>
-                    <circle cx="133" cy="40" r="9.8" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                    <circle cx="133" cy="40" r="4.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
-                    <circle cx="133" cy="40" r="2" fill="#10b981"/>
-                </svg>`;
-            }
-            return `<svg viewBox="0 0 180 56" class="w-full h-full overflow-visible">
+            const uid = 'c' + (++_carSvgUid);
+            const isDark = state.theme === 'dark';
+            const bodyTop = isDark ? '#DCE3EC' : '#4E5866';
+            const bodyMid = isDark ? '#7E8A9B' : '#2C3440';
+            const bodyBot = isDark ? '#323A46' : '#161B22';
+            const strokeCol = isDark ? 'rgba(255,255,255,0.42)' : 'rgba(15,23,42,0.55)';
+            const glassTop = isDark ? '#0B0E14' : '#1E2530';
+            const glassBot = isDark ? '#1D2533' : '#3A4658';
+            const rimCol = isDark ? '#C8D1DC' : '#CBD5E1';
+            const tireCol = '#0D1014';
+
+            const renderWheel = (cx, cy, r) => `
+                <g>
+                    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${tireCol}" stroke="${isDark ? '#2B323D' : '#1E242C'}" stroke-width="1.4"/>
+                    <circle cx="${cx}" cy="${cy}" r="${(r * 0.68).toFixed(1)}" fill="${isDark ? '#1A2029' : '#1F2630'}" stroke="${rimCol}" stroke-width="1.35"/>
+                    <circle cx="${cx}" cy="${cy}" r="${(r * 0.45).toFixed(1)}" fill="none" stroke="${rimCol}" stroke-opacity="0.35" stroke-width="0.9"/>
+                    <g stroke="${rimCol}" stroke-width="1.15" stroke-linecap="round">
+                        <line x1="${cx}" y1="${(cy - r * 0.62).toFixed(1)}" x2="${cx}" y2="${(cy + r * 0.62).toFixed(1)}"/>
+                        <line x1="${(cx - r * 0.54).toFixed(1)}" y1="${(cy - r * 0.31).toFixed(1)}" x2="${(cx + r * 0.54).toFixed(1)}" y2="${(cy + r * 0.31).toFixed(1)}"/>
+                        <line x1="${(cx - r * 0.54).toFixed(1)}" y1="${(cy + r * 0.31).toFixed(1)}" x2="${(cx + r * 0.54).toFixed(1)}" y2="${(cy - r * 0.31).toFixed(1)}"/>
+                    </g>
+                    <circle cx="${cx}" cy="${cy}" r="${(r * 0.21).toFixed(1)}" fill="${isDark ? '#34D096' : '#267D62'}" stroke="${tireCol}" stroke-width="0.8"/>
+                </g>
+            `;
+
+            const sharedDefs = `
                 <defs>
-                    <linearGradient id="sedanBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
-                        <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18"/>
-                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.12"/>
+                    <linearGradient id="${uid}_body" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="${bodyTop}"/>
+                        <stop offset="48%" stop-color="${bodyMid}"/>
+                        <stop offset="100%" stop-color="${bodyBot}"/>
                     </linearGradient>
+                    <linearGradient id="${uid}_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${glassBot}"/>
+                        <stop offset="55%" stop-color="${glassTop}"/>
+                        <stop offset="100%" stop-color="${glassBot}"/>
+                    </linearGradient>
+                    <linearGradient id="${uid}_sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+                        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                    </linearGradient>
+                    <radialGradient id="${uid}_shadow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#000000" stop-opacity="${isDark ? '0.68' : '0.26'}"/>
+                        <stop offset="70%" stop-color="#000000" stop-opacity="${isDark ? '0.28' : '0.10'}"/>
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                    </radialGradient>
                 </defs>
-                <path d="M 10 40 Q 9 33 16 29 Q 29 25 46 23 L 66 13 Q 78 10 98 10 Q 116 10 133 21 L 158 24 Q 168 26 169 34 L 167 40 L 147 40 A 13.5 13.5 0 0 0 120 40 L 60 40 A 13.5 13.5 0 0 0 33 40 Z" fill="url(#sedanBodyGrad)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-                <path d="M 55 22 L 70 13.5 Q 81 12 93 12 L 93 22 Z" fill="currentColor" fill-opacity="0.30"/>
-                <path d="M 97 12 Q 112 12 127 21.5 L 97 22 Z" fill="currentColor" fill-opacity="0.25"/>
-                <path d="M 38 26 Q 90 24 148 26" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.1"/>
-                <path d="M 14 31 L 23 29.5" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/>
-                <path d="M 161 27 L 167 29" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/>
-                <circle cx="46.5" cy="40" r="10.2" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                <circle cx="46.5" cy="40" r="5.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3"/>
-                <circle cx="46.5" cy="40" r="2.2" fill="#10b981"/>
-                <circle cx="133.5" cy="40" r="10.2" fill="#0b1220" stroke="currentColor" stroke-width="2.1"/>
-                <circle cx="133.5" cy="40" r="5.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3"/>
-                <circle cx="133.5" cy="40" r="2.2" fill="#10b981"/>
+                <ellipse cx="100" cy="54.5" rx="82" ry="4.8" fill="url(#${uid}_shadow)"/>
+            `;
+
+            if (bodyType === 'suv') {
+                return `<svg viewBox="0 0 200 62" class="w-full h-full overflow-visible">
+                    ${sharedDefs}
+                    <!-- Tavan Rayı -->
+                    <path d="M 68 10.5 L 146 10.5" stroke="${strokeCol}" stroke-width="1.5" stroke-linecap="round"/>
+                    <!-- Gövde -->
+                    <path d="M 16 44 Q 14 34 21 28 Q 31 24 47 22 L 65 12 Q 75 10.5 102 10.5 L 148 10.5 Q 160 10.5 167 19 L 179 25 Q 185 29 184 38 L 182 44 L 160 44 A 15 15 0 0 0 130 44 L 68 44 A 15 15 0 0 0 38 44 Z" fill="url(#${uid}_body)" stroke="${strokeCol}" stroke-width="1.35" stroke-linejoin="round"/>
+                    <!-- Alt Koruma & Çamurluk Kemerleri -->
+                    <path d="M 68 43 L 130 43" stroke="#0E1116" stroke-width="2.4" stroke-linecap="round"/>
+                    <!-- Cam Alanı -->
+                    <path d="M 55 22 L 69 13 L 103 13 L 103 22 Z M 107 13 L 144 13 L 158 22 L 107 22 Z M 161 15 L 169 22 L 161 22 Z" fill="url(#${uid}_glass)" stroke="${strokeCol}" stroke-width="0.7" stroke-linejoin="round"/>
+                    <!-- Yan Ayna -->
+                    <path d="M 59 22.5 L 65 20.5 L 66 23.8 L 60 24.2 Z" fill="${bodyMid}" stroke="${strokeCol}" stroke-width="0.8"/>
+                    <!-- Gövde Omuz Çizgisi & Parlama -->
+                    <path d="M 32 27.5 Q 100 24.5 170 26.5" fill="none" stroke="url(#${uid}_sheen)" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M 76 26 L 83 26 M 114 26 L 121 26" stroke="${strokeCol}" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- LED Ön Far & Arka Stop -->
+                    <path d="M 18 30.5 L 29 28.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M 19 32.5 L 26 31.4" stroke="#34D096" stroke-opacity="0.85" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M 176 27.5 L 183 30" stroke="#E55353" stroke-width="2.7" stroke-linecap="round"/>
+                    ${renderWheel(53, 44, 11.2)}
+                    ${renderWheel(145, 44, 11.2)}
+                </svg>`;
+            }
+
+            if (bodyType === 'hatchback') {
+                return `<svg viewBox="0 0 200 62" class="w-full h-full overflow-visible">
+                    ${sharedDefs}
+                    <!-- Sportif Tavan Spoyleri -->
+                    <path d="M 142 11.5 L 154 9.5" stroke="${strokeCol}" stroke-width="2.1" stroke-linecap="round"/>
+                    <!-- Gövde -->
+                    <path d="M 17 44 Q 15 35 23 30 Q 35 25 53 23 L 75 12.5 Q 88 10.5 113 10.5 L 139 10.5 Q 149 10.5 156 16 L 169 26 Q 177 31 176 39 L 173 44 L 155 44 A 14.5 14.5 0 0 0 126 44 L 69 44 A 14.5 14.5 0 0 0 40 44 Z" fill="url(#${uid}_body)" stroke="${strokeCol}" stroke-width="1.35" stroke-linejoin="round"/>
+                    <path d="M 69 43 L 126 43" stroke="#0E1116" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Camlar -->
+                    <path d="M 61 22.5 L 79 13.5 L 105 13.5 L 105 22.5 Z M 109 13.5 L 138 13.5 L 154 22.5 L 109 22.5 Z" fill="url(#${uid}_glass)" stroke="${strokeCol}" stroke-width="0.7" stroke-linejoin="round"/>
+                    <!-- Yan Ayna -->
+                    <path d="M 65 23 L 71 21 L 72 24.2 L 66 24.6 Z" fill="${bodyMid}" stroke="${strokeCol}" stroke-width="0.8"/>
+                    <!-- Omuz Çizgisi & Kapı Kolları -->
+                    <path d="M 36 28.5 Q 98 25 162 27.5" fill="none" stroke="url(#${uid}_sheen)" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M 82 27 L 89 27 M 118 26.8 L 125 26.8" stroke="${strokeCol}" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- LED Ön Far & Stop -->
+                    <path d="M 19 32.5 L 31 30.2" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M 21 34.4 L 28 33.2" stroke="#34D096" stroke-opacity="0.85" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M 167 28 L 174 30.8" stroke="#E55353" stroke-width="2.7" stroke-linecap="round"/>
+                    ${renderWheel(54.5, 44, 10.8)}
+                    ${renderWheel(140.5, 44, 10.8)}
+                </svg>`;
+            }
+
+            if (bodyType === 'classic') {
+                return `<svg viewBox="0 0 200 62" class="w-full h-full overflow-visible">
+                    ${sharedDefs}
+                    <!-- Klasik Köşeli Gövde -->
+                    <path d="M 15 44 L 16 31 Q 17 29 22 28.5 L 52 27 L 66 14 L 134 14 L 148 27 L 181 28.5 Q 185 29 185 33 L 184 44 L 162 44 A 14 14 0 0 0 134 44 L 66 44 A 14 14 0 0 0 38 44 Z" fill="url(#${uid}_body)" stroke="${strokeCol}" stroke-width="1.35" stroke-linejoin="round"/>
+                    <!-- Tampon Şeritleri -->
+                    <path d="M 13 38.5 L 28 38.5 M 172 38.5 L 187 38.5" stroke="${rimCol}" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Camlar -->
+                    <path d="M 59 26 L 69 16 L 98 16 L 98 26 Z M 103 16 L 131 16 L 141 26 L 103 26 Z" fill="url(#${uid}_glass)" stroke="${strokeCol}" stroke-width="0.7" stroke-linejoin="round"/>
+                    <!-- Yan Ayna -->
+                    <path d="M 60 26.5 L 65 24.5 L 66 27.5 L 60.5 27.8 Z" fill="${bodyMid}" stroke="${strokeCol}" stroke-width="0.8"/>
+                    <!-- Klasik Yatay Kuşak -->
+                    <path d="M 22 32.5 L 178 32.5" fill="none" stroke="url(#${uid}_sheen)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M 82 30.5 L 89 30.5 M 116 30.5 L 123 30.5" stroke="${strokeCol}" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- Far & Stop -->
+                    <path d="M 16 32.5 L 24 32.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M 178 32 L 184.5 32" stroke="#E55353" stroke-width="2.7" stroke-linecap="round"/>
+                    ${renderWheel(52, 44, 10.4)}
+                    ${renderWheel(148, 44, 10.4)}
+                </svg>`;
+            }
+
+            // Default: Modern Premium Fastback Sedan
+            return `<svg viewBox="0 0 200 62" class="w-full h-full overflow-visible">
+                ${sharedDefs}
+                <!-- Akıcı Sedan Gövde -->
+                <path d="M 12 44 Q 11 35 19 30 Q 33 25 53 23.5 L 76 13 Q 90 10.5 113 10.5 Q 132 10.5 151 22 L 177 25 Q 187 27.5 188 36 L 186 44 L 163 44 A 14.5 14.5 0 0 0 134 44 L 66 44 A 14.5 14.5 0 0 0 37 44 Z" fill="url(#${uid}_body)" stroke="${strokeCol}" stroke-width="1.35" stroke-linejoin="round"/>
+                <!-- Alt Marşpiyel Vurgusu -->
+                <path d="M 66 43 L 134 43" stroke="#0E1116" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Tavan & Cam Grubu -->
+                <path d="M 62 23 L 79 13.8 Q 91 12.2 105 12.2 L 105 23 Z M 109 12.2 Q 126 12.4 144 22.5 L 109 23 Z" fill="url(#${uid}_glass)" stroke="${strokeCol}" stroke-width="0.7" stroke-linejoin="round"/>
+                <!-- Yan Ayna -->
+                <path d="M 66 23.5 L 72.5 21.5 L 73.5 24.6 L 67 25 Z" fill="${bodyMid}" stroke="${strokeCol}" stroke-width="0.8"/>
+                <!-- Gövde Omuz Çizgisi & Kapı Kolları -->
+                <path d="M 32 28.5 Q 98 25.5 170 28" fill="none" stroke="url(#${uid}_sheen)" stroke-width="1.65" stroke-linecap="round"/>
+                <path d="M 85 27.2 L 92 27.2 M 120 27 L 127 27" stroke="${strokeCol}" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- İnce LED Ön Far & Arka Stop -->
+                <path d="M 15 32.5 L 28 30.2" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M 17 34.4 L 25 33.2" stroke="#34D096" stroke-opacity="0.85" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M 178 28.5 L 186.5 31" stroke="#E55353" stroke-width="2.7" stroke-linecap="round"/>
+                ${renderWheel(51.5, 44, 10.8)}
+                ${renderWheel(148.5, 44, 10.8)}
             </svg>`;
         }
 
@@ -2217,6 +2284,12 @@
             renderDetails();
         }
 
+        function toggleChartRefLine(kind, checked) {
+            if (kind === 'factory') showChartFactoryLine = !!checked;
+            if (kind === 'community') showChartCommunityLine = !!checked;
+            renderDetails();
+        }
+
         function getChartBarPalette(val, refVal, isDark) {
             const ratio = refVal > 0 ? (val - refVal) / refVal : 0;
             // Ekonomik (referansın %3+ altında) -> canlı uyumlu zümrüt yeşili
@@ -2320,14 +2393,34 @@
                     const minVal = Math.min(...vals);
                     const maxVal = Math.max(...vals);
 
-                    // Ölçek: çubuklar birbirine çok yapışık görünmesin ama farklar net seçilsin
-                    const spread = Math.max(maxVal - minVal, avgVal * 0.28, 0.6);
-                    const yMin = Math.max(0, minVal - spread * 0.45);
-                    const yMax = maxVal + spread * 0.25;
+                    // Fabrika ve Topluluk referans çizgisi değerleri (hem Lt/100km hem ₺/km uyumlu)
+                    const chartRefFuel = detailsFuelFilter !== 'ALL' && car.specs[detailsFuelFilter]
+                        ? detailsFuelFilter
+                        : (car.specs[state.activeFuel] ? state.activeFuel : car.fuels[0]);
+                    const chartSpec = car.specs[chartRefFuel] || Object.values(car.specs)[0];
+                    const avgUnitPriceForChart = recent.reduce((s, e) => s + Number(e.unitPrice || 0), 0) / Math.max(recent.length, 1);
+                    const factoryRefVal = chartSpec
+                        ? (chartMode === 'lt' ? chartSpec.combined : (chartSpec.combined * avgUnitPriceForChart) / 100)
+                        : null;
+                    const communityRefVal = chartSpec
+                        ? (chartMode === 'lt' ? Number((chartSpec.combined * 1.04).toFixed(1)) : ((chartSpec.combined * 1.04) * avgUnitPriceForChart) / 100)
+                        : null;
+
+                    // Ölçek: seçili referans çizgileri de grafik sınırları içinde kalsın
+                    const scaleVals = [...vals];
+                    if (showChartFactoryLine && factoryRefVal !== null) scaleVals.push(factoryRefVal);
+                    if (showChartCommunityLine && communityRefVal !== null) scaleVals.push(communityRefVal);
+                    const scaleMin = Math.min(...scaleVals);
+                    const scaleMax = Math.max(...scaleVals);
+                    const spread = Math.max(scaleMax - scaleMin, avgVal * 0.28, 0.6);
+                    const yMin = Math.max(0, scaleMin - spread * 0.42);
+                    const yMax = scaleMax + spread * 0.28;
                     const yRange = Math.max(yMax - yMin, 0.5);
-                    const toYPct = (val) => Math.max(12, Math.min(96, ((val - yMin) / yRange) * 100));
+                    const toYPct = (val) => Math.max(10, Math.min(96, ((val - yMin) / yRange) * 100));
 
                     const avgLineBottomPct = toYPct(avgVal);
+                    const factoryLineBottomPct = factoryRefVal !== null ? toYPct(factoryRefVal) : null;
+                    const communityLineBottomPct = communityRefVal !== null ? toYPct(communityRefVal) : null;
                     const midGridVal = (yMin + yMax) / 2;
                     const unit = chartMode === 'lt' ? 'Lt' : '₺';
                     const dec = chartMode === 'lt' ? 1 : 2;
@@ -2393,7 +2486,21 @@
 
                     chartBox.innerHTML = `
                         <div class="space-y-3">
-                            <!-- Grafik Alanı (Izgara + Ortalama Çizgisi + Trend Çizgisi + Sütunlar) -->
+                            <!-- Referans Çizgisi Seçim Kutucukları (Fabrika & Topluluk) -->
+                            <div class="flex items-center flex-wrap gap-2">
+                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border ${showChartFactoryLine ? 'border-amber-500/50' : 'border-slate-200/80 dark:border-white/[0.06]'} text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+                                    <input type="checkbox" ${showChartFactoryLine ? 'checked' : ''} onchange="toggleChartRefLine('factory', this.checked)" class="w-3.5 h-3.5 accent-amber-500 rounded">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    <span>${isEn ? 'Factory Avg' : 'Fabrika Ort.'}${factoryRefVal !== null ? ` (${factoryRefVal.toFixed(dec)})` : ''}</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border ${showChartCommunityLine ? 'border-sky-500/50' : 'border-slate-200/80 dark:border-white/[0.06]'} text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+                                    <input type="checkbox" ${showChartCommunityLine ? 'checked' : ''} onchange="toggleChartRefLine('community', this.checked)" class="w-3.5 h-3.5 accent-sky-500 rounded">
+                                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                                    <span>${isEn ? 'Community Avg' : 'Topluluk Ort.'}${communityRefVal !== null ? ` (${communityRefVal.toFixed(dec)})` : ''}</span>
+                                </label>
+                            </div>
+
+                            <!-- Grafik Alanı (Izgara + Referans Çizgileri + Trend Çizgisi + Sütunlar) -->
                             <div class="rounded-2xl bg-slate-100/80 dark:bg-cockpit-950/75 border border-slate-200/80 dark:border-white/[0.06] pt-3 pb-2 px-2.5">
                                 <div class="flex gap-2">
                                     <!-- Sol Y-Ekseni Ölçeği -->
@@ -2412,13 +2519,25 @@
                                             <div class="border-t border-slate-200/90 dark:border-white/[0.06]"></div>
                                         </div>
 
-                                        <!-- Kesikli Ortalama Referans Çizgisi -->
+                                        <!-- Kesikli Referans Çizgileri (Senin Ort., Fabrika, Topluluk) -->
                                         <div class="absolute inset-x-0 top-5 bottom-5 pointer-events-none z-20">
-                                            <div class="absolute inset-x-0 border-t border-dashed border-amber-500/75 dark:border-amber-400/65" style="bottom: ${avgLineBottomPct.toFixed(1)}%;">
-                                                <span class="absolute -top-4 right-0 text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300">
-                                                    ${isEn ? 'Avg' : 'Ort'} ${avgVal.toFixed(dec)}
+                                            <div class="absolute inset-x-0 border-t border-dashed border-emerald-400/70" style="bottom: ${avgLineBottomPct.toFixed(1)}%;">
+                                                <span class="absolute -top-4 right-0 text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300">
+                                                    ${isEn ? 'You' : 'Ort'} ${avgVal.toFixed(dec)}
                                                 </span>
                                             </div>
+                                            ${showChartFactoryLine && factoryLineBottomPct !== null ? `
+                                            <div class="absolute inset-x-0 border-t border-dashed border-amber-400/80" style="bottom: ${factoryLineBottomPct.toFixed(1)}%;">
+                                                <span class="absolute -top-4 left-0 text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300">
+                                                    ${isEn ? 'Factory' : 'Fabrika'} ${factoryRefVal.toFixed(dec)}
+                                                </span>
+                                            </div>` : ''}
+                                            ${showChartCommunityLine && communityLineBottomPct !== null ? `
+                                            <div class="absolute inset-x-0 border-t border-dashed border-sky-400/85" style="bottom: ${communityLineBottomPct.toFixed(1)}%;">
+                                                <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-black px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-600 dark:text-sky-300 whitespace-nowrap">
+                                                    ${isEn ? 'Community' : 'Topluluk'} ${communityRefVal.toFixed(dec)}
+                                                </span>
+                                            </div>` : ''}
                                         </div>
 
                                         <!-- SVG Trend Çizgisi ve Yumuşak Dolgu -->
