@@ -116,8 +116,18 @@ window.DepoMetreNative = {
 
 function initPwaServiceWorker() {
     if (isNative || !('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+    const hadController = !!navigator.serviceWorker.controller;
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || refreshing) return;
+        refreshing = true;
+        window.location.reload();
+    });
+
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+            reg.update().catch(() => {});
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
                     reg.update().catch(() => {});

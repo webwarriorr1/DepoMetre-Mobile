@@ -1,9 +1,15 @@
-const CACHE_NAME = 'depometre-cache-v6';
+const CACHE_NAME = 'depometre-cache-v7';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './manifest.json']).catch(() => {}))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ['./', './index.html', './manifest.json'].map((u) =>
+          fetch(u, { cache: 'no-cache' }).then((res) => res.ok ? cache.put(u, res) : null).catch(() => {})
+        )
+      )
+    )
   );
 });
 
@@ -22,10 +28,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML & navigation so new updates show up immediately when online
+  // Network-first + bypass HTTP max-age=600 cache for HTML so updates appear immediately
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
