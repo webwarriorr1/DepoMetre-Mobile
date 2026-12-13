@@ -8,12 +8,19 @@
 }
 
 html, body {
-    overscroll-behavior-y: none;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
 }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
+}
+
+.safe-top-spacer {
+    height: env(safe-area-inset-top, 0px);
+    flex-shrink: 0;
 }
 
 .safe-top {
@@ -26,6 +33,11 @@ body {
 
 .safe-toast-bottom {
     bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+/* Koyu temada olumlu yeşil metinlerin soluk kalmaması için canlı ton */
+.dark .text-emerald-500 {
+    color: #34CC92;
 }
 
 input[type="date"] {

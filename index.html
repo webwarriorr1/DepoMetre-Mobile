@@ -15,10 +15,10 @@
     <title>DepoMetre — Akaryakıt ve Tüketim Takip</title>
     <script type="module" src="/src/native.js"></script>
 </head>
-<body class="bg-slate-100 dark:bg-[#0D0F12] text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center">
+<body class="bg-slate-100 dark:bg-[#0D0F12] text-slate-900 dark:text-slate-100 h-[100dvh] overflow-hidden flex justify-center">
 
     <!-- ANA MOBİL KOKPİT ÇERÇEVESİ -->
-    <div class="w-full sm:max-w-[460px] min-h-[100dvh] bg-slate-50 dark:bg-cockpit-950 relative flex flex-col sm:shadow-2xl sm:border-x border-slate-200/70 dark:border-white/[0.06]">
+    <div class="w-full sm:max-w-[460px] h-[100dvh] overflow-hidden bg-slate-50 dark:bg-cockpit-950 relative flex flex-col sm:shadow-2xl sm:border-x border-slate-200/70 dark:border-white/[0.06]">
 
         <!-- ALT BİLDİRİM TOAST (BÜYÜK & ANİMASYONLU) -->
         <div id="toast-banner" class="fixed safe-toast-bottom left-1/2 -translate-x-1/2 z-[75] hidden items-center gap-3 w-[calc(100%-32px)] max-w-[410px] px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-white text-sm font-black shadow-xl border border-white/10">
@@ -28,19 +28,11 @@
             <span id="toast-message" class="leading-snug flex-1">İşlem tamamlandı</span>
         </div>
 
-        <!-- ÖRNEK VERİ ÖNİZLEME MODU ÜST ŞERİDİ -->
-        <div id="demo-mode-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between gap-2 z-30">
-            <div class="flex items-center gap-2 min-w-0">
-                <i data-lucide="eye" class="w-4 h-4 text-amber-500 shrink-0"></i>
-                <span id="demo-banner-text" class="text-xs font-extrabold text-amber-700 dark:text-amber-300 truncate">Örnek Verilerle İnceleniyor</span>
-            </div>
-            <button id="demo-exit-btn" onclick="exitDemoMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shrink-0 shadow">
-                Gerçek Verilerime Dön
-            </button>
-        </div>
+        <!-- iOS / ANDROID DURUM ÇUBUĞU GÜVENLİ BOŞLUĞU (BLURSUZ SABİT ZEMİN) -->
+        <div class="safe-top-spacer bg-slate-50 dark:bg-cockpit-950"></div>
 
-        <!-- ÜST HEADER (NET VE BLURSUZ) -->
-        <header class="sticky top-0 z-30 bg-slate-50 dark:bg-cockpit-950 border-b border-slate-200 dark:border-white/[0.08] px-3.5 pb-3 safe-top flex items-center justify-between gap-1.5">
+        <!-- ÜST HEADER (SABİT, NET VE BLURSUZ) -->
+        <header class="shrink-0 z-30 bg-slate-50 dark:bg-cockpit-950 border-b border-slate-200 dark:border-white/[0.08] px-3.5 py-3 flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-2 min-w-0 flex-1">
                 <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shrink-0">
                     <i data-lucide="fuel" class="w-5 h-5 text-white stroke-[2.25]"></i>
@@ -66,8 +58,19 @@
             </div>
         </header>
 
-        <!-- İÇERİK ALANI -->
-        <main class="flex-1 px-4 pt-3.5 pb-28 space-y-4 overflow-y-auto">
+        <!-- ÖRNEK VERİ ÖNİZLEME MODU ŞERİDİ (HEADER ALTINDA, SAAT/PİL İLE ÇAKIŞMAZ) -->
+        <div id="demo-mode-banner" class="hidden shrink-0 bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between gap-2 z-20">
+            <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="eye" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                <span id="demo-banner-text" class="text-xs font-extrabold text-amber-700 dark:text-amber-300 truncate">Örnek Verilerle İnceleniyor</span>
+            </div>
+            <button id="demo-exit-btn" onclick="exitDemoMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs font-black shrink-0 shadow">
+                Gerçek Verilerime Dön
+            </button>
+        </div>
+
+        <!-- İÇERİK ALANI (YALNIZCA BU ALAN KAYAR) -->
+        <main class="flex-1 px-4 pt-3.5 pb-28 space-y-4 overflow-y-auto overscroll-y-contain">
 
             <!-- ==================== SEKME 1: ÖZET (KOKPİT) ==================== -->
             <section id="tab-dashboard" class="space-y-4 tab-panel-anim">
@@ -1550,6 +1553,7 @@
             state.theme = state.theme === 'dark' ? 'light' : 'dark';
             saveState();
             applyTheme();
+            renderAll();
         }
 
         function toggleLanguage() {
@@ -1956,6 +1960,23 @@
             }
         }
 
+        function getPositiveGreenStyle(betterPct) {
+            const p = Math.max(0, Number(betterPct) || 0);
+            const isDark = state.theme === 'dark';
+            if (p >= 18) {
+                return isDark
+                    ? 'color:#2CFF9B; text-shadow:0 0 12px rgba(44,255,155,0.28);'
+                    : 'color:#059669;';
+            }
+            if (p >= 10) {
+                return isDark ? 'color:#24E894;' : 'color:#0C8F62;';
+            }
+            if (p >= 4) {
+                return isDark ? 'color:#2FD48F;' : 'color:#19825E;';
+            }
+            return isDark ? 'color:#46BF8D;' : 'color:#267D62;';
+        }
+
         function renderDashboard() {
             const car = getActiveCar();
             const isEn = state.lang === 'en';
@@ -1996,7 +2017,9 @@
 
             if (m.avgLt === null) {
                 document.getElementById('hero-avg-lt').textContent = '--';
-                document.getElementById('hero-status-text').textContent = isEn ? 'Awaiting first fuel record' : 'İlk yakıt kaydı bekleniyor';
+                const heroStatusEl = document.getElementById('hero-status-text');
+                heroStatusEl.textContent = isEn ? 'Awaiting first fuel record' : 'İlk yakıt kaydı bekleniyor';
+                heroStatusEl.style.cssText = '';
                 document.getElementById('hero-cost-km').textContent = '-- ₺';
                 document.getElementById('hero-total-km').textContent = '0 km';
                 document.getElementById('hero-total-lt').textContent = '0 Lt';
@@ -2010,9 +2033,19 @@
                 document.getElementById('hero-total-lt').textContent = `${m.totalLt.toFixed(1)} Lt`;
 
                 const diff = m.avgLt - spec.combined;
-                document.getElementById('hero-status-text').textContent = diff <= 0
-                    ? (isEn ? `${Math.abs(diff).toFixed(1)} Lt below factory avg` : `Fabrika ortalamasından ${Math.abs(diff).toFixed(1)} Lt düşük`)
-                    : (isEn ? `+${diff.toFixed(1)} Lt above factory avg` : `Fabrika ortalamasından +${diff.toFixed(1)} Lt fazla`);
+                const heroStatusEl = document.getElementById('hero-status-text');
+                if (diff <= 0) {
+                    const betterPct = spec.combined > 0 ? (Math.abs(diff) / spec.combined) * 100 : 0;
+                    heroStatusEl.textContent = isEn
+                        ? `${Math.abs(diff).toFixed(1)} Lt below factory avg`
+                        : `Fabrika ortalamasından ${Math.abs(diff).toFixed(1)} Lt düşük`;
+                    heroStatusEl.style.cssText = getPositiveGreenStyle(betterPct) + ' font-weight:800;';
+                } else {
+                    heroStatusEl.textContent = isEn
+                        ? `+${diff.toFixed(1)} Lt above factory avg`
+                        : `Fabrika ortalamasından +${diff.toFixed(1)} Lt fazla`;
+                    heroStatusEl.style.cssText = '';
+                }
 
                 const ratio = Math.min(Math.max(m.avgLt / 16, 0.08), 1);
                 if (arc) arc.style.strokeDashoffset = (301.6 * (1 - ratio)).toFixed(1);
@@ -2032,8 +2065,9 @@
                     const diffPrev = lLt100 - pLt100;
                     const pctPrev = pLt100 > 0 ? Math.abs((diffPrev / pLt100) * 100) : 0;
                     const isDown = diffPrev <= 0;
+                    const posStyle = isDown ? getPositiveGreenStyle(pctPrev) : '';
                     prevCompareBadge = `
-                        <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${isDown ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-500'} text-xs font-extrabold">
+                        <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${isDown ? 'bg-emerald-500/12' : 'bg-rose-500/10 text-rose-500'} text-xs font-extrabold" ${posStyle ? `style="${posStyle}"` : ''}>
                             <span>${isEn ? 'vs Previous Tank:' : 'Önceki Doluma Göre:'}</span>
                             <span>${diffPrev > 0 ? '+' : ''}${diffPrev.toFixed(1)} Lt (${isDown ? (isEn ? `%${pctPrev.toFixed(0)} less` : `%${pctPrev.toFixed(0)} daha az`) : (isEn ? `%${pctPrev.toFixed(0)} more` : `%${pctPrev.toFixed(0)} daha fazla`)})</span>
                         </div>
@@ -2091,11 +2125,6 @@
                                 <p class="text-base font-black text-emerald-500">${spec.highway.toFixed(1)} Lt</p>
                             </div>
                         </div>
-                        <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-0.5">
-                            ${isEn
-                                ? '* Average factory figures; may vary depending on transmission (manual/automatic), trim, and driving conditions.'
-                                : '* Ortalama verilerdir; aracın manuel veya otomatik şanzıman, donanım ve sürüş koşullarına göre değişiklik gösterebilir.'}
-                        </p>
                     </div>
                 `);
             }
@@ -2272,13 +2301,14 @@
                         const diffLt = latestLt - prevLt;
                         const pctDiff = prevLt > 0 ? Math.abs((diffLt / prevLt) * 100) : 0;
                         const isBetter = diffLt <= 0;
+                        const betterStyle = isBetter ? getPositiveGreenStyle(pctDiff) : '';
                         prevBoxHtml = `
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
                                 <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</p>
-                                <p class="text-lg font-black ${isBetter ? 'text-emerald-500' : 'text-rose-500'} mt-1">
+                                <p class="text-lg font-black ${isBetter ? '' : 'text-rose-500'} mt-1" ${betterStyle ? `style="${betterStyle}"` : ''}>
                                     ${diffLt > 0 ? '+' : ''}${diffLt.toFixed(1)} Lt
                                 </p>
-                                <p class="text-xs font-bold ${isBetter ? 'text-emerald-500' : 'text-rose-500'} mt-0.5">
+                                <p class="text-xs font-bold ${isBetter ? '' : 'text-rose-500'} mt-0.5" ${betterStyle ? `style="${betterStyle}"` : ''}>
                                     ${isBetter ? (isEn ? `%${pctDiff.toFixed(0)} less` : `%${pctDiff.toFixed(0)} daha az`) : (isEn ? `%${pctDiff.toFixed(0)} more` : `%${pctDiff.toFixed(0)} daha fazla`)}
                                 </p>
                             </div>
@@ -2331,7 +2361,7 @@
                                 ${prevBoxHtml}
                                 <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
                                     <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Factory Spec' : 'Fabrika Verisine Göre'}</p>
-                                    <p class="text-lg font-black ${factoryDiff <= 0 ? 'text-emerald-500' : 'text-amber-500'} mt-1">
+                                    <p class="text-lg font-black ${factoryDiff <= 0 ? '' : 'text-amber-500'} mt-1" ${factoryDiff <= 0 ? `style="${getPositiveGreenStyle(spec.combined > 0 ? (Math.abs(factoryDiff) / spec.combined) * 100 : 0)}"` : ''}>
                                         ${factoryDiff > 0 ? '+' : ''}${factoryDiff.toFixed(1)} Lt
                                     </p>
                                     <p class="text-xs font-bold text-slate-400 mt-0.5">
@@ -2584,17 +2614,22 @@
                 if (m.avgLt === null) {
                     document.getElementById('comm-user-avg').textContent = '--';
                     chip.textContent = isEn ? 'Awaiting Data' : 'Kayıt Bekleniyor';
+                    chip.style.cssText = '';
                     if (rankBanner) {
+                        rankBanner.style.cssText = '';
                         rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${isEn ? 'Log your first refuel to see your economy rank among same-model drivers.' : 'İlk yakıt fişini eklediğinde aynı araç sahipleri arasındaki ekonomi dilimin burada görünür.'}</span>`;
                     }
                 } else {
                     document.getElementById('comm-user-avg').textContent = `${m.avgLt.toFixed(1)} Lt`;
                     const diff = m.avgLt - crowdAvg;
+                    const crowdBetterPct = diff <= 0 && crowdAvg > 0 ? (Math.abs(diff) / crowdAvg) * 100 : 0;
                     chip.textContent = diff <= 0
                         ? (isEn ? `${Math.abs(diff).toFixed(1)} Lt better than crowd` : `Topluluktan ${Math.abs(diff).toFixed(1)} Lt iyi`)
                         : (isEn ? `+${diff.toFixed(1)} Lt above crowd` : `Topluluktan +${diff.toFixed(1)} Lt fazla`);
+                    chip.style.cssText = diff <= 0 ? getPositiveGreenStyle(crowdBetterPct) : '';
                     const pctRank = Math.max(8, Math.min(92, Math.round(50 + (diff / Math.max(crowdAvg, 1)) * 160)));
                     if (rankBanner) {
+                        rankBanner.style.cssText = diff <= 0 ? getPositiveGreenStyle(crowdBetterPct) : '';
                         rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${
                             diff <= 0
                                 ? (isEn ? `Economy Rank: Top ${pctRank}% most efficient among ${car.brand} ${car.model} drivers` : `Ekonomi Dilimi: ${car.brand} ${car.model} sürücülerinin en tasarruflu %${pctRank}’lik dilimindesin`)
