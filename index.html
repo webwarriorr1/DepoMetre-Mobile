@@ -3628,9 +3628,9 @@
                         if (kitCost <= 0) {
                             return `
                                 <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06]">
-                                    <button type="button" onclick="toggleEditLpgPayback()" class="w-full py-2 px-3 rounded-xl bg-slate-100/90 dark:bg-white/[0.03] hover:bg-emerald-500/10 border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
-                                        <span class="truncate">${isEn ? 'New LPG kit? Calculate payback period' : 'Yeni LPG mi taktırdın? Amortisman süresini hesapla'}</span>
-                                        <span class="text-emerald-600 dark:text-emerald-400 font-extrabold shrink-0">${isEn ? 'Set →' : 'Hesapla →'}</span>
+                                    <button type="button" onclick="toggleEditLpgPayback()" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.03] hover:bg-emerald-500/10 border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                                        <span>${isEn ? 'Calculate LPG Payback Period' : 'LPG Amortisman Süresi Hesapla'}</span>
+                                        <span class="text-emerald-600 dark:text-emerald-400 shrink-0">→</span>
                                     </button>
                                 </div>
                             `;
