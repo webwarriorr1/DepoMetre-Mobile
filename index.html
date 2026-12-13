@@ -432,6 +432,9 @@
                     <button id="garage-add-btn" onclick="openAddCarModal()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20">+ Araç Ekle</button>
                 </div>
 
+                <!-- Bulut Hesap & Otomatik Yedekleme Kartı -->
+                <div id="cloud-account-card" class="premium-card rounded-3xl p-4"></div>
+
                 <div id="garage-cars-list" class="space-y-3"></div>
 
                 <!-- Seçili Aracın Dolum & Yolculuk Geçmişi -->
@@ -915,6 +918,54 @@
 
                 <!-- Canlı Sonuç Kartı -->
                 <div id="trip-result-box" class="rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] p-4 space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 9: HESAP GİRİŞ / KAYIT (BULUT YEDEKLEME) ==================== -->
+        <div id="auth-modal" onclick="closeAuthModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[62] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl modal-panel-anim">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="cloud" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 id="auth-modal-title" class="text-base font-black text-slate-900 dark:text-white truncate">Bulut Hesabı</h3>
+                            <p id="auth-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">Verilerini güvenle yedekle ve her cihazdan eriş</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Giriş / Kayıt Sekmeleri -->
+                <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-cockpit-950 p-1 rounded-2xl border border-slate-200/80 dark:border-white/[0.06]">
+                    <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-extrabold transition">Giriş Yap</button>
+                    <button type="button" id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2 rounded-xl text-xs font-extrabold transition">Kayıt Ol</button>
+                </div>
+
+                <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+                    <div>
+                        <label id="auth-lbl-email" for="auth-email" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">E-posta</label>
+                        <input type="email" id="auth-email" required autocomplete="email" placeholder="ornek@mail.com" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+                    </div>
+                    <div>
+                        <label id="auth-lbl-pass" for="auth-password" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Şifre (en az 6 karakter)</label>
+                        <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="••••••" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+                    </div>
+
+                    <div id="auth-status-msg" class="hidden rounded-2xl px-3 py-2.5 text-xs font-bold leading-relaxed"></div>
+
+                    <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow">
+                        Giriş Yap
+                    </button>
+                </form>
+
+                <div class="flex items-center justify-between pt-1 text-xs">
+                    <button type="button" id="auth-forgot-btn" onclick="handleForgotPassword()" class="font-bold text-slate-500 hover:text-emerald-500">Şifremi unuttum</button>
+                    <span id="auth-safe-note" class="text-[11px] text-slate-400">Mevcut verilerin korunur</span>
+                </div>
             </div>
         </div>
     </div>
@@ -1418,10 +1469,32 @@
             };
         }
 
-        function saveState() {
+        function getCloudBackupPayload() {
+            if (state.isDemoPreview) return null;
+            return {
+                theme: state.theme,
+                lang: state.lang,
+                onboarded: !!state.onboarded,
+                activeCarId: state.activeCarId,
+                activeFuel: state.activeFuel,
+                anonymousShare: !!state.anonymousShare,
+                cars: state.cars,
+                entries: state.entries,
+                visibleWidgets: state.visibleWidgets,
+                communityPosts: state.communityPosts || [],
+                communityLikes: state.communityLikes || {},
+                communityPollVote: state.communityPollVote || null,
+                refPetrolPrice: state.refPetrolPrice || null
+            };
+        }
+
+        function saveState(skipCloud = false) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {}
+            if (!skipCloud && !state.isDemoPreview && window.DepoMetreCloud && window.DepoMetreCloud.getUser()) {
+                window.DepoMetreCloud.schedulePush(getCloudBackupPayload);
+            }
         }
 
         let state = loadState();
@@ -1709,6 +1782,11 @@
             setTxt('trip-cond-city', 'Şehir İçi', 'City');
             setTxt('trip-lbl-price', 'Litre Fiyatı (₺)', 'Price / Liter (₺)');
             setTxt('trip-lbl-people', 'Kişi Sayısı', 'Passengers');
+            setTxt('auth-modal-title', 'Bulut Hesabı', 'Cloud Account');
+            setTxt('auth-modal-sub', 'Verilerini güvenle yedekle ve her cihazdan eriş', 'Back up your data safely and access from any device');
+            setTxt('auth-lbl-email', 'E-posta', 'Email');
+            setTxt('auth-lbl-pass', 'Şifre (en az 6 karakter)', 'Password (min 6 characters)');
+            setTxt('auth-safe-note', 'Mevcut verilerin korunur', 'Your existing data is kept safe');
             setTxt('lbl-cost-km', 'KM Maliyeti', 'Cost / KM');
             setTxt('lbl-total-km', 'Toplam Yol', 'Total Dist.');
             setTxt('lbl-total-lt', 'Toplam Yakıt', 'Total Fuel');
@@ -4417,6 +4495,287 @@
             showToast(state.lang === 'en' ? 'Restored your real garage and records!' : 'Gerçek aracına ve verilerine geri dönüldü!');
         }
 
+        let authModalMode = 'login';
+        let _cloudSyncInFlight = false;
+
+        function openAuthModal(mode = 'login') {
+            switchAuthMode(mode);
+            const msgEl = document.getElementById('auth-status-msg');
+            if (msgEl) { msgEl.classList.add('hidden'); msgEl.textContent = ''; }
+            const m = document.getElementById('auth-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closeAuthModal() {
+            const m = document.getElementById('auth-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function switchAuthMode(mode) {
+            authModalMode = mode === 'signup' ? 'signup' : 'login';
+            const isEn = state.lang === 'en';
+            const loginTab = document.getElementById('auth-tab-login');
+            const signupTab = document.getElementById('auth-tab-signup');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const forgotBtn = document.getElementById('auth-forgot-btn');
+            const passInput = document.getElementById('auth-password');
+
+            if (loginTab) {
+                loginTab.textContent = isEn ? 'Sign In' : 'Giriş Yap';
+                loginTab.className = authModalMode === 'login'
+                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow'
+                    : 'py-2 rounded-xl text-xs font-bold text-slate-500';
+            }
+            if (signupTab) {
+                signupTab.textContent = isEn ? 'Create Account' : 'Kayıt Ol';
+                signupTab.className = authModalMode === 'signup'
+                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow'
+                    : 'py-2 rounded-xl text-xs font-bold text-slate-500';
+            }
+            if (submitBtn) {
+                submitBtn.textContent = authModalMode === 'login'
+                    ? (isEn ? 'Sign In & Sync' : 'Giriş Yap ve Eşitle')
+                    : (isEn ? 'Create Free Account' : 'Ücretsiz Hesap Oluştur');
+            }
+            if (forgotBtn) {
+                forgotBtn.textContent = isEn ? 'Forgot password?' : 'Şifremi unuttum';
+                forgotBtn.classList.toggle('hidden', authModalMode !== 'login');
+            }
+            if (passInput) {
+                passInput.autocomplete = authModalMode === 'login' ? 'current-password' : 'new-password';
+            }
+        }
+
+        function setAuthStatusMessage(text, type = 'info') {
+            const el = document.getElementById('auth-status-msg');
+            if (!el) return;
+            el.textContent = text;
+            el.classList.remove('hidden', 'bg-rose-500/15', 'text-rose-500', 'bg-emerald-500/15', 'text-emerald-600', 'dark:text-emerald-400', 'bg-sky-500/15', 'text-sky-500');
+            if (type === 'error') el.classList.add('bg-rose-500/15', 'text-rose-500');
+            else if (type === 'success') el.classList.add('bg-emerald-500/15', 'text-emerald-600', 'dark:text-emerald-400');
+            else el.classList.add('bg-sky-500/15', 'text-sky-500');
+        }
+
+        async function handleAuthSubmit(event) {
+            event.preventDefault();
+            if (!window.DepoMetreCloud) return;
+            const isEn = state.lang === 'en';
+            const email = (document.getElementById('auth-email')?.value || '').trim();
+            const password = document.getElementById('auth-password')?.value || '';
+            const btn = document.getElementById('auth-submit-btn');
+
+            if (!email || password.length < 6) {
+                setAuthStatusMessage(isEn ? 'Enter a valid email and at least 6-character password.' : 'Geçerli bir e-posta ve en az 6 karakterli şifre gir.', 'error');
+                return;
+            }
+
+            if (btn) btn.disabled = true;
+            setAuthStatusMessage(isEn ? 'Connecting...' : 'Bağlanıyor...', 'info');
+
+            const res = authModalMode === 'signup'
+                ? await window.DepoMetreCloud.signUp(email, password, isEn)
+                : await window.DepoMetreCloud.signIn(email, password, isEn);
+
+            if (btn) btn.disabled = false;
+
+            if (!res.ok) {
+                setAuthStatusMessage(res.error, 'error');
+                return;
+            }
+
+            if (res.needsConfirmation) {
+                setAuthStatusMessage(
+                    isEn
+                        ? 'Account created! Please open the confirmation link sent to your email, then sign in.'
+                        : 'Hesabın oluşturuldu! E-posta kutuna gelen doğrulama linkine tıkladıktan sonra giriş yapabilirsin.',
+                    'success'
+                );
+                return;
+            }
+
+            closeAuthModal();
+            await syncWithCloudOnSignIn(true);
+        }
+
+        async function handleForgotPassword() {
+            if (!window.DepoMetreCloud) return;
+            const isEn = state.lang === 'en';
+            const email = (document.getElementById('auth-email')?.value || '').trim();
+            if (!email) {
+                setAuthStatusMessage(isEn ? 'Please enter your email address first.' : 'Önce yukarıya e-posta adresini yaz.', 'error');
+                return;
+            }
+            const res = await window.DepoMetreCloud.resetPassword(email, isEn);
+            if (!res.ok) {
+                setAuthStatusMessage(res.error, 'error');
+            } else {
+                setAuthStatusMessage(isEn ? 'Password reset link sent to your email.' : 'Şifre sıfırlama bağlantısı e-posta adresine gönderildi.', 'success');
+            }
+        }
+
+        async function handleCloudSignOut() {
+            if (!window.DepoMetreCloud) return;
+            await window.DepoMetreCloud.signOut();
+            renderCloudAccountCard();
+            showToast(state.lang === 'en' ? 'Signed out. Local data remains on this device.' : 'Çıkış yapıldı. Yerel verilerin bu cihazda kalmaya devam eder.');
+        }
+
+        async function handleManualCloudSync() {
+            if (!window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) return;
+            const isEn = state.lang === 'en';
+            if (state.isDemoPreview) {
+                showToast(isEn ? 'Exit sample data preview first to sync.' : 'Eşitlemek için önce örnek veri önizlemesinden çık.');
+                return;
+            }
+            const payload = getCloudBackupPayload();
+            const res = await window.DepoMetreCloud.pushBackup(payload);
+            renderCloudAccountCard();
+            showToast(res.ok
+                ? (isEn ? 'Backup synced to cloud!' : 'Verilerin buluta yedeklendi!')
+                : (isEn ? 'Sync failed, please check connection.' : 'Yedekleme başarısız, internet bağlantını kontrol et.'));
+        }
+
+        async function syncWithCloudOnSignIn(showFeedback = false) {
+            if (_cloudSyncInFlight || !window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) return;
+            if (state.isDemoPreview) return;
+            _cloudSyncInFlight = true;
+            const isEn = state.lang === 'en';
+            try {
+                const pulled = await window.DepoMetreCloud.pullBackup();
+                if (!pulled.ok) return;
+
+                const cloudData = pulled.data;
+                const cloudHasCars = cloudData && Array.isArray(cloudData.cars) && cloudData.cars.length > 0;
+                const cloudEntries = cloudData && Array.isArray(cloudData.entries) ? cloudData.entries : [];
+                const localEntries = Array.isArray(state.entries) ? state.entries : [];
+
+                if (cloudHasCars && localEntries.length === 0) {
+                    // Yeni cihaz / boş yerel hafıza -> bulut yedeğini geri yükle
+                    state.cars = cloudData.cars;
+                    state.entries = cloudEntries;
+                    state.activeCarId = cloudData.activeCarId || cloudData.cars[0].id;
+                    state.activeFuel = cloudData.activeFuel || cloudData.cars[0].fuels[0];
+                    state.onboarded = true;
+                    if (cloudData.visibleWidgets) state.visibleWidgets = { ...state.visibleWidgets, ...cloudData.visibleWidgets };
+                    if (Array.isArray(cloudData.communityPosts)) state.communityPosts = cloudData.communityPosts;
+                    if (cloudData.communityLikes) state.communityLikes = cloudData.communityLikes;
+                    if (cloudData.communityPollVote) state.communityPollVote = cloudData.communityPollVote;
+                    if (cloudData.refPetrolPrice) state.refPetrolPrice = cloudData.refPetrolPrice;
+                    if (cloudData.anonymousShare !== undefined) state.anonymousShare = !!cloudData.anonymousShare;
+
+                    saveState(true);
+                    const onb = document.getElementById('onboarding-modal');
+                    if (onb) { onb.classList.add('hidden'); onb.classList.remove('flex'); }
+                    renderAll();
+                    if (showFeedback) {
+                        showToast(isEn ? 'Cloud backup restored!' : 'Bulut yedeğin cihazına geri yüklendi!');
+                    }
+                } else if (cloudHasCars && localEntries.length > 0) {
+                    // Hem cihazda hem bulutta kayıt varsa güvenle birleştir (veri kaybı sıfır)
+                    const carMap = new Map();
+                    cloudData.cars.forEach(c => carMap.set(c.id, c));
+                    state.cars.forEach(c => { if (!carMap.has(c.id)) carMap.set(c.id, c); });
+                    const entryMap = new Map();
+                    cloudEntries.forEach(e => entryMap.set(e.id, e));
+                    localEntries.forEach(e => { if (!entryMap.has(e.id)) entryMap.set(e.id, e); });
+
+                    state.cars = Array.from(carMap.values());
+                    state.entries = Array.from(entryMap.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                    if (!state.cars.some(c => c.id === state.activeCarId)) {
+                        state.activeCarId = state.cars[0].id;
+                    }
+                    state.onboarded = true;
+                    saveState(true);
+                    await window.DepoMetreCloud.pushBackup(getCloudBackupPayload());
+                    renderAll();
+                    if (showFeedback) {
+                        showToast(isEn ? 'Local and cloud records merged & synced!' : 'Yerel ve bulut kayıtların güvenle birleştirildi!');
+                    }
+                } else {
+                    // Bulut boş -> mevcut yerel verileri ilk kez yedekle
+                    await window.DepoMetreCloud.pushBackup(getCloudBackupPayload());
+                    if (showFeedback) {
+                        showToast(isEn ? 'Your garage & records are now backed up!' : 'Hesabın bağlandı, mevcut verilerin buluta yedeklendi!');
+                    }
+                }
+            } finally {
+                _cloudSyncInFlight = false;
+                renderCloudAccountCard();
+            }
+        }
+
+        window.onCloudSignedIn = function() {
+            syncWithCloudOnSignIn(false);
+        };
+
+        function renderCloudAccountCard() {
+            const box = document.getElementById('cloud-account-card');
+            if (!box) return;
+            const isEn = state.lang === 'en';
+            const cloud = window.DepoMetreCloud;
+            const user = cloud ? cloud.getUser() : null;
+
+            if (!user) {
+                box.innerHTML = `
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="cloud-off" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? 'Cloud Backup (Guest)' : 'Bulut Yedekleme (Misafir)'}</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">${isEn ? 'Sign in to keep your cars & records safe across devices.' : 'Telefon değişiminde verilerin kaybolmasın diye hesabını bağla.'}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openAuthModal('signup')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold shrink-0">
+                            ${isEn ? 'Sign In' : 'Giriş / Kayıt'}
+                        </button>
+                    </div>
+                `;
+            } else {
+                const syncStatus = cloud.getSyncStatus();
+                const syncedAt = cloud.getLastSyncedAt();
+                let statusText = isEn ? 'Connected & protected' : 'Bulut yedeği aktif';
+                if (syncStatus === 'syncing') {
+                    statusText = isEn ? 'Syncing backup...' : 'Buluta yedekleniyor...';
+                } else if (syncStatus === 'error') {
+                    statusText = isEn ? 'Offline — will sync when online' : 'Çevrimdışı — bağlantı gelince eşitlenir';
+                } else if (syncedAt) {
+                    const d = new Date(syncedAt);
+                    const hhmm = d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+                    statusText = isEn ? `Last synced at ${hhmm}` : `Son yedekleme: ${hhmm}`;
+                }
+
+                box.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="cloud" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-black text-slate-900 dark:text-white truncate">${escapeCommunityHtml(user.email || '')}</p>
+                                    <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 truncate">${statusText}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button type="button" onclick="handleManualCloudSync()" class="py-2 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold flex items-center justify-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>${isEn ? 'Sync Now' : 'Şimdi Yedekle'}</span>
+                            </button>
+                            <button type="button" onclick="handleCloudSignOut()" class="py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                                <span>${isEn ? 'Sign Out' : 'Çıkış Yap'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
         function renderAll() {
             applyLanguage();
             renderAddFormFuels();
@@ -4424,6 +4783,7 @@
             renderDetails();
             renderCommunity();
             renderGarage();
+            renderCloudAccountCard();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -4443,6 +4803,11 @@
                 onb.classList.add('flex');
             }
             lucide.createIcons();
+            if (window.DepoMetreCloud && typeof window.DepoMetreCloud.init === 'function') {
+                window.DepoMetreCloud.init(() => {
+                    renderCloudAccountCard();
+                });
+            }
             if (window.DepoMetreNative && typeof window.DepoMetreNative.hideSplash === 'function') {
                 window.DepoMetreNative.hideSplash();
             }

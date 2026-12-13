@@ -5,6 +5,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '@fontsource/inter/900.css';
 import './styles.css';
+import './cloud.js';
 
 import { createIcons, icons } from 'lucide';
 import { Capacitor } from '@capacitor/core';
@@ -76,6 +77,7 @@ function initBackButtonHandler() {
     const modalClosers = [
         ['metric-info-modal', 'closeMetricInfoModal'],
         ['delete-car-modal', 'closeDeleteCarModal'],
+        ['auth-modal', 'closeAuthModal'],
         ['trip-calc-modal', 'closeTripCalcModal'],
         ['car-selector-modal', 'closeCarSelectorModal'],
         ['customize-modal', 'closeCustomizeModal'],
