@@ -8,7 +8,7 @@
 }
 
 html {
-    background-color: #F6F5F1;
+    background-color: #F4F6F8;
 }
 
 html.dark {
@@ -34,7 +34,7 @@ body {
     left: 0;
     right: 0;
     height: max(12px, env(safe-area-inset-top, 0px));
-    background-color: #F6F5F1;
+    background-color: #F4F6F8;
     z-index: 60;
     pointer-events: none;
 }
@@ -102,17 +102,22 @@ input[type="date"]::-webkit-datetime-edit {
     scrollbar-width: none;
 }
 
-/* Sıcak, doğal ve sakin kart yüzeyi */
+/* Aydınlık modda ferah ve net beyaz kart, koyu modda sıcak mat grafit */
 .premium-card {
     background: #FFFFFF;
-    border: 1px solid rgba(25, 28, 32, 0.08);
-    box-shadow: 0 2px 10px -4px rgba(25, 28, 32, 0.06);
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .dark .premium-card {
     background: #1A1D22;
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Koyu modda butonların sakin orman tonunu koru */
+.dark .bg-emerald-500 {
+    background-color: #267D62;
 }
 
 /* Doğal orman yeşili (#267D62) üzerinde net ve okunaklı beyaz metin */

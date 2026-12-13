@@ -1660,7 +1660,7 @@
             } else {
                 html.classList.remove('dark');
                 if (icon) icon.setAttribute('data-lucide', 'moon');
-                if (metaTheme) metaTheme.setAttribute('content', '#F6F5F1');
+                if (metaTheme) metaTheme.setAttribute('content', '#F4F6F8');
                 if (appleStatus) appleStatus.setAttribute('content', 'default');
             }
             lucide.createIcons();
@@ -2183,15 +2183,15 @@
             if (p >= 18) {
                 return isDark
                     ? 'color:#2CFF9B; text-shadow:0 0 12px rgba(44,255,155,0.28);'
-                    : 'color:#059669;';
+                    : 'color:#047857;';
             }
             if (p >= 10) {
-                return isDark ? 'color:#24E894;' : 'color:#0C8F62;';
+                return isDark ? 'color:#24E894;' : 'color:#059669;';
             }
             if (p >= 4) {
-                return isDark ? 'color:#2FD48F;' : 'color:#19825E;';
+                return isDark ? 'color:#2FD48F;' : 'color:#0D9468;';
             }
-            return isDark ? 'color:#46BF8D;' : 'color:#267D62;';
+            return isDark ? 'color:#46BF8D;' : 'color:#10966B;';
         }
 
         function getReferencePetrolPrice(car, latestLpgPrice) {
@@ -2642,29 +2642,29 @@
                 const veryGood = ratio <= -0.10;
                 return {
                     tier: 'good',
-                    gradStart: isDark ? (veryGood ? '#17B877' : '#1E9B6B') : '#15805B',
-                    gradEnd: isDark ? (veryGood ? '#39F5A7' : '#32D996') : (veryGood ? '#1EC984' : '#2AB881'),
-                    text: isDark ? (veryGood ? '#39F5A7' : '#34D996') : '#0F8A5F',
-                    dot: isDark ? '#34E69E' : '#169668'
+                    gradStart: isDark ? (veryGood ? '#17B877' : '#1E9B6B') : '#059669',
+                    gradEnd: isDark ? (veryGood ? '#39F5A7' : '#32D996') : (veryGood ? '#10B981' : '#14B881'),
+                    text: isDark ? (veryGood ? '#39F5A7' : '#34D996') : '#047857',
+                    dot: isDark ? '#34E69E' : '#059669'
                 };
             }
             // Yüksek (referansın %4+ üstünde) -> sıcak mercan / kiremit
             if (ratio >= 0.04) {
                 return {
                     tier: 'high',
-                    gradStart: isDark ? '#9E3E3E' : '#B54747',
-                    gradEnd: isDark ? '#E87474' : '#DC6565',
-                    text: isDark ? '#F08080' : '#C24646',
-                    dot: isDark ? '#E87474' : '#CC4D4D'
+                    gradStart: isDark ? '#9E3E3E' : '#DC2626',
+                    gradEnd: isDark ? '#E87474' : '#F87171',
+                    text: isDark ? '#F08080' : '#DC2626',
+                    dot: isDark ? '#E87474' : '#DC2626'
                 };
             }
             // Dengeli / Ortalama civarı -> sıcak pirinç / kehribar
             return {
                 tier: 'mid',
-                gradStart: isDark ? '#A66F20' : '#B57822',
-                gradEnd: isDark ? '#E8B154' : '#DF9E3B',
-                text: isDark ? '#EBB85E' : '#A86D18',
-                dot: isDark ? '#E8B154' : '#C98929'
+                gradStart: isDark ? '#A66F20' : '#D97706',
+                gradEnd: isDark ? '#E8B154' : '#F59E0B',
+                text: isDark ? '#EBB85E' : '#B45309',
+                dot: isDark ? '#E8B154' : '#D97706'
             };
         }
 

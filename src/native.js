@@ -30,7 +30,7 @@ async function syncStatusBar(theme) {
         await StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
         if (platform === 'android') {
             await StatusBar.setOverlaysWebView({ overlay: false });
-            await StatusBar.setBackgroundColor({ color: isDark ? '#121417' : '#F6F5F1' });
+            await StatusBar.setBackgroundColor({ color: isDark ? '#121417' : '#F4F6F8' });
         }
     } catch (_) {
         // Ignore on platforms where status bar styling is unavailable
