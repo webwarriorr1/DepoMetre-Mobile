@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+html, body {
+    overscroll-behavior-y: none;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.safe-top {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom-nav {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-toast-bottom {
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+input[type="date"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    padding: 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.premium-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08);
+}
+
+.dark .premium-card {
+    background: linear-gradient(165deg, rgba(20, 29, 49, 0.88) 0%, rgba(12, 18, 32, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes tabSlideFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-panel-anim {
+    animation: tabSlideFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-panel-anim {
+    animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes backdropFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-backdrop-anim {
+    animation: backdropFade 0.18s ease-out;
+}
+
+@keyframes toastBounceUp {
+    0% { opacity: 0; transform: translate(-50%, 26px) scale(0.92); }
+    65% { opacity: 1; transform: translate(-50%, -4px) scale(1.02); }
+    100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.toast-anim-enter {
+    animation: toastBounceUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+button, .pressable {
+    transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+button:active, .pressable:active {
+    transform: scale(0.96);
+}
