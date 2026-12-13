@@ -116,7 +116,7 @@
                         </svg>
                         <div class="absolute bottom-2 text-center flex flex-col items-center">
                             <!-- Kasa Tipine Göre Şık Araç Silüeti -->
-                            <div id="hero-car-silhouette" class="w-44 h-14 mb-0.5 text-slate-800 dark:text-slate-100"></div>
+                            <div id="hero-car-silhouette" class="w-36 h-12 mb-0.5 text-slate-800 dark:text-slate-100"></div>
                             <div class="flex items-baseline justify-center gap-1">
                                 <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">--</span>
                                 <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
@@ -201,6 +201,9 @@
 
                 <!-- Derin Analiz & Kıyaslama Kartları -->
                 <div id="details-analytics-container" class="space-y-3"></div>
+
+                <!-- LPG Tasarruf Sayacı (Sadece LPG'li Araçlarda Görünür) -->
+                <div id="details-lpg-savings-container"></div>
 
                 <!-- Fiş Listesi -->
                 <div class="space-y-2">
@@ -849,7 +852,10 @@
                             <i data-lucide="route" class="w-5 h-5"></i>
                         </div>
                         <div class="min-w-0">
-                            <h3 id="trip-modal-title" class="text-base font-black text-slate-900 dark:text-white truncate">Yolculuk Maliyet Hesaplayıcı</h3>
+                            <div class="flex items-center gap-1.5">
+                                <h3 id="trip-modal-title" class="text-base font-black text-slate-900 dark:text-white truncate">Yolculuk Maliyet Hesaplayıcı</h3>
+                                <button type="button" onclick="openMetricInfo('trip_calc')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                            </div>
                             <p id="trip-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">Aktif aracının tüketimine göre tahmini yol tutarı</p>
                         </div>
                     </div>
@@ -930,7 +936,6 @@
         };
 
         const WIDGET_DEFINITIONS = [
-            { id: 'lpg_savings', title: 'LPG Tasarruf Sayacı', titleEn: 'LPG Savings Counter', desc: 'LPG kullanarak Benzine göre ne kadar tasarruf ettiğini gösterir', descEn: 'Shows how much you saved using LPG compared to Petrol' },
             { id: 'last_fill', title: 'Son Dolum Özeti', titleEn: 'Last Refuel Summary', desc: 'En son yakıt alımının detayları', descEn: 'Details of your latest fuel purchase' },
             { id: 'general_stats', title: 'Genel İstatistikler', titleEn: 'General Statistics', desc: 'Toplam harcama ve dolum sayısı', descEn: 'Total spending and refuel count' },
             { id: 'factory_ref', title: 'Fabrika Referansı', titleEn: 'Factory Reference', desc: 'Şehir içi, karma ve şehir dışı fabrika verisi', descEn: 'City, combined and highway factory specs' },
@@ -1535,6 +1540,18 @@
                     formula: 'Reference: Real-world crowd average (~4% above factory spec)'
                 }
             },
+            trip_calc: {
+                tr: {
+                    title: 'Yolculuk Maliyet Hesaplayıcı',
+                    body: 'Gideceğin mesafeyi ve yol koşulunu (Uzun Yol, Karma veya Şehir İçi) seçerek aktif aracınla yolculuğun tahmini yakıt maliyetini hesaplarsın. Kendi yakıt kayıtların varsa gerçek ortalamanı, yoksa aracının fabrika verisini baz alır; birden fazla kişi seçersen kişi başı payı da otomatik böler.',
+                    formula: 'Hesap: (Mesafe ÷ 100) × Tüketim (Lt/100km) × Litre Fiyatı'
+                },
+                en: {
+                    title: 'Trip Cost Calculator',
+                    body: 'Estimate your trip fuel cost based on distance and driving condition (Highway, Combined, or City). Uses your real logged consumption when available or your car’s factory spec, and splits the cost per passenger if traveling together.',
+                    formula: 'Formula: (Distance ÷ 100) × Consumption (L/100km) × Fuel Price'
+                }
+            },
             lpg_savings: {
                 tr: {
                     title: 'LPG Tasarruf Sayacı',
@@ -1988,26 +2005,48 @@
                 </svg>`;
             }
 
-            // Default: Modern Premium Fastback Sedan
+            // Default: Modern Kompakt Sedan
             return `<svg viewBox="0 0 200 62" class="w-full h-full overflow-visible">
-                ${sharedDefs}
-                <!-- Akıcı Sedan Gövde -->
-                <path d="M 12 44 Q 11 35 19 30 Q 33 25 53 23.5 L 76 13 Q 90 10.5 113 10.5 Q 132 10.5 151 22 L 177 25 Q 187 27.5 188 36 L 186 44 L 163 44 A 14.5 14.5 0 0 0 134 44 L 66 44 A 14.5 14.5 0 0 0 37 44 Z" fill="url(#${uid}_body)" stroke="${strokeCol}" stroke-width="1.35" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="${uid}_body" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="${bodyTop}"/>
+                        <stop offset="48%" stop-color="${bodyMid}"/>
+                        <stop offset="100%" stop-color="${bodyBot}"/>
+                    </linearGradient>
+                    <linearGradient id="${uid}_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${glassBot}"/>
+                        <stop offset="55%" stop-color="${glassTop}"/>
+                        <stop offset="100%" stop-color="${glassBot}"/>
+                    </linearGradient>
+                    <linearGradient id="${uid}_sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+                        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                    </linearGradient>
+                    <radialGradient id="${uid}_shadow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#000000" stop-opacity="${isDark ? '0.68' : '0.26'}"/>
+                        <stop offset="70%" stop-color="#000000" stop-opacity="${isDark ? '0.28' : '0.10'}"/>
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <ellipse cx="100" cy="54.5" rx="68" ry="4.5" fill="url(#${uid}_shadow)"/>
+                <!-- Kompakt Dengeli Sedan Gövde -->
+                <path d="M 24 44 Q 23 35.5 30 30.5 Q 42 25.5 59 24 L 79 14 Q 91 11.5 111 11.5 Q 127 11.5 143 22.5 L 166 25.5 Q 175 28 176 36 L 174 44 L 154 44 A 13.5 13.5 0 0 0 127 44 L 73 44 A 13.5 13.5 0 0 0 46 44 Z" fill="url(#${uid}_body)" stroke="${strokeCol}" stroke-width="1.35" stroke-linejoin="round"/>
                 <!-- Alt Marşpiyel Vurgusu -->
-                <path d="M 66 43 L 134 43" stroke="#0E1116" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M 73 43 L 127 43" stroke="#0E1116" stroke-width="2.1" stroke-linecap="round"/>
                 <!-- Tavan & Cam Grubu -->
-                <path d="M 62 23 L 79 13.8 Q 91 12.2 105 12.2 L 105 23 Z M 109 12.2 Q 126 12.4 144 22.5 L 109 23 Z" fill="url(#${uid}_glass)" stroke="${strokeCol}" stroke-width="0.7" stroke-linejoin="round"/>
+                <path d="M 67 23.5 L 82 14.8 Q 92 13.2 104 13.2 L 104 23.5 Z M 108 13.2 Q 122 13.5 137 23 L 108 23.5 Z" fill="url(#${uid}_glass)" stroke="${strokeCol}" stroke-width="0.7" stroke-linejoin="round"/>
                 <!-- Yan Ayna -->
-                <path d="M 66 23.5 L 72.5 21.5 L 73.5 24.6 L 67 25 Z" fill="${bodyMid}" stroke="${strokeCol}" stroke-width="0.8"/>
+                <path d="M 70 24 L 76 22 L 77 25 L 71 25.4 Z" fill="${bodyMid}" stroke="${strokeCol}" stroke-width="0.8"/>
                 <!-- Gövde Omuz Çizgisi & Kapı Kolları -->
-                <path d="M 32 28.5 Q 98 25.5 170 28" fill="none" stroke="url(#${uid}_sheen)" stroke-width="1.65" stroke-linecap="round"/>
-                <path d="M 85 27.2 L 92 27.2 M 120 27 L 127 27" stroke="${strokeCol}" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M 42 29 Q 100 26 160 28.5" fill="none" stroke="url(#${uid}_sheen)" stroke-width="1.55" stroke-linecap="round"/>
+                <path d="M 86 27.6 L 92 27.6 M 117 27.4 L 123 27.4" stroke="${strokeCol}" stroke-width="1.15" stroke-linecap="round"/>
                 <!-- İnce LED Ön Far & Arka Stop -->
-                <path d="M 15 32.5 L 28 30.2" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M 17 34.4 L 25 33.2" stroke="#34D096" stroke-opacity="0.85" stroke-width="1.1" stroke-linecap="round"/>
-                <path d="M 178 28.5 L 186.5 31" stroke="#E55353" stroke-width="2.7" stroke-linecap="round"/>
-                ${renderWheel(51.5, 44, 10.8)}
-                ${renderWheel(148.5, 44, 10.8)}
+                <path d="M 27 32.8 L 38 30.8" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M 29 34.6 L 36 33.6" stroke="#34D096" stroke-opacity="0.85" stroke-width="1.05" stroke-linecap="round"/>
+                <path d="M 167 28.8 L 174.5 31.2" stroke="#E55353" stroke-width="2.6" stroke-linecap="round"/>
+                ${renderWheel(59.5, 44, 10.4)}
+                ${renderWheel(140.5, 44, 10.4)}
             </svg>`;
         }
 
@@ -2169,7 +2208,7 @@
 
         function toggleEditRefPetrolPrice() {
             editingRefPetrolPrice = !editingRefPetrolPrice;
-            renderDashboard();
+            renderDetails();
             if (editingRefPetrolPrice) {
                 setTimeout(() => {
                     const inp = document.getElementById('ref-petrol-price-input');
@@ -2188,7 +2227,7 @@
                 showToast(state.lang === 'en' ? 'Reference petrol price updated!' : 'Referans benzin fiyatı güncellendi!');
             }
             editingRefPetrolPrice = false;
-            renderDashboard();
+            renderDetails();
         }
 
         function openTripCalcModal() {
@@ -2414,77 +2453,6 @@
             const container = document.getElementById('dashboard-widgets-container');
             if (!container) return;
             const cards = [];
-
-            // LPG Tasarruf Sayacı (Sadece LPG'li araçlarda görünür)
-            if (state.visibleWidgets.lpg_savings && car.fuels.includes('LPG')) {
-                const lpgEntries = getCarEntries(car.id, 'LPG');
-                if (lpgEntries.length === 0) {
-                    cards.push(`
-                        <div class="premium-card rounded-3xl p-4 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-1.5">
-                                    <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500"></i>
-                                    <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
-                                    <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                                </div>
-                            </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Log your first LPG fill to see how much you save compared to Petrol.' : 'İlk LPG dolumunu girdiğinde Benzin’e göre net kaç ₺ tasarruf ettiğin burada otomatik hesaplanır.'}</p>
-                        </div>
-                    `);
-                } else {
-                    const lpgM = computeMetrics(lpgEntries);
-                    const latestLpgPrice = Number(lpgEntries[0].unitPrice) || 46.60;
-                    const petrolEntries = getCarEntries(car.id, 'Benzin');
-                    const petrolSpec = car.specs.Benzin || (car.specs.LPG ? { combined: car.specs.LPG.combined / 1.2 } : { combined: 6.5 });
-                    const petrolLt100 = petrolEntries.length > 0 ? computeMetrics(petrolEntries).avgLt : petrolSpec.combined;
-                    const petrolPriceInfo = getReferencePetrolPrice(car, latestLpgPrice);
-                    const petrolEquivTl = (lpgM.totalKm / 100) * petrolLt100 * petrolPriceInfo.price;
-                    const savedTl = petrolEquivTl - lpgM.totalTl;
-                    const savedPct = petrolEquivTl > 0 ? (savedTl / petrolEquivTl) * 100 : 0;
-                    const savedPer100 = lpgM.totalKm > 0 ? (savedTl / lpgM.totalKm) * 100 : 0;
-                    const isPositive = savedTl >= 0;
-
-                    cards.push(`
-                        <div class="premium-card rounded-3xl p-4 space-y-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-1.5 min-w-0">
-                                    <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                                    <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
-                                    <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
-                                </div>
-                                ${isPositive ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 shrink-0" style="${getPositiveGreenStyle(savedPct)}">%${Math.round(savedPct)} ${isEn ? 'cheaper' : 'ekonomik'}</span>` : ''}
-                            </div>
-
-                            <div class="flex items-baseline justify-between gap-2">
-                                <div>
-                                    <p class="text-[11px] font-bold text-slate-500">${isEn ? `Saved over ${Math.round(lpgM.totalKm).toLocaleString('tr-TR')} km on LPG` : `${Math.round(lpgM.totalKm).toLocaleString('tr-TR')} km LPG sürüşünde cebinde kalan`}</p>
-                                    <p class="text-2xl font-black tracking-tight mt-0.5" style="${isPositive ? getPositiveGreenStyle(savedPct) : 'color:#D46E6E;'}">
-                                        ${isPositive ? '+' : ''}${Math.round(savedTl).toLocaleString('tr-TR')} ₺
-                                    </p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Per 100 km' : '100 km’de'}</p>
-                                    <p class="text-sm font-black text-slate-900 dark:text-white">${isPositive ? '+' : ''}${Math.round(savedPer100).toLocaleString('tr-TR')} ₺</p>
-                                </div>
-                            </div>
-
-                            <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs">
-                                <span class="text-slate-500 dark:text-slate-400">
-                                    ${isEn ? 'If Petrol' : 'Benzin Olsaydı'}: <strong class="text-slate-800 dark:text-slate-200">${Math.round(petrolEquivTl).toLocaleString('tr-TR')} ₺</strong>
-                                </span>
-                                <button type="button" onclick="toggleEditRefPetrolPrice()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
-                                    ${isEn ? `Petrol: ${petrolPriceInfo.price.toFixed(2)} ₺` : `Benzin Baz: ${petrolPriceInfo.price.toFixed(2)} ₺`} ✎
-                                </button>
-                            </div>
-                            ${editingRefPetrolPrice ? `
-                            <form onsubmit="saveRefPetrolPrice(event)" class="flex items-center gap-2 pt-1">
-                                <input type="number" id="ref-petrol-price-input" step="0.01" min="1" value="${petrolPriceInfo.price.toFixed(2)}" class="flex-1 h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 text-xs font-black text-slate-900 dark:text-white">
-                                <button type="submit" class="px-3 h-9 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">${isEn ? 'Save' : 'Kaydet'}</button>
-                            </form>` : ''}
-                        </div>
-                    `);
-                }
-            }
 
             if (state.visibleWidgets.last_fill && entries.length > 0) {
                 const last = entries[0];
@@ -3115,6 +3083,80 @@
                 }
             }
 
+            // LPG Tasarruf Sayacı (Detaylar sekmesinde Tüm Dolum Kayıtlarının hemen üstünde)
+            const lpgBox = document.getElementById('details-lpg-savings-container');
+            if (lpgBox) {
+                if (!car.fuels.includes('LPG')) {
+                    lpgBox.innerHTML = '';
+                } else {
+                    const lpgEntries = getCarEntries(car.id, 'LPG');
+                    if (lpgEntries.length === 0) {
+                        lpgBox.innerHTML = `
+                            <div class="premium-card rounded-3xl p-4 space-y-1.5">
+                                <div class="flex items-center gap-1.5">
+                                    <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500"></i>
+                                    <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
+                                    <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Log your first LPG fill to see how much you save compared to Petrol.' : 'İlk LPG dolumunu girdiğinde Benzin’e göre net kaç ₺ tasarruf ettiğin burada otomatik hesaplanır.'}</p>
+                            </div>
+                        `;
+                    } else {
+                        const lpgM = computeMetrics(lpgEntries);
+                        const latestLpgPrice = Number(lpgEntries[0].unitPrice) || 46.60;
+                        const petrolEntries = getCarEntries(car.id, 'Benzin');
+                        const petrolSpec = car.specs.Benzin || (car.specs.LPG ? { combined: car.specs.LPG.combined / 1.2 } : { combined: 6.5 });
+                        const petrolLt100 = petrolEntries.length > 0 ? computeMetrics(petrolEntries).avgLt : petrolSpec.combined;
+                        const petrolPriceInfo = getReferencePetrolPrice(car, latestLpgPrice);
+                        const petrolEquivTl = (lpgM.totalKm / 100) * petrolLt100 * petrolPriceInfo.price;
+                        const savedTl = petrolEquivTl - lpgM.totalTl;
+                        const savedPct = petrolEquivTl > 0 ? (savedTl / petrolEquivTl) * 100 : 0;
+                        const savedPer100 = lpgM.totalKm > 0 ? (savedTl / lpgM.totalKm) * 100 : 0;
+                        const isPositive = savedTl >= 0;
+
+                        lpgBox.innerHTML = `
+                            <div class="premium-card rounded-3xl p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                        <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
+                                        <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                                    </div>
+                                    ${isPositive ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 shrink-0" style="${getPositiveGreenStyle(savedPct)}">%${Math.round(savedPct)} ${isEn ? 'cheaper' : 'ekonomik'}</span>` : ''}
+                                </div>
+
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <div>
+                                        <p class="text-[11px] font-bold text-slate-500">${isEn ? `Saved over ${Math.round(lpgM.totalKm).toLocaleString('tr-TR')} km on LPG` : `${Math.round(lpgM.totalKm).toLocaleString('tr-TR')} km LPG sürüşünde cebinde kalan`}</p>
+                                        <p class="text-2xl font-black tracking-tight mt-0.5" style="${isPositive ? getPositiveGreenStyle(savedPct) : 'color:#D46E6E;'}">
+                                            ${isPositive ? '+' : ''}${Math.round(savedTl).toLocaleString('tr-TR')} ₺
+                                        </p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Per 100 km' : '100 km’de'}</p>
+                                        <p class="text-sm font-black text-slate-900 dark:text-white">${isPositive ? '+' : ''}${Math.round(savedPer100).toLocaleString('tr-TR')} ₺</p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs">
+                                    <span class="text-slate-500 dark:text-slate-400">
+                                        ${isEn ? 'If Petrol' : 'Benzin Olsaydı'}: <strong class="text-slate-800 dark:text-slate-200">${Math.round(petrolEquivTl).toLocaleString('tr-TR')} ₺</strong>
+                                    </span>
+                                    <button type="button" onclick="toggleEditRefPetrolPrice()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
+                                        ${isEn ? `Petrol: ${petrolPriceInfo.price.toFixed(2)} ₺` : `Benzin Baz: ${petrolPriceInfo.price.toFixed(2)} ₺`} ✎
+                                    </button>
+                                </div>
+                                ${editingRefPetrolPrice ? `
+                                <form onsubmit="saveRefPetrolPrice(event)" class="flex items-center gap-2 pt-1">
+                                    <input type="number" id="ref-petrol-price-input" step="0.01" min="1" value="${petrolPriceInfo.price.toFixed(2)}" class="flex-1 h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 text-xs font-black text-slate-900 dark:text-white">
+                                    <button type="submit" class="px-3 h-9 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">${isEn ? 'Save' : 'Kaydet'}</button>
+                                </form>` : ''}
+                            </div>
+                        `;
+                    }
+                }
+            }
+
             const countBadge = document.getElementById('details-records-count');
             if (countBadge) countBadge.textContent = isEn ? `${entries.length} records` : `${entries.length} kayıt`;
 
@@ -3122,6 +3164,7 @@
             if (listBox) {
                 if (entries.length === 0) {
                     listBox.innerHTML = `<div class="premium-card rounded-3xl p-6 text-center text-sm text-slate-500">${isEn ? 'No refuel records found for this filter.' : 'Bu filtreye ait dolum kaydı bulunamadı.'}</div>`;
+                    lucide.createIcons();
                 } else {
                     listBox.innerHTML = entries.map(e => {
                         const lt100 = (e.liters / e.distanceKm) * 100;
