@@ -5535,6 +5535,9 @@
             state.realBackup = null;
             saveState(true);
             renderAll();
+            if (window.DepoMetreCloud && window.DepoMetreCloud.getUser()) {
+                syncWithCloudOnSignIn(false);
+            }
             window.scrollTo(0, 0);
             if (!state.onboarded) {
                 initSmartSelector('onb');
@@ -5960,15 +5963,15 @@
             } else {
                 const syncStatus = cloud.getSyncStatus();
                 const syncedAt = cloud.getLastSyncedAt();
-                let statusText = isEn ? 'Connected & protected' : 'Bulut yedeği aktif';
+                let statusText = isEn ? 'Auto-backup active' : 'Otomatik yedekleme aktif';
                 if (syncStatus === 'syncing') {
-                    statusText = isEn ? 'Syncing backup...' : 'Buluta yedekleniyor...';
+                    statusText = isEn ? 'Auto-backing up...' : 'Otomatik yedekleniyor...';
                 } else if (syncStatus === 'error') {
-                    statusText = isEn ? 'Offline — will sync when online' : 'Çevrimdışı — bağlantı gelince eşitlenir';
+                    statusText = isEn ? 'Offline — auto-syncs when online' : 'Çevrimdışı — bağlantı gelince otomatik yedeklenir';
                 } else if (syncedAt) {
                     const d = new Date(syncedAt);
                     const hhmm = d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-                    statusText = isEn ? `Last synced at ${hhmm}` : `Son yedekleme: ${hhmm}`;
+                    statusText = isEn ? `Auto-backup active • ${hhmm}` : `Otomatik yedekleme aktif • ${hhmm}`;
                 }
 
                 box.innerHTML = `
@@ -5983,21 +5986,16 @@
                                     <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 truncate">${statusText}</p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button type="button" onclick="handleManualCloudSync()" class="py-2 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold flex items-center justify-center gap-1.5">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                                <span>${isEn ? 'Sync Now' : 'Şimdi Yedekle'}</span>
-                            </button>
-                            <button type="button" onclick="handleCloudSignOut()" class="py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 text-xs font-bold flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="handleCloudSignOut()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 text-xs font-bold inline-flex items-center gap-1.5 shrink-0">
                                 <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                                 <span>${isEn ? 'Sign Out' : 'Çıkış Yap'}</span>
                             </button>
                         </div>
-                        <div class="pt-1 border-t border-slate-200/70 dark:border-white/[0.06] flex justify-end">
-                            <button type="button" onclick="openDeleteAccountModal()" class="text-[11px] font-bold text-rose-500 hover:underline inline-flex items-center gap-1">
+                        <div class="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400">${isEn ? 'All changes save to cloud automatically' : 'Tüm değişikliklerin otomatik buluta kaydedilir'}</span>
+                            <button type="button" onclick="openDeleteAccountModal()" class="text-[11px] font-bold text-rose-500 hover:underline inline-flex items-center gap-1 shrink-0">
                                 <i data-lucide="trash-2" class="w-3 h-3"></i>
-                                <span>${isEn ? 'Delete Account Permanently' : 'Hesabı Kalıcı Sil'}</span>
+                                <span>${isEn ? 'Delete Account' : 'Hesabı Sil'}</span>
                             </button>
                         </div>
                     </div>
@@ -6952,6 +6950,11 @@
                     refreshLiveCommunityData();
                 });
             }
+            window.addEventListener('online', () => {
+                if (!state.isDemoPreview && window.DepoMetreCloud && window.DepoMetreCloud.getUser()) {
+                    window.DepoMetreCloud.schedulePush(getCloudBackupPayload);
+                }
+            });
             if (window.DepoMetreNative && typeof window.DepoMetreNative.hideSplash === 'function') {
                 window.DepoMetreNative.hideSplash();
             }

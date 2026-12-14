@@ -120,7 +120,7 @@ async function init(onChange) {
             return;
         }
 
-        if (event === 'SIGNED_IN') {
+        if (event === 'SIGNED_IN' || (event === 'INITIAL_SESSION' && currentUser)) {
             cleanAuthUrlParams();
             if (urlHint.isSignupConfirm && typeof window.onCloudEmailVerified === 'function') {
                 urlHint.isSignupConfirm = false;
@@ -131,6 +131,10 @@ async function init(onChange) {
             }
         }
     });
+
+    if (currentUser && typeof window.onCloudSignedIn === 'function') {
+        window.onCloudSignedIn(currentUser);
+    }
 
     if (urlHint.isRecovery && currentUser && typeof window.onCloudPasswordRecovery === 'function') {
         cleanAuthUrlParams();
