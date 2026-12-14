@@ -1155,9 +1155,17 @@
                         <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="••••••" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
                     </div>
 
+                    <!-- Kayıt Olurken Zorunlu Gizlilik Politikası Onayı -->
+                    <label id="auth-privacy-consent-box" class="hidden items-start gap-2.5 p-3 rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] cursor-pointer select-none">
+                        <input type="checkbox" id="auth-privacy-checkbox" onchange="updateAuthSubmitState()" class="w-4 h-4 mt-0.5 accent-emerald-500 rounded shrink-0">
+                        <span id="auth-privacy-consent-text" class="text-xs text-slate-600 dark:text-slate-300 leading-snug">
+                            <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-extrabold text-emerald-600 dark:text-emerald-400 underline">Gizlilik Politikası ve Kullanım Koşulları</button>’nı okudum ve onaylıyorum.
+                        </span>
+                    </label>
+
                     <div id="auth-status-msg" class="hidden rounded-2xl px-3 py-2.5 text-xs font-bold leading-relaxed"></div>
 
-                    <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow">
+                    <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow transition">
                         Giriş Yap
                     </button>
                 </form>
@@ -5542,6 +5550,8 @@
         let _cloudSyncInFlight = false;
 
         function openAuthModal(mode = 'login') {
+            const consentChk = document.getElementById('auth-privacy-checkbox');
+            if (consentChk) consentChk.checked = false;
             switchAuthMode(mode);
             const msgEl = document.getElementById('auth-status-msg');
             if (msgEl) { msgEl.classList.add('hidden'); msgEl.textContent = ''; }
@@ -5555,6 +5565,16 @@
             if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
         }
 
+        function updateAuthSubmitState() {
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const consentChk = document.getElementById('auth-privacy-checkbox');
+            if (!submitBtn) return;
+            const blocked = authModalMode === 'signup' && !(consentChk && consentChk.checked);
+            submitBtn.disabled = blocked;
+            submitBtn.classList.toggle('opacity-50', blocked);
+            submitBtn.classList.toggle('cursor-not-allowed', blocked);
+        }
+
         function switchAuthMode(mode) {
             authModalMode = mode === 'signup' ? 'signup' : 'login';
             const isEn = state.lang === 'en';
@@ -5563,6 +5583,8 @@
             const submitBtn = document.getElementById('auth-submit-btn');
             const forgotBtn = document.getElementById('auth-forgot-btn');
             const passInput = document.getElementById('auth-password');
+            const consentBox = document.getElementById('auth-privacy-consent-box');
+            const consentText = document.getElementById('auth-privacy-consent-text');
 
             if (loginTab) {
                 loginTab.textContent = isEn ? 'Sign In' : 'Giriş Yap';
@@ -5588,6 +5610,21 @@
             if (passInput) {
                 passInput.autocomplete = authModalMode === 'login' ? 'current-password' : 'new-password';
             }
+            if (consentBox) {
+                if (authModalMode === 'signup') {
+                    consentBox.classList.remove('hidden');
+                    consentBox.classList.add('flex');
+                } else {
+                    consentBox.classList.add('hidden');
+                    consentBox.classList.remove('flex');
+                }
+            }
+            if (consentText) {
+                consentText.innerHTML = isEn
+                    ? `I have read and accept the <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-extrabold text-emerald-600 dark:text-emerald-400 underline">Privacy Policy &amp; Terms</button>.`
+                    : `<button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-extrabold text-emerald-600 dark:text-emerald-400 underline">Gizlilik Politikası ve Kullanım Koşulları</button>’nı okudum ve onaylıyorum.`;
+            }
+            updateAuthSubmitState();
         }
 
         function setAuthStatusMessage(text, type = 'info') {
@@ -5613,6 +5650,19 @@
                 return;
             }
 
+            if (authModalMode === 'signup') {
+                const consentChk = document.getElementById('auth-privacy-checkbox');
+                if (!consentChk || !consentChk.checked) {
+                    setAuthStatusMessage(
+                        isEn
+                            ? 'Please accept the Privacy Policy & Terms to create an account.'
+                            : 'Kayıt olmak için Gizlilik Politikası ve Kullanım Koşulları’nı onaylamalısın.',
+                        'error'
+                    );
+                    return;
+                }
+            }
+
             if (btn) btn.disabled = true;
             setAuthStatusMessage(isEn ? 'Connecting...' : 'Bağlanıyor...', 'info');
 
@@ -5620,7 +5670,7 @@
                 ? await window.DepoMetreCloud.signUp(email, password, isEn)
                 : await window.DepoMetreCloud.signIn(email, password, isEn);
 
-            if (btn) btn.disabled = false;
+            updateAuthSubmitState();
 
             if (!res.ok) {
                 setAuthStatusMessage(res.error, 'error');
