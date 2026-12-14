@@ -185,44 +185,36 @@ input[type="date"]::-webkit-datetime-edit {
     transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.mode-transition-veil {
-    background: rgba(244, 246, 248, 0.78);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+.demo-banner-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.26s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: opacity;
+    transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    will-change: grid-template-rows, opacity;
 }
 
-.dark .mode-transition-veil {
-    background: rgba(18, 20, 23, 0.78);
-}
-
-.mode-transition-veil.is-active {
+.demo-banner-drawer.is-open {
+    grid-template-rows: 1fr;
     opacity: 1;
-    pointer-events: auto;
-    transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.mode-transition-card {
-    transform: translateY(8px) scale(0.95);
-    opacity: 0;
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+.demo-banner-drawer-inner {
+    overflow: hidden;
 }
 
-.mode-transition-veil.is-active .mode-transition-card {
-    transform: translateY(0) scale(1);
-    opacity: 1;
+.mode-swap-out {
+    opacity: 0 !important;
+    transform: translateY(-6px) scale(0.986) !important;
+    transition: opacity 0.18s cubic-bezier(0.4, 0, 1, 1), transform 0.18s cubic-bezier(0.4, 0, 1, 1) !important;
 }
 
 @keyframes modeReveal {
-    0% { opacity: 0.45; transform: translateY(8px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0% { opacity: 0; transform: translateY(10px) scale(0.986); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .mode-reveal-anim {
-    animation: modeReveal 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: modeReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes refLineDraw {

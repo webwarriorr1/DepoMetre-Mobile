@@ -168,17 +168,6 @@
     <!-- ANA MOBİL KOKPİT ÇERÇEVESİ -->
     <div class="w-full sm:max-w-[460px] min-h-[100dvh] bg-slate-50 dark:bg-cockpit-950 relative flex flex-col sm:shadow-2xl sm:border-x border-slate-200/70 dark:border-white/[0.06]">
 
-        <!-- MOD GEÇİŞ ANİMASYONU (ÖRNEK VERİ <-> GERÇEK VERİ) -->
-        <div id="mode-transition-overlay" aria-hidden="true" class="mode-transition-veil fixed inset-0 z-[80] flex items-center justify-center p-6">
-            <div class="mode-transition-card premium-card rounded-3xl px-5 py-4 flex items-center gap-3 max-w-[300px] shadow-2xl">
-                <div id="mode-transition-icon" class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0"></div>
-                <div class="min-w-0">
-                    <p id="mode-transition-title" class="text-sm font-black text-slate-900 dark:text-white leading-snug">Örnek verilere geçiliyor</p>
-                    <p id="mode-transition-sub" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Kokpit hazırlanıyor...</p>
-                </div>
-            </div>
-        </div>
-
         <!-- ALT BİLDİRİM TOAST (ZARİF BUZLU PİLL & YUMUŞAK GİRİŞ/ÇIKIŞ) -->
         <div id="toast-banner" onclick="dismissToast()" role="status" aria-live="polite" class="toast-pill fixed safe-toast-bottom left-1/2 z-[75] flex items-center gap-2.5 w-max max-w-[calc(100%-32px)] sm:max-w-[390px] px-3.5 py-2.5 rounded-2xl text-[13px] font-semibold cursor-pointer select-none">
             <div class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -216,15 +205,19 @@
             </div>
         </header>
 
-        <!-- ÖRNEK VERİ ÖNİZLEME MODU ŞERİDİ (HEADER ALTINDA, SAAT/PİL İLE ÇAKIŞMAZ) -->
-        <div id="demo-mode-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between gap-2 z-20">
-            <div class="flex items-center gap-2 min-w-0">
-                <i data-lucide="eye" class="w-4 h-4 text-amber-500 shrink-0"></i>
-                <span id="demo-banner-text" class="text-xs font-extrabold text-amber-700 dark:text-amber-300 truncate">Örnek Verilerle İnceleniyor</span>
+        <!-- ÖRNEK VERİ ÖNİZLEME MODU ŞERİDİ (AKICI ÇEKMECE ANİMASYONLU, SAAT/PİL İLE ÇAKIŞMAZ) -->
+        <div id="demo-mode-banner" class="demo-banner-drawer z-20">
+            <div class="demo-banner-drawer-inner">
+                <div class="bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i data-lucide="eye" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                        <span id="demo-banner-text" class="text-xs font-extrabold text-amber-700 dark:text-amber-300 truncate">Örnek Verilerle İnceleniyor</span>
+                    </div>
+                    <button id="demo-exit-btn" onclick="exitDemoMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs font-black shrink-0 shadow">
+                        Gerçek Verilerime Dön
+                    </button>
+                </div>
             </div>
-            <button id="demo-exit-btn" onclick="exitDemoMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs font-black shrink-0 shadow">
-                Gerçek Verilerime Dön
-            </button>
         </div>
 
         <!-- YAKLAŞAN MUAYENE / BAKIM UYARI ŞERİDİ -->
@@ -2476,13 +2469,7 @@
 
             const demoBanner = document.getElementById('demo-mode-banner');
             if (demoBanner) {
-                if (state.isDemoPreview) {
-                    demoBanner.classList.remove('hidden');
-                    demoBanner.classList.add('flex');
-                } else {
-                    demoBanner.classList.add('hidden');
-                    demoBanner.classList.remove('flex');
-                }
+                demoBanner.classList.toggle('is-open', !!state.isDemoPreview);
             }
         }
 
@@ -5513,47 +5500,24 @@
         function runModeTransition(isEnteringDemo, onSwap, onDone) {
             if (_modeTransitioning) return;
             _modeTransitioning = true;
-            const isEn = state.lang === 'en';
-            const veil = document.getElementById('mode-transition-overlay');
-            const iconBox = document.getElementById('mode-transition-icon');
-            const titleEl = document.getElementById('mode-transition-title');
-            const subEl = document.getElementById('mode-transition-sub');
             const mainEl = document.querySelector('main');
-
-            if (iconBox) {
-                iconBox.className = isEnteringDemo
-                    ? 'w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0'
-                    : 'w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0';
-                iconBox.innerHTML = isEnteringDemo
-                    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>'
-                    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+            if (mainEl) {
+                mainEl.classList.remove('mode-reveal-anim');
+                mainEl.classList.add('mode-swap-out');
             }
-            if (titleEl) {
-                titleEl.textContent = isEnteringDemo
-                    ? (isEn ? 'Switching to Sample Data' : 'Örnek Verilere Geçiliyor')
-                    : (isEn ? 'Returning to Your Data' : 'Gerçek Verilerine Dönülüyor');
-            }
-            if (subEl) {
-                subEl.textContent = isEnteringDemo
-                    ? (isEn ? 'Preparing demo cockpit...' : 'Önizleme kokpiti hazırlanıyor...')
-                    : (isEn ? 'Restoring your garage...' : 'Garajın ve kayıtların yükleniyor...');
-            }
-
-            if (veil) veil.classList.add('is-active');
-
             setTimeout(() => {
                 try { onSwap(); } catch (_) {}
                 if (mainEl) {
-                    mainEl.classList.remove('mode-reveal-anim');
+                    mainEl.classList.remove('mode-swap-out');
                     void mainEl.offsetWidth;
                     mainEl.classList.add('mode-reveal-anim');
                 }
                 setTimeout(() => {
-                    if (veil) veil.classList.remove('is-active');
+                    if (mainEl) mainEl.classList.remove('mode-reveal-anim');
                     _modeTransitioning = false;
-                    if (typeof onDone === 'function') onDone();
-                }, 220);
-            }, 250);
+                }, 400);
+                if (typeof onDone === 'function') onDone();
+            }, 190);
         }
 
         function loadDemoDataForPreview() {
