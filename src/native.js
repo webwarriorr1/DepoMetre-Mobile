@@ -77,6 +77,7 @@ function initBackButtonHandler() {
     const modalClosers = [
         ['metric-info-modal', 'closeMetricInfoModal'],
         ['delete-account-modal', 'closeDeleteAccountModal'],
+        ['anonymous-consent-modal', 'closeAnonymousConsentModal'],
         ['delete-car-modal', 'closeDeleteCarModal'],
         ['privacy-modal', 'closePrivacyModal'],
         ['password-recovery-modal', 'closePasswordRecoveryModal'],

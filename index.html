@@ -1363,6 +1363,25 @@
                 </div>
             </div>
         </div>
+
+        <!-- ==================== MODAL 15: ANONİM VERİ KATKISI ONAYI ==================== -->
+        <div id="anonymous-consent-modal" onclick="closeAnonymousConsentModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[71] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 id="anon-consent-title" class="text-base font-black text-slate-900 dark:text-white">Anonim Veri Katkısını Onaylıyor musun?</h3>
+                    <p id="anon-consent-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Aracının yalnızca marka/modeli, yakıt türü ve ortalama tüketim değeri kimliğin tamamen gizli olarak topluluk ortalamasına eklenir. E-posta adresin veya kişisel bilgilerin asla paylaşılmaz. İstediğin zaman kapatabilirsin.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="anon-consent-cancel-btn" onclick="closeAnonymousConsentModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Vazgeç</button>
+                    <button type="button" id="anon-consent-confirm-btn" onclick="confirmAnonymousShare()" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-lg shadow-emerald-500/20">Onayla ve Katıl</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -2289,6 +2308,10 @@
             setTxt('privacy-modal-title', 'Gizlilik Politikası & Koşullar', 'Privacy Policy & Terms');
             setTxt('privacy-full-link', 'Tam Sayfada Aç', 'Open Full Page');
             setTxt('privacy-close-btn', 'Anladım', 'Got It');
+            setTxt('anon-consent-title', 'Anonim Veri Katkısını Onaylıyor musun?', 'Confirm Anonymous Data Contribution?');
+            setTxt('anon-consent-desc', 'Aracının yalnızca marka/modeli, yakıt türü ve ortalama tüketim değeri kimliğin tamamen gizli olarak topluluk ortalamasına eklenir. E-posta adresin veya kişisel bilgilerin asla paylaşılmaz. İstediğin zaman kapatabilirsin.', 'Only your vehicle make/model, fuel type, and average consumption will be shared anonymously to compute community averages. Your email and personal details are never shared, and you can turn it off anytime.');
+            setTxt('anon-consent-cancel-btn', 'Vazgeç', 'Cancel');
+            setTxt('anon-consent-confirm-btn', 'Onayla ve Katıl', 'Confirm & Join');
             setTxt('lbl-cost-km', 'KM Maliyeti', 'Cost / KM');
             setTxt('lbl-total-km', 'Toplam Yol', 'Total Dist.');
             setTxt('lbl-total-lt', 'Toplam Yakıt', 'Total Fuel');
@@ -4657,20 +4680,57 @@
             lucide.createIcons();
         }
 
-        async function setAnonymousShare(enabled) {
-            state.anonymousShare = !!enabled;
+        function openAnonymousConsentModal() {
+            const m = document.getElementById('anonymous-consent-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closeAnonymousConsentModal() {
+            const m = document.getElementById('anonymous-consent-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            const optInChk = document.getElementById('anonymous-share-optin');
+            if (optInChk) optInChk.checked = !!state.anonymousShare;
+        }
+
+        function confirmAnonymousShare() {
+            closeAnonymousConsentModal();
+            state.anonymousShare = true;
             saveState();
             renderCommunity();
+            const benchCard = document.getElementById('community-benchmark-card');
+            if (benchCard) {
+                benchCard.classList.remove('mode-reveal-anim');
+                void benchCard.offsetWidth;
+                benchCard.classList.add('mode-reveal-anim');
+            }
             renderDashboard();
-            if (state.anonymousShare) {
-                syncMyCommunityBenchmark();
-            } else if (window.DepoMetreCloud && window.DepoMetreCloud.getUser()) {
+            syncMyCommunityBenchmark();
+            showToast(state.lang === 'en' ? 'Community comparison unlocked!' : 'Topluluk kıyaslaması açıldı!');
+        }
+
+        async function setAnonymousShare(enabled) {
+            if (enabled && !state.anonymousShare) {
+                const optInChk = document.getElementById('anonymous-share-optin');
+                if (optInChk) optInChk.checked = false;
+                openAnonymousConsentModal();
+                return;
+            }
+            state.anonymousShare = false;
+            saveState();
+            renderCommunity();
+            const optCard = document.getElementById('community-optin-card');
+            if (optCard) {
+                optCard.classList.remove('mode-reveal-anim');
+                void optCard.offsetWidth;
+                optCard.classList.add('mode-reveal-anim');
+            }
+            renderDashboard();
+            if (window.DepoMetreCloud && window.DepoMetreCloud.getUser()) {
                 await window.DepoMetreCloud.deleteMyCommunityBenchmarks();
                 refreshLiveCommunityData();
             }
-            showToast(state.lang === 'en'
-                ? (state.anonymousShare ? 'Community comparison unlocked!' : 'Anonymous sharing disabled')
-                : (state.anonymousShare ? 'Topluluk kıyaslaması açıldı!' : 'Anonim veri katkısı kapatıldı'));
+            showToast(state.lang === 'en' ? 'Anonymous sharing disabled' : 'Anonim veri katkısı kapatıldı');
         }
 
         function renderGarage() {
