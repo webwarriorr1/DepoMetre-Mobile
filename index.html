@@ -168,12 +168,14 @@
     <!-- ANA MOBİL KOKPİT ÇERÇEVESİ -->
     <div class="w-full sm:max-w-[460px] min-h-[100dvh] bg-slate-50 dark:bg-cockpit-950 relative flex flex-col sm:shadow-2xl sm:border-x border-slate-200/70 dark:border-white/[0.06]">
 
-        <!-- ALT BİLDİRİM TOAST (BÜYÜK & ANİMASYONLU) -->
-        <div id="toast-banner" class="fixed safe-toast-bottom left-1/2 -translate-x-1/2 z-[75] hidden items-center gap-3 w-[calc(100%-32px)] max-w-[410px] px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-white text-sm font-black shadow-xl border border-white/10">
-            <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-300 dark:text-white shrink-0"></i>
+        <!-- ALT BİLDİRİM TOAST (ZARİF BUZLU PİLL & YUMUŞAK GİRİŞ/ÇIKIŞ) -->
+        <div id="toast-banner" onclick="dismissToast()" role="status" aria-live="polite" class="toast-pill fixed safe-toast-bottom left-1/2 z-[75] flex items-center gap-2.5 w-max max-w-[calc(100%-32px)] sm:max-w-[390px] px-3.5 py-2.5 rounded-2xl text-[13px] font-semibold cursor-pointer select-none">
+            <div class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
             </div>
-            <span id="toast-message" class="leading-snug flex-1">İşlem tamamlandı</span>
+            <span id="toast-message" class="leading-snug">İşlem tamamlandı</span>
         </div>
 
         <!-- ÜST HEADER (NET, OPAK VE BLURSUZ) -->
@@ -1913,21 +1915,29 @@
 
         let state = loadState();
 
+        function dismissToast() {
+            const banner = document.getElementById('toast-banner');
+            if (!banner) return;
+            clearTimeout(window._toastTimer);
+            banner.classList.remove('is-visible');
+        }
+
         function showToast(msg) {
             const banner = document.getElementById('toast-banner');
             const msgEl = document.getElementById('toast-message');
             if (!banner || !msgEl) return;
-            msgEl.textContent = msg;
-            banner.classList.remove('hidden', 'toast-anim-enter');
-            banner.classList.add('flex');
-            void banner.offsetWidth;
-            banner.classList.add('toast-anim-enter');
-            lucide.createIcons();
             clearTimeout(window._toastTimer);
+            msgEl.textContent = msg;
+            if (banner.classList.contains('is-visible')) {
+                banner.classList.remove('is-visible');
+                void banner.offsetWidth;
+            }
+            requestAnimationFrame(() => {
+                banner.classList.add('is-visible');
+            });
             window._toastTimer = setTimeout(() => {
-                banner.classList.add('hidden');
-                banner.classList.remove('flex', 'toast-anim-enter');
-            }, 3100);
+                banner.classList.remove('is-visible');
+            }, 3400);
         }
 
         const METRIC_INFO_DICT = {

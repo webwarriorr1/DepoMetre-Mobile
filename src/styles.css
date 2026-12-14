@@ -157,14 +157,32 @@ input[type="date"]::-webkit-datetime-edit {
     animation: backdropFade 0.18s ease-out;
 }
 
-@keyframes toastBounceUp {
-    0% { opacity: 0; transform: translate(-50%, 26px) scale(0.92); }
-    65% { opacity: 1; transform: translate(-50%, -4px) scale(1.02); }
-    100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.toast-pill {
+    background: rgba(255, 255, 255, 0.94);
+    color: #0F172A;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 18px) scale(0.96);
+    transition: opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1), transform 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
 }
 
-.toast-anim-enter {
-    animation: toastBounceUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.dark .toast-pill {
+    background: rgba(31, 36, 43, 0.94);
+    color: #F1F5F9;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.32);
+}
+
+.toast-pill.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+    transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes refLineDraw {
