@@ -46,6 +46,9 @@ function translateAuthError(err, isEn) {
     if (msg.includes('password should be at least')) {
         return isEn ? 'Password must be at least 6 characters.' : 'Şifre en az 6 karakter olmalıdır.';
     }
+    if (msg.includes('same password') || msg.includes('different from the old password')) {
+        return isEn ? 'New password must be different from your current password.' : 'Yeni şifre mevcut şifrenden farklı olmalıdır.';
+    }
     if (msg.includes('rate limit') || msg.includes('too many requests')) {
         return isEn ? 'Too many attempts. Please wait a moment and try again.' : 'Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar dene.';
     }
@@ -65,10 +68,32 @@ function getRedirectUrl() {
     return undefined;
 }
 
+function getAuthUrlHint() {
+    if (typeof window === 'undefined') return { isRecovery: false, isSignupConfirm: false };
+    const hash = window.location.hash || '';
+    const search = window.location.search || '';
+    const combined = (hash + '&' + search).toLowerCase();
+    return {
+        isRecovery: combined.includes('type=recovery'),
+        isSignupConfirm: combined.includes('type=signup') || combined.includes('type=email')
+    };
+}
+
+function cleanAuthUrlParams() {
+    if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+    if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
+        try {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (_) {}
+    }
+}
+
 async function init(onChange) {
     if (typeof onChange === 'function') {
         statusListeners.push(onChange);
     }
+
+    const urlHint = getAuthUrlHint();
 
     try {
         const { data } = await supabase.auth.getUser();
@@ -86,10 +111,31 @@ async function init(onChange) {
             syncStatus = 'idle';
         }
         notifyListeners();
-        if (event === 'SIGNED_IN' && typeof window.onCloudSignedIn === 'function') {
-            window.onCloudSignedIn(currentUser);
+
+        if (event === 'PASSWORD_RECOVERY') {
+            cleanAuthUrlParams();
+            if (typeof window.onCloudPasswordRecovery === 'function') {
+                window.onCloudPasswordRecovery();
+            }
+            return;
+        }
+
+        if (event === 'SIGNED_IN') {
+            cleanAuthUrlParams();
+            if (urlHint.isSignupConfirm && typeof window.onCloudEmailVerified === 'function') {
+                urlHint.isSignupConfirm = false;
+                window.onCloudEmailVerified(currentUser);
+            }
+            if (typeof window.onCloudSignedIn === 'function') {
+                window.onCloudSignedIn(currentUser);
+            }
         }
     });
+
+    if (urlHint.isRecovery && currentUser && typeof window.onCloudPasswordRecovery === 'function') {
+        cleanAuthUrlParams();
+        window.onCloudPasswordRecovery();
+    }
 }
 
 async function signUp(email, password, isEn = false) {
@@ -135,6 +181,18 @@ async function resetPassword(email, isEn = false) {
     return { ok: true };
 }
 
+async function updatePassword(newPassword, isEn = false) {
+    const { data, error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) {
+        return { ok: false, error: translateAuthError(error, isEn) };
+    }
+    if (data?.user) {
+        currentUser = data.user;
+        notifyListeners();
+    }
+    return { ok: true };
+}
+
 async function signOut() {
     if (syncTimer) {
         clearTimeout(syncTimer);
@@ -145,6 +203,26 @@ async function signOut() {
     lastSyncedAt = null;
     syncStatus = 'idle';
     notifyListeners();
+}
+
+async function deleteAccount(isEn = false) {
+    if (!currentUser) return { ok: false, error: isEn ? 'Not signed in.' : 'Giriş yapılı değil.' };
+    if (syncTimer) {
+        clearTimeout(syncTimer);
+        syncTimer = null;
+    }
+    try {
+        const { error } = await supabase.rpc('delete_my_account');
+        if (error) throw error;
+        await supabase.auth.signOut().catch(() => {});
+        currentUser = null;
+        lastSyncedAt = null;
+        syncStatus = 'idle';
+        notifyListeners();
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, error: translateAuthError(err, isEn) };
+    }
 }
 
 async function pushBackup(payload) {
@@ -207,15 +285,220 @@ async function pullBackup() {
     }
 }
 
+// ==================== LIVE COMMUNITY API ====================
+
+function getAnonymousAuthorLabel(isEn = false) {
+    const idPart = currentUser?.id ? currentUser.id.slice(0, 4).toUpperCase() : 'USER';
+    return isEn ? `Driver #${idPart}` : `Sürücü #${idPart}`;
+}
+
+async function fetchCommunityBenchmark(vehicleKey) {
+    if (!vehicleKey) return { ok: false, data: null };
+    try {
+        const { data, error } = await supabase.rpc('get_community_benchmark', { p_vehicle_key: vehicleKey });
+        if (error) throw error;
+        const row = Array.isArray(data) && data.length > 0 ? data[0] : null;
+        return {
+            ok: true,
+            data: row && Number(row.driver_count) > 0
+                ? {
+                    driverCount: Number(row.driver_count),
+                    avgLt: row.avg_lt !== null ? Number(row.avg_lt) : null,
+                    cityLt: row.city_lt !== null ? Number(row.city_lt) : null,
+                    highwayLt: row.highway_lt !== null ? Number(row.highway_lt) : null
+                }
+                : null
+        };
+    } catch (err) {
+        return { ok: false, data: null, error: err?.message };
+    }
+}
+
+async function upsertCommunityBenchmark({ vehicleKey, avgLt, cityLt, highwayLt, sampleCount }) {
+    if (!currentUser || !vehicleKey || !(avgLt > 0.5 && avgLt < 45)) return { ok: false };
+    try {
+        const { error } = await supabase
+            .from('community_benchmarks')
+            .upsert(
+                {
+                    user_id: currentUser.id,
+                    vehicle_key: vehicleKey,
+                    avg_lt: Number(avgLt.toFixed(2)),
+                    city_lt: cityLt > 0.5 && cityLt < 50 ? Number(cityLt.toFixed(2)) : null,
+                    highway_lt: highwayLt > 0.5 && highwayLt < 45 ? Number(highwayLt.toFixed(2)) : null,
+                    sample_count: Math.max(1, Math.min(5000, Math.round(sampleCount || 1))),
+                    updated_at: new Date().toISOString()
+                },
+                { onConflict: 'user_id,vehicle_key' }
+            );
+        if (error) throw error;
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, error: err?.message };
+    }
+}
+
+async function deleteMyCommunityBenchmarks() {
+    if (!currentUser) return { ok: false };
+    try {
+        const { error } = await supabase
+            .from('community_benchmarks')
+            .delete()
+            .eq('user_id', currentUser.id);
+        if (error) throw error;
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, error: err?.message };
+    }
+}
+
+async function fetchCommunityPosts(limit = 40) {
+    try {
+        const { data, error } = await supabase
+            .from('community_posts')
+            .select('id, user_id, author_label, vehicle_key, vehicle_label, tag, body, likes_count, created_at')
+            .order('created_at', { ascending: false })
+            .limit(limit);
+        if (error) throw error;
+
+        let likedIds = [];
+        if (currentUser && Array.isArray(data) && data.length > 0) {
+            const { data: likesData } = await supabase
+                .from('community_post_likes')
+                .select('post_id')
+                .eq('user_id', currentUser.id);
+            if (Array.isArray(likesData)) {
+                likedIds = likesData.map(r => r.post_id);
+            }
+        }
+        return { ok: true, posts: data || [], likedIds };
+    } catch (err) {
+        return { ok: false, posts: [], likedIds: [], error: err?.message };
+    }
+}
+
+async function createCommunityPost({ vehicleKey, vehicleLabel, tag, body, isEn = false }) {
+    if (!currentUser) return { ok: false, reason: 'auth' };
+    try {
+        const { data, error } = await supabase
+            .from('community_posts')
+            .insert({
+                user_id: currentUser.id,
+                author_label: getAnonymousAuthorLabel(isEn),
+                vehicle_key: vehicleKey,
+                vehicle_label: vehicleLabel.slice(0, 88),
+                tag,
+                body: body.trim().slice(0, 220)
+            })
+            .select('id, user_id, author_label, vehicle_key, vehicle_label, tag, body, likes_count, created_at')
+            .single();
+        if (error) throw error;
+        return { ok: true, post: data };
+    } catch (err) {
+        return { ok: false, error: translateAuthError(err, isEn) };
+    }
+}
+
+async function deleteCommunityPost(postId) {
+    if (!currentUser || !postId) return { ok: false };
+    try {
+        const { error } = await supabase
+            .from('community_posts')
+            .delete()
+            .eq('id', postId)
+            .eq('user_id', currentUser.id);
+        if (error) throw error;
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, error: err?.message };
+    }
+}
+
+async function toggleCommunityPostLike(postId, currentlyLiked) {
+    if (!currentUser || !postId) return { ok: false, reason: 'auth' };
+    try {
+        if (currentlyLiked) {
+            const { error } = await supabase
+                .from('community_post_likes')
+                .delete()
+                .eq('post_id', postId)
+                .eq('user_id', currentUser.id);
+            if (error) throw error;
+        } else {
+            const { error } = await supabase
+                .from('community_post_likes')
+                .insert({ post_id: postId, user_id: currentUser.id });
+            if (error) throw error;
+        }
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, error: err?.message };
+    }
+}
+
+async function fetchCommunityPoll() {
+    try {
+        const { data, error } = await supabase.rpc('get_community_poll_results');
+        if (error) throw error;
+        const counts = {};
+        if (Array.isArray(data)) {
+            data.forEach(r => { counts[r.option_id] = Number(r.vote_count) || 0; });
+        }
+        let userVote = null;
+        if (currentUser) {
+            const { data: myVote } = await supabase
+                .from('community_poll_votes')
+                .select('option_id')
+                .eq('user_id', currentUser.id)
+                .maybeSingle();
+            if (myVote?.option_id) userVote = myVote.option_id;
+        }
+        return { ok: true, counts, userVote };
+    } catch (err) {
+        return { ok: false, counts: {}, userVote: null, error: err?.message };
+    }
+}
+
+async function castCommunityPollVote(optionId) {
+    if (!currentUser || !optionId) return { ok: false, reason: 'auth' };
+    try {
+        const { error } = await supabase
+            .from('community_poll_votes')
+            .upsert(
+                {
+                    user_id: currentUser.id,
+                    option_id: optionId,
+                    updated_at: new Date().toISOString()
+                },
+                { onConflict: 'user_id' }
+            );
+        if (error) throw error;
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, error: err?.message };
+    }
+}
+
 window.DepoMetreCloud = {
     init,
     signUp,
     signIn,
     resetPassword,
+    updatePassword,
     signOut,
+    deleteAccount,
     pushBackup,
     schedulePush,
     pullBackup,
+    fetchCommunityBenchmark,
+    upsertCommunityBenchmark,
+    deleteMyCommunityBenchmarks,
+    fetchCommunityPosts,
+    createCommunityPost,
+    deleteCommunityPost,
+    toggleCommunityPostLike,
+    fetchCommunityPoll,
+    castCommunityPollVote,
     getUser: () => currentUser,
     getLastSyncedAt: () => lastSyncedAt,
     getSyncStatus: () => syncStatus

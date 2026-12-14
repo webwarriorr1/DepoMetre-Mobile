@@ -388,21 +388,19 @@
                     <p id="add-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Fişin fotoğrafını çek veya değerleri hızlıca gir</p>
                 </div>
 
-                <!-- AI Fiş Tarayıcı Kartı -->
-                <label onclick="triggerReceiptCapture(event)" class="premium-card rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer pressable border-emerald-500/30">
+                <!-- AI Fiş Tarayıcı Kartı (Yakında Önizleme) -->
+                <button type="button" onclick="onAiReceiptPreviewTap()" class="w-full text-left premium-card rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer pressable border-amber-500/25">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/12 text-amber-500 flex items-center justify-center shrink-0">
                             <i data-lucide="camera" class="w-5 h-5"></i>
                         </div>
                         <div class="min-w-0">
-                            <p id="ai-card-title" class="text-sm font-black text-slate-900 dark:text-white truncate">Fiş Fotoğrafı Çek / Yükle</p>
-                            <p id="ai-card-desc" class="text-xs text-slate-500 dark:text-slate-400 truncate">Tarih, litre, birim fiyat ve tutarı otomatik okur</p>
+                            <p id="ai-card-title" class="text-sm font-black text-slate-900 dark:text-white truncate">AI Fiş Tarayıcı</p>
+                            <p id="ai-card-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Şu an aktif değil — yakında fiş fotoğrafından otomatik okuyacak</p>
                         </div>
                     </div>
-                    <span id="ai-scan-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold shrink-0">AI Tara</span>
-                    <input id="receipt-file-input" type="file" accept="image/*" capture="environment" onchange="handleReceiptUpload(event)" class="hidden">
-                </label>
-                <p id="ai-scan-status" class="hidden text-xs font-bold text-emerald-500 text-center"></p>
+                    <span id="ai-scan-badge" class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[11px] font-extrabold whitespace-nowrap shrink-0">Yakında</span>
+                </button>
 
                 <!-- Manuel / Hızlı Fiş Formu -->
                 <form onsubmit="handleSaveEntry(event)" class="premium-card rounded-3xl p-4 space-y-3.5">
@@ -641,6 +639,14 @@
                         <button onclick="switchTab('details')" id="garage-all-history-btn" class="text-xs font-extrabold text-emerald-500 hover:underline whitespace-nowrap shrink-0">Tümünü Gör →</button>
                     </div>
                     <div id="garage-history-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Gizlilik Politikası & Kullanım Koşulları Alt Satırı -->
+                <div class="pt-1 pb-2 text-center">
+                    <button type="button" onclick="openPrivacyModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span id="garage-privacy-link-text">Gizlilik Politikası & Kullanım Koşulları</span>
+                    </button>
                 </div>
             </section>
         </main>
@@ -1158,7 +1164,7 @@
 
                 <div class="flex items-center justify-between pt-1 text-xs">
                     <button type="button" id="auth-forgot-btn" onclick="handleForgotPassword()" class="font-bold text-slate-500 hover:text-emerald-500">Şifremi unuttum</button>
-                    <span id="auth-safe-note" class="text-[11px] text-slate-400">Mevcut verilerin korunur</span>
+                    <button type="button" id="auth-privacy-btn" onclick="openPrivacyModal()" class="text-[11px] font-bold text-slate-400 hover:text-emerald-500 underline">Gizlilik Politikası</button>
                 </div>
             </div>
         </div>
@@ -1261,6 +1267,80 @@
                         <span id="ys-share-btn-text">Özeti Paylaş</span>
                     </button>
                     <button type="button" id="ys-close-btn" onclick="closeYearSummaryModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Kapat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 12: YENİ ŞİFRE BELİRLE (ŞİFRE SIFIRLAMA) ==================== -->
+        <div id="password-recovery-modal" onclick="closePasswordRecoveryModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[68] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 id="pwd-rec-title" class="text-base font-black text-slate-900 dark:text-white">Yeni Şifre Belirle</h3>
+                            <p id="pwd-rec-sub" class="text-xs text-slate-500 dark:text-slate-400">Hesabın için yeni bir şifre oluştur</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closePasswordRecoveryModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="handleSaveNewPassword(event)" class="space-y-3">
+                    <div>
+                        <label id="pwd-rec-lbl-1" for="pwd-rec-new" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Yeni Şifre (en az 6 karakter)</label>
+                        <input type="password" id="pwd-rec-new" required minlength="6" autocomplete="new-password" placeholder="••••••" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+                    </div>
+                    <div>
+                        <label id="pwd-rec-lbl-2" for="pwd-rec-confirm" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Yeni Şifre (Tekrar)</label>
+                        <input type="password" id="pwd-rec-confirm" required minlength="6" autocomplete="new-password" placeholder="••••••" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+                    </div>
+                    <div id="pwd-rec-status" class="hidden rounded-2xl px-3 py-2.5 text-xs font-bold leading-relaxed"></div>
+                    <button type="submit" id="pwd-rec-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow">Şifremi Güncelle</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 13: HESAP SİLME ONAYI ==================== -->
+        <div id="delete-account-modal" onclick="closeDeleteAccountModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[72] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 id="del-acc-title" class="text-base font-black text-slate-900 dark:text-white">Hesabını Kalıcı Olarak Sil</h3>
+                    <p id="del-acc-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Bulut hesabın, bulut yedeklerin, paylaştığın topluluk notları ve anonim verilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.
+                    </p>
+                </div>
+                <div id="del-acc-status" class="hidden rounded-2xl px-3 py-2 text-xs font-bold bg-rose-500/15 text-rose-500"></div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="del-acc-cancel-btn" onclick="closeDeleteAccountModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Vazgeç</button>
+                    <button type="button" id="del-acc-confirm-btn" onclick="confirmDeleteCloudAccount()" class="py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs shadow-lg shadow-rose-500/25">Evet, Hesabı Sil</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 14: GİZLİLİK POLİTİKASI & KULLANIM KOŞULLARI ==================== -->
+        <div id="privacy-modal" onclick="closePrivacyModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[69] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[88vh] overflow-y-auto">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 id="privacy-modal-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Gizlilik Politikası & Koşullar</h3>
+                    </div>
+                    <button type="button" onclick="closePrivacyModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div id="privacy-modal-body" class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <a id="privacy-full-link" href="privacy.html" target="_blank" rel="noopener" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs text-center">Tam Sayfada Aç</a>
+                    <button type="button" id="privacy-close-btn" onclick="closePrivacyModal()" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs">Anladım</button>
                 </div>
             </div>
         </div>
@@ -2168,7 +2248,20 @@
             setTxt('auth-modal-sub', 'Verilerini güvenle yedekle ve her cihazdan eriş', 'Back up your data safely and access from any device');
             setTxt('auth-lbl-email', 'E-posta', 'Email');
             setTxt('auth-lbl-pass', 'Şifre (en az 6 karakter)', 'Password (min 6 characters)');
-            setTxt('auth-safe-note', 'Mevcut verilerin korunur', 'Your existing data is kept safe');
+            setTxt('auth-privacy-btn', 'Gizlilik Politikası', 'Privacy Policy');
+            setTxt('garage-privacy-link-text', 'Gizlilik Politikası & Kullanım Koşulları', 'Privacy Policy & Terms');
+            setTxt('pwd-rec-title', 'Yeni Şifre Belirle', 'Set New Password');
+            setTxt('pwd-rec-sub', 'Hesabın için yeni bir şifre oluştur', 'Choose a new password for your account');
+            setTxt('pwd-rec-lbl-1', 'Yeni Şifre (en az 6 karakter)', 'New Password (min 6 characters)');
+            setTxt('pwd-rec-lbl-2', 'Yeni Şifre (Tekrar)', 'Confirm New Password');
+            setTxt('pwd-rec-submit-btn', 'Şifremi Güncelle', 'Update Password');
+            setTxt('del-acc-title', 'Hesabını Kalıcı Olarak Sil', 'Permanently Delete Account');
+            setTxt('del-acc-desc', 'Bulut hesabın, bulut yedeklerin, paylaştığın topluluk notları ve anonim verilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.', 'Your cloud account, backups, shared community notes, and anonymous contributions will be permanently deleted. This cannot be undone.');
+            setTxt('del-acc-cancel-btn', 'Vazgeç', 'Cancel');
+            setTxt('del-acc-confirm-btn', 'Evet, Hesabı Sil', 'Yes, Delete Account');
+            setTxt('privacy-modal-title', 'Gizlilik Politikası & Koşullar', 'Privacy Policy & Terms');
+            setTxt('privacy-full-link', 'Tam Sayfada Aç', 'Open Full Page');
+            setTxt('privacy-close-btn', 'Anladım', 'Got It');
             setTxt('lbl-cost-km', 'KM Maliyeti', 'Cost / KM');
             setTxt('lbl-total-km', 'Toplam Yol', 'Total Dist.');
             setTxt('lbl-total-lt', 'Toplam Yakıt', 'Total Fuel');
@@ -2187,9 +2280,9 @@
 
             setTxt('add-title', 'Yeni Akaryakıt Fişi', 'New Fuel Receipt');
             setTxt('add-subtitle', 'Fişin fotoğrafını çek veya değerleri hızlıca gir', 'Snap a photo of your receipt or enter values manually');
-            setTxt('ai-card-title', 'Fiş Fotoğrafı Çek / Yükle', 'Take / Upload Receipt Photo');
-            setTxt('ai-card-desc', 'Tarih, litre, birim fiyat ve tutarı otomatik okur', 'Automatically reads date, liters, unit price & total');
-            setTxt('ai-scan-badge', 'AI Tara', 'AI Scan');
+            setTxt('ai-card-title', 'AI Fiş Tarayıcı', 'AI Receipt Scanner');
+            setTxt('ai-card-desc', 'Şu an aktif değil — yakında fiş fotoğrafından otomatik okuyacak', 'Not active yet — photo auto-scan is coming soon');
+            setTxt('ai-scan-badge', 'Yakında', 'Soon');
             setTxt('lbl-form-fuel', 'Yakıt Türü', 'Fuel Type');
             setTxt('form-fuel-Benzin', 'Benzin', 'Petrol');
             setTxt('form-fuel-Motorin', 'Motorin', 'Diesel');
@@ -2602,7 +2695,10 @@
             if (tabId === 'dashboard') renderDashboard();
             if (tabId === 'details') renderDetails();
             if (tabId === 'add') renderAddFormFuels();
-            if (tabId === 'community') renderCommunity();
+            if (tabId === 'community') {
+                renderCommunity();
+                refreshLiveCommunityData();
+            }
             if (tabId === 'garage') renderGarage();
             window.scrollTo(0, 0);
         }
@@ -4133,21 +4229,114 @@
             renderCommunity();
         }
 
-        function handleAddCommunityPost(event) {
+        let liveCommunity = {
+            key: null,
+            benchmark: null,
+            posts: [],
+            likedIds: new Set(),
+            pollCounts: {},
+            pollUserVote: null,
+            loaded: false
+        };
+
+        function getVehicleBenchmarkKey(car, fuel) {
+            if (!car) return '';
+            return `${car.brand || ''}|${car.model || ''}|${fuel || ''}`.toLowerCase().trim().slice(0, 140);
+        }
+
+        async function refreshLiveCommunityData() {
+            if (!window.DepoMetreCloud) return;
+            const car = getActiveCar();
+            if (!car) return;
+            const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
+            const key = getVehicleBenchmarkKey(car, fuel);
+
+            try {
+                const [benchRes, postsRes, pollRes] = await Promise.all([
+                    window.DepoMetreCloud.fetchCommunityBenchmark(key),
+                    window.DepoMetreCloud.fetchCommunityPosts(40),
+                    window.DepoMetreCloud.fetchCommunityPoll()
+                ]);
+                liveCommunity.key = key;
+                if (benchRes.ok) liveCommunity.benchmark = benchRes.data;
+                if (postsRes.ok) {
+                    liveCommunity.posts = postsRes.posts || [];
+                    liveCommunity.likedIds = new Set(postsRes.likedIds || []);
+                }
+                if (pollRes.ok) {
+                    liveCommunity.pollCounts = pollRes.counts || {};
+                    if (pollRes.userVote) liveCommunity.pollUserVote = pollRes.userVote;
+                    else if (!window.DepoMetreCloud.getUser()) liveCommunity.pollUserVote = null;
+                }
+                liveCommunity.loaded = true;
+                renderCommunity();
+            } catch (_) {}
+        }
+
+        async function syncMyCommunityBenchmark() {
+            if (!window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) return;
+            if (!state.anonymousShare || state.isDemoPreview) return;
+            const car = getActiveCar();
+            if (!car) return;
+            const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
+            const entries = getCarEntries(car.id, fuel);
+            if (entries.length === 0) return;
+            const m = computeMetrics(entries);
+            if (!m.avgLt) return;
+            const cityEntries = entries.filter(e => e.condition === 'city');
+            const hwyEntries = entries.filter(e => e.condition === 'highway');
+            const cityLt = cityEntries.length > 0 ? computeMetrics(cityEntries).avgLt : null;
+            const highwayLt = hwyEntries.length > 0 ? computeMetrics(hwyEntries).avgLt : null;
+            await window.DepoMetreCloud.upsertCommunityBenchmark({
+                vehicleKey: getVehicleBenchmarkKey(car, fuel),
+                avgLt: m.avgLt,
+                cityLt,
+                highwayLt,
+                sampleCount: entries.length
+            });
+            refreshLiveCommunityData();
+        }
+
+        async function handleAddCommunityPost(event) {
             event.preventDefault();
             const input = document.getElementById('comm-post-input');
             const tagEl = document.getElementById('comm-post-tag');
             const text = (input?.value || '').trim();
-            if (!text) return;
+            const isEn = state.lang === 'en';
+            if (text.length < 4) {
+                showToast(isEn ? 'Write at least 4 characters to share.' : 'Paylaşmak için en az 4 karakter yaz.');
+                return;
+            }
 
             const car = getActiveCar();
             const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
+            const tag = tagEl ? tagEl.value : 'tip';
+            const vehicleLabel = `${car.brand} ${car.model} • ${fuelDisplayName(fuel)}`;
+            const cloudUser = window.DepoMetreCloud && window.DepoMetreCloud.getUser();
+
+            if (cloudUser && !state.isDemoPreview) {
+                const res = await window.DepoMetreCloud.createCommunityPost({
+                    vehicleKey: getVehicleBenchmarkKey(car, fuel),
+                    vehicleLabel,
+                    tag,
+                    body: text,
+                    isEn
+                });
+                if (res.ok && res.post) {
+                    if (input) input.value = '';
+                    liveCommunity.posts.unshift(res.post);
+                    renderCommunity();
+                    showToast(isEn ? 'Shared live with DepoMetre community!' : 'Notun canlı olarak tüm toplulukla paylaşıldı!');
+                    return;
+                }
+            }
+
             if (!Array.isArray(state.communityPosts)) state.communityPosts = [];
             state.communityPosts.unshift({
                 id: 'usr_post_' + Date.now(),
-                author: state.lang === 'en' ? 'You' : 'Sen',
+                author: isEn ? 'You (Local)' : 'Sen (Yerel)',
                 vehicle: `${formatCarTitle(car)} • ${fuelDisplayName(fuel)}`,
-                tag: tagEl ? tagEl.value : 'tip',
+                tag,
                 text,
                 date: new Date().toISOString().split('T')[0],
                 isMine: true,
@@ -4156,10 +4345,22 @@
             if (input) input.value = '';
             saveState();
             renderCommunity();
-            showToast(state.lang === 'en' ? 'Note added to community feed!' : 'Notun topluluk akışına eklendi!');
+            showToast(isEn
+                ? 'Saved locally! Sign in from Garage to share live with all drivers.'
+                : 'Yerel not olarak eklendi! Herkesle paylaşmak için Garajım’dan giriş yapabilirsin.');
         }
 
-        function deleteCommunityPost(postId) {
+        async function deleteCommunityPost(postId) {
+            const isLive = liveCommunity.posts.some(p => p.id === postId);
+            if (isLive && window.DepoMetreCloud && window.DepoMetreCloud.getUser()) {
+                const res = await window.DepoMetreCloud.deleteCommunityPost(postId);
+                if (res.ok) {
+                    liveCommunity.posts = liveCommunity.posts.filter(p => p.id !== postId);
+                    renderCommunity();
+                    showToast(state.lang === 'en' ? 'Note removed from community' : 'Not topluluktan silindi');
+                    return;
+                }
+            }
             if (!Array.isArray(state.communityPosts)) return;
             state.communityPosts = state.communityPosts.filter(p => p.id !== postId);
             saveState();
@@ -4167,18 +4368,49 @@
             showToast(state.lang === 'en' ? 'Note removed' : 'Not silindi');
         }
 
-        function toggleCommunityLike(postId) {
+        async function toggleCommunityLike(postId) {
+            const livePost = liveCommunity.posts.find(p => p.id === postId);
+            if (livePost) {
+                if (!window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) {
+                    showToast(state.lang === 'en' ? 'Sign in from Garage to like live community posts.' : 'Canlı topluluk notlarını beğenmek için Garajım’dan giriş yapabilirsin.');
+                    return;
+                }
+                const currentlyLiked = liveCommunity.likedIds.has(postId);
+                if (currentlyLiked) {
+                    liveCommunity.likedIds.delete(postId);
+                    livePost.likes_count = Math.max(0, (livePost.likes_count || 0) - 1);
+                } else {
+                    liveCommunity.likedIds.add(postId);
+                    livePost.likes_count = (livePost.likes_count || 0) + 1;
+                }
+                renderCommunity();
+                const res = await window.DepoMetreCloud.toggleCommunityPostLike(postId, currentlyLiked);
+                if (!res.ok) refreshLiveCommunityData();
+                return;
+            }
             if (!state.communityLikes || typeof state.communityLikes !== 'object') state.communityLikes = {};
             state.communityLikes[postId] = !state.communityLikes[postId];
             saveState();
             renderCommunity();
         }
 
-        function voteCommunityPoll(optionId) {
+        async function voteCommunityPoll(optionId) {
+            const isEn = state.lang === 'en';
             state.communityPollVote = optionId;
             saveState();
+            if (window.DepoMetreCloud && window.DepoMetreCloud.getUser() && !state.isDemoPreview) {
+                const prev = liveCommunity.pollUserVote;
+                if (prev && liveCommunity.pollCounts[prev] > 0) liveCommunity.pollCounts[prev] -= 1;
+                liveCommunity.pollCounts[optionId] = (liveCommunity.pollCounts[optionId] || 0) + 1;
+                liveCommunity.pollUserVote = optionId;
+                renderCommunity();
+                await window.DepoMetreCloud.castCommunityPollVote(optionId);
+                refreshLiveCommunityData();
+                showToast(isEn ? 'Your live community vote was saved!' : 'Canlı topluluk oyun kaydedildi!');
+                return;
+            }
             renderCommunity();
-            showToast(state.lang === 'en' ? 'Your vote was recorded!' : 'Oyun kaydedildi!');
+            showToast(isEn ? 'Vote saved locally! Sign in to count in live poll.' : 'Oyun kaydedildi! Canlı ankete sayılması için giriş yapabilirsin.');
         }
 
         function renderCommunity() {
@@ -4196,9 +4428,13 @@
             const spec = car.specs[fuel] || Object.values(car.specs)[0];
             const entries = getCarEntries(car.id, fuel);
             const m = computeMetrics(entries);
-            const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
-            const crowdCity = Number((spec.city * 1.05).toFixed(1));
-            const crowdHw = Number((spec.highway * 1.03).toFixed(1));
+            const currentKey = getVehicleBenchmarkKey(car, fuel);
+            const liveBench = liveCommunity.key === currentKey ? liveCommunity.benchmark : null;
+            const hasLiveBench = !!(liveBench && liveBench.driverCount > 0 && liveBench.avgLt > 0);
+
+            const crowdAvg = hasLiveBench ? Number(liveBench.avgLt) : Number((spec.combined * 1.04).toFixed(1));
+            const crowdCity = (hasLiveBench && liveBench.cityLt > 0) ? Number(liveBench.cityLt) : Number((spec.city * 1.05).toFixed(1));
+            const crowdHw = (hasLiveBench && liveBench.highwayLt > 0) ? Number(liveBench.highwayLt) : Number((spec.highway * 1.03).toFixed(1));
 
             if (!state.anonymousShare) {
                 if (optInCard) optInCard.classList.remove('hidden');
@@ -4208,7 +4444,12 @@
                 if (benchCard) benchCard.classList.remove('hidden');
 
                 const titleEl = document.getElementById('community-car-title');
-                if (titleEl) titleEl.textContent = `${formatCarTitle(car)} (${fuelDisplayName(fuel)})`;
+                if (titleEl) {
+                    const liveTag = hasLiveBench
+                        ? (isEn ? ` • Live (${liveBench.driverCount})` : ` • Canlı (${liveBench.driverCount} sürücü)`)
+                        : '';
+                    titleEl.textContent = `${formatCarTitle(car)} (${fuelDisplayName(fuel)})${liveTag}`;
+                }
 
                 const chip = document.getElementById('comm-diff-chip');
                 const rankBanner = document.getElementById('comm-rank-banner');
@@ -4260,7 +4501,7 @@
                 }
             }
 
-            // 2. Sürücü Notları & İpuçları Akışı
+            // 2. Sürücü Notları & İpuçları Akışı (Canlı Supabase + Yerel + Araca Özel İpuçları)
             const filtersEl = document.getElementById('comm-tag-filters');
             const filterDefs = [
                 { id: 'ALL', tr: 'Tümü', en: 'All' },
@@ -4280,8 +4521,21 @@
                 }).join('');
             }
 
-            const userPosts = Array.isArray(state.communityPosts) ? state.communityPosts : [];
-            const allPosts = [...userPosts, ...getCuratedCommunityNotes(car, fuel, spec, isEn)];
+            const currentUid = window.DepoMetreCloud?.getUser()?.id || null;
+            const livePostsNormalized = (liveCommunity.posts || []).map(p => ({
+                id: p.id,
+                author: currentUid && p.user_id === currentUid ? (isEn ? 'You' : 'Sen') : (p.author_label || (isEn ? 'Driver' : 'Sürücü')),
+                vehicle: p.vehicle_label || '',
+                tag: p.tag || 'tip',
+                text: p.body || '',
+                date: p.created_at ? String(p.created_at).slice(0, 10) : '',
+                isMine: !!(currentUid && p.user_id === currentUid),
+                isLive: true,
+                liveLikes: Number(p.likes_count || 0)
+            }));
+
+            const localUserPosts = Array.isArray(state.communityPosts) ? state.communityPosts : [];
+            const allPosts = [...livePostsNormalized, ...localUserPosts, ...getCuratedCommunityNotes(car, fuel, spec, isEn)];
             const visiblePosts = communityTagFilter === 'ALL' ? allPosts : allPosts.filter(p => p.tag === communityTagFilter);
 
             const countEl = document.getElementById('comm-feed-count');
@@ -4294,13 +4548,16 @@
                 } else {
                     postsList.innerHTML = visiblePosts.map(p => {
                         const tagMeta = getCommunityTagMeta(p.tag, isEn);
-                        const liked = !!(state.communityLikes && state.communityLikes[p.id]);
-                        const likeCount = (p.baseLikes || 0) + (liked ? 1 : 0);
+                        const liked = p.isLive ? liveCommunity.likedIds.has(p.id) : !!(state.communityLikes && state.communityLikes[p.id]);
+                        const likeCount = p.isLive ? p.liveLikes : ((p.baseLikes || 0) + (liked ? 1 : 0));
                         return `
                             <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] p-3.5 space-y-2">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="min-w-0">
-                                        <p class="text-xs font-black text-slate-900 dark:text-white truncate">${escapeCommunityHtml(p.author)}</p>
+                                        <div class="flex items-center gap-1.5">
+                                            <p class="text-xs font-black text-slate-900 dark:text-white truncate">${escapeCommunityHtml(p.author)}</p>
+                                            ${p.isLive ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">${isEn ? 'Live' : 'Canlı'}</span>` : ''}
+                                        </div>
                                         <p class="text-[11px] text-slate-500 truncate">${escapeCommunityHtml(p.vehicle)}${p.date ? ` • ${p.date}` : ''}</p>
                                     </div>
                                     <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg shrink-0 ${tagMeta.cls}">${tagMeta.label}</span>
@@ -4323,32 +4580,36 @@
                 }
             }
 
-            // 3. Haftalık Sürücü Anketi
+            // 3. Canlı Sürücü Anketi
             const pollOptions = [
-                { id: 'opet', label: 'Opet', baseVotes: 68 },
-                { id: 'shell', label: 'Shell', baseVotes: 59 },
-                { id: 'po', label: 'Petrol Ofisi', baseVotes: 37 },
-                { id: 'bp', label: 'BP', baseVotes: 21 },
-                { id: 'other', label: isEn ? 'Other / No preference' : 'Diğer / Fark Etmez', baseVotes: 19 }
+                { id: 'opet', label: 'Opet' },
+                { id: 'shell', label: 'Shell' },
+                { id: 'po', label: 'Petrol Ofisi' },
+                { id: 'bp', label: 'BP' },
+                { id: 'other', label: isEn ? 'Other / No preference' : 'Diğer / Fark Etmez' }
             ];
-            const userVote = state.communityPollVote;
-            const totalVotes = pollOptions.reduce((acc, o) => acc + o.baseVotes + (userVote === o.id ? 1 : 0), 0);
+            const isSignedIn = !!(window.DepoMetreCloud && window.DepoMetreCloud.getUser());
+            const liveTotal = Object.values(liveCommunity.pollCounts || {}).reduce((s, n) => s + Number(n || 0), 0);
+            const userVote = isSignedIn ? (liveCommunity.pollUserVote || state.communityPollVote) : state.communityPollVote;
+            const totalVotes = liveTotal + (!isSignedIn && userVote ? 1 : 0);
+
             const pollBox = document.getElementById('comm-poll-options');
             if (pollBox) {
                 pollBox.innerHTML = pollOptions.map(o => {
-                    const votes = o.baseVotes + (userVote === o.id ? 1 : 0);
-                    const pct = Math.round((votes / totalVotes) * 100);
+                    const votes = Number(liveCommunity.pollCounts?.[o.id] || 0) + (!isSignedIn && userVote === o.id ? 1 : 0);
+                    const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
                     const chosen = userVote === o.id;
+                    const showResults = !!(userVote || liveTotal > 0);
                     return `
                         <button type="button" onclick="voteCommunityPoll('${o.id}')" class="w-full text-left rounded-2xl border p-2.5 relative overflow-hidden ${
                             chosen
                                 ? 'border-emerald-500 bg-emerald-500/10'
                                 : 'border-slate-200/80 dark:border-white/[0.07] bg-slate-100/70 dark:bg-white/[0.025]'
                         }">
-                            ${userVote ? `<div class="absolute inset-y-0 left-0 bg-emerald-500/15 transition-all" style="width:${pct}%"></div>` : ''}
+                            ${showResults ? `<div class="absolute inset-y-0 left-0 bg-emerald-500/15 transition-all" style="width:${pct}%"></div>` : ''}
                             <div class="relative flex items-center justify-between gap-2 text-xs">
                                 <span class="font-extrabold ${chosen ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'}">${o.label}${chosen ? ' ✓' : ''}</span>
-                                ${userVote ? `<span class="font-black text-slate-600 dark:text-slate-300">%${pct}</span>` : `<span class="text-[11px] font-semibold text-slate-400">${isEn ? 'Vote' : 'Oy ver'}</span>`}
+                                ${showResults ? `<span class="font-black text-slate-600 dark:text-slate-300">%${pct} (${votes})</span>` : `<span class="text-[11px] font-semibold text-slate-400">${isEn ? 'Vote' : 'Oy ver'}</span>`}
                             </div>
                         </button>
                     `;
@@ -4356,19 +4617,35 @@
             }
             const pollFoot = document.getElementById('comm-poll-foot');
             if (pollFoot) {
-                pollFoot.textContent = userVote
-                    ? (isEn ? `Total ${totalVotes} driver votes • Tap another option anytime to change your vote.` : `Toplam ${totalVotes} sürücü oyu • İstersen başka bir seçeneğe dokunup oyunu değiştirebilirsin.`)
-                    : (isEn ? 'Tap an option to vote and see driver preferences.' : 'Oy verip diğer sürücülerin tercihini görmek için bir seçeneğe dokun.');
+                if (liveTotal > 0) {
+                    pollFoot.textContent = isEn
+                        ? `Live community poll: ${totalVotes} real driver vote(s) • Tap anytime to change your vote.`
+                        : `Canlı topluluk anketi: ${totalVotes} gerçek sürücü oyu • İstediğin zaman oyunu değiştirebilirsin.`;
+                } else if (userVote) {
+                    pollFoot.textContent = isEn
+                        ? 'Your vote is recorded! Sign in from Garage to publish your vote to the live poll.'
+                        : 'Oyun kaydedildi! Canlı ankette sayılması için Garajım’dan hesabına giriş yapabilirsin.';
+                } else {
+                    pollFoot.textContent = isEn
+                        ? 'Be the first to vote in the live station poll!'
+                        : 'Canlı istasyon anketinde ilk oyu sen ver!';
+                }
             }
 
             lucide.createIcons();
         }
 
-        function setAnonymousShare(enabled) {
+        async function setAnonymousShare(enabled) {
             state.anonymousShare = !!enabled;
             saveState();
             renderCommunity();
             renderDashboard();
+            if (state.anonymousShare) {
+                syncMyCommunityBenchmark();
+            } else if (window.DepoMetreCloud && window.DepoMetreCloud.getUser()) {
+                await window.DepoMetreCloud.deleteMyCommunityBenchmarks();
+                refreshLiveCommunityData();
+            }
             showToast(state.lang === 'en'
                 ? (state.anonymousShare ? 'Community comparison unlocked!' : 'Anonymous sharing disabled')
                 : (state.anonymousShare ? 'Topluluk kıyaslaması açıldı!' : 'Anonim veri katkısı kapatıldı'));
@@ -4586,81 +4863,16 @@
             document.getElementById('entry-note').value = '';
 
             renderAll();
+            syncMyCommunityBenchmark();
             switchTab('dashboard');
             showToast(isEn ? 'Refuel saved & consumption updated!' : 'Yakıt fişi kaydedildi ve tüketim hesaplandı!');
         }
 
-        async function triggerReceiptCapture(event) {
-            if (!window.DepoMetreNative?.isNative) return;
-            event.preventDefault();
-            const photo = await window.DepoMetreNative.pickReceiptPhoto(state.lang);
-            if (!photo || !photo.base64) return;
-            await processReceiptBase64(photo.base64, photo.mimeType || 'image/jpeg');
-        }
-
-        async function handleReceiptUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            try {
-                const base64 = await new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onload = () => resolve(reader.result.split(',')[1]);
-                    reader.onerror = reject;
-                    reader.readAsDataURL(file);
-                });
-                await processReceiptBase64(base64, file.type || 'image/jpeg');
-            } catch (_) {
-                const statusEl = document.getElementById('ai-scan-status');
-                const isEn = state.lang === 'en';
-                statusEl.classList.remove('hidden');
-                statusEl.textContent = isEn ? 'Could not read receipt clearly, please enter manually.' : 'Fiş net okunamadı, değerleri elle girebilirsin.';
-            }
-        }
-
-        async function processReceiptBase64(base64, mimeType) {
-            const statusEl = document.getElementById('ai-scan-status');
+        function onAiReceiptPreviewTap() {
             const isEn = state.lang === 'en';
-            const car = getActiveCar();
-            statusEl.classList.remove('hidden');
-            statusEl.textContent = isEn ? 'Reading receipt with AI...' : 'Fiş AI ile okunuyor...';
-
-            try {
-                const apiKey = "";
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{
-                            parts: [
-                                { text: 'Extract fuel receipt fields in JSON: {"date":"YYYY-MM-DD","liters":number,"unitPrice":number,"totalTl":number,"fuel":"LPG|Benzin|Motorin","station":"string"}. Return only JSON.' },
-                                { inlineData: { mimeType: mimeType || 'image/jpeg', data: base64 } }
-                            ]
-                        }],
-                        generationConfig: { responseMimeType: 'application/json' }
-                    })
-                });
-                const data = await res.json();
-                const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-                const parsed = JSON.parse(txt);
-
-                if (parsed.date) document.getElementById('entry-date').value = parsed.date;
-                if (parsed.unitPrice) document.getElementById('entry-unit-price').value = parsed.unitPrice;
-                if (parsed.liters) document.getElementById('entry-liters').value = parsed.liters;
-                if (parsed.totalTl) {
-                    document.getElementById('entry-total-tl').value = parsed.totalTl;
-                    const totalDisp = document.getElementById('entry-total-display');
-                    if (totalDisp) totalDisp.textContent = `${Number(parsed.totalTl).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺`;
-                } else {
-                    recalcFromUnitOrLiters();
-                }
-                if (parsed.fuel && car && Array.isArray(car.fuels) && car.fuels.includes(parsed.fuel)) selectFormFuel(parsed.fuel);
-                if (parsed.station) document.getElementById('entry-note').value = parsed.station;
-
-                statusEl.textContent = isEn ? 'Receipt fields auto-filled! Enter KM and save.' : 'Fiş bilgileri dolduruldu! Sadece KM girip kaydet.';
-            } catch (err) {
-                statusEl.textContent = isEn ? 'Could not read receipt clearly, please enter manually.' : 'Fiş net okunamadı, değerleri elle girebilirsin.';
-            }
+            showToast(isEn
+                ? 'AI Receipt Scanner is coming soon! Enter values manually below for now.'
+                : 'AI Fiş Tarayıcı şu an aktif değil — yakında eklenecek! Şimdilik değerleri aşağıdan hızlıca girebilirsin.');
         }
 
         function openCarSelectorModal() {
@@ -5543,7 +5755,133 @@
 
         window.onCloudSignedIn = function() {
             syncWithCloudOnSignIn(false);
+            refreshLiveCommunityData();
         };
+
+        window.onCloudEmailVerified = function() {
+            showToast(state.lang === 'en'
+                ? 'Email verified! Your cloud backup is now active.'
+                : 'E-posta adresin doğrulandı! Bulut yedeklemen artık aktif.');
+        };
+
+        window.onCloudPasswordRecovery = function() {
+            openPasswordRecoveryModal();
+        };
+
+        function openPasswordRecoveryModal() {
+            const st = document.getElementById('pwd-rec-status');
+            if (st) { st.classList.add('hidden'); st.textContent = ''; }
+            const i1 = document.getElementById('pwd-rec-new');
+            const i2 = document.getElementById('pwd-rec-confirm');
+            if (i1) i1.value = '';
+            if (i2) i2.value = '';
+            const m = document.getElementById('password-recovery-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closePasswordRecoveryModal() {
+            const m = document.getElementById('password-recovery-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        async function handleSaveNewPassword(event) {
+            event.preventDefault();
+            if (!window.DepoMetreCloud) return;
+            const isEn = state.lang === 'en';
+            const p1 = document.getElementById('pwd-rec-new')?.value || '';
+            const p2 = document.getElementById('pwd-rec-confirm')?.value || '';
+            const st = document.getElementById('pwd-rec-status');
+            const btn = document.getElementById('pwd-rec-submit-btn');
+
+            const setMsg = (msg, ok) => {
+                if (!st) return;
+                st.textContent = msg;
+                st.className = `rounded-2xl px-3 py-2.5 text-xs font-bold leading-relaxed ${ok ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-500'}`;
+            };
+
+            if (p1.length < 6) {
+                setMsg(isEn ? 'Password must be at least 6 characters.' : 'Şifre en az 6 karakter olmalıdır.', false);
+                return;
+            }
+            if (p1 !== p2) {
+                setMsg(isEn ? 'Passwords do not match.' : 'Girdiğin iki şifre birbiriyle eşleşmiyor.', false);
+                return;
+            }
+            if (btn) btn.disabled = true;
+            const res = await window.DepoMetreCloud.updatePassword(p1, isEn);
+            if (btn) btn.disabled = false;
+            if (!res.ok) {
+                setMsg(res.error, false);
+                return;
+            }
+            closePasswordRecoveryModal();
+            showToast(isEn ? 'Your password has been updated!' : 'Şifren başarıyla güncellendi!');
+        }
+
+        function openDeleteAccountModal() {
+            const st = document.getElementById('del-acc-status');
+            if (st) { st.classList.add('hidden'); st.textContent = ''; }
+            const m = document.getElementById('delete-account-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closeDeleteAccountModal() {
+            const m = document.getElementById('delete-account-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        async function confirmDeleteCloudAccount() {
+            if (!window.DepoMetreCloud) return;
+            const isEn = state.lang === 'en';
+            const btn = document.getElementById('del-acc-confirm-btn');
+            const st = document.getElementById('del-acc-status');
+            if (btn) btn.disabled = true;
+            const res = await window.DepoMetreCloud.deleteAccount(isEn);
+            if (btn) btn.disabled = false;
+            if (!res.ok) {
+                if (st) {
+                    st.textContent = res.error;
+                    st.classList.remove('hidden');
+                }
+                return;
+            }
+            closeDeleteAccountModal();
+            renderCloudAccountCard();
+            refreshLiveCommunityData();
+            showToast(isEn
+                ? 'Your cloud account and cloud data have been permanently deleted.'
+                : 'Bulut hesabın ve tüm bulut verilerin kalıcı olarak silindi.');
+        }
+
+        function openPrivacyModal() {
+            const isEn = state.lang === 'en';
+            const bodyEl = document.getElementById('privacy-modal-body');
+            if (bodyEl) {
+                bodyEl.innerHTML = isEn
+                    ? `
+                        <p><strong>1. Guest Mode (Local Storage):</strong> Without signing in, your vehicles, fuel logs, and reminders remain strictly on your device.</p>
+                        <p><strong>2. Optional Cloud Backup:</strong> If you sign in with email and password, your data is backed up privately via Supabase with strict per-user Row-Level Security. Your email is never shown to other users.</p>
+                        <p><strong>3. Optional Community Sharing:</strong> When enabled, only your vehicle model, fuel type, and average consumption are shared anonymously.</p>
+                        <p><strong>4. Permanent Account Deletion:</strong> You can delete your account and all cloud data anytime from <em>Garage → Cloud Backup → Delete Account</em>.</p>
+                    `
+                    : `
+                        <p><strong>1. Misafir Kullanım:</strong> Hesap açmadığında araçların, yakıt kayıtların ve hatırlatıcıların yalnızca kendi telefonunun belleğinde saklanır.</p>
+                        <p><strong>2. İsteğe Bağlı Bulut Yedekleme:</strong> E-posta ve şifre ile giriş yaptığında verilerin Supabase altyapısında yalnızca sana özel güvenlik kurallarıyla (RLS) yedeklenir. E-posta adresin hiçbir kullanıcıyla paylaşılmaz.</p>
+                        <p><strong>3. İsteğe Bağlı Topluluk Katkısı:</strong> Anonim katkıyı açtığında yalnızca araç modelin, yakıt türün ve ortalama tüketimin kimliğin gizli olarak topluluk ortalamasına eklenir.</p>
+                        <p><strong>4. Hesabı Kalıcı Silme Hakkı:</strong> Dilediğin an <em>Garajım → Bulut Yedekleme → Hesabı Sil</em> üzerinden hesabını ve buluttaki tüm verilerini tek dokunuşla kalıcı olarak silebilirsin.</p>
+                    `;
+            }
+            const m = document.getElementById('privacy-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closePrivacyModal() {
+            const m = document.getElementById('privacy-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
 
         function renderCloudAccountCard() {
             const box = document.getElementById('cloud-account-card');
@@ -5604,6 +5942,12 @@
                             <button type="button" onclick="handleCloudSignOut()" class="py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 text-xs font-bold flex items-center justify-center gap-1.5">
                                 <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                                 <span>${isEn ? 'Sign Out' : 'Çıkış Yap'}</span>
+                            </button>
+                        </div>
+                        <div class="pt-1 border-t border-slate-200/70 dark:border-white/[0.06] flex justify-end">
+                            <button type="button" onclick="openDeleteAccountModal()" class="text-[11px] font-bold text-rose-500 hover:underline inline-flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                <span>${isEn ? 'Delete Account Permanently' : 'Hesabı Kalıcı Sil'}</span>
                             </button>
                         </div>
                     </div>
@@ -6554,6 +6898,8 @@
             if (window.DepoMetreCloud && typeof window.DepoMetreCloud.init === 'function') {
                 window.DepoMetreCloud.init(() => {
                     renderCloudAccountCard();
+                }).then(() => {
+                    refreshLiveCommunityData();
                 });
             }
             if (window.DepoMetreNative && typeof window.DepoMetreNative.hideSplash === 'function') {
