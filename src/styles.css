@@ -185,6 +185,46 @@ input[type="date"]::-webkit-datetime-edit {
     transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.mode-transition-veil {
+    background: rgba(244, 246, 248, 0.78);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
+}
+
+.dark .mode-transition-veil {
+    background: rgba(18, 20, 23, 0.78);
+}
+
+.mode-transition-veil.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mode-transition-card {
+    transform: translateY(8px) scale(0.95);
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+}
+
+.mode-transition-veil.is-active .mode-transition-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+@keyframes modeReveal {
+    0% { opacity: 0.45; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.mode-reveal-anim {
+    animation: modeReveal 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes refLineDraw {
     0% { opacity: 0; transform: scaleX(0); }
     100% { opacity: 1; transform: scaleX(1); }
