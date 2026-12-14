@@ -1520,7 +1520,6 @@
         let tripCalcPeople = 1;
         let editingRefPetrolPrice = false;
         let editingLpgPayback = false;
-        let _animateLpgPayback = false;
         let editingCarId = null;
         let pendingDeleteCarId = null;
         let editingReminderId = null;
@@ -2511,30 +2510,15 @@
         }
 
         function toggleEditLpgPayback() {
-            if (editingLpgPayback) {
-                const formEl = document.getElementById('lpg-payback-form');
-                if (formEl) {
-                    formEl.classList.remove('payback-panel-enter');
-                    formEl.classList.add('payback-panel-exit');
-                    setTimeout(() => {
-                        editingLpgPayback = false;
-                        _animateLpgPayback = true;
-                        renderDetails();
-                        _animateLpgPayback = false;
-                    }, 190);
-                    return;
-                }
-            }
             editingLpgPayback = !editingLpgPayback;
-            _animateLpgPayback = true;
-            renderDetails();
-            _animateLpgPayback = false;
-            if (editingLpgPayback) {
-                setTimeout(() => {
-                    const inp = document.getElementById('lpg-kit-cost-input');
-                    if (inp) inp.focus();
-                }, 120);
+            const drawer = document.getElementById('lpg-payback-drawer');
+            const summary = document.getElementById('lpg-payback-summary');
+            if (drawer && summary) {
+                drawer.classList.toggle('is-open', editingLpgPayback);
+                summary.classList.toggle('is-open', !editingLpgPayback);
+                return;
             }
+            renderDetails();
         }
 
         function saveLpgPaybackSettings(event) {
@@ -3617,99 +3601,109 @@
                         const kitCost = Number(car.lpgKitCost) || 0;
                         const monthlyKm = Number(car.lpgMonthlyKm) || 1000;
 
-                        if (editingLpgPayback) {
-                            return `
-                                <form id="lpg-payback-form" onsubmit="saveLpgPaybackSettings(event)" class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2.5 ${_animateLpgPayback ? 'payback-panel-enter' : ''}">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${isEn ? 'LPG Kit Payback Calculator' : 'LPG Kit Amortisman Hesabı'}</span>
-                                        <button type="button" onclick="toggleEditLpgPayback()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-extrabold text-rose-500 shrink-0">${isEn ? 'Cancel' : 'Vazgeç'}</button>
+                        const formMarkup = `
+                            <form id="lpg-payback-form" onsubmit="saveLpgPaybackSettings(event)" class="pt-3 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${isEn ? 'LPG Kit Payback Calculator' : 'LPG Kit Amortisman Hesabı'}</span>
+                                    <button type="button" onclick="toggleEditLpgPayback()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-extrabold text-rose-500 shrink-0">${isEn ? 'Cancel' : 'Vazgeç'}</button>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? 'Kit Install Cost (₺)' : 'LPG Taktırma Tutarı (₺)'}</label>
+                                        <input type="number" id="lpg-kit-cost-input" min="500" step="100" required value="${kitCost > 0 ? kitCost : ''}" placeholder="28000" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <div>
-                                            <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? 'Kit Install Cost (₺)' : 'LPG Taktırma Tutarı (₺)'}</label>
-                                            <input type="number" id="lpg-kit-cost-input" min="500" step="100" required value="${kitCost > 0 ? kitCost : ''}" placeholder="28000" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
-                                        </div>
-                                        <div>
-                                            <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? 'Avg Monthly KM' : 'Aylık Ortalama KM'}</label>
-                                            <input type="number" id="lpg-monthly-km-input" min="50" step="50" required value="${monthlyKm}" placeholder="1000" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
-                                        </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? 'Avg Monthly KM' : 'Aylık Ortalama KM'}</label>
+                                        <input type="number" id="lpg-monthly-km-input" min="50" step="50" required value="${monthlyKm}" placeholder="1000" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
-                                    <div class="flex items-center gap-2">
-                                        <button type="submit" class="flex-1 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold">${isEn ? 'Calculate & Save' : 'Hesapla & Kaydet'}</button>
-                                        ${kitCost > 0 ? `<button type="button" onclick="clearLpgPaybackSettings()" class="px-3 h-9 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-extrabold">${isEn ? 'Remove' : 'Kaldır'}</button>` : ''}
-                                    </div>
-                                </form>
-                            `;
-                        }
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="submit" class="flex-1 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold">${isEn ? 'Calculate & Save' : 'Hesapla & Kaydet'}</button>
+                                    ${kitCost > 0 ? `<button type="button" onclick="clearLpgPaybackSettings()" class="px-3 h-9 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-extrabold">${isEn ? 'Remove' : 'Kaldır'}</button>` : ''}
+                                </div>
+                            </form>
+                        `;
 
+                        let summaryMarkup = '';
                         if (kitCost <= 0) {
-                            return `
-                                <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] ${_animateLpgPayback ? 'payback-panel-enter' : ''}">
+                            summaryMarkup = `
+                                <div class="pt-2.5">
                                     <button type="button" onclick="toggleEditLpgPayback()" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.03] hover:bg-emerald-500/10 border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs font-extrabold text-slate-700 dark:text-slate-200">
                                         <span>${isEn ? 'Calculate LPG Payback Period' : 'LPG Amortisman Süresi Hesapla'}</span>
                                         <span class="text-emerald-600 dark:text-emerald-400 shrink-0">→</span>
                                     </button>
                                 </div>
                             `;
-                        }
-
-                        const paidBack = Math.max(0, savedTl);
-                        const pct = Math.min(100, (paidBack / kitCost) * 100);
-                        const remainingTl = Math.max(0, kitCost - paidBack);
-                        const isPaidOff = paidBack >= kitCost;
-
-                        let detailHtml = '';
-                        if (isPaidOff) {
-                            const netProfit = Math.round(paidBack - kitCost);
-                            detailHtml = `
-                                <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/25 px-3 py-2 text-xs font-extrabold" style="${getPositiveGreenStyle(20)}">
-                                    ${isEn
-                                        ? `🎉 LPG kit fully paid off! (+${netProfit.toLocaleString('tr-TR')} ₺ net profit)`
-                                        : `🎉 LPG kiti kendini tamamen amorti etti! (+${netProfit.toLocaleString('tr-TR')} ₺ net kâr)`}
-                                </div>
-                            `;
-                        } else if (savedPer100 > 1) {
-                            const remainingKm = (remainingTl / savedPer100) * 100;
-                            const totalBreakEvenKm = (kitCost / savedPer100) * 100;
-                            const monthsLeft = remainingKm / monthlyKm;
-                            detailHtml = `
-                                <div class="grid grid-cols-2 gap-2 text-center">
-                                    <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
-                                        <p class="text-[10px] font-bold text-slate-500">${paidBack > 0 ? (isEn ? 'Remaining KM' : 'Kalan Mesafe') : (isEn ? 'Break-Even KM' : 'Amortisman Yolu')}</p>
-                                        <p class="text-xs font-black text-slate-900 dark:text-white mt-0.5">~${Math.round(paidBack > 0 ? remainingKm : totalBreakEvenKm).toLocaleString('tr-TR')} km</p>
-                                    </div>
-                                    <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
-                                        <p class="text-[10px] font-bold text-slate-500">${isEn ? `Est. Time (${monthlyKm} km/mo)` : `Tahmini Süre (${monthlyKm.toLocaleString('tr-TR')} km/ay)`}</p>
-                                        <p class="text-xs font-black text-emerald-500 mt-0.5">${formatPaybackDuration(monthsLeft, isEn)}</p>
-                                    </div>
-                                </div>
-                                ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${isEn ? `Estimated at ~${Math.round(savedPer100)} ₺ saved per 100 km (updates with real fills)` : `100 km’de tahmini ~${Math.round(savedPer100)} ₺ tasarrufa göre (dolum girdikçe netleşir)`}</p>` : ''}
-                            `;
                         } else {
-                            detailHtml = `<p class="text-[11px] text-slate-500">${isEn ? 'Cannot estimate payback with current fuel price difference.' : 'Mevcut yakıt fiyat farkıyla amortisman hesaplanamıyor.'}</p>`;
+                            const paidBack = Math.max(0, savedTl);
+                            const pct = Math.min(100, (paidBack / kitCost) * 100);
+                            const remainingTl = Math.max(0, kitCost - paidBack);
+                            const isPaidOff = paidBack >= kitCost;
+
+                            let detailHtml = '';
+                            if (isPaidOff) {
+                                const netProfit = Math.round(paidBack - kitCost);
+                                detailHtml = `
+                                    <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/25 px-3 py-2 text-xs font-extrabold" style="${getPositiveGreenStyle(20)}">
+                                        ${isEn
+                                            ? `🎉 LPG kit fully paid off! (+${netProfit.toLocaleString('tr-TR')} ₺ net profit)`
+                                            : `🎉 LPG kiti kendini tamamen amorti etti! (+${netProfit.toLocaleString('tr-TR')} ₺ net kâr)`}
+                                    </div>
+                                `;
+                            } else if (savedPer100 > 1) {
+                                const remainingKm = (remainingTl / savedPer100) * 100;
+                                const totalBreakEvenKm = (kitCost / savedPer100) * 100;
+                                const monthsLeft = remainingKm / monthlyKm;
+                                detailHtml = `
+                                    <div class="grid grid-cols-2 gap-2 text-center">
+                                        <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
+                                            <p class="text-[10px] font-bold text-slate-500">${paidBack > 0 ? (isEn ? 'Remaining KM' : 'Kalan Mesafe') : (isEn ? 'Break-Even KM' : 'Amortisman Yolu')}</p>
+                                            <p class="text-xs font-black text-slate-900 dark:text-white mt-0.5">~${Math.round(paidBack > 0 ? remainingKm : totalBreakEvenKm).toLocaleString('tr-TR')} km</p>
+                                        </div>
+                                        <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
+                                            <p class="text-[10px] font-bold text-slate-500">${isEn ? `Est. Time (${monthlyKm} km/mo)` : `Tahmini Süre (${monthlyKm.toLocaleString('tr-TR')} km/ay)`}</p>
+                                            <p class="text-xs font-black text-emerald-500 mt-0.5">${formatPaybackDuration(monthsLeft, isEn)}</p>
+                                        </div>
+                                    </div>
+                                    ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${isEn ? `Estimated at ~${Math.round(savedPer100)} ₺ saved per 100 km (updates with real fills)` : `100 km’de tahmini ~${Math.round(savedPer100)} ₺ tasarrufa göre (dolum girdikçe netleşir)`}</p>` : ''}
+                                `;
+                            } else {
+                                detailHtml = `<p class="text-[11px] text-slate-500">${isEn ? 'Cannot estimate payback with current fuel price difference.' : 'Mevcut yakıt fiyat farkıyla amortisman hesaplanamıyor.'}</p>`;
+                            }
+
+                            summaryMarkup = `
+                                <div class="pt-3 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${isEn ? 'LPG Kit Payback' : 'LPG Kit Amortismanı'}</span>
+                                            <button type="button" onclick="openMetricInfo('lpg_payback')" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                                        </div>
+                                        <button type="button" onclick="toggleEditLpgPayback()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
+                                            ${Math.round(kitCost).toLocaleString('tr-TR')} ₺ ✎
+                                        </button>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="flex items-center justify-between text-[11px] font-bold">
+                                            <span class="text-slate-500 dark:text-slate-400">${Math.round(paidBack).toLocaleString('tr-TR')} ₺ / ${Math.round(kitCost).toLocaleString('tr-TR')} ₺</span>
+                                            <span class="text-emerald-600 dark:text-emerald-400">%${pct.toFixed(0)}</span>
+                                        </div>
+                                        <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
+                                            <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${Math.max(paidBack > 0 ? 4 : 0, pct).toFixed(1)}%;"></div>
+                                        </div>
+                                    </div>
+                                    ${detailHtml}
+                                </div>
+                            `;
                         }
 
                         return `
-                            <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2 ${_animateLpgPayback ? 'payback-panel-enter' : ''}">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5 min-w-0">
-                                        <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${isEn ? 'LPG Kit Payback' : 'LPG Kit Amortismanı'}</span>
-                                        <button type="button" onclick="openMetricInfo('lpg_payback')" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
-                                    </div>
-                                    <button type="button" onclick="toggleEditLpgPayback()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
-                                        ${Math.round(kitCost).toLocaleString('tr-TR')} ₺ ✎
-                                    </button>
+                            <div class="border-t border-slate-200/70 dark:border-white/[0.06]">
+                                <div id="lpg-payback-summary" class="payback-drawer ${!editingLpgPayback ? 'is-open' : ''}">
+                                    <div class="payback-drawer-inner">${summaryMarkup}</div>
                                 </div>
-                                <div class="space-y-1">
-                                    <div class="flex items-center justify-between text-[11px] font-bold">
-                                        <span class="text-slate-500 dark:text-slate-400">${Math.round(paidBack).toLocaleString('tr-TR')} ₺ / ${Math.round(kitCost).toLocaleString('tr-TR')} ₺</span>
-                                        <span class="text-emerald-600 dark:text-emerald-400">%${pct.toFixed(0)}</span>
-                                    </div>
-                                    <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
-                                        <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${Math.max(paidBack > 0 ? 4 : 0, pct).toFixed(1)}%;"></div>
-                                    </div>
+                                <div id="lpg-payback-drawer" class="payback-drawer ${editingLpgPayback ? 'is-open' : ''}">
+                                    <div class="payback-drawer-inner">${formMarkup}</div>
                                 </div>
-                                ${detailHtml}
                             </div>
                         `;
                     };
