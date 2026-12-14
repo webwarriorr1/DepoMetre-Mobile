@@ -408,8 +408,17 @@
                     <span id="ai-scan-badge" class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[11px] font-extrabold whitespace-nowrap shrink-0">Yakında</span>
                 </button>
 
-                <!-- Manuel / Hızlı Fiş Formu -->
-                <form id="add-entry-form" onsubmit="handleSaveEntry(event)" class="premium-card rounded-3xl p-4 space-y-3.5">
+                <!-- Veri Giriş Yöntemi Seçici (1: Fişten Elle / 2: Araç Ekranından) -->
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 grid grid-cols-2 gap-1 bg-slate-200/75 dark:bg-cockpit-900 p-1 rounded-2xl border border-slate-200 dark:border-white/[0.06]">
+                        <button type="button" id="add-mode-manual-btn" onclick="setAddEntryMode('manual')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow transition">Fişten Elle Gir</button>
+                        <button type="button" id="add-mode-display-btn" onclick="setAddEntryMode('car_display')" class="py-2 rounded-xl text-xs font-bold text-slate-500 transition">Araç Ekranından</button>
+                    </div>
+                    <button type="button" onclick="openMetricInfo('car_display_mode')" aria-label="Bilgi" class="w-8 h-8 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                </div>
+
+                <!-- 1. MANUEL / FİŞTEN ELLE GİRİŞ FORMU -->
+                <form id="add-entry-form" onsubmit="handleSaveEntry(event)" class="premium-card rounded-3xl p-4 space-y-3.5 tab-panel-anim">
                     <div>
                         <label id="lbl-form-fuel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Yakıt Türü</label>
                         <div id="form-fuel-buttons" class="grid grid-cols-3 gap-2">
@@ -478,6 +487,58 @@
                             Kaydet ve Bir Fiş Daha Ekle
                         </button>
                     </div>
+                </form>
+
+                <!-- 2. ARAÇ EKRANINDAN HIZLI GİRİŞ (Lt/100km + FİYAT -> ANINDA ₺/km) -->
+                <form id="car-display-entry-form" onsubmit="handleSaveCarDisplayEntry(event)" class="hidden premium-card rounded-3xl p-4 space-y-3.5 tab-panel-anim">
+                    <div>
+                        <label id="lbl-dash-fuel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Yakıt Türü</label>
+                        <div id="dash-fuel-buttons" class="grid grid-cols-3 gap-2"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 items-end">
+                        <div class="min-w-0">
+                            <label id="lbl-dash-lt100" for="dash-entry-lt100" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Araç Ort. (Lt/100km)</label>
+                            <input type="number" step="0.1" min="0.5" max="45" id="dash-entry-lt100" oninput="recalcCarDisplayPreview()" placeholder="6.4" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
+                        </div>
+                        <div class="min-w-0">
+                            <label id="lbl-dash-price" for="dash-entry-price" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Litre Fiyatı (₺)</label>
+                            <input type="number" step="0.01" min="1" id="dash-entry-price" oninput="recalcCarDisplayPreview()" placeholder="76.85" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
+                        </div>
+                    </div>
+
+                    <!-- Anında Canlı KM Maliyeti Önizleme Kutusu -->
+                    <div id="dash-cost-preview-box" class="rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] p-3.5 space-y-2.5"></div>
+
+                    <div class="grid grid-cols-2 gap-2.5 items-end">
+                        <div class="min-w-0">
+                            <label id="lbl-dash-date" for="dash-entry-date" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Tarih</label>
+                            <input type="date" id="dash-entry-date" required class="w-full min-w-0 max-w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-2 text-center text-sm font-bold text-slate-900 dark:text-white">
+                        </div>
+                        <div class="min-w-0">
+                            <label id="lbl-dash-km" for="dash-entry-km" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Mesafe (Opsiyonel)</label>
+                            <input type="number" step="1" min="1" id="dash-entry-km" oninput="recalcCarDisplayPreview()" placeholder="100 km" class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-bold text-slate-900 dark:text-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 items-end">
+                        <div>
+                            <label id="lbl-dash-condition" for="dash-entry-condition" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Kullanım Koşulu</label>
+                            <select id="dash-entry-condition" class="w-full h-[46px] py-0 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 text-sm font-bold text-slate-900 dark:text-white leading-none">
+                                <option id="opt-dash-cond-combined" value="combined">Karma Sürüş</option>
+                                <option id="opt-dash-cond-city" value="city">Şehir İçi</option>
+                                <option id="opt-dash-cond-highway" value="highway">Şehir Dışı</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="lbl-dash-note" for="dash-entry-note" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Not (Opsiyonel)</label>
+                            <input type="text" id="dash-entry-note" placeholder="Örn: Yol bilgisayarı" class="w-full h-[46px] py-0 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-bold text-slate-900 dark:text-white">
+                        </div>
+                    </div>
+
+                    <button id="btn-dash-submit" type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-emerald-500/20">
+                        Kaydet ve Verilere Ekle
+                    </button>
                 </form>
             </section>
 
@@ -1811,6 +1872,7 @@
         };
 
         let distanceInputMode = 'trip';
+        let addEntryMode = 'manual';
         let chartMode = 'lt';
         let detailsFuelFilter = 'ALL';
         let selectedChartEntryId = null;
@@ -2189,6 +2251,18 @@
                     body: 'Summarizes your total mileage, fuel spending, best fill, LPG savings, and how much less or more you consumed compared to community drivers of the same car across the selected year.',
                     formula: 'Tip: Use "Share Summary" below to copy or share your yearly driving recap'
                 }
+            },
+            car_display_mode: {
+                tr: {
+                    title: '3 Farklı Veri Ekleme Yöntemi',
+                    body: 'Fişten Elle Gir ile istasyon fişindeki litre ve km değerlerini kaydedebilir; Araç Ekranından seçeneğiyle yol bilgisayarındaki Lt/100km ve güncel litre fiyatını yazıp anında kilometre başı TL maliyetini görerek doğrudan kayıtlara ekleyebilirsin. AI Fiş Tarayıcı ise yakında aktif olacak.',
+                    formula: 'İpucu: Araç Ekranından modunda mesafe girmezsen kayıt 100 km baz alınarak eklenir'
+                },
+                en: {
+                    title: '3 Ways to Log Fuel Data',
+                    body: 'Use Manual Receipt for exact liters & trip km, or switch to Car Display to type your dashboard Lt/100km and pump price to instantly see cost per km (₺/km) and save it directly. AI Receipt Scanner is coming soon.',
+                    formula: 'Tip: Leaving distance empty in Car Display mode logs a 100 km baseline entry'
+                }
             }
         };
 
@@ -2352,6 +2426,20 @@
             setPh('entry-note', 'Örn: Opet / Shell', 'e.g. Shell / BP');
             setTxt('btn-form-submit', 'Kaydet ve Tüketimi Hesapla', 'Save & Calculate Consumption');
             setTxt('btn-form-submit-next', 'Kaydet ve Bir Fiş Daha Ekle', 'Save & Add Another Receipt');
+            setTxt('add-mode-manual-btn', 'Fişten Elle Gir', 'Manual Receipt');
+            setTxt('add-mode-display-btn', 'Araç Ekranından', 'Car Display');
+            setTxt('lbl-dash-fuel', 'Yakıt Türü', 'Fuel Type');
+            setTxt('lbl-dash-lt100', 'Araç Ort. (Lt/100km)', 'Car Avg (Lt/100km)');
+            setTxt('lbl-dash-price', 'Litre Fiyatı (₺)', 'Price / Liter (₺)');
+            setTxt('lbl-dash-date', 'Tarih', 'Date');
+            setTxt('lbl-dash-km', 'Mesafe (Opsiyonel)', 'Distance (Optional)');
+            setTxt('lbl-dash-condition', 'Kullanım Koşulu', 'Driving Condition');
+            setTxt('opt-dash-cond-combined', 'Karma Sürüş', 'Combined');
+            setTxt('opt-dash-cond-city', 'Şehir İçi', 'City');
+            setTxt('opt-dash-cond-highway', 'Şehir Dışı', 'Highway');
+            setTxt('lbl-dash-note', 'Not (Opsiyonel)', 'Note (Optional)');
+            setPh('dash-entry-note', 'Örn: Yol bilgisayarı', 'e.g. Trip computer');
+            setTxt('btn-dash-submit', 'Kaydet ve Verilere Ekle', 'Save to Records');
 
             setTxt('community-title', 'Sürücü Topluluğu', 'Driver Community');
             setTxt('community-subtitle', 'Kıyaslama, gerçek sürücü notları, ipuçları ve anketler', 'Benchmarks, real driver notes, fuel tips & polls');
@@ -2758,20 +2846,187 @@
             renderDashboard();
         }
 
+        function setAddEntryMode(mode) {
+            addEntryMode = mode === 'car_display' ? 'car_display' : 'manual';
+            const btnManual = document.getElementById('add-mode-manual-btn');
+            const btnDisp = document.getElementById('add-mode-display-btn');
+            const formManual = document.getElementById('add-entry-form');
+            const formDisp = document.getElementById('car-display-entry-form');
+
+            if (btnManual && btnDisp) {
+                btnManual.className = addEntryMode === 'manual'
+                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow transition'
+                    : 'py-2 rounded-xl text-xs font-bold text-slate-500 transition';
+                btnDisp.className = addEntryMode === 'car_display'
+                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow transition'
+                    : 'py-2 rounded-xl text-xs font-bold text-slate-500 transition';
+            }
+            if (formManual && formDisp) {
+                if (addEntryMode === 'car_display') {
+                    formManual.classList.add('hidden');
+                    formDisp.classList.remove('hidden');
+                    prefillCarDisplayDefaults();
+                    recalcCarDisplayPreview();
+                } else {
+                    formDisp.classList.add('hidden');
+                    formManual.classList.remove('hidden');
+                }
+            }
+        }
+
+        function prefillCarDisplayDefaults() {
+            const car = getActiveCar();
+            const fuel = window._selectedFormFuel || car.fuels[0];
+            const dateEl = document.getElementById('dash-entry-date');
+            if (dateEl && !dateEl.value) {
+                dateEl.value = new Date().toISOString().split('T')[0];
+            }
+            const ltInp = document.getElementById('dash-entry-lt100');
+            const spec = car.specs[fuel] || Object.values(car.specs)[0];
+            if (ltInp && spec) {
+                ltInp.placeholder = spec.combined.toFixed(1);
+            }
+            const priceInp = document.getElementById('dash-entry-price');
+            if (priceInp && !priceInp.value) {
+                const fEntries = getCarEntries(car.id, fuel);
+                const latestP = fEntries.length > 0 && Number(fEntries[0].unitPrice) > 0
+                    ? Number(fEntries[0].unitPrice)
+                    : getDefaultFuelPrice(fuel);
+                priceInp.value = latestP.toFixed(2);
+            }
+        }
+
+        function recalcCarDisplayPreview() {
+            const box = document.getElementById('dash-cost-preview-box');
+            if (!box) return;
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const fuel = window._selectedFormFuel || car.fuels[0];
+            const lt100 = parseFloat(document.getElementById('dash-entry-lt100')?.value);
+            const price = parseFloat(document.getElementById('dash-entry-price')?.value);
+            const customKm = parseFloat(document.getElementById('dash-entry-km')?.value);
+            const tankCap = getCarTankCapacity(car, fuel);
+
+            if (isNaN(lt100) || lt100 <= 0 || isNaN(price) || price <= 0) {
+                box.innerHTML = `
+                    <div class="text-center py-1.5 space-y-0.5">
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${isEn ? 'Enter your dashboard Lt/100km & fuel price' : 'Aracının ekranındaki Lt/100km ve litre fiyatını yaz'}</p>
+                        <p class="text-[11px] text-slate-400">${isEn ? 'Cost per km (₺/km) calculates instantly here' : 'Kilometre başına TL maliyeti burada anında hesaplanır'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const costPer100 = lt100 * price;
+            const costPerKm = costPer100 / 100;
+            const costPer1000 = costPer100 * 10;
+            const fullTankCost = tankCap * price;
+            const fullTankRange = (tankCap / lt100) * 100;
+            const hasCustomKm = !isNaN(customKm) && customKm > 0;
+            const customTotal = hasCustomKm ? customKm * costPerKm : null;
+
+            box.innerHTML = `
+                <div class="flex items-end justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500">${isEn ? 'Cost Per Kilometer' : 'Kilometre Başına Maliyet'}</p>
+                        <p class="text-3xl font-black text-emerald-500 tracking-tight mt-0.5">${costPerKm.toFixed(2)} <span class="text-base font-extrabold">₺/km</span></p>
+                    </div>
+                    ${hasCustomKm ? `
+                    <div class="text-right bg-emerald-500/12 border border-emerald-500/20 rounded-xl px-2.5 py-1.5">
+                        <p class="text-[10px] font-bold text-slate-500">${Math.round(customKm).toLocaleString('tr-TR')} km ${isEn ? 'total' : 'tutarı'}</p>
+                        <p class="text-sm font-black text-slate-900 dark:text-white">${Math.round(customTotal).toLocaleString('tr-TR')} ₺</p>
+                    </div>` : ''}
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
+                    <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-1.5 px-2">
+                        <p class="text-[10px] font-semibold text-slate-500">100 km</p>
+                        <p class="text-xs font-black text-slate-900 dark:text-white">${Math.round(costPer100).toLocaleString('tr-TR')} ₺</p>
+                    </div>
+                    <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-1.5 px-2">
+                        <p class="text-[10px] font-semibold text-slate-500">1.000 km</p>
+                        <p class="text-xs font-black text-slate-900 dark:text-white">${Math.round(costPer1000).toLocaleString('tr-TR')} ₺</p>
+                    </div>
+                </div>
+                <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+                    ${isEn ? `Full tank (${tankCap} Lt):` : `Tam depo (${tankCap} Lt):`} <strong class="text-slate-800 dark:text-slate-200">~${Math.round(fullTankCost).toLocaleString('tr-TR')} ₺</strong> • <strong class="text-emerald-600 dark:text-emerald-400">~${Math.round(fullTankRange).toLocaleString('tr-TR')} km</strong>
+                </p>
+            `;
+        }
+
+        function handleSaveCarDisplayEntry(e) {
+            e.preventDefault();
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const fuel = window._selectedFormFuel || car.fuels[0];
+            const lt100 = parseFloat(document.getElementById('dash-entry-lt100')?.value);
+            const unitPrice = parseFloat(document.getElementById('dash-entry-price')?.value);
+            const date = document.getElementById('dash-entry-date')?.value || new Date().toISOString().split('T')[0];
+            const rawKm = parseFloat(document.getElementById('dash-entry-km')?.value);
+            const distanceKm = (!isNaN(rawKm) && rawKm > 0) ? Math.round(rawKm) : 100;
+            const condition = document.getElementById('dash-entry-condition')?.value || 'combined';
+            const rawNote = (document.getElementById('dash-entry-note')?.value || '').trim();
+            const note = rawNote || (isEn ? 'Car display' : 'Araç ekranı');
+
+            if (isNaN(lt100) || lt100 <= 0 || isNaN(unitPrice) || unitPrice <= 0) return;
+
+            const liters = Number(((distanceKm / 100) * lt100).toFixed(2));
+            const totalTl = Number((liters * unitPrice).toFixed(2));
+
+            state.entries.unshift({
+                id: 'ent_' + Date.now(),
+                carId: car.id,
+                fuel,
+                date,
+                unitPrice,
+                liters,
+                totalTl,
+                distanceKm,
+                condition,
+                note
+            });
+
+            if (!car.fuels.includes(fuel)) car.fuels.push(fuel);
+            state.activeFuel = fuel;
+            saveState();
+
+            document.getElementById('dash-entry-lt100').value = '';
+            document.getElementById('dash-entry-km').value = '';
+            document.getElementById('dash-entry-note').value = '';
+
+            renderAll();
+            syncMyCommunityBenchmark();
+            switchTab('dashboard');
+            showToast(isEn
+                ? `Saved! (${(totalTl / distanceKm).toFixed(2)} ₺/km)`
+                : `Kaydedildi! (${(totalTl / distanceKm).toFixed(2)} ₺/km)`);
+        }
+
         function renderAddFormFuels() {
             const car = getActiveCar();
             const fuels = Array.isArray(car.fuels) && car.fuels.length > 0 ? car.fuels : ['Benzin'];
             const container = document.getElementById('form-fuel-buttons');
-            if (!container) return;
-
+            const dashContainer = document.getElementById('dash-fuel-buttons');
             const colsClass = fuels.length === 1 ? 'grid-cols-1' : (fuels.length === 2 ? 'grid-cols-2' : 'grid-cols-3');
-            container.className = `grid ${colsClass} gap-2`;
-            container.innerHTML = fuels.map(f => `
-                <button type="button" id="form-fuel-${f}" onclick="selectFormFuel('${f}')" class="py-2.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500">${fuelDisplayName(f)}</button>
-            `).join('');
+
+            if (container) {
+                container.className = `grid ${colsClass} gap-2`;
+                container.innerHTML = fuels.map(f => `
+                    <button type="button" id="form-fuel-${f}" onclick="selectFormFuel('${f}')" class="py-2.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500">${fuelDisplayName(f)}</button>
+                `).join('');
+            }
+            if (dashContainer) {
+                dashContainer.className = `grid ${colsClass} gap-2`;
+                dashContainer.innerHTML = fuels.map(f => `
+                    <button type="button" id="dash-fuel-${f}" onclick="selectFormFuel('${f}')" class="py-2.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500">${fuelDisplayName(f)}</button>
+                `).join('');
+            }
 
             const chosen = fuels.includes(window._selectedFormFuel) ? window._selectedFormFuel : fuels[0];
             selectFormFuel(chosen);
+            if (addEntryMode === 'car_display') {
+                prefillCarDisplayDefaults();
+                recalcCarDisplayPreview();
+            }
         }
 
         function selectFormFuel(fuel) {
@@ -2780,13 +3035,15 @@
             const targetFuel = fuels.includes(fuel) ? fuel : fuels[0];
 
             fuels.forEach(f => {
-                const btn = document.getElementById(`form-fuel-${f}`);
-                if (!btn) return;
-                if (f === targetFuel) {
-                    btn.className = 'py-2.5 rounded-2xl text-xs font-extrabold border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
-                } else {
-                    btn.className = 'py-2.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500';
-                }
+                ['form-fuel-', 'dash-fuel-'].forEach(prefix => {
+                    const btn = document.getElementById(`${prefix}${f}`);
+                    if (!btn) return;
+                    if (f === targetFuel) {
+                        btn.className = 'py-2.5 rounded-2xl text-xs font-extrabold border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                    } else {
+                        btn.className = 'py-2.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500';
+                    }
+                });
             });
             window._selectedFormFuel = targetFuel;
             const upInput = document.getElementById('entry-unit-price');
@@ -2795,6 +3052,19 @@
                 else if (targetFuel === 'Benzin') upInput.placeholder = '76.85';
                 else if (targetFuel === 'Motorin') upInput.placeholder = '87.95';
             }
+            const dashPrice = document.getElementById('dash-entry-price');
+            if (dashPrice) {
+                const fEntries = getCarEntries(car.id, targetFuel);
+                const latestP = fEntries.length > 0 && Number(fEntries[0].unitPrice) > 0
+                    ? Number(fEntries[0].unitPrice)
+                    : getDefaultFuelPrice(targetFuel);
+                dashPrice.value = latestP.toFixed(2);
+                dashPrice.placeholder = getDefaultFuelPrice(targetFuel).toFixed(2);
+            }
+            const dashLt = document.getElementById('dash-entry-lt100');
+            const spec = car.specs[targetFuel] || Object.values(car.specs)[0];
+            if (dashLt && spec) dashLt.placeholder = spec.combined.toFixed(1);
+            if (addEntryMode === 'car_display') recalcCarDisplayPreview();
         }
 
         function getPositiveGreenStyle(betterPct) {
