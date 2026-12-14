@@ -185,9 +185,10 @@
                     <i data-lucide="fuel" class="w-5 h-5 text-white stroke-[2.25]"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-1">
                         <span class="font-black text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">DepoMetre</span>
-                        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Dil Değiştir / Switch Language" class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">TR</button>
+                        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Dil Değiştir / Switch Language" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">TR</button>
+                        <button id="region-toggle-btn" onclick="openRegionModal()" title="Ülke & Birim / Region & Units" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-white/[0.07] hover:bg-emerald-500/15 text-slate-700 dark:text-slate-200 border border-slate-300/70 dark:border-white/[0.1] whitespace-nowrap">🇹🇷 ₺</button>
                     </div>
                     <p id="header-subtitle" class="text-[11px] sm:text-xs leading-tight text-slate-500 dark:text-slate-400 truncate">Akaryakıt & Tüketim Takibi</p>
                 </div>
@@ -247,10 +248,14 @@
                 </div>
 
                 <!-- Ana Tüketim Kadranı -->
-                <div class="premium-card rounded-3xl p-5 relative overflow-hidden">
-                    <div class="flex items-center justify-between gap-1.5 mb-2">
+                <div id="hero-gauge-card" class="premium-card rounded-3xl p-5 relative overflow-hidden transition-all duration-500">
+                    <div class="eco-top-gleam" aria-hidden="true"></div>
+                    <div class="eco-ambient-aura" aria-hidden="true"></div>
+                    <div id="hero-praise-sweep" class="eco-praise-sweep" aria-hidden="true"></div>
+                    <div class="flex items-center justify-between gap-1.5 mb-2 relative z-[3]">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span id="gauge-fuel-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 truncate">LPG Ortalaması</span>
+                            <span id="hero-eco-pill" class="hidden items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
                             <button type="button" onclick="openMetricInfo('avg_consumption')" aria-label="Bilgi" class="w-6 h-6 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-slate-500 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center text-xs font-black shrink-0">i</button>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -265,7 +270,7 @@
                         </div>
                     </div>
 
-                    <div class="relative flex flex-col items-center justify-center pt-1 pb-2">
+                    <div class="relative z-[3] flex flex-col items-center justify-center pt-1 pb-2">
                         <svg viewBox="0 0 240 135" class="w-full max-w-[275px] overflow-visible">
                             <defs>
                                 <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -273,16 +278,21 @@
                                     <stop offset="55%" stop-color="#38bdf8"/>
                                     <stop offset="100%" stop-color="#f59e0b"/>
                                 </linearGradient>
+                                <linearGradient id="gaugeGradEco" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#059669"/>
+                                    <stop offset="52%" stop-color="#10b981"/>
+                                    <stop offset="100%" stop-color="#34f5a3"/>
+                                </linearGradient>
                             </defs>
                             <path d="M 24 115 A 96 96 0 0 1 216 115" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.07]"/>
-                            <path id="gauge-arc-progress" d="M 24 115 A 96 96 0 0 1 216 115" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);"/>
+                            <path id="gauge-arc-progress" d="M 24 115 A 96 96 0 0 1 216 115" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;"/>
                         </svg>
                         <div class="absolute bottom-2 text-center flex flex-col items-center">
                             <!-- Kasa Tipine Göre Şık Araç Silüeti -->
                             <div id="hero-car-silhouette" class="w-36 h-12 mb-0.5 text-slate-800 dark:text-slate-100"></div>
                             <div class="flex items-baseline justify-center gap-1">
                                 <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">--</span>
-                                <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
+                                <span id="hero-avg-unit" class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
                             </div>
                             <p id="hero-status-text" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">İlk yakıt kaydı bekleniyor</p>
                         </div>
@@ -499,11 +509,11 @@
                     <div class="grid grid-cols-2 gap-2.5 items-end">
                         <div class="min-w-0">
                             <label id="lbl-dash-lt100" for="dash-entry-lt100" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Ortalama (Lt/100km)</label>
-                            <input type="number" step="0.1" min="0.5" max="45" id="dash-entry-lt100" oninput="recalcCarDisplayPreview()" placeholder="6.4" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
+                            <input type="number" step="0.1" min="0.5" max="150" id="dash-entry-lt100" oninput="recalcCarDisplayPreview()" placeholder="6.4" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
                         </div>
                         <div class="min-w-0">
                             <label id="lbl-dash-price" for="dash-entry-price" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Litre Fiyatı (₺)</label>
-                            <input type="number" step="0.01" min="1" id="dash-entry-price" oninput="recalcCarDisplayPreview()" placeholder="76.85" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
+                            <input type="number" step="0.01" min="0.1" id="dash-entry-price" oninput="recalcCarDisplayPreview()" placeholder="76.85" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
                         </div>
                     </div>
 
@@ -1149,11 +1159,11 @@
                         </label>
                     </div>
                     <input type="number" id="trip-distance-input" min="1" step="1" value="300" oninput="updateTripCalc()" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-base font-black text-slate-900 dark:text-white">
-                    <div class="grid grid-cols-4 gap-1.5">
-                        <button type="button" onclick="setTripPresetKm(100)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">100 km</button>
-                        <button type="button" onclick="setTripPresetKm(300)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">300 km</button>
-                        <button type="button" onclick="setTripPresetKm(500)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">500 km</button>
-                        <button type="button" onclick="setTripPresetKm(750)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">750 km</button>
+                    <div id="trip-preset-row" class="grid grid-cols-4 gap-1.5">
+                        <button type="button" id="trip-preset-1" onclick="setTripPresetKm(100)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">100 km</button>
+                        <button type="button" id="trip-preset-2" onclick="setTripPresetKm(300)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">300 km</button>
+                        <button type="button" id="trip-preset-3" onclick="setTripPresetKm(500)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">500 km</button>
+                        <button type="button" id="trip-preset-4" onclick="setTripPresetKm(750)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">750 km</button>
                     </div>
                 </div>
 
@@ -1348,6 +1358,23 @@
                     </button>
                     <button type="button" id="ys-close-btn" onclick="closeYearSummaryModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Kapat</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 15: ÜLKE & BİRİM PROFİLİ SEÇİCİ ==================== -->
+        <div id="region-modal" onclick="closeRegionModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[66] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl modal-panel-anim">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Ülke & Birim Seçimi</h3>
+                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Para birimi, yakıt ve tüketim birimleri anında uyarlanır</p>
+                    </div>
+                    <button type="button" onclick="closeRegionModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div id="region-options-list" class="space-y-2"></div>
+                <p id="region-modal-note" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed text-center">Dil (TR / EN) ve ülke birimleri birbirinden bağımsız seçilebilir.</p>
             </div>
         </div>
 
@@ -1891,6 +1918,190 @@
         let reminderModalDays = [30, 7, 1];
         let reminderBannerDismissed = false;
         let selectedSummaryYear = null;
+        window._triggerEcoPraiseSweep = false;
+
+        // ==================== 5 ÜLKE / BÖLGE VE BİRİM SİSTEMİ ====================
+        const KM_PER_MILE = 1.609344;
+        const L_PER_US_GAL = 3.785411784;
+        const L_PER_UK_GAL = 4.54609;
+        const MPG_US_FACTOR = 235.214583;
+        const MPG_UK_FACTOR = 282.480936;
+
+        const REGION_PRESETS = {
+            TR: {
+                code: 'TR', flag: '🇹🇷', nameTr: 'Türkiye', nameEn: 'Turkey',
+                currency: '₺', currencyPos: 'after', locale: 'tr-TR',
+                distUnit: 'km', distFactor: 1,
+                volUnit: 'Lt', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                consMode: 'l100', consUnit: 'Lt/100km', consShort: 'Lt', consHigherBetter: false,
+                costUnit: '₺/km',
+                defaultPricesPerLiter: { LPG: 46.60, Benzin: 76.85, Motorin: 87.95 },
+                kitCostPlaceholder: 28000,
+                tripPresets: [100, 300, 500, 750]
+            },
+            EU: {
+                code: 'EU', flag: '🇪🇺', nameTr: 'Avrupa (AB / Almanya)', nameEn: 'Europe (EU)',
+                currency: '€', currencyPos: 'before', locale: 'de-DE',
+                distUnit: 'km', distFactor: 1,
+                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                consMode: 'l100', consUnit: 'L/100km', consShort: 'L', consHigherBetter: false,
+                costUnit: '€/km',
+                defaultPricesPerLiter: { LPG: 1.05, Benzin: 1.78, Motorin: 1.68 },
+                kitCostPlaceholder: 1800,
+                tripPresets: [100, 300, 500, 750]
+            },
+            UK: {
+                code: 'UK', flag: '🇬🇧', nameTr: 'Birleşik Krallık', nameEn: 'United Kingdom',
+                currency: '£', currencyPos: 'before', locale: 'en-GB',
+                distUnit: 'mi', distFactor: KM_PER_MILE,
+                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                consMode: 'mpg_uk', consUnit: 'MPG', consShort: 'MPG', consHigherBetter: true,
+                costUnit: '£/mi',
+                defaultPricesPerLiter: { LPG: 0.95, Benzin: 1.44, Motorin: 1.52 },
+                kitCostPlaceholder: 1600,
+                tripPresets: [50, 150, 300, 500]
+            },
+            US: {
+                code: 'US', flag: '🇺🇸', nameTr: 'ABD', nameEn: 'United States',
+                currency: '$', currencyPos: 'before', locale: 'en-US',
+                distUnit: 'mi', distFactor: KM_PER_MILE,
+                volUnit: 'gal', volNameTr: 'Galon', volNameEn: 'Gallon', volLiters: L_PER_US_GAL,
+                consMode: 'mpg_us', consUnit: 'MPG', consShort: 'MPG', consHigherBetter: true,
+                costUnit: '$/mi',
+                defaultPricesPerLiter: {
+                    LPG: Number((2.85 / L_PER_US_GAL).toFixed(4)),
+                    Benzin: Number((3.45 / L_PER_US_GAL).toFixed(4)),
+                    Motorin: Number((3.85 / L_PER_US_GAL).toFixed(4))
+                },
+                kitCostPlaceholder: 2200,
+                tripPresets: [50, 150, 300, 500]
+            },
+            PL: {
+                code: 'PL', flag: '🇵🇱', nameTr: 'Polonya', nameEn: 'Poland',
+                currency: 'zł', currencyPos: 'after', locale: 'pl-PL',
+                distUnit: 'km', distFactor: 1,
+                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                consMode: 'l100', consUnit: 'L/100km', consShort: 'L', consHigherBetter: false,
+                costUnit: 'zł/km',
+                defaultPricesPerLiter: { LPG: 3.15, Benzin: 6.25, Motorin: 6.35 },
+                kitCostPlaceholder: 4500,
+                tripPresets: [100, 300, 500, 750]
+            }
+        };
+
+        function getRegion() {
+            const code = (typeof state !== 'undefined' && state && state.region && REGION_PRESETS[state.region]) ? state.region : 'TR';
+            return REGION_PRESETS[code];
+        }
+
+        function fmtMoney(val, dec = 0, showSign = false) {
+            const r = getRegion();
+            const n = Number(val) || 0;
+            const sign = n < 0 ? '-' : (showSign && n > 0 ? '+' : '');
+            const absStr = Math.abs(n).toLocaleString(r.locale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+            return r.currencyPos === 'before'
+                ? `${sign}${r.currency}${absStr}`
+                : `${sign}${absStr} ${r.currency}`;
+        }
+
+        function toDisplayCostPerDist(costPerKm) {
+            return (Number(costPerKm) || 0) * getRegion().distFactor;
+        }
+
+        function fmtCostPerDist(costPerKm) {
+            const r = getRegion();
+            return `${fmtMoney(toDisplayCostPerDist(costPerKm), 2)}/${r.distUnit}`;
+        }
+
+        function toDisplayPricePerVol(pricePerLiter) {
+            return (Number(pricePerLiter) || 0) * getRegion().volLiters;
+        }
+
+        function fromDisplayPricePerVol(pricePerVol) {
+            return (Number(pricePerVol) || 0) / getRegion().volLiters;
+        }
+
+        function fmtPricePerVol(pricePerLiter) {
+            return fmtMoney(toDisplayPricePerVol(pricePerLiter), 2);
+        }
+
+        function toDisplayDist(km) {
+            return (Number(km) || 0) / getRegion().distFactor;
+        }
+
+        function fromDisplayDist(val) {
+            return (Number(val) || 0) * getRegion().distFactor;
+        }
+
+        function fmtDist(km) {
+            const r = getRegion();
+            return `${Math.round(toDisplayDist(km)).toLocaleString(r.locale)} ${r.distUnit}`;
+        }
+
+        function toDisplayVol(liters) {
+            return (Number(liters) || 0) / getRegion().volLiters;
+        }
+
+        function fromDisplayVol(val) {
+            return (Number(val) || 0) * getRegion().volLiters;
+        }
+
+        function fmtVol(liters, dec = 1) {
+            const r = getRegion();
+            return `${toDisplayVol(liters).toFixed(dec)} ${r.volUnit}`;
+        }
+
+        function toDisplayCons(lt100) {
+            const v = Number(lt100);
+            if (!v || v <= 0) return 0;
+            const mode = getRegion().consMode;
+            if (mode === 'mpg_us') return MPG_US_FACTOR / v;
+            if (mode === 'mpg_uk') return MPG_UK_FACTOR / v;
+            return v;
+        }
+
+        function fromDisplayCons(val) {
+            const v = Number(val);
+            if (!v || v <= 0) return 0;
+            const mode = getRegion().consMode;
+            if (mode === 'mpg_us') return MPG_US_FACTOR / v;
+            if (mode === 'mpg_uk') return MPG_UK_FACTOR / v;
+            return v;
+        }
+
+        function fmtCons(lt100, short = false) {
+            const r = getRegion();
+            return `${toDisplayCons(lt100).toFixed(1)} ${short ? r.consShort : r.consUnit}`;
+        }
+
+        function fmtConsDelta(actualLt100, refLt100) {
+            const r = getRegion();
+            const aDisp = toDisplayCons(actualLt100);
+            const rDisp = toDisplayCons(refLt100);
+            const d = aDisp - rDisp;
+            const sign = d > 0 ? '+' : '';
+            return `${sign}${d.toFixed(1)} ${r.consShort}`;
+        }
+
+        function getEcoPraiseTier(betterPct) {
+            const p = Number(betterPct) || 0;
+            if (p >= 14) return 3;
+            if (p >= 5) return 2;
+            if (p > 0.2) return 1;
+            return 0;
+        }
+
+        function buildEcoLeafSvg(size = 12) {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
+        }
+
+        function buildEcoTrendSvg(better, size = 13) {
+            const r = getRegion();
+            const arrowUp = r.consHigherBetter ? better : !better;
+            return arrowUp
+                ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`
+                : `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>`;
+        }
 
         function getDefaultTankCapacity(fuel) {
             if (fuel === 'LPG') return 40;
@@ -1903,9 +2114,82 @@
         }
 
         function getDefaultFuelPrice(fuel) {
-            if (fuel === 'LPG') return 46.60;
-            if (fuel === 'Motorin') return 87.95;
-            return 76.85;
+            const prices = getRegion().defaultPricesPerLiter;
+            if (fuel === 'LPG') return prices.LPG;
+            if (fuel === 'Motorin') return prices.Motorin;
+            return prices.Benzin;
+        }
+
+        function repriceDemoEntriesForRegion() {
+            if (!state.isDemoPreview || !Array.isArray(state.entries)) return;
+            const baseLpg = getDefaultFuelPrice('LPG');
+            const baseBenzin = getDefaultFuelPrice('Benzin');
+            const multipliers = { d1: 1.0, d2: 0.99, d3: 0.98, d4: 1.0, d5: 0.97 };
+            state.entries.forEach(e => {
+                const mult = multipliers[e.id] || 1.0;
+                const base = e.fuel === 'LPG' ? baseLpg : baseBenzin;
+                const up = Number((base * mult).toFixed(4));
+                e.unitPrice = up;
+                e.totalTl = Number((e.liters * up).toFixed(2));
+            });
+        }
+
+        function openRegionModal() {
+            const m = document.getElementById('region-modal');
+            if (!m) return;
+            renderRegionModalOptions();
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeRegionModal() {
+            const m = document.getElementById('region-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderRegionModalOptions() {
+            const list = document.getElementById('region-options-list');
+            if (!list) return;
+            const isEn = state.lang === 'en';
+            const currentCode = getRegion().code;
+            list.innerHTML = Object.values(REGION_PRESETS).map(r => {
+                const isSel = r.code === currentCode;
+                const label = isEn ? r.nameEn : r.nameTr;
+                const meta = `${r.currency} • ${r.consUnit} • ${r.distUnit} / ${r.volUnit}`;
+                return `
+                    <button type="button" onclick="selectRegion('${r.code}')" class="w-full p-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition ${isSel ? 'border-emerald-500 bg-emerald-500/12' : 'border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-cockpit-950 hover:border-emerald-500/40'}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-xl leading-none shrink-0">${r.flag}</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-black text-slate-900 dark:text-white truncate">${label}</p>
+                                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${meta}</p>
+                            </div>
+                        </div>
+                        ${isSel
+                            ? `<span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i></span>`
+                            : `<span class="text-xs font-extrabold text-slate-400 shrink-0">${r.currency}</span>`}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectRegion(code) {
+            if (!REGION_PRESETS[code]) return;
+            state.region = code;
+            state.regionManual = true;
+            state.refPetrolPrice = null;
+            if (state.isDemoPreview) repriceDemoEntriesForRegion();
+            saveState();
+            closeRegionModal();
+            renderAll();
+            const r = getRegion();
+            const isEn = state.lang === 'en';
+            showToast(isEn
+                ? `${r.flag} ${r.nameEn} units active (${r.currency}, ${r.consUnit})`
+                : `${r.flag} ${r.nameTr} birimleri aktif (${r.currency}, ${r.consUnit})`);
         }
 
         function loadState() {
@@ -1927,6 +2211,8 @@
                         const migrated = {
                             theme: parsed.theme || 'dark',
                             lang: parsed.lang || 'tr',
+                            region: (parsed.region && REGION_PRESETS[parsed.region]) ? parsed.region : (parsed.lang === 'en' ? 'US' : 'TR'),
+                            regionManual: !!parsed.regionManual,
                             onboarded: parsed.onboarded !== undefined ? !!parsed.onboarded : true,
                             isDemoPreview: !!parsed.isDemoPreview,
                             realBackup: parsed.realBackup || null,
@@ -1952,6 +2238,8 @@
             return {
                 theme: 'dark',
                 lang: 'tr',
+                region: 'TR',
+                regionManual: false,
                 onboarded: false,
                 isDemoPreview: false,
                 realBackup: null,
@@ -1974,6 +2262,8 @@
             return {
                 theme: state.theme,
                 lang: state.lang,
+                region: state.region || 'TR',
+                regionManual: !!state.regionManual,
                 onboarded: !!state.onboarded,
                 activeCarId: state.activeCarId,
                 activeFuel: state.activeFuel,
@@ -2327,25 +2617,59 @@
 
         function toggleLanguage() {
             state.lang = state.lang === 'tr' ? 'en' : 'tr';
+            if (!state.regionManual) {
+                if (state.lang === 'en' && state.region === 'TR') {
+                    state.region = 'US';
+                    state.refPetrolPrice = null;
+                } else if (state.lang === 'tr' && state.region === 'US') {
+                    state.region = 'TR';
+                    state.refPetrolPrice = null;
+                }
+            }
+            if (state.isDemoPreview) repriceDemoEntriesForRegion();
             saveState();
             applyLanguage();
             renderAll();
-            showToast(state.lang === 'en' ? 'Language switched to English' : 'Dil Türkçe olarak değiştirildi');
+            const r = getRegion();
+            showToast(state.lang === 'en'
+                ? `English active (${r.flag} ${r.currency} · ${r.consUnit})`
+                : `Türkçe aktif (${r.flag} ${r.currency} · ${r.consUnit})`);
         }
 
         function fuelDisplayName(fuel) {
             if (state.lang !== 'en') return fuel;
-            if (fuel === 'Benzin') return 'Petrol';
+            if (fuel === 'Benzin') return getRegion().code === 'US' ? 'Gasoline' : 'Petrol';
             if (fuel === 'Motorin') return 'Diesel';
             return fuel;
         }
 
         function applyLanguage() {
             const isEn = state.lang === 'en';
+            const r = getRegion();
             document.documentElement.lang = isEn ? 'en' : 'tr';
             document.title = isEn ? 'DepoMetre — Fuel & Consumption Tracker' : 'DepoMetre — Akaryakıt ve Tüketim Takip';
             const setTxt = (id, tr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : tr; };
             const setPh = (id, tr, en) => { const el = document.getElementById(id); if (el) el.placeholder = isEn ? en : tr; };
+
+            const regBtn = document.getElementById('region-toggle-btn');
+            if (regBtn) regBtn.textContent = `${r.flag} ${r.currency}`;
+            setTxt('region-modal-title', 'Ülke & Birim Seçimi', 'Country & Units');
+            setTxt('region-modal-sub', 'Para birimi, yakıt ve tüketim birimleri anında uyarlanır', 'Currency, volume & consumption units adapt instantly');
+            setTxt('region-modal-note', 'Dil (TR / EN) ve ülke birimleri birbirinden bağımsız seçilebilir.', 'Language (TR / EN) and country units can be chosen independently.');
+            const heroUnit = document.getElementById('hero-avg-unit');
+            if (heroUnit) heroUnit.textContent = r.consUnit;
+            const chartLtBtn = document.getElementById('chart-mode-lt');
+            const chartTlBtn = document.getElementById('chart-mode-tl');
+            if (chartLtBtn) chartLtBtn.textContent = r.consUnit;
+            if (chartTlBtn) chartTlBtn.textContent = r.costUnit;
+            const presets = r.tripPresets || [100, 300, 500, 750];
+            presets.forEach((val, idx) => {
+                const pb = document.getElementById(`trip-preset-${idx + 1}`);
+                if (pb) {
+                    pb.textContent = `${val} ${r.distUnit}`;
+                    pb.setAttribute('onclick', `setTripPresetKm(${val})`);
+                }
+            });
 
             setTxt('garage-title', 'Garajım', 'My Garage');
             setTxt('garage-subtitle', 'Araçlarını yönet, yeni araç ekle veya geçmişini gör', 'Manage your vehicles, add cars, or view history');
@@ -2356,13 +2680,13 @@
             setTxt('btn-trip-calc-label', 'Yol Hesapla', 'Trip Cost');
             setTxt('btn-customize-label', 'Özelleştir', 'Customize');
             setTxt('trip-modal-title', 'Yolculuk Maliyet Hesaplayıcı', 'Trip Cost Calculator');
-            setTxt('trip-lbl-distance', 'Mesafe (km)', 'Distance (km)');
+            setTxt('trip-lbl-distance', `Mesafe (${r.distUnit})`, `Distance (${r.distUnit})`);
             setTxt('trip-lbl-roundtrip', 'Gidiş-Dönüş (×2)', 'Round Trip (×2)');
             setTxt('trip-lbl-cond', 'Yol Koşulu', 'Driving Condition');
             setTxt('trip-cond-highway', 'Uzun Yol', 'Highway');
             setTxt('trip-cond-combined', 'Karma', 'Combined');
             setTxt('trip-cond-city', 'Şehir İçi', 'City');
-            setTxt('trip-lbl-price', 'Litre Fiyatı (₺)', 'Price / Liter (₺)');
+            setTxt('trip-lbl-price', `${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`);
             setTxt('trip-lbl-people', 'Kişi Sayısı', 'Passengers');
             setTxt('auth-modal-title', 'Bulut Hesabı', 'Cloud Account');
             setTxt('auth-modal-sub', 'Verilerini güvenle yedekle ve her cihazdan eriş', 'Back up your data safely and access from any device');
@@ -2386,18 +2710,18 @@
             setTxt('anon-consent-desc', 'Aracının yalnızca marka/modeli, yakıt türü ve ortalama tüketim değeri kimliğin tamamen gizli olarak topluluk ortalamasına eklenir. E-posta adresin veya kişisel bilgilerin asla paylaşılmaz. İstediğin zaman kapatabilirsin.', 'Only your vehicle make/model, fuel type, and average consumption will be shared anonymously to compute community averages. Your email and personal details are never shared, and you can turn it off anytime.');
             setTxt('anon-consent-cancel-btn', 'Vazgeç', 'Cancel');
             setTxt('anon-consent-confirm-btn', 'Onayla ve Katıl', 'Confirm & Join');
-            setTxt('lbl-cost-km', 'KM Maliyeti', 'Cost / KM');
+            setTxt('lbl-cost-km', r.distUnit === 'mi' ? 'Mil Maliyeti' : 'KM Maliyeti', r.distUnit === 'mi' ? 'Cost / Mi' : 'Cost / KM');
             setTxt('lbl-total-km', 'Toplam Yol', 'Total Dist.');
             setTxt('lbl-total-lt', 'Toplam Yakıt', 'Total Fuel');
             setTxt('empty-title', 'Henüz Yakıt Kaydı Yok', 'No Fuel Records Yet');
-            setTxt('empty-desc', 'Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve km başına maliyetini anında görebilirsin.', 'Log your first fuel purchase to instantly see your average consumption and cost per km.');
+            setTxt('empty-desc', `Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve ${r.distUnit} başına maliyetini anında görebilirsin.`, `Log your first fuel purchase to instantly see your average consumption and cost per ${r.distUnit}.`);
             setTxt('empty-add-btn', '+ İlk Yakıt Fişini Ekle', '+ Add First Fuel Receipt');
             setTxt('empty-demo-btn', 'Örnek Verilerle Nasıl Göründüğünü İncele', 'Preview with Sample Data');
 
             setTxt('details-title', 'Tüketim Geçmişi', 'Consumption History');
             setTxt('details-subtitle', 'Dolum bazlı grafik ve tüm kayıtlar', 'Refuel chart and all records');
             setTxt('filter-ALL', 'Tümü', 'All');
-            setTxt('filter-Benzin', 'Benzin', 'Petrol');
+            setTxt('filter-Benzin', 'Benzin', fuelDisplayName('Benzin'));
             setTxt('filter-Motorin', 'Motorin', 'Diesel');
             setTxt('details-trend-title', 'Son Dolumlar Trendi', 'Recent Refuels Trend');
             setTxt('details-records-heading', 'Tüm Dolum Kayıtları', 'All Refuel Records');
@@ -2408,16 +2732,18 @@
             setTxt('ai-card-desc', 'Şu an aktif değil — yakında fiş fotoğrafından otomatik okuyacak', 'Not active yet — photo auto-scan is coming soon');
             setTxt('ai-scan-badge', 'Yakında', 'Soon');
             setTxt('lbl-form-fuel', 'Yakıt Türü', 'Fuel Type');
-            setTxt('form-fuel-Benzin', 'Benzin', 'Petrol');
+            setTxt('form-fuel-Benzin', 'Benzin', fuelDisplayName('Benzin'));
             setTxt('form-fuel-Motorin', 'Motorin', 'Diesel');
             setTxt('lbl-form-date', 'Tarih', 'Date');
-            setTxt('lbl-form-unit-price', 'Litre Fiyatı (₺)', 'Price / Liter (₺)');
-            setTxt('lbl-form-liters', 'Alınan Litre (Lt)', 'Liters Filled (Lt)');
-            setTxt('lbl-form-total-tl', 'Toplam Tutar (₺)', 'Total Amount (₺)');
+            setTxt('lbl-form-unit-price', `${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`);
+            setTxt('lbl-form-liters', `Alınan ${r.volNameTr} (${r.volUnit})`, `${r.volNameEn}s Filled (${r.volUnit})`);
+            setTxt('lbl-form-total-tl', `Toplam Tutar (${r.currency})`, `Total Amount (${r.currency})`);
             setTxt('lbl-form-distance', 'Mesafe Giriş Tipi', 'Distance Entry Type');
-            setTxt('dist-mode-trip', 'Yapılan KM', 'Trip KM');
-            setTxt('dist-mode-odo', 'Kadran KM', 'Odometer KM');
-            setPh('entry-distance', distanceInputMode === 'trip' ? 'Örn: 445 km' : 'Örn: 148920 km', distanceInputMode === 'trip' ? 'e.g. 445 km' : 'e.g. 148920 km');
+            setTxt('dist-mode-trip', r.distUnit === 'mi' ? 'Yapılan Mil' : 'Yapılan KM', r.distUnit === 'mi' ? 'Trip Miles' : 'Trip KM');
+            setTxt('dist-mode-odo', r.distUnit === 'mi' ? 'Kadran (mi)' : 'Kadran KM', r.distUnit === 'mi' ? 'Odometer (mi)' : 'Odometer KM');
+            const exTrip = r.distUnit === 'mi' ? '280 mi' : '445 km';
+            const exOdo = r.distUnit === 'mi' ? '92400 mi' : '148920 km';
+            setPh('entry-distance', distanceInputMode === 'trip' ? `Örn: ${exTrip}` : `Örn: ${exOdo}`, distanceInputMode === 'trip' ? `e.g. ${exTrip}` : `e.g. ${exOdo}`);
             setTxt('lbl-form-condition', 'Kullanım Koşulu', 'Driving Condition');
             setTxt('opt-cond-combined', 'Karma Sürüş', 'Combined');
             setTxt('opt-cond-city', 'Şehir İçi', 'City');
@@ -2429,10 +2755,11 @@
             setTxt('add-mode-manual-btn', 'Fişten Elle Gir', 'Manual Receipt');
             setTxt('add-mode-display-btn', 'Yol Bilgisayarı', 'Trip Computer');
             setTxt('lbl-dash-fuel', 'Yakıt Türü', 'Fuel Type');
-            setTxt('lbl-dash-lt100', 'Ortalama (Lt/100km)', 'Average (Lt/100km)');
-            setTxt('lbl-dash-price', 'Litre Fiyatı (₺)', 'Price / Liter (₺)');
+            setTxt('lbl-dash-lt100', `Ortalama (${r.consUnit})`, `Average (${r.consUnit})`);
+            setTxt('lbl-dash-price', `${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`);
             setTxt('lbl-dash-date', 'Tarih', 'Date');
-            setTxt('lbl-dash-km', 'Mesafe (Opsiyonel)', 'Distance (Optional)');
+            setTxt('lbl-dash-km', `Mesafe (Opsiyonel)`, `Distance (Optional)`);
+            setPh('dash-entry-km', `100 ${r.distUnit}`, `100 ${r.distUnit}`);
             setTxt('lbl-dash-condition', 'Kullanım Koşulu', 'Driving Condition');
             setTxt('opt-dash-cond-combined', 'Karma Sürüş', 'Combined');
             setTxt('opt-dash-cond-city', 'Şehir İçi', 'City');
@@ -2440,6 +2767,7 @@
             setTxt('lbl-dash-note', 'Not (Opsiyonel)', 'Note (Optional)');
             setPh('dash-entry-note', 'Örn: Yol bilgisayarı', 'e.g. Trip computer');
             setTxt('btn-dash-submit', 'Kaydet ve Verilere Ekle', 'Save to Records');
+            if (typeof recalcFromUnitOrLiters === 'function') recalcFromUnitOrLiters();
 
             setTxt('community-title', 'Sürücü Topluluğu', 'Driver Community');
             setTxt('community-subtitle', 'Kıyaslama, gerçek sürücü notları, ipuçları ve anketler', 'Benchmarks, real driver notes, fuel tips & polls');
@@ -2786,7 +3114,7 @@
             return { avgLt, costPerKm, totalKm, totalLt, totalTl, count: entries.length };
         }
 
-        function animateValue(el, end, decimals, suffix = '') {
+        function animateValue(el, end, decimals, suffix = '', prefix = '') {
             if (!el) return;
             const start = 0;
             const duration = 420;
@@ -2795,7 +3123,7 @@
                 const progress = Math.min((now - startTime) / duration, 1);
                 const eased = 1 - Math.pow(1 - progress, 3);
                 const current = start + (end - start) * eased;
-                el.textContent = current.toFixed(decimals) + suffix;
+                el.textContent = prefix + current.toFixed(decimals) + suffix;
                 if (progress < 1) requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);
@@ -2884,15 +3212,15 @@
             const ltInp = document.getElementById('dash-entry-lt100');
             const spec = car.specs[fuel] || Object.values(car.specs)[0];
             if (ltInp && spec) {
-                ltInp.placeholder = spec.combined.toFixed(1);
+                ltInp.placeholder = toDisplayCons(spec.combined).toFixed(1);
             }
             const priceInp = document.getElementById('dash-entry-price');
             if (priceInp && !priceInp.value) {
                 const fEntries = getCarEntries(car.id, fuel);
-                const latestP = fEntries.length > 0 && Number(fEntries[0].unitPrice) > 0
+                const latestPLiter = fEntries.length > 0 && Number(fEntries[0].unitPrice) > 0
                     ? Number(fEntries[0].unitPrice)
                     : getDefaultFuelPrice(fuel);
-                priceInp.value = latestP.toFixed(2);
+                priceInp.value = toDisplayPricePerVol(latestPLiter).toFixed(2);
             }
         }
 
@@ -2901,54 +3229,58 @@
             if (!box) return;
             const car = getActiveCar();
             const isEn = state.lang === 'en';
+            const r = getRegion();
             const fuel = window._selectedFormFuel || car.fuels[0];
-            const lt100 = parseFloat(document.getElementById('dash-entry-lt100')?.value);
-            const price = parseFloat(document.getElementById('dash-entry-price')?.value);
-            const customKm = parseFloat(document.getElementById('dash-entry-km')?.value);
-            const tankCap = getCarTankCapacity(car, fuel);
+            const rawCons = parseFloat(document.getElementById('dash-entry-lt100')?.value);
+            const rawPricePerVol = parseFloat(document.getElementById('dash-entry-price')?.value);
+            const customDistDisplay = parseFloat(document.getElementById('dash-entry-km')?.value);
+            const tankCapL = getCarTankCapacity(car, fuel);
 
-            if (isNaN(lt100) || lt100 <= 0 || isNaN(price) || price <= 0) {
+            if (isNaN(rawCons) || rawCons <= 0 || isNaN(rawPricePerVol) || rawPricePerVol <= 0) {
                 box.innerHTML = `
                     <div class="text-center py-1.5 space-y-0.5">
-                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${isEn ? 'Enter your trip computer Lt/100km & fuel price' : 'Yol bilgisayarındaki Lt/100km ve litre fiyatını yaz'}</p>
-                        <p class="text-[11px] text-slate-400">${isEn ? 'Cost per km (₺/km) calculates instantly here' : 'Kilometre başına TL maliyeti burada anında hesaplanır'}</p>
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${isEn ? `Enter your trip computer ${r.consUnit} & fuel price` : `Yol bilgisayarındaki ${r.consUnit} ve yakıt fiyatını yaz`}</p>
+                        <p class="text-[11px] text-slate-400">${isEn ? `Cost per ${r.distUnit} (${r.costUnit}) calculates instantly here` : `${r.distUnit === 'mi' ? 'Mil' : 'Kilometre'} başına maliyet (${r.costUnit}) burada anında hesaplanır`}</p>
                     </div>
                 `;
                 return;
             }
 
-            const costPer100 = lt100 * price;
-            const costPerKm = costPer100 / 100;
-            const costPer1000 = costPer100 * 10;
-            const fullTankCost = tankCap * price;
-            const fullTankRange = (tankCap / lt100) * 100;
-            const hasCustomKm = !isNaN(customKm) && customKm > 0;
-            const customTotal = hasCustomKm ? customKm * costPerKm : null;
+            const lt100 = fromDisplayCons(rawCons);
+            const pricePerLiter = fromDisplayPricePerVol(rawPricePerVol);
+            const costPerKm = (lt100 * pricePerLiter) / 100;
+            const costPerDist = toDisplayCostPerDist(costPerKm);
+            const costPer100Dist = costPerDist * 100;
+            const costPer1000Dist = costPerDist * 1000;
+            const fullTankCost = tankCapL * pricePerLiter;
+            const fullTankRangeKm = lt100 > 0 ? (tankCapL / lt100) * 100 : 0;
+            const hasCustomDist = !isNaN(customDistDisplay) && customDistDisplay > 0;
+            const customTotal = hasCustomDist ? customDistDisplay * costPerDist : null;
 
             box.innerHTML = `
                 <div class="flex items-end justify-between gap-2">
                     <div>
-                        <p class="text-[11px] font-bold text-slate-500">${isEn ? 'Cost Per Kilometer' : 'Kilometre Başına Maliyet'}</p>
-                        <p class="text-3xl font-black text-emerald-500 tracking-tight mt-0.5">${costPerKm.toFixed(2)} <span class="text-base font-extrabold">₺/km</span></p>
+                        <p class="text-[11px] font-bold text-slate-500">${isEn ? (r.distUnit === 'mi' ? 'Cost Per Mile' : 'Cost Per Kilometer') : (r.distUnit === 'mi' ? 'Mil Başına Maliyet' : 'Kilometre Başına Maliyet')}</p>
+                        <p class="text-3xl font-black text-emerald-500 tracking-tight mt-0.5">${fmtMoney(costPerDist, 2)} <span class="text-base font-extrabold">/${r.distUnit}</span></p>
                     </div>
-                    ${hasCustomKm ? `
+                    ${hasCustomDist ? `
                     <div class="text-right bg-emerald-500/12 border border-emerald-500/20 rounded-xl px-2.5 py-1.5">
-                        <p class="text-[10px] font-bold text-slate-500">${Math.round(customKm).toLocaleString('tr-TR')} km ${isEn ? 'total' : 'tutarı'}</p>
-                        <p class="text-sm font-black text-slate-900 dark:text-white">${Math.round(customTotal).toLocaleString('tr-TR')} ₺</p>
+                        <p class="text-[10px] font-bold text-slate-500">${Math.round(customDistDisplay).toLocaleString(r.locale)} ${r.distUnit} ${isEn ? 'total' : 'tutarı'}</p>
+                        <p class="text-sm font-black text-slate-900 dark:text-white">${fmtMoney(customTotal, 0)}</p>
                     </div>` : ''}
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                     <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-1.5 px-2">
-                        <p class="text-[10px] font-semibold text-slate-500">100 km</p>
-                        <p class="text-xs font-black text-slate-900 dark:text-white">${Math.round(costPer100).toLocaleString('tr-TR')} ₺</p>
+                        <p class="text-[10px] font-semibold text-slate-500">100 ${r.distUnit}</p>
+                        <p class="text-xs font-black text-slate-900 dark:text-white">${fmtMoney(costPer100Dist, 0)}</p>
                     </div>
                     <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-1.5 px-2">
-                        <p class="text-[10px] font-semibold text-slate-500">1.000 km</p>
-                        <p class="text-xs font-black text-slate-900 dark:text-white">${Math.round(costPer1000).toLocaleString('tr-TR')} ₺</p>
+                        <p class="text-[10px] font-semibold text-slate-500">${(1000).toLocaleString(r.locale)} ${r.distUnit}</p>
+                        <p class="text-xs font-black text-slate-900 dark:text-white">${fmtMoney(costPer1000Dist, 0)}</p>
                     </div>
                 </div>
                 <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
-                    ${isEn ? `Full tank (${tankCap} Lt):` : `Tam depo (${tankCap} Lt):`} <strong class="text-slate-800 dark:text-slate-200">~${Math.round(fullTankCost).toLocaleString('tr-TR')} ₺</strong> • <strong class="text-emerald-600 dark:text-emerald-400">~${Math.round(fullTankRange).toLocaleString('tr-TR')} km</strong>
+                    ${isEn ? `Full tank (${fmtVol(tankCapL, 0)}):` : `Tam depo (${fmtVol(tankCapL, 0)}):`} <strong class="text-slate-800 dark:text-slate-200">~${fmtMoney(fullTankCost, 0)}</strong> • <strong class="text-emerald-600 dark:text-emerald-400">~${fmtDist(fullTankRangeKm)}</strong>
                 </p>
             `;
         }
@@ -2958,19 +3290,29 @@
             const car = getActiveCar();
             const isEn = state.lang === 'en';
             const fuel = window._selectedFormFuel || car.fuels[0];
-            const lt100 = parseFloat(document.getElementById('dash-entry-lt100')?.value);
-            const unitPrice = parseFloat(document.getElementById('dash-entry-price')?.value);
+            const rawCons = parseFloat(document.getElementById('dash-entry-lt100')?.value);
+            const rawPricePerVol = parseFloat(document.getElementById('dash-entry-price')?.value);
             const date = document.getElementById('dash-entry-date')?.value || new Date().toISOString().split('T')[0];
-            const rawKm = parseFloat(document.getElementById('dash-entry-km')?.value);
-            const distanceKm = (!isNaN(rawKm) && rawKm > 0) ? Math.round(rawKm) : 100;
+            const rawDistDisplay = parseFloat(document.getElementById('dash-entry-km')?.value);
+            const distDisplay = (!isNaN(rawDistDisplay) && rawDistDisplay > 0) ? rawDistDisplay : 100;
+            const distanceKm = Math.max(1, Math.round(fromDisplayDist(distDisplay)));
             const condition = document.getElementById('dash-entry-condition')?.value || 'combined';
             const rawNote = (document.getElementById('dash-entry-note')?.value || '').trim();
             const note = rawNote || (isEn ? 'Trip computer' : 'Yol bilgisayarı');
 
-            if (isNaN(lt100) || lt100 <= 0 || isNaN(unitPrice) || unitPrice <= 0) return;
+            if (isNaN(rawCons) || rawCons <= 0 || isNaN(rawPricePerVol) || rawPricePerVol <= 0) return;
 
+            const lt100 = fromDisplayCons(rawCons);
+            const unitPrice = Number(fromDisplayPricePerVol(rawPricePerVol).toFixed(4));
             const liters = Number(((distanceKm / 100) * lt100).toFixed(2));
             const totalTl = Number((liters * unitPrice).toFixed(2));
+
+            // Kayıt öncesi kıyaslama: daha ekonomikse Özet ekranında zarif ışık dalgası tetikle
+            const prevEntries = getCarEntries(car.id, fuel);
+            const prevAvg = computeMetrics(prevEntries).avgLt;
+            const spec = car.specs[fuel] || Object.values(car.specs)[0];
+            const refLt = prevAvg || (spec ? spec.combined : null);
+            if (refLt && lt100 <= refLt) window._triggerEcoPraiseSweep = true;
 
             state.entries.unshift({
                 id: 'ent_' + Date.now(),
@@ -2997,8 +3339,8 @@
             syncMyCommunityBenchmark();
             switchTab('dashboard');
             showToast(isEn
-                ? `Saved! (${(totalTl / distanceKm).toFixed(2)} ₺/km)`
-                : `Kaydedildi! (${(totalTl / distanceKm).toFixed(2)} ₺/km)`);
+                ? `Saved! (${fmtCostPerDist(totalTl / distanceKm)})`
+                : `Kaydedildi! (${fmtCostPerDist(totalTl / distanceKm)})`);
         }
 
         function renderAddFormFuels() {
@@ -3048,22 +3390,20 @@
             window._selectedFormFuel = targetFuel;
             const upInput = document.getElementById('entry-unit-price');
             if (upInput) {
-                if (targetFuel === 'LPG') upInput.placeholder = '46.60';
-                else if (targetFuel === 'Benzin') upInput.placeholder = '76.85';
-                else if (targetFuel === 'Motorin') upInput.placeholder = '87.95';
+                upInput.placeholder = toDisplayPricePerVol(getDefaultFuelPrice(targetFuel)).toFixed(2);
             }
             const dashPrice = document.getElementById('dash-entry-price');
             if (dashPrice) {
                 const fEntries = getCarEntries(car.id, targetFuel);
-                const latestP = fEntries.length > 0 && Number(fEntries[0].unitPrice) > 0
+                const latestPLiter = fEntries.length > 0 && Number(fEntries[0].unitPrice) > 0
                     ? Number(fEntries[0].unitPrice)
                     : getDefaultFuelPrice(targetFuel);
-                dashPrice.value = latestP.toFixed(2);
-                dashPrice.placeholder = getDefaultFuelPrice(targetFuel).toFixed(2);
+                dashPrice.value = toDisplayPricePerVol(latestPLiter).toFixed(2);
+                dashPrice.placeholder = toDisplayPricePerVol(getDefaultFuelPrice(targetFuel)).toFixed(2);
             }
             const dashLt = document.getElementById('dash-entry-lt100');
             const spec = car.specs[targetFuel] || Object.values(car.specs)[0];
-            if (dashLt && spec) dashLt.placeholder = spec.combined.toFixed(1);
+            if (dashLt && spec) dashLt.placeholder = toDisplayCons(spec.combined).toFixed(1);
             if (addEntryMode === 'car_display') recalcCarDisplayPreview();
         }
 
@@ -3112,7 +3452,7 @@
             const inp = document.getElementById('ref-petrol-price-input');
             const val = parseFloat(inp?.value);
             if (!isNaN(val) && val > 0) {
-                state.refPetrolPrice = val;
+                state.refPetrolPrice = Number(fromDisplayPricePerVol(val).toFixed(4));
                 saveState();
                 showToast(state.lang === 'en' ? 'Reference petrol price updated!' : 'Referans benzin fiyatı güncellendi!');
             }
@@ -3137,10 +3477,11 @@
             const car = getActiveCar();
             if (!car) return;
             const cost = parseFloat(document.getElementById('lpg-kit-cost-input')?.value);
-            const monthlyKm = parseFloat(document.getElementById('lpg-monthly-km-input')?.value);
+            const monthlyDistDisplay = parseFloat(document.getElementById('lpg-monthly-km-input')?.value);
             if (!isNaN(cost) && cost > 0) {
                 car.lpgKitCost = Math.round(cost);
-                car.lpgMonthlyKm = (!isNaN(monthlyKm) && monthlyKm >= 50) ? Math.round(monthlyKm) : 1000;
+                const monthlyKm = (!isNaN(monthlyDistDisplay) && monthlyDistDisplay >= 30) ? Math.round(fromDisplayDist(monthlyDistDisplay)) : 1000;
+                car.lpgMonthlyKm = monthlyKm;
                 editingLpgPayback = false;
                 saveState();
                 renderDetails();
@@ -3177,6 +3518,7 @@
         function openTripCalcModal() {
             const car = getActiveCar();
             const isEn = state.lang === 'en';
+            const r = getRegion();
             const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
             const sub = document.getElementById('trip-modal-sub');
             if (sub) sub.textContent = `${formatCarTitle(car)} • ${fuelDisplayName(fuel)}`;
@@ -3184,11 +3526,10 @@
             const fuelEntries = getCarEntries(car.id, fuel);
             const priceInput = document.getElementById('trip-price-input');
             if (priceInput) {
-                if (fuelEntries.length > 0 && Number(fuelEntries[0].unitPrice) > 0) {
-                    priceInput.value = Number(fuelEntries[0].unitPrice).toFixed(2);
-                } else {
-                    priceInput.value = fuel === 'LPG' ? '46.60' : (fuel === 'Motorin' ? '87.95' : '76.85');
-                }
+                const baseLiterPrice = (fuelEntries.length > 0 && Number(fuelEntries[0].unitPrice) > 0)
+                    ? Number(fuelEntries[0].unitPrice)
+                    : getDefaultFuelPrice(fuel);
+                priceInput.value = toDisplayPricePerVol(baseLiterPrice).toFixed(2);
             }
             updateTripCalc();
             const m = document.getElementById('trip-calc-modal');
@@ -3252,10 +3593,13 @@
                     : 'h-full rounded-xl text-xs font-bold text-slate-500';
             });
 
-            const rawKm = Math.max(0, parseFloat(document.getElementById('trip-distance-input')?.value) || 0);
+            const r = getRegion();
+            const rawDistDisplay = Math.max(0, parseFloat(document.getElementById('trip-distance-input')?.value) || 0);
             const isRound = !!document.getElementById('trip-roundtrip-chk')?.checked;
-            const totalKm = isRound ? rawKm * 2 : rawKm;
-            const unitPrice = Math.max(0, parseFloat(document.getElementById('trip-price-input')?.value) || 0);
+            const totalDistDisplay = isRound ? rawDistDisplay * 2 : rawDistDisplay;
+            const totalKm = fromDisplayDist(totalDistDisplay);
+            const rawPricePerVol = Math.max(0, parseFloat(document.getElementById('trip-price-input')?.value) || 0);
+            const unitPrice = fromDisplayPricePerVol(rawPricePerVol);
 
             const rateInfo = getTripConsumptionForFuel(car, fuel, tripCalcCond);
             const lt100 = rateInfo.lt100;
@@ -3267,25 +3611,25 @@
             const srcEl = document.getElementById('trip-rate-source');
             if (srcEl) {
                 srcEl.textContent = rateInfo.isReal
-                    ? (isEn ? `Your avg: ${lt100.toFixed(1)} Lt/100km` : `Gerçek ortalaman: ${lt100.toFixed(1)} Lt/100km`)
-                    : (isEn ? `Factory est: ${lt100.toFixed(1)} Lt/100km` : `Fabrika verisi: ${lt100.toFixed(1)} Lt/100km`);
+                    ? (isEn ? `Your avg: ${fmtCons(lt100)}` : `Gerçek ortalaman: ${fmtCons(lt100)}`)
+                    : (isEn ? `Factory est: ${fmtCons(lt100)}` : `Fabrika verisi: ${fmtCons(lt100)}`);
             }
 
             let lpgCompareHtml = '';
             if (car.fuels.includes('LPG') && car.fuels.includes('Benzin') && totalKm > 0 && unitPrice > 0) {
-                const lpgPrice = fuel === 'LPG' ? unitPrice : ((getCarEntries(car.id, 'LPG')[0]?.unitPrice) || Number((unitPrice / 1.65).toFixed(2)));
+                const lpgPrice = fuel === 'LPG' ? unitPrice : ((getCarEntries(car.id, 'LPG')[0]?.unitPrice) || Number((unitPrice / 1.65).toFixed(4)));
                 const petrolPrice = fuel === 'Benzin' ? unitPrice : getReferencePetrolPrice(car, lpgPrice).price;
                 const lpgRate = getTripConsumptionForFuel(car, 'LPG', tripCalcCond).lt100;
                 const petrolRate = getTripConsumptionForFuel(car, 'Benzin', tripCalcCond).lt100;
                 const lpgTripTl = (totalKm / 100) * lpgRate * lpgPrice;
                 const petrolTripTl = (totalKm / 100) * petrolRate * petrolPrice;
                 const diffTl = petrolTripTl - lpgTripTl;
-                if (diffTl > 5) {
+                if (diffTl > 0.5) {
                     const savePct = (diffTl / petrolTripTl) * 100;
                     lpgCompareHtml = `
                         <div class="rounded-xl bg-emerald-500/12 border border-emerald-500/25 px-3 py-2 flex items-center justify-between gap-2 text-xs font-extrabold" style="${getPositiveGreenStyle(savePct)}">
-                            <span>${isEn ? 'LPG vs Petrol Savings:' : 'Bu Yolda LPG Tasarrufu:'}</span>
-                            <span>+${Math.round(diffTl).toLocaleString('tr-TR')} ₺ (%${Math.round(savePct)})</span>
+                            <span>${isEn ? `LPG vs ${fuelDisplayName('Benzin')} Savings:` : 'Bu Yolda LPG Tasarrufu:'}</span>
+                            <span>${fmtMoney(diffTl, 0, true)} (%${Math.round(savePct)})</span>
                         </div>
                     `;
                 }
@@ -3301,31 +3645,31 @@
                 resBox.innerHTML = `
                     <div class="flex items-end justify-between gap-2">
                         <div>
-                            <p class="text-xs font-bold text-slate-500">${isEn ? `Estimated Cost (${Math.round(totalKm)} km)` : `Tahmini Yol Maliyeti (${Math.round(totalKm).toLocaleString('tr-TR')} km)`}</p>
-                            <p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5">${Math.round(totalCost).toLocaleString('tr-TR')} <span class="text-lg font-extrabold text-emerald-500">₺</span></p>
+                            <p class="text-xs font-bold text-slate-500">${isEn ? `Estimated Cost (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})` : `Tahmini Yol Maliyeti (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})`}</p>
+                            <p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5">${fmtMoney(totalCost, 0)}</p>
                         </div>
                         ${tripCalcPeople > 1 ? `
                         <div class="text-right bg-emerald-500/12 border border-emerald-500/20 rounded-xl px-3 py-1.5">
                             <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">${isEn ? `Per Person (${tripCalcPeople})` : `Kişi Başı (${tripCalcPeople} kişi)`}</p>
-                            <p class="text-base font-black text-emerald-500">${Math.round(perPerson).toLocaleString('tr-TR')} ₺</p>
+                            <p class="text-base font-black text-emerald-500">${fmtMoney(perPerson, 0)}</p>
                         </div>` : ''}
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
                             <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Fuel Needed' : 'Gerekli Yakıt'}</p>
-                            <p class="text-sm font-black text-slate-900 dark:text-white">${litersNeeded.toFixed(1)} Lt${tanksNeeded >= 1 ? ` <span class="text-[11px] font-bold text-slate-400">(${tanksNeeded.toFixed(1)} ${isEn ? 'tank' : 'depo'})</span>` : ''}</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">${fmtVol(litersNeeded, 1)}${tanksNeeded >= 1 ? ` <span class="text-[11px] font-bold text-slate-400">(${tanksNeeded.toFixed(1)} ${isEn ? 'tank' : 'depo'})</span>` : ''}</p>
                         </div>
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Cost / KM' : 'KM Maliyeti'}</p>
-                            <p class="text-sm font-black text-emerald-500">${costPerKm.toFixed(2)} ₺/km</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? (r.distUnit === 'mi' ? 'Cost / Mi' : 'Cost / KM') : (r.distUnit === 'mi' ? 'Mil Maliyeti' : 'KM Maliyeti')}</p>
+                            <p class="text-sm font-black text-emerald-500">${fmtCostPerDist(costPerKm)}</p>
                         </div>
                     </div>
                     <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] px-3 py-2 flex items-center justify-between gap-2 text-xs">
                         <div class="min-w-0">
-                            <span class="font-bold text-slate-500">${isEn ? `1 Full Tank (${tankCap} Lt):` : `1 Tam Depo (${tankCap} Lt):`}</span>
-                            <strong class="text-slate-900 dark:text-white ml-1">~${Math.round(fullTankCost).toLocaleString('tr-TR')} ₺</strong>
+                            <span class="font-bold text-slate-500">${isEn ? `1 Full Tank (${fmtVol(tankCap, 0)}):` : `1 Tam Depo (${fmtVol(tankCap, 0)}):`}</span>
+                            <strong class="text-slate-900 dark:text-white ml-1">~${fmtMoney(fullTankCost, 0)}</strong>
                             <span class="text-slate-400 mx-1">•</span>
-                            <strong class="text-emerald-600 dark:text-emerald-400">~${Math.round(fullTankRange).toLocaleString('tr-TR')} km</strong>
+                            <strong class="text-emerald-600 dark:text-emerald-400">~${fmtDist(fullTankRange)}</strong>
                         </div>
                         <button type="button" onclick="closeTripCalcModal(); openEditSpecsModal('${car.id}');" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">${isEn ? 'Tank ✎' : 'Depo ✎'}</button>
                     </div>
@@ -3337,6 +3681,7 @@
         function renderDashboard() {
             const car = getActiveCar();
             const isEn = state.lang === 'en';
+            const r = getRegion();
             document.getElementById('header-car-name').textContent = formatCarShortLabel(car);
             const sil = document.getElementById('hero-car-silhouette');
             if (sil) sil.innerHTML = getCarSilhouetteSVG(car.bodyType || 'sedan');
@@ -3351,7 +3696,7 @@
                 const btnLpg = document.getElementById('dash-fuel-lpg');
                 const btnBenzin = document.getElementById('dash-fuel-benzin');
                 btnLpg.textContent = isEn ? 'LPG Consumption' : 'LPG Tüketimi';
-                btnBenzin.textContent = isEn ? 'Petrol Consumption' : 'Benzin Tüketimi';
+                btnBenzin.textContent = isEn ? `${fuelDisplayName('Benzin')} Consumption` : 'Benzin Tüketimi';
                 btnLpg.className = state.activeFuel === 'LPG'
                     ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow'
                     : 'py-2 rounded-xl text-xs font-bold text-slate-500';
@@ -3369,42 +3714,93 @@
             const m = computeMetrics(entries);
             const spec = car.specs[state.activeFuel] || Object.values(car.specs)[0];
 
+            const heroCard = document.getElementById('hero-gauge-card');
+            const ecoPill = document.getElementById('hero-eco-pill');
             const arc = document.getElementById('gauge-arc-progress');
             const emptyBox = document.getElementById('empty-dashboard-state');
+
+            if (heroCard) heroCard.classList.remove('eco-card-tier-1', 'eco-card-tier-2', 'eco-card-tier-3');
+            if (arc) {
+                arc.classList.remove('eco-gauge-glow-1', 'eco-gauge-glow-2', 'eco-gauge-glow-3');
+                arc.setAttribute('stroke', 'url(#gaugeGrad)');
+            }
+            if (ecoPill) {
+                ecoPill.classList.add('hidden');
+                ecoPill.classList.remove('inline-flex');
+            }
 
             if (m.avgLt === null) {
                 document.getElementById('hero-avg-lt').textContent = '--';
                 const heroStatusEl = document.getElementById('hero-status-text');
                 heroStatusEl.textContent = isEn ? 'Awaiting first fuel record' : 'İlk yakıt kaydı bekleniyor';
                 heroStatusEl.style.cssText = '';
-                document.getElementById('hero-cost-km').textContent = '-- ₺';
-                document.getElementById('hero-total-km').textContent = '0 km';
-                document.getElementById('hero-total-lt').textContent = '0 Lt';
+                document.getElementById('hero-cost-km').textContent = r.currencyPos === 'before' ? `${r.currency}--` : `-- ${r.currency}`;
+                document.getElementById('hero-total-km').textContent = `0 ${r.distUnit}`;
+                document.getElementById('hero-total-lt').textContent = `0 ${r.volUnit}`;
                 if (arc) arc.style.strokeDashoffset = '301.6';
                 if (emptyBox) emptyBox.classList.remove('hidden');
             } else {
                 if (emptyBox) emptyBox.classList.add('hidden');
-                animateValue(document.getElementById('hero-avg-lt'), m.avgLt, 1, '');
-                animateValue(document.getElementById('hero-cost-km'), m.costPerKm, 2, ' ₺');
-                document.getElementById('hero-total-km').textContent = `${Math.round(m.totalKm).toLocaleString('tr-TR')} km`;
-                document.getElementById('hero-total-lt').textContent = `${m.totalLt.toFixed(1)} Lt`;
-
-                const diff = m.avgLt - spec.combined;
-                const heroStatusEl = document.getElementById('hero-status-text');
-                if (diff <= 0) {
-                    const betterPct = spec.combined > 0 ? (Math.abs(diff) / spec.combined) * 100 : 0;
-                    heroStatusEl.textContent = isEn
-                        ? `${Math.abs(diff).toFixed(1)} Lt below factory avg`
-                        : `Fabrika ortalamasından ${Math.abs(diff).toFixed(1)} Lt düşük`;
-                    heroStatusEl.style.cssText = getPositiveGreenStyle(betterPct) + ' font-weight:800;';
+                const dispCons = toDisplayCons(m.avgLt);
+                const dispCost = toDisplayCostPerDist(m.costPerKm);
+                animateValue(document.getElementById('hero-avg-lt'), dispCons, 1, '');
+                if (r.currencyPos === 'before') {
+                    animateValue(document.getElementById('hero-cost-km'), dispCost, 2, '', r.currency);
                 } else {
-                    heroStatusEl.textContent = isEn
-                        ? `+${diff.toFixed(1)} Lt above factory avg`
-                        : `Fabrika ortalamasından +${diff.toFixed(1)} Lt fazla`;
+                    animateValue(document.getElementById('hero-cost-km'), dispCost, 2, ` ${r.currency}`);
+                }
+                document.getElementById('hero-total-km').textContent = fmtDist(m.totalKm);
+                document.getElementById('hero-total-lt').textContent = fmtVol(m.totalLt, 1);
+
+                const diffLt = m.avgLt - spec.combined;
+                const heroStatusEl = document.getElementById('hero-status-text');
+                const isBetterFactory = diffLt <= 0;
+                const betterPct = isBetterFactory && spec.combined > 0 ? (Math.abs(diffLt) / spec.combined) * 100 : 0;
+                const dispDiffVal = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(spec.combined));
+
+                if (isBetterFactory) {
+                    heroStatusEl.textContent = r.consHigherBetter
+                        ? (isEn ? `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg` : `Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} yüksek`)
+                        : (isEn ? `${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg` : `Fabrika ortalamasından ${dispDiffVal.toFixed(1)} ${r.consShort} düşük`);
+                    heroStatusEl.style.cssText = getPositiveGreenStyle(betterPct) + ' font-weight:800;';
+
+                    // Görünümle Eko Övgü: kademeli zümrüt parıltı + üst ışık çizgisi + yaprak rozeti
+                    const tier = getEcoPraiseTier(betterPct);
+                    if (tier > 0) {
+                        if (heroCard) heroCard.classList.add(`eco-card-tier-${tier}`);
+                        if (arc) {
+                            arc.setAttribute('stroke', 'url(#gaugeGradEco)');
+                            arc.classList.add(`eco-gauge-glow-${tier}`);
+                        }
+                        if (ecoPill && betterPct >= 2) {
+                            ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(betterPct)}%</span>`;
+                            ecoPill.style.cssText = getPositiveGreenStyle(betterPct);
+                            ecoPill.classList.remove('hidden');
+                            ecoPill.classList.add('inline-flex');
+                        }
+                    }
+                } else {
+                    heroStatusEl.textContent = r.consHigherBetter
+                        ? (isEn ? `-${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg` : `Fabrika ortalamasından -${dispDiffVal.toFixed(1)} ${r.consShort} düşük`)
+                        : (isEn ? `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg` : `Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} fazla`);
                     heroStatusEl.style.cssText = '';
                 }
 
-                const ratio = Math.min(Math.max(m.avgLt / 16, 0.08), 1);
+                // Kayıt sonrası 1 kerelik zarif kokpit ışık dalgası
+                if (window._triggerEcoPraiseSweep) {
+                    window._triggerEcoPraiseSweep = false;
+                    const sweepEl = document.getElementById('hero-praise-sweep');
+                    if (sweepEl) {
+                        sweepEl.classList.remove('is-sweeping');
+                        void sweepEl.offsetWidth;
+                        sweepEl.classList.add('is-sweeping');
+                        setTimeout(() => sweepEl.classList.remove('is-sweeping'), 1250);
+                    }
+                }
+
+                const ratio = r.consHigherBetter
+                    ? Math.min(Math.max(dispCons / 65, 0.12), 1)
+                    : Math.min(Math.max(m.avgLt / 16, 0.08), 1);
                 if (arc) arc.style.strokeDashoffset = (301.6 * (1 - ratio)).toFixed(1);
             }
 
@@ -3416,41 +3812,50 @@
                 const last = entries[0];
                 const lLt100 = (last.liters / last.distanceKm) * 100;
                 let prevCompareBadge = '';
+                let lastIsEcoWin = false;
+                let lastBetterPct = 0;
                 if (entries.length >= 2) {
                     const prev = entries[1];
                     const pLt100 = (prev.liters / prev.distanceKm) * 100;
-                    const diffPrev = lLt100 - pLt100;
-                    const pctPrev = pLt100 > 0 ? Math.abs((diffPrev / pLt100) * 100) : 0;
-                    const isDown = diffPrev <= 0;
+                    const diffPrevLt = lLt100 - pLt100;
+                    const pctPrev = pLt100 > 0 ? Math.abs((diffPrevLt / pLt100) * 100) : 0;
+                    const isDown = diffPrevLt <= 0;
+                    lastIsEcoWin = isDown && pctPrev >= 1;
+                    lastBetterPct = pctPrev;
                     const posStyle = isDown ? getPositiveGreenStyle(pctPrev) : '';
+                    const deltaStr = fmtConsDelta(lLt100, pLt100);
                     prevCompareBadge = `
-                        <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${isDown ? 'bg-emerald-500/12' : 'bg-rose-500/10 text-rose-500'} text-xs font-extrabold" ${posStyle ? `style="${posStyle}"` : ''}>
-                            <span>${isEn ? 'vs Previous Tank:' : 'Önceki Doluma Göre:'}</span>
-                            <span>${diffPrev > 0 ? '+' : ''}${diffPrev.toFixed(1)} Lt (${isDown ? (isEn ? `%${pctPrev.toFixed(0)} less` : `%${pctPrev.toFixed(0)} daha az`) : (isEn ? `%${pctPrev.toFixed(0)} more` : `%${pctPrev.toFixed(0)} daha fazla`)})</span>
+                        <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${isDown ? 'eco-pill-glow' : 'bg-rose-500/10 text-rose-500'} text-xs font-extrabold" ${posStyle ? `style="${posStyle}"` : ''}>
+                            <span class="inline-flex items-center gap-1.5">${isDown ? buildEcoTrendSvg(true, 13) : buildEcoTrendSvg(false, 13)}<span>${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</span></span>
+                            <span>${deltaStr} (${isDown ? (isEn ? `${pctPrev.toFixed(0)}% less` : `%${pctPrev.toFixed(0)} az`) : (isEn ? `${pctPrev.toFixed(0)}% more` : `%${pctPrev.toFixed(0)} fazla`)})</span>
                         </div>
                     `;
+                } else if (spec && lLt100 <= spec.combined) {
+                    lastIsEcoWin = true;
+                    lastBetterPct = spec.combined > 0 ? ((spec.combined - lLt100) / spec.combined) * 100 : 5;
                 }
                 cards.push(`
-                    <div class="premium-card rounded-3xl p-4 space-y-2.5">
+                    <div class="premium-card ${lastIsEcoWin ? 'eco-mini-praise' : ''} rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
                                 <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Last Refuel Summary' : 'Son Dolum Özeti'}</span>
+                                ${lastIsEcoWin ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full eco-pill-glow" style="${getPositiveGreenStyle(lastBetterPct)}">${buildEcoLeafSvg(11)}</span>` : ''}
                                 <button type="button" onclick="openMetricInfo('last_fill')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <span class="text-xs font-bold text-slate-400">${last.date}</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center pt-0.5">
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                            <div class="${lastIsEcoWin ? 'eco-tile-praise' : 'bg-slate-100 dark:bg-white/[0.03]'} rounded-2xl p-2.5">
                                 <p class="text-xs text-slate-500">${isEn ? 'Consumption' : 'Tüketim'}</p>
-                                <p class="text-base font-black text-emerald-500">${lLt100.toFixed(1)} Lt</p>
+                                <p class="text-base font-black text-emerald-500" ${lastIsEcoWin ? `style="${getPositiveGreenStyle(lastBetterPct)}"` : ''}>${fmtCons(lLt100, true)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs text-slate-500">${isEn ? 'Distance' : 'Mesafe'}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white">${last.distanceKm} km</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white">${fmtDist(last.distanceKm)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs text-slate-500">${isEn ? 'Amount' : 'Tutar'}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white">${Number(last.totalTl).toFixed(0)} ₺</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white">${fmtMoney(last.totalTl, 0)}</p>
                             </div>
                         </div>
                         ${prevCompareBadge}
@@ -3471,15 +3876,15 @@
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white">${spec.city.toFixed(1)} Lt</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white">${fmtCons(spec.city, true)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
-                                <p class="text-base font-black text-amber-500">${spec.combined.toFixed(1)} Lt</p>
+                                <p class="text-base font-black text-amber-500">${fmtCons(spec.combined, true)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
-                                <p class="text-base font-black text-emerald-500">${spec.highway.toFixed(1)} Lt</p>
+                                <p class="text-base font-black text-emerald-500">${fmtCons(spec.highway, true)}</p>
                             </div>
                         </div>
                     </div>
@@ -3491,10 +3896,10 @@
                 if (entries.length >= 2) {
                     const lastLt = (entries[0].liters / entries[0].distanceKm) * 100;
                     const prevLt = (entries[1].liters / entries[1].distanceKm) * 100;
-                    const d = lastLt - prevLt;
+                    const dStr = fmtConsDelta(lastLt, prevLt);
                     prevTankText = isEn
-                        ? ` • vs Last Tank: ${d > 0 ? '+' : ''}${d.toFixed(1)} Lt`
-                        : ` • Önceki Doluma Göre: ${d > 0 ? '+' : ''}${d.toFixed(1)} Lt`;
+                        ? ` • vs Last Tank: ${dStr}`
+                        : ` • Önceki Doluma Göre: ${dStr}`;
                 }
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 flex items-center justify-between gap-2">
@@ -3506,7 +3911,7 @@
                             <p class="text-xs text-slate-500 truncate">${isEn ? `${m.count} refuels` : `${m.count} dolum`}${prevTankText}</p>
                         </div>
                         <div class="text-right shrink-0">
-                            <p class="text-base font-black text-slate-900 dark:text-white">${m.totalTl.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</p>
+                            <p class="text-base font-black text-slate-900 dark:text-white">${fmtMoney(m.totalTl, 0)}</p>
                             <p class="text-xs text-slate-500">${isEn ? 'Total Spent' : 'Toplam Tutar'}</p>
                         </div>
                     </div>
@@ -3516,7 +3921,7 @@
             if (state.visibleWidgets.community_card && spec) {
                 const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
                 const subCommText = state.anonymousShare
-                    ? (isEn ? `Crowd Avg: ${crowdAvg} Lt/100km` : `Topluluk Ort: ${crowdAvg} Lt/100km`)
+                    ? (isEn ? `Crowd Avg: ${fmtCons(crowdAvg)}` : `Topluluk Ort: ${fmtCons(crowdAvg)}`)
                     : (isEn ? 'Enable anonymous contribution to compare' : 'Kıyaslamak için anonim katkıyı açın');
                 cards.push(`
                     <div onclick="switchTab('community')" class="premium-card rounded-3xl p-4 flex items-center justify-between cursor-pointer pressable">
@@ -3547,7 +3952,7 @@
                             </div>
                             <p class="text-xs text-slate-500">${ym}</p>
                         </div>
-                        <p class="text-base font-black text-emerald-500">${monthTotal.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</p>
+                        <p class="text-base font-black text-emerald-500">${fmtMoney(monthTotal, 0)}</p>
                     </div>
                 `);
             }
@@ -3593,9 +3998,10 @@
             renderDetails();
         }
 
-        function getChartBarPalette(val, refVal, isDark) {
-            const ratio = refVal > 0 ? (val - refVal) / refVal : 0;
-            // Ekonomik (referansın %3+ altında) -> canlı uyumlu zümrüt yeşili
+        function getChartBarPalette(val, refVal, isDark, higherIsBetter = false) {
+            const rawRatio = refVal > 0 ? (val - refVal) / refVal : 0;
+            const ratio = higherIsBetter ? -rawRatio : rawRatio;
+            // Ekonomik (referanstan %3+ daha iyi) -> canlı uyumlu zümrüt yeşili
             if (ratio <= -0.03) {
                 const veryGood = ratio <= -0.10;
                 return {
@@ -3606,7 +4012,7 @@
                     dot: isDark ? '#34E69E' : '#059669'
                 };
             }
-            // Yüksek (referansın %4+ üstünde) -> sıcak mercan / kiremit
+            // Yüksek tüketim / düşük verim -> sıcak mercan / kiremit
             if (ratio >= 0.04) {
                 return {
                     tier: 'high',
@@ -3659,6 +4065,7 @@
                 btnTl.className = chartMode === 'tl' ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950' : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500';
             }
 
+            const r = getRegion();
             const entries = getCarEntries(car.id, detailsFuelFilter);
             const m = computeMetrics(entries);
             const avgTag = document.getElementById('chart-avg-tag');
@@ -3667,8 +4074,8 @@
                     avgTag.textContent = isEn ? 'Avg: --' : 'Ort: --';
                 } else {
                     avgTag.textContent = chartMode === 'lt'
-                        ? (isEn ? `Avg: ${m.avgLt.toFixed(1)} Lt` : `Ort: ${m.avgLt.toFixed(1)} Lt`)
-                        : (isEn ? `Avg: ${m.costPerKm.toFixed(2)} ₺/km` : `Ort: ${m.costPerKm.toFixed(2)} ₺/km`);
+                        ? (isEn ? `Avg: ${fmtCons(m.avgLt, true)}` : `Ort: ${fmtCons(m.avgLt, true)}`)
+                        : (isEn ? `Avg: ${fmtCostPerDist(m.costPerKm)}` : `Ort: ${fmtCostPerDist(m.costPerKm)}`);
                 }
             }
 
@@ -3690,25 +4097,30 @@
                     `;
                 } else {
                     const isDark = state.theme === 'dark';
+                    const higherBetter = chartMode === 'lt' && r.consHigherBetter;
                     const recent = entries.slice(0, 7).reverse();
-                    const vals = recent.map(e => chartMode === 'lt' ? (e.liters / e.distanceKm) * 100 : (e.totalTl / e.distanceKm));
+                    const vals = recent.map(e => chartMode === 'lt'
+                        ? toDisplayCons((e.liters / e.distanceKm) * 100)
+                        : toDisplayCostPerDist(e.totalTl / e.distanceKm));
                     const avgVal = (chartMode === 'lt' && m.avgLt !== null)
-                        ? m.avgLt
-                        : ((chartMode === 'tl' && m.costPerKm !== null) ? m.costPerKm : (vals.reduce((a, b) => a + b, 0) / vals.length));
+                        ? toDisplayCons(m.avgLt)
+                        : ((chartMode === 'tl' && m.costPerKm !== null) ? toDisplayCostPerDist(m.costPerKm) : (vals.reduce((a, b) => a + b, 0) / vals.length));
                     const minVal = Math.min(...vals);
                     const maxVal = Math.max(...vals);
+                    const bestVal = higherBetter ? maxVal : minVal;
+                    const worstVal = higherBetter ? minVal : maxVal;
 
-                    // Fabrika ve Topluluk referans çizgisi değerleri (hem Lt/100km hem ₺/km uyumlu)
+                    // Fabrika ve Topluluk referans çizgisi değerleri (tüm ülke birimleriyle uyumlu)
                     const chartRefFuel = detailsFuelFilter !== 'ALL' && car.specs[detailsFuelFilter]
                         ? detailsFuelFilter
                         : (car.specs[state.activeFuel] ? state.activeFuel : car.fuels[0]);
                     const chartSpec = car.specs[chartRefFuel] || Object.values(car.specs)[0];
                     const avgUnitPriceForChart = recent.reduce((s, e) => s + Number(e.unitPrice || 0), 0) / Math.max(recent.length, 1);
                     const factoryRefVal = chartSpec
-                        ? (chartMode === 'lt' ? chartSpec.combined : (chartSpec.combined * avgUnitPriceForChart) / 100)
+                        ? (chartMode === 'lt' ? toDisplayCons(chartSpec.combined) : toDisplayCostPerDist((chartSpec.combined * avgUnitPriceForChart) / 100))
                         : null;
                     const communityRefVal = chartSpec
-                        ? (chartMode === 'lt' ? Number((chartSpec.combined * 1.04).toFixed(1)) : ((chartSpec.combined * 1.04) * avgUnitPriceForChart) / 100)
+                        ? (chartMode === 'lt' ? toDisplayCons(chartSpec.combined * 1.04) : toDisplayCostPerDist(((chartSpec.combined * 1.04) * avgUnitPriceForChart) / 100))
                         : null;
 
                     // Ölçek: seçili referans çizgileri de grafik sınırları içinde kalsın
@@ -3717,17 +4129,17 @@
                     if (showChartCommunityLine && communityRefVal !== null) scaleVals.push(communityRefVal);
                     const scaleMin = Math.min(...scaleVals);
                     const scaleMax = Math.max(...scaleVals);
-                    const spread = Math.max(scaleMax - scaleMin, avgVal * 0.28, 0.6);
+                    const spread = Math.max(scaleMax - scaleMin, avgVal * 0.28, 0.4);
                     const yMin = Math.max(0, scaleMin - spread * 0.42);
                     const yMax = scaleMax + spread * 0.28;
-                    const yRange = Math.max(yMax - yMin, 0.5);
+                    const yRange = Math.max(yMax - yMin, 0.3);
                     const toYPct = (val) => Math.max(10, Math.min(96, ((val - yMin) / yRange) * 100));
 
                     const avgLineBottomPct = toYPct(avgVal);
                     const factoryLineBottomPct = factoryRefVal !== null ? toYPct(factoryRefVal) : null;
                     const communityLineBottomPct = communityRefVal !== null ? toYPct(communityRefVal) : null;
                     const midGridVal = (yMin + yMax) / 2;
-                    const unit = chartMode === 'lt' ? 'Lt' : '₺';
+                    const unit = chartMode === 'lt' ? r.consShort : r.currency;
                     const dec = chartMode === 'lt' ? 1 : 2;
 
                     const activeSelected = recent.find(e => e.id === selectedChartEntryId) || recent[recent.length - 1];
@@ -3738,7 +4150,7 @@
                     const svgPoints = vals.map((v, i) => {
                         const x = count === 1 ? 50 : ((i + 0.5) / count) * 100;
                         const y = 100 - toYPct(v);
-                        return { x, y, pal: getChartBarPalette(v, avgVal, isDark) };
+                        return { x, y, pal: getChartBarPalette(v, avgVal, isDark, higherBetter) };
                     });
                     const polyLineStr = svgPoints.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
                     const areaPathStr = svgPoints.length >= 2
@@ -3749,21 +4161,25 @@
                     let trendBadgeHtml = '';
                     if (vals.length >= 2) {
                         const deltaFirstLast = vals[vals.length - 1] - vals[0];
-                        const isImproving = deltaFirstLast <= 0;
+                        const isImproving = higherBetter ? (deltaFirstLast >= 0) : (deltaFirstLast <= 0);
                         const trColor = isImproving
                             ? (isDark ? 'text-emerald-400 bg-emerald-500/15' : 'text-emerald-600 bg-emerald-500/10')
                             : (isDark ? 'text-rose-400 bg-rose-500/15' : 'text-rose-600 bg-rose-500/10');
-                        trendBadgeHtml = `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg whitespace-nowrap shrink-0 ${trColor}">${
-                            isImproving
-                                ? (isEn ? `↘ ${Math.abs(deltaFirstLast).toFixed(dec)} ${unit} down` : `↘ ${Math.abs(deltaFirstLast).toFixed(dec)} ${unit} düşüş`)
-                                : (isEn ? `↗ +${deltaFirstLast.toFixed(dec)} ${unit} up` : `↗ +${deltaFirstLast.toFixed(dec)} ${unit} artış`)
-                        }</span>`;
+                        const absStr = Math.abs(deltaFirstLast).toFixed(dec);
+                        const trendTxt = higherBetter
+                            ? (isImproving
+                                ? (isEn ? `↗ +${absStr} ${unit} better` : `↗ +${absStr} ${unit} iyi`)
+                                : (isEn ? `↘ -${absStr} ${unit} lower` : `↘ -${absStr} ${unit} düşük`))
+                            : (isImproving
+                                ? (isEn ? `↘ ${absStr} ${unit} down` : `↘ ${absStr} ${unit} düşüş`)
+                                : (isEn ? `↗ +${absStr} ${unit} up` : `↗ +${absStr} ${unit} artış`));
+                        trendBadgeHtml = `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg whitespace-nowrap shrink-0 ${trColor}">${trendTxt}</span>`;
                     }
 
                     const barsHtml = recent.map((e, idx) => {
                         const v = vals[idx];
                         const pct = toYPct(v);
-                        const pal = getChartBarPalette(v, avgVal, isDark);
+                        const pal = getChartBarPalette(v, avgVal, isDark, higherBetter);
                         const isSel = idx === selectedIdx;
                         return `
                             <button type="button" onclick="selectChartBar('${e.id}')" class="flex-1 flex flex-col items-center h-full relative z-10 focus:outline-none group">
@@ -3779,7 +4195,7 @@
                     }).join('');
 
                     const selVal = vals[selectedIdx];
-                    const selPal = getChartBarPalette(selVal, avgVal, isDark);
+                    const selPal = getChartBarPalette(selVal, avgVal, isDark, higherBetter);
                     const selCondMap = {
                         city: isEn ? 'City' : 'Şehir İçi',
                         combined: isEn ? 'Combined' : 'Karma',
@@ -3884,12 +4300,12 @@
                                         <span class="text-xs font-black text-slate-900 dark:text-white truncate">${activeSelected.date}${activeSelected.note ? ` • ${escapeCommunityHtml(activeSelected.note)}` : ''}</span>
                                     </div>
                                     <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                                        ${activeSelected.distanceKm} km • ${activeSelected.liters.toFixed(1)} Lt • ${selCond}
+                                        ${fmtDist(activeSelected.distanceKm)} • ${fmtVol(activeSelected.liters, 1)} • ${selCond}
                                     </p>
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <p class="text-sm font-black" style="color:${selPal.text};">${selLt100.toFixed(1)} Lt/100</p>
-                                    <p class="text-[11px] font-bold text-slate-500">${selTlKm.toFixed(2)} ₺/km</p>
+                                    <p class="text-sm font-black" style="color:${selPal.text};">${fmtCons(selLt100, true)}</p>
+                                    <p class="text-[11px] font-bold text-slate-500">${fmtCostPerDist(selTlKm)}</p>
                                 </div>
                             </div>
 
@@ -3897,15 +4313,15 @@
                             <div class="grid grid-cols-3 gap-2 text-center">
                                 <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
                                     <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Best' : 'En Ekonomik'}</p>
-                                    <p class="text-xs font-black text-emerald-500 mt-0.5">${minVal.toFixed(dec)} ${unit}</p>
+                                    <p class="text-xs font-black text-emerald-500 mt-0.5">${bestVal.toFixed(dec)} ${unit}</p>
                                 </div>
                                 <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
                                     <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Average' : 'Ortalama'}</p>
                                     <p class="text-xs font-black text-amber-500 mt-0.5">${avgVal.toFixed(dec)} ${unit}</p>
                                 </div>
                                 <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
-                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Highest' : 'En Yüksek'}</p>
-                                    <p class="text-xs font-black text-rose-400 mt-0.5">${maxVal.toFixed(dec)} ${unit}</p>
+                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? (higherBetter ? 'Lowest' : 'Highest') : (higherBetter ? 'En Düşük' : 'En Yüksek')}</p>
+                                    <p class="text-xs font-black text-rose-400 mt-0.5">${worstVal.toFixed(dec)} ${unit}</p>
                                 </div>
                             </div>
                         </div>
@@ -3940,13 +4356,13 @@
                         const isBetter = diffLt <= 0;
                         const betterStyle = isBetter ? getPositiveGreenStyle(pctDiff) : '';
                         prevBoxHtml = `
-                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
+                            <div class="${isBetter ? 'eco-tile-praise' : 'bg-slate-100/90 dark:bg-white/[0.03]'} rounded-2xl p-3.5 text-center">
                                 <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</p>
-                                <p class="text-lg font-black ${isBetter ? '' : 'text-rose-500'} mt-1" ${betterStyle ? `style="${betterStyle}"` : ''}>
-                                    ${diffLt > 0 ? '+' : ''}${diffLt.toFixed(1)} Lt
+                                <p class="text-lg font-black ${isBetter ? '' : 'text-rose-500'} mt-1 inline-flex items-center justify-center gap-1" ${betterStyle ? `style="${betterStyle}"` : ''}>
+                                    ${isBetter ? buildEcoTrendSvg(true, 15) : ''}<span>${fmtConsDelta(latestLt, prevLt)}</span>
                                 </p>
                                 <p class="text-xs font-bold ${isBetter ? '' : 'text-rose-500'} mt-0.5" ${betterStyle ? `style="${betterStyle}"` : ''}>
-                                    ${isBetter ? (isEn ? `%${pctDiff.toFixed(0)} less` : `%${pctDiff.toFixed(0)} daha az`) : (isEn ? `%${pctDiff.toFixed(0)} more` : `%${pctDiff.toFixed(0)} daha fazla`)}
+                                    ${isBetter ? (isEn ? `${pctDiff.toFixed(0)}% less` : `%${pctDiff.toFixed(0)} daha az`) : (isEn ? `${pctDiff.toFixed(0)}% more` : `%${pctDiff.toFixed(0)} daha fazla`)}
                                 </p>
                             </div>
                         `;
@@ -3977,11 +4393,13 @@
                         return `
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3 text-center">
                                 <p class="text-xs font-semibold text-slate-500">${isEn ? c.en : c.tr}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${sm.avgLt.toFixed(1)} Lt</p>
-                                <p class="text-xs font-bold text-emerald-500">${sm.costPerKm.toFixed(2)} ₺/km</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtCons(sm.avgLt, true)}</p>
+                                <p class="text-xs font-bold text-emerald-500">${fmtCostPerDist(sm.costPerKm)}</p>
                             </div>
                         `;
                     }).filter(Boolean).join('');
+
+                    const factoryBetterPct = factoryDiff <= 0 && spec.combined > 0 ? (Math.abs(factoryDiff) / spec.combined) * 100 : 0;
 
                     analyticsBox.innerHTML = `
                         <!-- Kart 1: İki Net Kıyaslama (Önceki Dolum + Fabrika Verisi) -->
@@ -3996,13 +4414,13 @@
 
                             <div class="grid grid-cols-2 gap-2.5">
                                 ${prevBoxHtml}
-                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
+                                <div class="${factoryDiff <= 0 ? 'eco-tile-praise' : 'bg-slate-100/90 dark:bg-white/[0.03]'} rounded-2xl p-3.5 text-center">
                                     <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Factory Spec' : 'Fabrika Verisine Göre'}</p>
-                                    <p class="text-lg font-black ${factoryDiff <= 0 ? '' : 'text-amber-500'} mt-1" ${factoryDiff <= 0 ? `style="${getPositiveGreenStyle(spec.combined > 0 ? (Math.abs(factoryDiff) / spec.combined) * 100 : 0)}"` : ''}>
-                                        ${factoryDiff > 0 ? '+' : ''}${factoryDiff.toFixed(1)} Lt
+                                    <p class="text-lg font-black ${factoryDiff <= 0 ? '' : 'text-amber-500'} mt-1 inline-flex items-center justify-center gap-1" ${factoryDiff <= 0 ? `style="${getPositiveGreenStyle(factoryBetterPct)}"` : ''}>
+                                        ${factoryDiff <= 0 ? buildEcoLeafSvg(14) : ''}<span>${fmtConsDelta(userAvg, spec.combined)}</span>
                                     </p>
                                     <p class="text-xs font-bold text-slate-400 mt-0.5">
-                                        ${isEn ? `Factory: ${spec.combined.toFixed(1)} Lt` : `Fabrika: ${spec.combined.toFixed(1)} Lt`}
+                                        ${isEn ? `Factory: ${fmtCons(spec.combined, true)}` : `Fabrika: ${fmtCons(spec.combined, true)}`}
                                     </p>
                                 </div>
                             </div>
@@ -4016,16 +4434,16 @@
                             </div>
                             <div class="grid grid-cols-3 gap-2 text-center">
                                 <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Lowest' : 'En Düşük'}</p>
-                                    <p class="text-base font-black text-emerald-500 mt-0.5">${bestLt.toFixed(1)} Lt</p>
+                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Best' : 'En Ekonomik'}</p>
+                                    <p class="text-base font-black text-emerald-500 mt-0.5">${fmtCons(bestLt, true)}</p>
                                 </div>
                                 <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Highest' : 'En Yüksek'}</p>
-                                    <p class="text-base font-black text-rose-500 mt-0.5">${worstLt.toFixed(1)} Lt</p>
+                                    <p class="text-xs font-semibold text-slate-500">${isEn ? (r.consHigherBetter ? 'Lowest' : 'Highest') : (r.consHigherBetter ? 'En Düşük' : 'En Yüksek')}</p>
+                                    <p class="text-base font-black text-rose-500 mt-0.5">${fmtCons(worstLt, true)}</p>
                                 </div>
                                 <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
                                     <p class="text-xs font-semibold text-slate-500">${isEn ? 'Avg Price' : 'Ort. Fiyat'}</p>
-                                    <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${avgUnitPrice.toFixed(2)} ₺</p>
+                                    <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtPricePerVol(avgUnitPrice)}</p>
                                 </div>
                             </div>
                         </div>
@@ -4071,20 +4489,20 @@
                                 <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? `Full Tank & Range (${fuelDisplayName(tankFuel)})` : `Tam Depo & Menzil (${fuelDisplayName(tankFuel)})`}</h3>
                                 <button type="button" onclick="openMetricInfo('full_tank')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                             </div>
-                            <button type="button" onclick="openEditSpecsModal('${car.id}')" class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0">${tankLt} Lt ✎</button>
+                            <button type="button" onclick="openEditSpecsModal('${car.id}')" class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0">${fmtVol(tankLt, 0)} ✎</button>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Full Tank' : 'Tam Depo'}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">~${Math.round(estFullCost).toLocaleString('tr-TR')} ₺</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">~${fmtMoney(estFullCost, 0)}</p>
                             </div>
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Est. Range' : 'Tahmini Menzil'}</p>
-                                <p class="text-base font-black text-emerald-500 mt-0.5 whitespace-nowrap">~${Math.round(estRangeKm).toLocaleString('tr-TR')} km</p>
+                                <p class="text-base font-black text-emerald-500 mt-0.5 whitespace-nowrap">~${fmtDist(estRangeKm)}</p>
                             </div>
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-[11px] font-semibold text-slate-500 truncate">${priceSourceLbl}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">${latestPrice.toFixed(2)} ₺</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">${fmtPricePerVol(latestPrice)}</p>
                             </div>
                         </div>
                     </div>
@@ -4163,8 +4581,8 @@
                             const pct = prev.totalTl > 0 ? Math.abs((diffTl / prev.totalTl) * 100) : 0;
                             const isDown = diffTl <= 0;
                             headerDeltaHtml = `
-                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isDown ? 'bg-emerald-500/15' : 'bg-rose-500/12 text-rose-500'} shrink-0" ${isDown ? `style="${getPositiveGreenStyle(pct)}"` : ''}>
-                                    ${diffTl > 0 ? '+' : ''}${Math.round(diffTl).toLocaleString('tr-TR')} ₺ (${isDown ? (isEn ? `%${Math.round(pct)} less` : `%${Math.round(pct)} az`) : (isEn ? `%${Math.round(pct)} more` : `%${Math.round(pct)} fazla`)})
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isDown ? 'eco-pill-glow' : 'bg-rose-500/12 text-rose-500'} shrink-0" ${isDown ? `style="${getPositiveGreenStyle(pct)}"` : ''}>
+                                    ${fmtMoney(diffTl, 0, true)} (${isDown ? (isEn ? `${Math.round(pct)}% less` : `%${Math.round(pct)} az`) : (isEn ? `${Math.round(pct)}% more` : `%${Math.round(pct)} fazla`)})
                                 </span>
                             `;
                         } else {
@@ -4180,7 +4598,7 @@
                                 const d = mo.totalTl - prevMo.totalTl;
                                 const dPct = Math.abs((d / prevMo.totalTl) * 100);
                                 const down = d <= 0;
-                                miniDelta = `<span class="text-[10px] font-extrabold ml-1.5 ${down ? '' : 'text-rose-500'}" ${down ? `style="${getPositiveGreenStyle(dPct)}"` : ''}>${d > 0 ? '+' : ''}${Math.round(d).toLocaleString('tr-TR')} ₺</span>`;
+                                miniDelta = `<span class="text-[10px] font-extrabold ml-1.5 ${down ? '' : 'text-rose-500'}" ${down ? `style="${getPositiveGreenStyle(dPct)}"` : ''}>${fmtMoney(d, 0, true)}</span>`;
                             }
                             return `
                                 <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] px-3 py-2.5 space-y-1.5">
@@ -4191,11 +4609,11 @@
                                                 ${isLatest ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${isEn ? 'Latest' : 'Son Ay'}</span>` : ''}
                                             </div>
                                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                                                ${mo.count} ${isEn ? 'fills' : 'dolum'} • ${Math.round(mo.totalKm).toLocaleString('tr-TR')} km • ${mo.totalLt.toFixed(1)} Lt
+                                                ${mo.count} ${isEn ? 'fills' : 'dolum'} • ${fmtDist(mo.totalKm)} • ${fmtVol(mo.totalLt, 1)}
                                             </p>
                                         </div>
                                         <div class="text-right shrink-0">
-                                            <p class="text-sm font-black text-slate-900 dark:text-white">${Math.round(mo.totalTl).toLocaleString('tr-TR')} ₺</p>
+                                            <p class="text-sm font-black text-slate-900 dark:text-white">${fmtMoney(mo.totalTl, 0)}</p>
                                             ${miniDelta ? `<p>${miniDelta}</p>` : ''}
                                         </div>
                                     </div>
@@ -4247,12 +4665,12 @@
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? 'Kit Install Cost (₺)' : 'LPG Taktırma Tutarı (₺)'}</label>
-                                        <input type="number" id="lpg-kit-cost-input" min="500" step="100" required value="${kitCost > 0 ? kitCost : ''}" placeholder="28000" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
+                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? `Kit Install Cost (${r.currency})` : `LPG Taktırma Tutarı (${r.currency})`}</label>
+                                        <input type="number" id="lpg-kit-cost-input" min="50" step="50" required value="${kitCost > 0 ? kitCost : ''}" placeholder="${r.kitCostPlaceholder}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? 'Avg Monthly KM' : 'Aylık Ortalama KM'}</label>
-                                        <input type="number" id="lpg-monthly-km-input" min="50" step="50" required value="${monthlyKm}" placeholder="1000" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
+                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? `Avg Monthly ${r.distUnit.toUpperCase()}` : `Aylık Ort. ${r.distUnit.toUpperCase()}`}</label>
+                                        <input type="number" id="lpg-monthly-km-input" min="30" step="50" required value="${Math.round(toDisplayDist(monthlyKm))}" placeholder="${Math.round(toDisplayDist(1000))}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2">
@@ -4284,26 +4702,27 @@
                                 detailHtml = `
                                     <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/25 px-3 py-2 text-xs font-extrabold" style="${getPositiveGreenStyle(20)}">
                                         ${isEn
-                                            ? `🎉 LPG kit fully paid off! (+${netProfit.toLocaleString('tr-TR')} ₺ net profit)`
-                                            : `🎉 LPG kiti kendini tamamen amorti etti! (+${netProfit.toLocaleString('tr-TR')} ₺ net kâr)`}
+                                            ? `🎉 LPG kit fully paid off! (${fmtMoney(netProfit, 0, true)} net profit)`
+                                            : `🎉 LPG kiti kendini tamamen amorti etti! (${fmtMoney(netProfit, 0, true)} net kâr)`}
                                     </div>
                                 `;
-                            } else if (savedPer100 > 1) {
+                            } else if (savedPer100 > 0.1) {
                                 const remainingKm = (remainingTl / savedPer100) * 100;
                                 const totalBreakEvenKm = (kitCost / savedPer100) * 100;
                                 const monthsLeft = remainingKm / monthlyKm;
+                                const savedPer100Dist = savedPer100 * r.distFactor;
                                 detailHtml = `
                                     <div class="grid grid-cols-2 gap-2 text-center">
                                         <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
-                                            <p class="text-[10px] font-bold text-slate-500">${paidBack > 0 ? (isEn ? 'Remaining KM' : 'Kalan Mesafe') : (isEn ? 'Break-Even KM' : 'Amortisman Yolu')}</p>
-                                            <p class="text-xs font-black text-slate-900 dark:text-white mt-0.5">~${Math.round(paidBack > 0 ? remainingKm : totalBreakEvenKm).toLocaleString('tr-TR')} km</p>
+                                            <p class="text-[10px] font-bold text-slate-500">${paidBack > 0 ? (isEn ? 'Remaining Dist.' : 'Kalan Mesafe') : (isEn ? 'Break-Even Dist.' : 'Amortisman Yolu')}</p>
+                                            <p class="text-xs font-black text-slate-900 dark:text-white mt-0.5">~${fmtDist(paidBack > 0 ? remainingKm : totalBreakEvenKm)}</p>
                                         </div>
                                         <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
-                                            <p class="text-[10px] font-bold text-slate-500">${isEn ? `Est. Time (${monthlyKm} km/mo)` : `Tahmini Süre (${monthlyKm.toLocaleString('tr-TR')} km/ay)`}</p>
+                                            <p class="text-[10px] font-bold text-slate-500">${isEn ? `Est. Time (${fmtDist(monthlyKm)}/mo)` : `Tahmini Süre (${fmtDist(monthlyKm)}/ay)`}</p>
                                             <p class="text-xs font-black text-emerald-500 mt-0.5">${formatPaybackDuration(monthsLeft, isEn)}</p>
                                         </div>
                                     </div>
-                                    ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${isEn ? `Estimated at ~${Math.round(savedPer100)} ₺ saved per 100 km (updates with real fills)` : `100 km’de tahmini ~${Math.round(savedPer100)} ₺ tasarrufa göre (dolum girdikçe netleşir)`}</p>` : ''}
+                                    ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${isEn ? `Estimated at ~${fmtMoney(savedPer100Dist, 0)} saved per 100 ${r.distUnit} (updates with real fills)` : `100 ${r.distUnit}’de tahmini ~${fmtMoney(savedPer100Dist, 0)} tasarrufa göre (dolum girdikçe netleşir)`}</p>` : ''}
                                 `;
                             } else {
                                 detailHtml = `<p class="text-[11px] text-slate-500">${isEn ? 'Cannot estimate payback with current fuel price difference.' : 'Mevcut yakıt fiyat farkıyla amortisman hesaplanamıyor.'}</p>`;
@@ -4317,12 +4736,12 @@
                                             <button type="button" onclick="openMetricInfo('lpg_payback')" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                         </div>
                                         <button type="button" onclick="toggleEditLpgPayback()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
-                                            ${Math.round(kitCost).toLocaleString('tr-TR')} ₺ ✎
+                                            ${fmtMoney(kitCost, 0)} ✎
                                         </button>
                                     </div>
                                     <div class="space-y-1">
                                         <div class="flex items-center justify-between text-[11px] font-bold">
-                                            <span class="text-slate-500 dark:text-slate-400">${Math.round(paidBack).toLocaleString('tr-TR')} ₺ / ${Math.round(kitCost).toLocaleString('tr-TR')} ₺</span>
+                                            <span class="text-slate-500 dark:text-slate-400">${fmtMoney(paidBack, 0)} / ${fmtMoney(kitCost, 0)}</span>
                                             <span class="text-emerald-600 dark:text-emerald-400">%${pct.toFixed(0)}</span>
                                         </div>
                                         <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
@@ -4358,7 +4777,7 @@
                                         <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
                                         <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                                     </div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Log your first LPG fill to see how much you save compared to Petrol.' : 'İlk LPG dolumunu girdiğinde Benzin’e göre net kaç ₺ tasarruf ettiğin burada otomatik hesaplanır.'}</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">${isEn ? `Log your first LPG fill to see how much you save compared to ${fuelDisplayName('Benzin')}.` : `İlk LPG dolumunu girdiğinde Benzin’e göre net kaç ${r.currency} tasarruf ettiğin burada otomatik hesaplanır.`}</p>
                                 </div>
                                 ${buildLpgPaybackHtml(0, estSavedPer100, false)}
                             </div>
@@ -4386,28 +4805,28 @@
 
                                 <div class="flex items-baseline justify-between gap-2">
                                     <div>
-                                        <p class="text-[11px] font-bold text-slate-500">${isEn ? `Saved over ${Math.round(lpgM.totalKm).toLocaleString('tr-TR')} km on LPG` : `${Math.round(lpgM.totalKm).toLocaleString('tr-TR')} km LPG sürüşünde cebinde kalan`}</p>
+                                        <p class="text-[11px] font-bold text-slate-500">${isEn ? `Saved over ${fmtDist(lpgM.totalKm)} on LPG` : `${fmtDist(lpgM.totalKm)} LPG sürüşünde cebinde kalan`}</p>
                                         <p class="text-2xl font-black tracking-tight mt-0.5" style="${isPositive ? getPositiveGreenStyle(savedPct) : 'color:#D46E6E;'}">
-                                            ${isPositive ? '+' : ''}${Math.round(savedTl).toLocaleString('tr-TR')} ₺
+                                            ${fmtMoney(savedTl, 0, true)}
                                         </p>
                                     </div>
                                     <div class="text-right">
-                                        <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Per 100 km' : '100 km’de'}</p>
-                                        <p class="text-sm font-black text-slate-900 dark:text-white">${isPositive ? '+' : ''}${Math.round(savedPer100).toLocaleString('tr-TR')} ₺</p>
+                                        <p class="text-[11px] font-semibold text-slate-500">${isEn ? `Per 100 ${r.distUnit}` : `100 ${r.distUnit}’de`}</p>
+                                        <p class="text-sm font-black text-slate-900 dark:text-white">${fmtMoney(savedPer100 * r.distFactor, 0, true)}</p>
                                     </div>
                                 </div>
 
                                 <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs">
                                     <span class="text-slate-500 dark:text-slate-400">
-                                        ${isEn ? 'If Petrol' : 'Benzin Olsaydı'}: <strong class="text-slate-800 dark:text-slate-200">${Math.round(petrolEquivTl).toLocaleString('tr-TR')} ₺</strong>
+                                        ${isEn ? `If ${fuelDisplayName('Benzin')}` : 'Benzin Olsaydı'}: <strong class="text-slate-800 dark:text-slate-200">${fmtMoney(petrolEquivTl, 0)}</strong>
                                     </span>
                                     <button type="button" onclick="toggleEditRefPetrolPrice()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
-                                        ${isEn ? `Petrol: ${petrolPriceInfo.price.toFixed(2)} ₺` : `Benzin Baz: ${petrolPriceInfo.price.toFixed(2)} ₺`} ✎
+                                        ${isEn ? `${fuelDisplayName('Benzin')}: ${fmtPricePerVol(petrolPriceInfo.price)}` : `Benzin Baz: ${fmtPricePerVol(petrolPriceInfo.price)}`} ✎
                                     </button>
                                 </div>
                                 ${editingRefPetrolPrice ? `
                                 <form onsubmit="saveRefPetrolPrice(event)" class="flex items-center gap-2 pt-1">
-                                    <input type="number" id="ref-petrol-price-input" step="0.01" min="1" value="${petrolPriceInfo.price.toFixed(2)}" class="flex-1 h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 text-xs font-black text-slate-900 dark:text-white">
+                                    <input type="number" id="ref-petrol-price-input" step="0.01" min="0.1" value="${toDisplayPricePerVol(petrolPriceInfo.price).toFixed(2)}" class="flex-1 h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 text-xs font-black text-slate-900 dark:text-white">
                                     <button type="submit" class="px-3 h-9 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">${isEn ? 'Save' : 'Kaydet'}</button>
                                 </form>` : ''}
                                 ${buildLpgPaybackHtml(savedTl, savedPer100, true)}
@@ -4437,12 +4856,12 @@
                                         <span class="text-xs font-bold text-slate-500">${e.date}</span>
                                         ${e.note ? `<span class="text-xs text-slate-400 truncate">• ${escapeCommunityHtml(e.note)}</span>` : ''}
                                     </div>
-                                    <p class="text-sm font-bold text-slate-700 dark:text-slate-300 mt-1">${e.liters.toFixed(2)} Lt • ${e.distanceKm} km • ${Number(e.totalTl).toFixed(0)} ₺</p>
+                                    <p class="text-sm font-bold text-slate-700 dark:text-slate-300 mt-1">${fmtVol(e.liters, 2)} • ${fmtDist(e.distanceKm)} • ${fmtMoney(e.totalTl, 0)}</p>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <div class="text-right">
-                                        <p class="text-base font-black text-slate-900 dark:text-white">${lt100.toFixed(1)} Lt</p>
-                                        <p class="text-xs font-bold text-emerald-500">${tlKm.toFixed(2)} ₺/km</p>
+                                        <p class="text-base font-black text-slate-900 dark:text-white">${fmtCons(lt100, true)}</p>
+                                        <p class="text-xs font-bold text-emerald-500">${fmtCostPerDist(tlKm)}</p>
                                     </div>
                                     <button onclick="deleteEntry('${e.id}')" class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
                                         <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -4777,12 +5196,14 @@
                         rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${isEn ? 'Log your first refuel to see your economy rank among same-model drivers.' : 'İlk yakıt fişini eklediğinde aynı araç sahipleri arasındaki ekonomi dilimin burada görünür.'}</span>`;
                     }
                 } else {
-                    document.getElementById('comm-user-avg').textContent = `${m.avgLt.toFixed(1)} Lt`;
+                    const r = getRegion();
+                    document.getElementById('comm-user-avg').textContent = fmtCons(m.avgLt, true);
                     const diff = m.avgLt - crowdAvg;
                     const crowdBetterPct = diff <= 0 && crowdAvg > 0 ? (Math.abs(diff) / crowdAvg) * 100 : 0;
+                    const dispDiffAbs = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(crowdAvg)).toFixed(1);
                     chip.textContent = diff <= 0
-                        ? (isEn ? `${Math.abs(diff).toFixed(1)} Lt better than crowd` : `Topluluktan ${Math.abs(diff).toFixed(1)} Lt iyi`)
-                        : (isEn ? `+${diff.toFixed(1)} Lt above crowd` : `Topluluktan +${diff.toFixed(1)} Lt fazla`);
+                        ? (isEn ? `${dispDiffAbs} ${r.consShort} better than crowd` : `Topluluktan ${dispDiffAbs} ${r.consShort} iyi`)
+                        : (isEn ? `${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} vs crowd` : `Topluluktan ${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} fark`);
                     chip.style.cssText = diff <= 0 ? getPositiveGreenStyle(crowdBetterPct) : '';
                     const pctRank = Math.max(8, Math.min(92, Math.round(50 + (diff / Math.max(crowdAvg, 1)) * 160)));
                     if (rankBanner) {
@@ -4790,27 +5211,27 @@
                         rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${
                             diff <= 0
                                 ? (isEn ? `Economy Rank: Top ${pctRank}% most efficient among ${car.brand} ${car.model} drivers` : `Ekonomi Dilimi: ${car.brand} ${car.model} sürücülerinin en tasarruflu %${pctRank}’lik dilimindesin`)
-                                : (isEn ? `Driving Profile: Slightly above community average (+${diff.toFixed(1)} Lt) — check tips below` : `Sürüş Profili: Topluluk ortalamasının +${diff.toFixed(1)} Lt üzerindesin — aşağıdaki ipuçlarına göz at`)
+                                : (isEn ? `Driving Profile: Slightly above community average (${fmtConsDelta(m.avgLt, crowdAvg)}) — check tips below` : `Sürüş Profili: Topluluk ortalamasının üzerindesin (${fmtConsDelta(m.avgLt, crowdAvg)}) — aşağıdaki ipuçlarına göz at`)
                         }</span>`;
                     }
                 }
-                document.getElementById('comm-crowd-avg').textContent = `${crowdAvg.toFixed(1)} Lt`;
-                document.getElementById('comm-factory-avg').textContent = `${spec.combined.toFixed(1)} Lt`;
+                document.getElementById('comm-crowd-avg').textContent = fmtCons(crowdAvg, true);
+                document.getElementById('comm-factory-avg').textContent = fmtCons(spec.combined, true);
 
                 const condBox = document.getElementById('comm-cond-breakdown');
                 if (condBox) {
                     condBox.innerHTML = `
                         <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
                             <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd City' : 'Topl. Şehir İçi'}</p>
-                            <p class="text-sm font-black text-slate-800 dark:text-slate-200 mt-0.5">${crowdCity.toFixed(1)} Lt</p>
+                            <p class="text-sm font-black text-slate-800 dark:text-slate-200 mt-0.5">${fmtCons(crowdCity, true)}</p>
                         </div>
                         <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
                             <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd Combined' : 'Topl. Karma'}</p>
-                            <p class="text-sm font-black text-sky-500 mt-0.5">${crowdAvg.toFixed(1)} Lt</p>
+                            <p class="text-sm font-black text-sky-500 mt-0.5">${fmtCons(crowdAvg, true)}</p>
                         </div>
                         <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
                             <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd Highway' : 'Topl. Uzun Yol'}</p>
-                            <p class="text-sm font-black text-emerald-500 mt-0.5">${crowdHw.toFixed(1)} Lt</p>
+                            <p class="text-sm font-black text-emerald-500 mt-0.5">${fmtCons(crowdHw, true)}</p>
                         </div>
                     `;
                 }
@@ -5032,12 +5453,12 @@
                             </div>
                             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                                 <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
-                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${isEn ? 'Total KM' : 'Toplam Yol'}</p>
-                                    <p class="text-sm font-black text-slate-900 dark:text-white whitespace-nowrap">${Math.round(m.totalKm).toLocaleString('tr-TR')} km</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${isEn ? 'Total Dist.' : 'Toplam Yol'}</p>
+                                    <p class="text-sm font-black text-slate-900 dark:text-white whitespace-nowrap">${fmtDist(m.totalKm)}</p>
                                 </div>
                                 <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
                                     <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${isEn ? 'Spent' : 'Harcama'}</p>
-                                    <p class="text-sm font-black text-emerald-500 whitespace-nowrap">${Math.round(m.totalTl).toLocaleString('tr-TR')} ₺</p>
+                                    <p class="text-sm font-black text-emerald-500 whitespace-nowrap">${fmtMoney(m.totalTl, 0)}</p>
                                 </div>
                                 <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
                                     <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${isEn ? 'Refuels' : 'Kayıt'}</p>
@@ -5066,11 +5487,11 @@
                                 <div>
                                     <span class="font-extrabold text-emerald-500">${fuelDisplayName(e.fuel)}</span>
                                     <span class="text-xs text-slate-500 ml-1.5">${e.date}</span>
-                                    <p class="text-xs text-slate-500 mt-0.5">${e.distanceKm} km • ${e.liters.toFixed(1)} Lt</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">${fmtDist(e.distanceKm)} • ${fmtVol(e.liters, 1)}</p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="font-black text-slate-900 dark:text-white">${lt100.toFixed(1)} Lt/100km</p>
-                                    <p class="text-xs text-slate-500">${Number(e.totalTl).toFixed(0)} ₺</p>
+                                    <p class="font-black text-slate-900 dark:text-white">${fmtCons(lt100)}</p>
+                                    <p class="text-xs text-slate-500">${fmtMoney(e.totalTl, 0)}</p>
                                 </div>
                             </div>
                         `;
@@ -5143,22 +5564,23 @@
 
         function recalcFromUnitOrLiters() {
             const up = parseFloat(document.getElementById('entry-unit-price').value);
-            const lt = parseFloat(document.getElementById('entry-liters').value);
+            const vol = parseFloat(document.getElementById('entry-liters').value);
             const totalInput = document.getElementById('entry-total-tl');
             const totalDisp = document.getElementById('entry-total-display');
-            if (!isNaN(up) && !isNaN(lt) && up > 0 && lt > 0) {
-                const total = (up * lt).toFixed(2);
+            if (!isNaN(up) && !isNaN(vol) && up > 0 && vol > 0) {
+                const total = (up * vol).toFixed(2);
                 if (totalInput) totalInput.value = total;
-                if (totalDisp) totalDisp.textContent = `${Number(total).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺`;
+                if (totalDisp) totalDisp.textContent = fmtMoney(Number(total), 2);
             } else {
                 if (totalInput) totalInput.value = '0';
-                if (totalDisp) totalDisp.textContent = '0.00 ₺';
+                if (totalDisp) totalDisp.textContent = fmtMoney(0, 2);
             }
         }
 
         function setDistanceMode(mode) {
             distanceInputMode = mode;
             const isEn = state.lang === 'en';
+            const r = getRegion();
             const btnTrip = document.getElementById('dist-mode-trip');
             const btnOdo = document.getElementById('dist-mode-odo');
             const inp = document.getElementById('entry-distance');
@@ -5166,7 +5588,9 @@
                 btnTrip.className = mode === 'trip' ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500';
                 btnOdo.className = mode === 'odo' ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500';
             }
-            if (inp) inp.placeholder = mode === 'trip' ? (isEn ? 'e.g. 445 km' : 'Örn: 445 km') : (isEn ? 'e.g. 148920 km' : 'Örn: 148920 km');
+            const exTrip = r.distUnit === 'mi' ? '280 mi' : '445 km';
+            const exOdo = r.distUnit === 'mi' ? '92400 mi' : '148920 km';
+            if (inp) inp.placeholder = mode === 'trip' ? (isEn ? `e.g. ${exTrip}` : `Örn: ${exTrip}`) : (isEn ? `e.g. ${exOdo}` : `Örn: ${exOdo}`);
         }
 
         let _stayOnAddFormAfterSave = false;
@@ -5187,36 +5611,49 @@
             const isEn = state.lang === 'en';
             const fuel = window._selectedFormFuel || car.fuels[0];
             const date = document.getElementById('entry-date').value;
-            const unitPrice = parseFloat(document.getElementById('entry-unit-price').value);
-            const liters = parseFloat(document.getElementById('entry-liters').value);
+            const rawPricePerVol = parseFloat(document.getElementById('entry-unit-price').value);
+            const rawVol = parseFloat(document.getElementById('entry-liters').value);
             const totalTl = parseFloat(document.getElementById('entry-total-tl').value);
-            let distVal = parseFloat(document.getElementById('entry-distance').value);
+            let rawDist = parseFloat(document.getElementById('entry-distance').value);
             const condition = document.getElementById('entry-condition').value;
             const note = document.getElementById('entry-note').value.trim();
+
+            const unitPrice = Number(fromDisplayPricePerVol(rawPricePerVol).toFixed(4));
+            const liters = Number(fromDisplayVol(rawVol).toFixed(2));
+            let distValKm = Number(fromDisplayDist(rawDist).toFixed(1));
+
+            const prevEntries = getCarEntries(car.id, fuel);
+            const prevAvg = computeMetrics(prevEntries).avgLt;
+            const spec = car.specs[fuel] || Object.values(car.specs)[0];
+            const refLt = prevAvg || (spec ? spec.combined : null);
 
             if (distanceInputMode === 'odo') {
                 const earlierOdoEntries = getCarEntries(car.id, 'ALL')
                     .filter(x => x.odometerKm && (x.date || '') <= date)
                     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.odometerKm) - Number(a.odometerKm));
-                if (earlierOdoEntries.length > 0 && distVal > earlierOdoEntries[0].odometerKm) {
-                    const odo = distVal;
-                    distVal = odo - earlierOdoEntries[0].odometerKm;
+                if (earlierOdoEntries.length > 0 && distValKm > earlierOdoEntries[0].odometerKm) {
+                    const odo = Math.round(distValKm);
+                    distValKm = Math.round(odo - earlierOdoEntries[0].odometerKm);
                     state.entries.unshift({
                         id: 'ent_' + Date.now(), carId: car.id, fuel, date, unitPrice, liters, totalTl,
-                        distanceKm: distVal, odometerKm: odo, condition, note
+                        distanceKm: distValKm, odometerKm: odo, condition, note
                     });
                 } else {
                     showToast(isEn
-                        ? 'No earlier odometer record for this date — switch to Trip KM for past fills.'
+                        ? 'No earlier odometer record for this date — switch to Trip distance for past fills.'
                         : 'Bu tarihten önce kadran kaydı yok — geçmiş fişler için "Yapılan KM" seçebilirsin.');
                     return;
                 }
             } else {
+                distValKm = Math.max(1, Math.round(distValKm));
                 state.entries.unshift({
                     id: 'ent_' + Date.now(), carId: car.id, fuel, date, unitPrice, liters, totalTl,
-                    distanceKm: distVal, condition, note
+                    distanceKm: distValKm, condition, note
                 });
             }
+
+            const newLt100 = distValKm > 0 ? (liters / distValKm) * 100 : null;
+            if (refLt && newLt100 && newLt100 <= refLt) window._triggerEcoPraiseSweep = true;
 
             if (!car.fuels.includes(fuel)) car.fuels.push(fuel);
             state.activeFuel = fuel;
@@ -5228,7 +5665,7 @@
             document.getElementById('entry-liters').value = '';
             document.getElementById('entry-total-tl').value = '0';
             const totalDisp = document.getElementById('entry-total-display');
-            if (totalDisp) totalDisp.textContent = '0.00 ₺';
+            if (totalDisp) totalDisp.textContent = fmtMoney(0, 2);
             document.getElementById('entry-distance').value = '';
             document.getElementById('entry-note').value = '';
 
@@ -5894,6 +6331,7 @@
                     { id: 'd4', carId: demoCar.id, fuel: 'Benzin', date: '2026-11-05', unitPrice: 76.80, liters: 18.0, totalTl: 1382.40, distanceKm: 285, condition: 'combined', note: 'Opet' },
                     { id: 'd5', carId: demoCar.id, fuel: 'LPG', date: '2026-10-18', unitPrice: 45.40, liters: 36.1, totalTl: 1638.94, distanceKm: 468, condition: 'combined', note: 'Petrol Ofisi' }
                 ];
+                repriceDemoEntriesForRegion();
                 saveState(true);
                 document.getElementById('onboarding-modal').classList.add('hidden');
                 document.getElementById('onboarding-modal').classList.remove('flex');
@@ -6157,6 +6595,8 @@
                     if (cloudData.communityPollVote) state.communityPollVote = cloudData.communityPollVote;
                     if (cloudData.refPetrolPrice) state.refPetrolPrice = cloudData.refPetrolPrice;
                     if (cloudData.anonymousShare !== undefined) state.anonymousShare = !!cloudData.anonymousShare;
+                    if (cloudData.region && REGION_PRESETS[cloudData.region]) state.region = cloudData.region;
+                    if (cloudData.regionManual !== undefined) state.regionManual = !!cloudData.regionManual;
                     if (Array.isArray(cloudData.reminders)) state.reminders = cloudData.reminders;
 
                     saveState(true);
@@ -7159,20 +7599,21 @@
                 : (isEn
                     ? `You burned ${absPct.toFixed(0)}% more than the community in ${d.yearStr}`
                     : `Topluluğa göre ${d.yearStr}’da %${absPct.toFixed(0)} daha fazla yaktın`);
+            const r = getRegion();
             const commDesc = isBetter
                 ? (isEn
-                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) less fuel this year.`
-                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) daha az yakıt harcadın.`)
+                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) less fuel this year.`
+                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) daha az yakıt harcadın.`)
                 : (isEn
-                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) more fuel this year.`
-                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) daha fazla yakıt tükettin.`);
+                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) more fuel this year.`
+                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) daha fazla yakıt tükettin.`);
 
             const highlights = [];
             if (d.bestEntry && d.bestLt100 !== null) {
                 highlights.push(`
                     <div class="flex items-center justify-between gap-2 text-xs">
                         <span class="text-slate-500 dark:text-slate-400">${isEn ? 'Most economical fill' : 'En ekonomik dolum'}</span>
-                        <span class="font-extrabold text-emerald-500 text-right">${d.bestLt100.toFixed(1)} Lt/100 • ${formatShortDateDisplay(d.bestEntry.date)}</span>
+                        <span class="font-extrabold text-emerald-500 text-right">${fmtCons(d.bestLt100, true)} • ${formatShortDateDisplay(d.bestEntry.date)}</span>
                     </div>
                 `);
             }
@@ -7180,7 +7621,7 @@
                 highlights.push(`
                     <div class="flex items-center justify-between gap-2 text-xs">
                         <span class="text-slate-500 dark:text-slate-400">${isEn ? 'Highest spending month' : 'En çok harcanan ay'}</span>
-                        <span class="font-extrabold text-slate-800 dark:text-slate-100 text-right">${d.peakMonth.label} • ${Math.round(d.peakMonth.tl).toLocaleString('tr-TR')} ₺</span>
+                        <span class="font-extrabold text-slate-800 dark:text-slate-100 text-right">${d.peakMonth.label} • ${fmtMoney(d.peakMonth.tl, 0)}</span>
                     </div>
                 `);
             }
@@ -7205,9 +7646,9 @@
                     </div>
                     <div class="w-32 h-11 mx-auto text-slate-800 dark:text-slate-100">${getCarSilhouetteSVG(car.bodyType || 'sedan')}</div>
                     <div>
-                        <p class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">${Math.round(d.totalM.totalKm).toLocaleString('tr-TR')} km</p>
+                        <p class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">${fmtDist(d.totalM.totalKm)}</p>
                         <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                            ${d.totalM.count} ${isEn ? 'fills' : 'dolum'} • ${d.totalM.totalLt.toFixed(1)} Lt • ${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺
+                            ${d.totalM.count} ${isEn ? 'fills' : 'dolum'} • ${fmtVol(d.totalM.totalLt, 1)} • ${fmtMoney(d.totalM.totalTl, 0)}
                         </p>
                     </div>
                 </div>
@@ -7226,11 +7667,11 @@
                     <div class="grid grid-cols-2 gap-2 pt-1 text-center">
                         <div class="rounded-xl bg-white/80 dark:bg-cockpit-950/80 py-2 px-2">
                             <p class="text-[10px] font-bold text-slate-500">${isEn ? `Your ${d.yearStr} Avg` : `Senin ${d.yearStr} Ort.`}</p>
-                            <p class="text-sm font-black text-slate-900 dark:text-white">${d.totalM.avgLt ? d.totalM.avgLt.toFixed(1) : '--'} Lt/100</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">${d.totalM.avgLt ? fmtCons(d.totalM.avgLt, true) : '--'}</p>
                         </div>
                         <div class="rounded-xl bg-white/80 dark:bg-cockpit-950/80 py-2 px-2">
                             <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Community Avg' : 'Topluluk Ort.'}</p>
-                            <p class="text-sm font-black text-sky-500">${d.avgCrowdLtWeighted.toFixed(1)} Lt/100</p>
+                            <p class="text-sm font-black text-sky-500">${fmtCons(d.avgCrowdLtWeighted, true)}</p>
                         </div>
                     </div>
                 </div>
@@ -7240,20 +7681,20 @@
                 <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] px-3.5 py-3 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">${isEn ? `${d.yearStr} LPG Savings vs Petrol` : `${d.yearStr} LPG Tasarrufu`}</span>
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">${isEn ? `${d.yearStr} LPG Savings` : `${d.yearStr} LPG Tasarrufu`}</span>
                     </div>
-                    <span class="text-sm font-black shrink-0" style="${getPositiveGreenStyle(20)}">+${Math.round(d.yearLpgSavedTl).toLocaleString('tr-TR')} ₺</span>
+                    <span class="text-sm font-black shrink-0" style="${getPositiveGreenStyle(20)}">${fmtMoney(d.yearLpgSavedTl, 0, true)}</span>
                 </div>` : ''}
 
                 <!-- 2 Özet Metrik -->
                 <div class="grid grid-cols-2 gap-2 text-center">
                     <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-3">
                         <p class="text-[11px] font-bold text-slate-500">${isEn ? 'Total Spent' : 'Yıllık Harcama'}</p>
-                        <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺</p>
+                        <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtMoney(d.totalM.totalTl, 0)}</p>
                     </div>
                     <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-3">
-                        <p class="text-[11px] font-bold text-slate-500">${isEn ? 'Avg Cost / KM' : 'Yıllık KM Maliyeti'}</p>
-                        <p class="text-base font-black text-emerald-500 mt-0.5">${d.totalM.costPerKm ? d.totalM.costPerKm.toFixed(2) : '--'} ₺/km</p>
+                        <p class="text-[11px] font-bold text-slate-500">${isEn ? `Avg Cost / ${r.distUnit.toUpperCase()}` : `Yıllık ${r.distUnit.toUpperCase()} Maliyeti`}</p>
+                        <p class="text-base font-black text-emerald-500 mt-0.5">${d.totalM.costPerKm ? fmtCostPerDist(d.totalM.costPerKm) : '--'}</p>
                     </div>
                 </div>
 
@@ -7274,27 +7715,27 @@
 
             const isBetter = d.diffLt <= 0;
             const absPct = Math.abs(d.diffPct).toFixed(0);
-            const absTl = Math.round(Math.abs(d.diffTl)).toLocaleString('tr-TR');
+            const absMoneyStr = fmtMoney(Math.abs(d.diffTl), 0);
             const lines = isEn
                 ? [
                     `🚗 DepoMetre — ${d.yearStr} Year in Review`,
                     `Vehicle: ${formatCarTitle(car)}`,
-                    `Distance: ${Math.round(d.totalM.totalKm).toLocaleString('tr-TR')} km (${d.totalM.count} fills)`,
-                    `Total Spent: ${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺ • Avg: ${d.totalM.avgLt ? d.totalM.avgLt.toFixed(1) : '--'} Lt/100km`,
+                    `Distance: ${fmtDist(d.totalM.totalKm)} (${d.totalM.count} fills)`,
+                    `Total Spent: ${fmtMoney(d.totalM.totalTl, 0)} • Avg: ${d.totalM.avgLt ? fmtCons(d.totalM.avgLt) : '--'}`,
                     isBetter
-                        ? `Community: ${absPct}% less fuel than other drivers (~${absTl} ₺ saved)!`
-                        : `Community: ${absPct}% more fuel than average (~${absTl} ₺ extra)`,
-                    d.yearLpgSavedTl && d.yearLpgSavedTl > 0 ? `LPG Savings: +${Math.round(d.yearLpgSavedTl).toLocaleString('tr-TR')} ₺` : ''
+                        ? `Community: ${absPct}% less fuel than other drivers (~${absMoneyStr} saved)!`
+                        : `Community: ${absPct}% more fuel than average (~${absMoneyStr} extra)`,
+                    d.yearLpgSavedTl && d.yearLpgSavedTl > 0 ? `LPG Savings: ${fmtMoney(d.yearLpgSavedTl, 0, true)}` : ''
                 ].filter(Boolean)
                 : [
                     `🚗 DepoMetre — ${d.yearStr} Aracımın Yılı`,
                     `Araç: ${formatCarTitle(car)}`,
-                    `Toplam Yol: ${Math.round(d.totalM.totalKm).toLocaleString('tr-TR')} km (${d.totalM.count} dolum)`,
-                    `Toplam Harcama: ${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺ • Ort: ${d.totalM.avgLt ? d.totalM.avgLt.toFixed(1) : '--'} Lt/100km`,
+                    `Toplam Yol: ${fmtDist(d.totalM.totalKm)} (${d.totalM.count} dolum)`,
+                    `Toplam Harcama: ${fmtMoney(d.totalM.totalTl, 0)} • Ort: ${d.totalM.avgLt ? fmtCons(d.totalM.avgLt) : '--'}`,
                     isBetter
-                        ? `Topluluk Kıyaslaması: Diğer sürücülere göre %${absPct} daha az yaktım (~${absTl} ₺ tasarruf)!`
-                        : `Topluluk Kıyaslaması: Diğer sürücülere göre %${absPct} daha fazla yaktım (~${absTl} ₺ fark)`,
-                    d.yearLpgSavedTl && d.yearLpgSavedTl > 0 ? `LPG Tasarrufu: +${Math.round(d.yearLpgSavedTl).toLocaleString('tr-TR')} ₺` : ''
+                        ? `Topluluk Kıyaslaması: Diğer sürücülere göre %${absPct} daha az yaktım (~${absMoneyStr} tasarruf)!`
+                        : `Topluluk Kıyaslaması: Diğer sürücülere göre %${absPct} daha fazla yaktım (~${absMoneyStr} fark)`,
+                    d.yearLpgSavedTl && d.yearLpgSavedTl > 0 ? `LPG Tasarrufu: ${fmtMoney(d.yearLpgSavedTl, 0, true)}` : ''
                 ].filter(Boolean);
 
             const shareText = lines.join('\n');

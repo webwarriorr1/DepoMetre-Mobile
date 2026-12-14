@@ -287,3 +287,161 @@ button, .pressable {
 button:active, .pressable:active {
     transform: scale(0.96);
 }
+
+/* ==================== GÖRÜNÜMLE EKO ÖVGÜ (COCKPIT ECO GLOW) ==================== */
+.eco-card-tier-1 {
+    border-color: rgba(16, 185, 129, 0.28) !important;
+}
+.dark .eco-card-tier-1 {
+    border-color: rgba(52, 211, 153, 0.24) !important;
+}
+
+.eco-card-tier-2 {
+    border-color: rgba(16, 185, 129, 0.42) !important;
+    box-shadow: 0 8px 26px -10px rgba(16, 185, 129, 0.22), 0 4px 14px -4px rgba(15, 23, 42, 0.06) !important;
+}
+.dark .eco-card-tier-2 {
+    border-color: rgba(52, 217, 150, 0.36) !important;
+    box-shadow: 0 10px 30px -10px rgba(44, 255, 155, 0.16), 0 4px 16px -6px rgba(0, 0, 0, 0.5) !important;
+}
+
+.eco-card-tier-3 {
+    border-color: rgba(5, 150, 105, 0.52) !important;
+    box-shadow: 0 12px 32px -10px rgba(16, 185, 129, 0.3), 0 0 0 1px rgba(16, 185, 129, 0.12) inset !important;
+}
+.dark .eco-card-tier-3 {
+    border-color: rgba(44, 255, 155, 0.46) !important;
+    box-shadow: 0 14px 36px -10px rgba(44, 255, 155, 0.24), 0 0 0 1px rgba(44, 255, 155, 0.14) inset !important;
+}
+
+.eco-top-gleam {
+    position: absolute;
+    top: 0;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.85), rgba(52, 211, 153, 0.95), rgba(16, 185, 129, 0.85), transparent);
+}
+.dark .eco-top-gleam {
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.75), rgba(44, 255, 155, 0.95), rgba(52, 211, 153, 0.75), transparent);
+}
+.eco-card-tier-1 .eco-top-gleam { opacity: 0.45; }
+.eco-card-tier-2 .eco-top-gleam { opacity: 0.78; left: 10%; right: 10%; }
+.eco-card-tier-3 .eco-top-gleam { opacity: 1; left: 6%; right: 6%; height: 2.5px; }
+
+.eco-ambient-aura {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 240px;
+    height: 150px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.16) 0%, rgba(52, 211, 153, 0.06) 48%, transparent 74%);
+}
+.dark .eco-ambient-aura {
+    background: radial-gradient(ellipse at center, rgba(44, 255, 155, 0.18) 0%, rgba(16, 185, 129, 0.07) 48%, transparent 74%);
+}
+.eco-card-tier-1 .eco-ambient-aura { opacity: 0.45; }
+.eco-card-tier-2 .eco-ambient-aura { opacity: 0.82; }
+.eco-card-tier-3 .eco-ambient-aura {
+    opacity: 1;
+    animation: ecoAuraBreath 3.8s ease-in-out infinite;
+}
+
+@keyframes ecoAuraBreath {
+    0%, 100% { opacity: 0.82; transform: translateX(-50%) scale(0.98); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+
+.eco-gauge-glow-1 { filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.30)); }
+.eco-gauge-glow-2 { filter: drop-shadow(0 0 7px rgba(16, 185, 129, 0.45)); }
+.eco-gauge-glow-3 { filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.62)); }
+.dark .eco-gauge-glow-1 { filter: drop-shadow(0 0 5px rgba(52, 217, 150, 0.34)); }
+.dark .eco-gauge-glow-2 { filter: drop-shadow(0 0 9px rgba(44, 255, 155, 0.48)); }
+.dark .eco-gauge-glow-3 { filter: drop-shadow(0 0 14px rgba(44, 255, 155, 0.65)); }
+
+.eco-praise-sweep {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: inherit;
+    z-index: 2;
+}
+.eco-praise-sweep::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -55%;
+    width: 48%;
+    transform: skewX(-20deg) translateX(0);
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.16), rgba(52, 211, 153, 0.24), transparent);
+    opacity: 0;
+}
+.dark .eco-praise-sweep::after {
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.12), rgba(44, 255, 155, 0.22), transparent);
+}
+.eco-praise-sweep.is-sweeping::after {
+    animation: ecoLightSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ecoLightSweep {
+    0% { opacity: 0; transform: skewX(-20deg) translateX(0); }
+    20% { opacity: 1; }
+    80% { opacity: 0.85; }
+    100% { opacity: 0; transform: skewX(-20deg) translateX(460%); }
+}
+
+.eco-mini-praise {
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(16, 185, 129, 0.34) !important;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.055) 0%, #FFFFFF 42%) !important;
+}
+.dark .eco-mini-praise {
+    border-color: rgba(52, 217, 150, 0.32) !important;
+    background: linear-gradient(180deg, rgba(44, 255, 155, 0.065) 0%, #1A1D22 44%) !important;
+}
+.eco-mini-praise::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.85), transparent);
+    pointer-events: none;
+}
+.dark .eco-mini-praise::before {
+    background: linear-gradient(90deg, transparent, rgba(44, 255, 155, 0.85), transparent);
+}
+
+.eco-tile-praise {
+    background: rgba(16, 185, 129, 0.09) !important;
+    border: 1px solid rgba(16, 185, 129, 0.24) !important;
+}
+.dark .eco-tile-praise {
+    background: rgba(44, 255, 155, 0.075) !important;
+    border: 1px solid rgba(44, 255, 155, 0.22) !important;
+}
+
+.eco-pill-glow {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    box-shadow: 0 0 12px -2px rgba(16, 185, 129, 0.28);
+}
+.dark .eco-pill-glow {
+    background: rgba(44, 255, 155, 0.12);
+    border: 1px solid rgba(44, 255, 155, 0.32);
+    box-shadow: 0 0 14px -2px rgba(44, 255, 155, 0.26);
+}
