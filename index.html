@@ -412,7 +412,7 @@
                 <div class="flex items-center gap-2">
                     <div class="flex-1 grid grid-cols-2 gap-1 bg-slate-200/75 dark:bg-cockpit-900 p-1 rounded-2xl border border-slate-200 dark:border-white/[0.06]">
                         <button type="button" id="add-mode-manual-btn" onclick="setAddEntryMode('manual')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow transition">Fişten Elle Gir</button>
-                        <button type="button" id="add-mode-display-btn" onclick="setAddEntryMode('car_display')" class="py-2 rounded-xl text-xs font-bold text-slate-500 transition">Araç Ekranından</button>
+                        <button type="button" id="add-mode-display-btn" onclick="setAddEntryMode('car_display')" class="py-2 rounded-xl text-xs font-bold text-slate-500 transition">Yol Bilgisayarı</button>
                     </div>
                     <button type="button" onclick="openMetricInfo('car_display_mode')" aria-label="Bilgi" class="w-8 h-8 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                 </div>
@@ -498,7 +498,7 @@
 
                     <div class="grid grid-cols-2 gap-2.5 items-end">
                         <div class="min-w-0">
-                            <label id="lbl-dash-lt100" for="dash-entry-lt100" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Araç Ort. (Lt/100km)</label>
+                            <label id="lbl-dash-lt100" for="dash-entry-lt100" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Ortalama (Lt/100km)</label>
                             <input type="number" step="0.1" min="0.5" max="45" id="dash-entry-lt100" oninput="recalcCarDisplayPreview()" placeholder="6.4" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
                         </div>
                         <div class="min-w-0">
@@ -2255,13 +2255,13 @@
             car_display_mode: {
                 tr: {
                     title: '3 Farklı Veri Ekleme Yöntemi',
-                    body: 'Fişten Elle Gir ile istasyon fişindeki litre ve km değerlerini kaydedebilir; Araç Ekranından seçeneğiyle yol bilgisayarındaki Lt/100km ve güncel litre fiyatını yazıp anında kilometre başı TL maliyetini görerek doğrudan kayıtlara ekleyebilirsin. AI Fiş Tarayıcı ise yakında aktif olacak.',
-                    formula: 'İpucu: Araç Ekranından modunda mesafe girmezsen kayıt 100 km baz alınarak eklenir'
+                    body: 'Fişten Elle Gir ile istasyon fişindeki litre ve km değerlerini kaydedebilir; Yol Bilgisayarı seçeneğiyle aracın ekranındaki Lt/100km ve güncel litre fiyatını yazıp anında kilometre başı TL maliyetini görerek doğrudan kayıtlara ekleyebilirsin. AI Fiş Tarayıcı ise yakında aktif olacak.',
+                    formula: 'İpucu: Yol Bilgisayarı modunda mesafe girmezsen kayıt 100 km baz alınarak eklenir'
                 },
                 en: {
                     title: '3 Ways to Log Fuel Data',
-                    body: 'Use Manual Receipt for exact liters & trip km, or switch to Car Display to type your dashboard Lt/100km and pump price to instantly see cost per km (₺/km) and save it directly. AI Receipt Scanner is coming soon.',
-                    formula: 'Tip: Leaving distance empty in Car Display mode logs a 100 km baseline entry'
+                    body: 'Use Manual Receipt for exact liters & trip km, or switch to Trip Computer to type your car\'s Lt/100km and pump price to instantly see cost per km (₺/km) and save it directly. AI Receipt Scanner is coming soon.',
+                    formula: 'Tip: Leaving distance empty in Trip Computer mode logs a 100 km baseline entry'
                 }
             }
         };
@@ -2427,9 +2427,9 @@
             setTxt('btn-form-submit', 'Kaydet ve Tüketimi Hesapla', 'Save & Calculate Consumption');
             setTxt('btn-form-submit-next', 'Kaydet ve Bir Fiş Daha Ekle', 'Save & Add Another Receipt');
             setTxt('add-mode-manual-btn', 'Fişten Elle Gir', 'Manual Receipt');
-            setTxt('add-mode-display-btn', 'Araç Ekranından', 'Car Display');
+            setTxt('add-mode-display-btn', 'Yol Bilgisayarı', 'Trip Computer');
             setTxt('lbl-dash-fuel', 'Yakıt Türü', 'Fuel Type');
-            setTxt('lbl-dash-lt100', 'Araç Ort. (Lt/100km)', 'Car Avg (Lt/100km)');
+            setTxt('lbl-dash-lt100', 'Ortalama (Lt/100km)', 'Average (Lt/100km)');
             setTxt('lbl-dash-price', 'Litre Fiyatı (₺)', 'Price / Liter (₺)');
             setTxt('lbl-dash-date', 'Tarih', 'Date');
             setTxt('lbl-dash-km', 'Mesafe (Opsiyonel)', 'Distance (Optional)');
@@ -2910,7 +2910,7 @@
             if (isNaN(lt100) || lt100 <= 0 || isNaN(price) || price <= 0) {
                 box.innerHTML = `
                     <div class="text-center py-1.5 space-y-0.5">
-                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${isEn ? 'Enter your dashboard Lt/100km & fuel price' : 'Aracının ekranındaki Lt/100km ve litre fiyatını yaz'}</p>
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${isEn ? 'Enter your trip computer Lt/100km & fuel price' : 'Yol bilgisayarındaki Lt/100km ve litre fiyatını yaz'}</p>
                         <p class="text-[11px] text-slate-400">${isEn ? 'Cost per km (₺/km) calculates instantly here' : 'Kilometre başına TL maliyeti burada anında hesaplanır'}</p>
                     </div>
                 `;
@@ -2965,7 +2965,7 @@
             const distanceKm = (!isNaN(rawKm) && rawKm > 0) ? Math.round(rawKm) : 100;
             const condition = document.getElementById('dash-entry-condition')?.value || 'combined';
             const rawNote = (document.getElementById('dash-entry-note')?.value || '').trim();
-            const note = rawNote || (isEn ? 'Car display' : 'Araç ekranı');
+            const note = rawNote || (isEn ? 'Trip computer' : 'Yol bilgisayarı');
 
             if (isNaN(lt100) || lt100 <= 0 || isNaN(unitPrice) || unitPrice <= 0) return;
 
