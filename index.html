@@ -403,7 +403,7 @@
                 </button>
 
                 <!-- Manuel / Hızlı Fiş Formu -->
-                <form onsubmit="handleSaveEntry(event)" class="premium-card rounded-3xl p-4 space-y-3.5">
+                <form id="add-entry-form" onsubmit="handleSaveEntry(event)" class="premium-card rounded-3xl p-4 space-y-3.5">
                     <div>
                         <label id="lbl-form-fuel" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Yakıt Türü</label>
                         <div id="form-fuel-buttons" class="grid grid-cols-3 gap-2">
@@ -464,9 +464,14 @@
                         </div>
                     </div>
 
-                    <button id="btn-form-submit" type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-emerald-500/20">
-                        Kaydet ve Tüketimi Hesapla
-                    </button>
+                    <div class="space-y-2">
+                        <button id="btn-form-submit" type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-emerald-500/20">
+                            Kaydet ve Tüketimi Hesapla
+                        </button>
+                        <button id="btn-form-submit-next" type="button" onclick="submitEntryAndStay()" class="w-full py-2.5 bg-slate-100 dark:bg-white/[0.05] hover:bg-slate-200 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 font-extrabold text-xs rounded-2xl border border-slate-200/80 dark:border-white/[0.08] transition">
+                            Kaydet ve Bir Fiş Daha Ekle
+                        </button>
+                    </div>
                 </form>
             </section>
 
@@ -2309,6 +2314,7 @@
             setTxt('lbl-form-note', 'İstasyon / Not', 'Station / Note');
             setPh('entry-note', 'Örn: Opet / Shell', 'e.g. Shell / BP');
             setTxt('btn-form-submit', 'Kaydet ve Tüketimi Hesapla', 'Save & Calculate Consumption');
+            setTxt('btn-form-submit-next', 'Kaydet ve Bir Fiş Daha Ekle', 'Save & Add Another Receipt');
 
             setTxt('community-title', 'Sürücü Topluluğu', 'Driver Community');
             setTxt('community-subtitle', 'Kıyaslama, gerçek sürücü notları, ipuçları ve anketler', 'Benchmarks, real driver notes, fuel tips & polls');
@@ -4825,8 +4831,20 @@
             if (inp) inp.placeholder = mode === 'trip' ? (isEn ? 'e.g. 445 km' : 'Örn: 445 km') : (isEn ? 'e.g. 148920 km' : 'Örn: 148920 km');
         }
 
+        let _stayOnAddFormAfterSave = false;
+
+        function submitEntryAndStay() {
+            const form = document.getElementById('add-entry-form');
+            if (!form) return;
+            if (!form.reportValidity()) return;
+            _stayOnAddFormAfterSave = true;
+            handleSaveEntry({ preventDefault: () => {} });
+        }
+
         function handleSaveEntry(e) {
             e.preventDefault();
+            const stayOnForm = _stayOnAddFormAfterSave;
+            _stayOnAddFormAfterSave = false;
             const car = getActiveCar();
             const isEn = state.lang === 'en';
             const fuel = window._selectedFormFuel || car.fuels[0];
@@ -4839,16 +4857,20 @@
             const note = document.getElementById('entry-note').value.trim();
 
             if (distanceInputMode === 'odo') {
-                const prevEntries = getCarEntries(car.id, 'ALL').filter(x => x.odometerKm);
-                if (prevEntries.length > 0 && distVal > prevEntries[0].odometerKm) {
+                const earlierOdoEntries = getCarEntries(car.id, 'ALL')
+                    .filter(x => x.odometerKm && (x.date || '') <= date)
+                    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.odometerKm) - Number(a.odometerKm));
+                if (earlierOdoEntries.length > 0 && distVal > earlierOdoEntries[0].odometerKm) {
                     const odo = distVal;
-                    distVal = odo - prevEntries[0].odometerKm;
+                    distVal = odo - earlierOdoEntries[0].odometerKm;
                     state.entries.unshift({
                         id: 'ent_' + Date.now(), carId: car.id, fuel, date, unitPrice, liters, totalTl,
                         distanceKm: distVal, odometerKm: odo, condition, note
                     });
                 } else {
-                    showToast(isEn ? 'First odometer saved; enter trip KM for calculation' : 'İlk kadran kaydedildi; sonraki dolumda fark otomatik hesaplanır');
+                    showToast(isEn
+                        ? 'No earlier odometer record for this date — switch to Trip KM for past fills.'
+                        : 'Bu tarihten önce kadran kaydı yok — geçmiş fişler için "Yapılan KM" seçebilirsin.');
                     return;
                 }
             } else {
@@ -4862,7 +4884,9 @@
             state.activeFuel = fuel;
             saveState();
 
-            document.getElementById('entry-unit-price').value = '';
+            if (!stayOnForm) {
+                document.getElementById('entry-unit-price').value = '';
+            }
             document.getElementById('entry-liters').value = '';
             document.getElementById('entry-total-tl').value = '0';
             const totalDisp = document.getElementById('entry-total-display');
@@ -4872,8 +4896,13 @@
 
             renderAll();
             syncMyCommunityBenchmark();
-            switchTab('dashboard');
-            showToast(isEn ? 'Refuel saved & consumption updated!' : 'Yakıt fişi kaydedildi ve tüketim hesaplandı!');
+            if (stayOnForm) {
+                selectFormFuel(fuel);
+                showToast(isEn ? 'Saved! Ready for your next receipt.' : 'Fiş kaydedildi! Bir sonraki fişi girebilirsin.');
+            } else {
+                switchTab('dashboard');
+                showToast(isEn ? 'Refuel saved & consumption updated!' : 'Yakıt fişi kaydedildi ve tüketim hesaplandı!');
+            }
         }
 
         function onAiReceiptPreviewTap() {
