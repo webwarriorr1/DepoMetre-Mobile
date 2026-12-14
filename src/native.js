@@ -77,6 +77,7 @@ function initBackButtonHandler() {
     const modalClosers = [
         ['metric-info-modal', 'closeMetricInfoModal'],
         ['delete-car-modal', 'closeDeleteCarModal'],
+        ['year-summary-modal', 'closeYearSummaryModal'],
         ['reminder-modal', 'closeReminderModal'],
         ['auth-modal', 'closeAuthModal'],
         ['trip-calc-modal', 'closeTripCalcModal'],

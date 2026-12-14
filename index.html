@@ -219,6 +219,9 @@
                 <!-- Tam Depo Maliyeti & Menzil Tahmini -->
                 <div id="details-full-tank-container"></div>
 
+                <!-- Aracımın Yılı (Yıllık Özet) Giriş Kartı -->
+                <div id="details-year-summary-cta"></div>
+
                 <!-- Aylık Harcama Kıyaslaması -->
                 <div id="details-monthly-container"></div>
 
@@ -1080,6 +1083,44 @@
                 </form>
             </div>
         </div>
+
+        <!-- ==================== MODAL 11: ARACIMIN YILI (YILLIK ÖZET) ==================== -->
+        <div id="year-summary-modal" onclick="closeYearSummaryModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[64] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h3 id="ys-modal-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Aracımın Yılı</h3>
+                                <button type="button" onclick="openMetricInfo('year_summary')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                            </div>
+                            <p id="ys-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeYearSummaryModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Yıl Seçici -->
+                <div id="year-summary-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+                <!-- Dinamik Yıllık Özet İçeriği -->
+                <div id="year-summary-body" class="space-y-3"></div>
+
+                <!-- Paylaş / Kapat Butonları -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" id="ys-share-btn" onclick="shareYearSummary()" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs inline-flex items-center justify-center gap-1.5 shadow">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                        <span id="ys-share-btn-text">Özeti Paylaş</span>
+                    </button>
+                    <button type="button" id="ys-close-btn" onclick="closeYearSummaryModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Kapat</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -1526,6 +1567,7 @@
         let reminderModalType = 'inspection';
         let reminderModalDays = [30, 7, 1];
         let reminderBannerDismissed = false;
+        let selectedSummaryYear = null;
 
         function getDefaultTankCapacity(fuel) {
             if (fuel === 'LPG') return 40;
@@ -1866,6 +1908,18 @@
                     body: 'Tracks important vehicle dates like inspection, insurance, oil change, or LPG service. Choose one or multiple advance reminder days.',
                     formula: 'Tip: "Add to Calendar" exports all chosen alarm days to your phone Calendar for lock-screen alerts'
                 }
+            },
+            year_summary: {
+                tr: {
+                    title: 'Aracımın Yılı (Yıllık Özet)',
+                    body: 'Seçtiğin yıl boyunca aracınla yaptığın toplam yolu, harcamayı, en ekonomik dolumunu, LPG tasarrufunu ve aynı araca sahip topluluk sürücülerine göre o yıl ne kadar daha az veya fazla yaktığını tek ekranda özetler.',
+                    formula: 'İpucu: Alttaki "Özeti Paylaş" butonuyla yıllık karneni tek dokunuşla arkadaşlarına gönderebilirsin'
+                },
+                en: {
+                    title: 'Year in Review',
+                    body: 'Summarizes your total mileage, fuel spending, best fill, LPG savings, and how much less or more you consumed compared to community drivers of the same car across the selected year.',
+                    formula: 'Tip: Use "Share Summary" below to copy or share your yearly driving recap'
+                }
             }
         };
 
@@ -2054,6 +2108,9 @@
             setTxt('rem-lbl-note', 'Not (Opsiyonel)', 'Note (Optional)');
             setPh('rem-note-input', 'Örn: Egzoz emisyon + ilk yardım çantası kontrolü', 'e.g. Bring documents & registration');
             setTxt('rem-submit-btn', 'Hatırlatıcıyı Kaydet', 'Save Reminder');
+            setTxt('ys-modal-title', 'Aracımın Yılı', 'Year in Review');
+            setTxt('ys-share-btn-text', 'Özeti Paylaş', 'Share Summary');
+            setTxt('ys-close-btn', 'Kapat', 'Close');
 
             setTxt('nav-lbl-dashboard', 'Özet', 'Summary');
             setTxt('nav-lbl-details', 'Detaylar', 'Details');
@@ -3478,6 +3535,33 @@
                         </div>
                     </div>
                 `;
+            }
+
+            // Aracımın Yılı (Yıllık Özet) Giriş Kartı
+            const yearCtaBox = document.getElementById('details-year-summary-cta');
+            if (yearCtaBox) {
+                const allCarEntries = getCarEntries(car.id, 'ALL');
+                if (allCarEntries.length === 0) {
+                    yearCtaBox.innerHTML = '';
+                } else {
+                    const years = getAvailableYearsForCar(car.id);
+                    const latestYear = years[0] || String(new Date().getFullYear());
+                    const latestYearCount = allCarEntries.filter(e => (e.date || '').startsWith(latestYear)).length;
+                    yearCtaBox.innerHTML = `
+                        <div onclick="openYearSummaryModal('${latestYear}')" class="premium-card rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer pressable border-emerald-500/25">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? `${latestYear} Year in Review` : `Aracımın Yılı (${latestYear})`}</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${isEn ? `${latestYearCount} fills • Community comparison & recap` : `${latestYearCount} dolum • Topluluk kıyaslaması ve yıllık karne`}</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-extrabold whitespace-nowrap shrink-0">${isEn ? 'Open →' : 'Özeti Aç →'}</span>
+                        </div>
+                    `;
+                }
             }
 
             // Aylık Harcama Kıyaslaması Kartı
@@ -5921,6 +6005,377 @@
 
             if (changed) {
                 try { localStorage.setItem('depometre_sent_notifs', JSON.stringify(sentMap)); } catch (_) {}
+            }
+        }
+
+        function getAvailableYearsForCar(carId) {
+            const set = new Set();
+            getCarEntries(carId, 'ALL').forEach(e => {
+                const y = (e.date || '').slice(0, 4);
+                if (/^\d{4}$/.test(y)) set.add(y);
+            });
+            return Array.from(set).sort((a, b) => b.localeCompare(a));
+        }
+
+        function computeYearSummaryData(car, yearStr) {
+            const isEn = state.lang === 'en';
+            const yearEntries = getCarEntries(car.id, 'ALL').filter(e => (e.date || '').startsWith(yearStr));
+            const totalM = computeMetrics(yearEntries);
+
+            // Her yakıt türü için topluluk ortalamasına göre beklenen tüketim & tutar
+            const byFuel = {};
+            yearEntries.forEach(e => {
+                const f = e.fuel || car.fuels[0];
+                if (!byFuel[f]) byFuel[f] = [];
+                byFuel[f].push(e);
+            });
+
+            let primaryFuel = car.fuels[0];
+            let maxFuelKm = -1;
+            let expectedTotalLt = 0;
+            let expectedTotalTl = 0;
+            let actualTotalLt = 0;
+            let actualTotalTl = 0;
+            let weightedCrowdLtKm = 0;
+            let weightedTotalKm = 0;
+
+            Object.entries(byFuel).forEach(([fuel, fEntries]) => {
+                const fm = computeMetrics(fEntries);
+                if (fm.totalKm > maxFuelKm) {
+                    maxFuelKm = fm.totalKm;
+                    primaryFuel = fuel;
+                }
+                const spec = car.specs[fuel] || Object.values(car.specs)[0];
+                const crowdLt100 = spec ? Number((spec.combined * 1.04).toFixed(1)) : 7.5;
+                const avgUnitPrice = fm.totalLt > 0 ? (fm.totalTl / fm.totalLt) : getDefaultFuelPrice(fuel);
+                const expLt = (fm.totalKm / 100) * crowdLt100;
+                expectedTotalLt += expLt;
+                expectedTotalTl += expLt * avgUnitPrice;
+                actualTotalLt += fm.totalLt;
+                actualTotalTl += fm.totalTl;
+                weightedCrowdLtKm += crowdLt100 * fm.totalKm;
+                weightedTotalKm += fm.totalKm;
+            });
+
+            const primaryEntries = byFuel[primaryFuel] || yearEntries;
+            const primaryM = computeMetrics(primaryEntries);
+            const primarySpec = car.specs[primaryFuel] || Object.values(car.specs)[0];
+            const primaryCrowdLt = primarySpec ? Number((primarySpec.combined * 1.04).toFixed(1)) : 7.5;
+
+            const diffLt = actualTotalLt - expectedTotalLt; // negatif = topluluktan daha az yaktı!
+            const diffTl = actualTotalTl - expectedTotalTl;
+            const diffPct = expectedTotalLt > 0 ? (diffLt / expectedTotalLt) * 100 : 0;
+            const avgCrowdLtWeighted = weightedTotalKm > 0 ? (weightedCrowdLtKm / weightedTotalKm) : primaryCrowdLt;
+
+            // En ekonomik dolum
+            let bestEntry = null;
+            let bestLt100 = Infinity;
+            yearEntries.forEach(e => {
+                if (e.distanceKm > 0 && e.liters > 0) {
+                    const v = (e.liters / e.distanceKm) * 100;
+                    if (v < bestLt100) {
+                        bestLt100 = v;
+                        bestEntry = e;
+                    }
+                }
+            });
+
+            // En çok harcanan ay
+            const monthNamesTr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+            const monthNamesEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const mTotals = {};
+            yearEntries.forEach(e => {
+                const mm = (e.date || '').slice(5, 7);
+                if (/^\d{2}$/.test(mm)) {
+                    mTotals[mm] = (mTotals[mm] || 0) + Number(e.totalTl || 0);
+                }
+            });
+            let peakMonth = null;
+            Object.entries(mTotals).forEach(([mm, tl]) => {
+                if (!peakMonth || tl > peakMonth.tl) {
+                    const idx = parseInt(mm, 10) - 1;
+                    peakMonth = { label: (isEn ? monthNamesEn[idx] : monthNamesTr[idx]) || mm, tl };
+                }
+            });
+
+            // Favori istasyon
+            const stationCounts = {};
+            yearEntries.forEach(e => {
+                const st = (e.note || '').trim();
+                if (st) {
+                    const key = st.toLowerCase();
+                    if (!stationCounts[key]) stationCounts[key] = { name: st, count: 0 };
+                    stationCounts[key].count += 1;
+                }
+            });
+            let favStation = null;
+            Object.values(stationCounts).forEach(s => {
+                if (!favStation || s.count > favStation.count) favStation = s;
+            });
+
+            // Yıllık LPG tasarrufu (varsa)
+            let yearLpgSavedTl = null;
+            if (car.fuels.includes('LPG') && byFuel.LPG && byFuel.LPG.length > 0) {
+                const lpgM = computeMetrics(byFuel.LPG);
+                const latestLpgPrice = Number(byFuel.LPG[0].unitPrice) || getDefaultFuelPrice('LPG');
+                const petrolEntriesAll = getCarEntries(car.id, 'Benzin');
+                const petrolSpec = car.specs.Benzin || (car.specs.LPG ? { combined: car.specs.LPG.combined / 1.2 } : { combined: 6.5 });
+                const petrolLt100 = petrolEntriesAll.length > 0 ? computeMetrics(petrolEntriesAll).avgLt : petrolSpec.combined;
+                const petrolPrice = getReferencePetrolPrice(car, latestLpgPrice).price;
+                const petrolEquiv = (lpgM.totalKm / 100) * petrolLt100 * petrolPrice;
+                yearLpgSavedTl = petrolEquiv - lpgM.totalTl;
+            }
+
+            // Sürüş rozeti
+            let badge = { tr: 'Dengeli Sürücü', en: 'Balanced Driver', icon: 'award', cls: 'bg-sky-500/15 text-sky-500' };
+            if (diffPct <= -8) {
+                badge = { tr: 'Ekonomi Şampiyonu', en: 'Economy Champion', icon: 'trophy', cls: 'bg-emerald-500/15 text-emerald-500' };
+            } else if (diffPct <= -1.5) {
+                badge = { tr: 'Tasarruflu Sürücü', en: 'Eco-Smart Driver', icon: 'award', cls: 'bg-emerald-500/15 text-emerald-500' };
+            } else if (diffPct > 4) {
+                badge = { tr: 'Performans Odaklı', en: 'Performance Driver', icon: 'flame', cls: 'bg-amber-500/15 text-amber-500' };
+            }
+
+            return {
+                yearStr,
+                yearEntries,
+                totalM,
+                primaryFuel,
+                primaryM,
+                primaryCrowdLt,
+                avgCrowdLtWeighted,
+                diffLt,
+                diffTl,
+                diffPct,
+                bestEntry,
+                bestLt100: bestEntry ? bestLt100 : null,
+                peakMonth,
+                favStation,
+                yearLpgSavedTl,
+                badge
+            };
+        }
+
+        function openYearSummaryModal(yearStr = null) {
+            const car = getActiveCar();
+            const years = getAvailableYearsForCar(car.id);
+            selectedSummaryYear = (yearStr && years.includes(yearStr)) ? yearStr : (years[0] || String(new Date().getFullYear()));
+            renderYearSummaryModal();
+            const m = document.getElementById('year-summary-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closeYearSummaryModal() {
+            const m = document.getElementById('year-summary-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function selectSummaryYear(yearStr) {
+            selectedSummaryYear = yearStr;
+            renderYearSummaryModal();
+            lucide.createIcons();
+        }
+
+        function renderYearSummaryModal() {
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const years = getAvailableYearsForCar(car.id);
+            if (!selectedSummaryYear || (years.length > 0 && !years.includes(selectedSummaryYear))) {
+                selectedSummaryYear = years[0] || String(new Date().getFullYear());
+            }
+
+            const subEl = document.getElementById('ys-modal-sub');
+            if (subEl) subEl.textContent = formatCarTitle(car);
+
+            const pillsEl = document.getElementById('year-summary-pills');
+            if (pillsEl) {
+                if (years.length <= 1) {
+                    pillsEl.classList.add('hidden');
+                    pillsEl.innerHTML = '';
+                } else {
+                    pillsEl.classList.remove('hidden');
+                    pillsEl.innerHTML = years.map(y => {
+                        const active = y === selectedSummaryYear;
+                        return `<button type="button" onclick="selectSummaryYear('${y}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0 ${
+                            active
+                                ? 'bg-emerald-500 text-white shadow-sm'
+                                : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300'
+                        }">${y}</button>`;
+                    }).join('');
+                }
+            }
+
+            const bodyEl = document.getElementById('year-summary-body');
+            if (!bodyEl) return;
+
+            const d = computeYearSummaryData(car, selectedSummaryYear);
+            if (d.yearEntries.length === 0) {
+                bodyEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">${isEn ? 'No fuel records for this year yet.' : 'Bu yıl için henüz yakıt kaydı yok.'}</p>`;
+                return;
+            }
+
+            const isBetter = d.diffLt <= 0;
+            const absPct = Math.abs(d.diffPct);
+            const absLt = Math.abs(d.diffLt);
+            const absTl = Math.abs(d.diffTl);
+            const commHeadline = isBetter
+                ? (isEn
+                    ? `You burned ${absPct.toFixed(0)}% less than the community in ${d.yearStr}!`
+                    : `Topluluğa göre ${d.yearStr}’da %${absPct.toFixed(0)} daha az yaktın!`)
+                : (isEn
+                    ? `You burned ${absPct.toFixed(0)}% more than the community in ${d.yearStr}`
+                    : `Topluluğa göre ${d.yearStr}’da %${absPct.toFixed(0)} daha fazla yaktın`);
+            const commDesc = isBetter
+                ? (isEn
+                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) less fuel this year.`
+                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) daha az yakıt harcadın.`)
+                : (isEn
+                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) more fuel this year.`
+                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${absLt.toFixed(1)} Lt (~${Math.round(absTl).toLocaleString('tr-TR')} ₺) daha fazla yakıt tükettin.`);
+
+            const highlights = [];
+            if (d.bestEntry && d.bestLt100 !== null) {
+                highlights.push(`
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-500 dark:text-slate-400">${isEn ? 'Most economical fill' : 'En ekonomik dolum'}</span>
+                        <span class="font-extrabold text-emerald-500 text-right">${d.bestLt100.toFixed(1)} Lt/100 • ${formatShortDateDisplay(d.bestEntry.date)}</span>
+                    </div>
+                `);
+            }
+            if (d.peakMonth) {
+                highlights.push(`
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-500 dark:text-slate-400">${isEn ? 'Highest spending month' : 'En çok harcanan ay'}</span>
+                        <span class="font-extrabold text-slate-800 dark:text-slate-100 text-right">${d.peakMonth.label} • ${Math.round(d.peakMonth.tl).toLocaleString('tr-TR')} ₺</span>
+                    </div>
+                `);
+            }
+            if (d.favStation) {
+                highlights.push(`
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-500 dark:text-slate-400">${isEn ? 'Favorite station' : 'Favori istasyon'}</span>
+                        <span class="font-extrabold text-slate-800 dark:text-slate-100 text-right truncate max-w-[55%]">${escapeCommunityHtml(d.favStation.name)} (${d.favStation.count}×)</span>
+                    </div>
+                `);
+            }
+
+            bodyEl.innerHTML = `
+                <!-- Hero Kart -->
+                <div class="rounded-2xl bg-gradient-to-br from-emerald-500/15 via-slate-100/80 to-sky-500/10 dark:from-emerald-500/15 dark:via-cockpit-950 dark:to-sky-500/10 border border-emerald-500/25 p-4 text-center space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500 text-white">${d.yearStr} ${isEn ? 'Recap' : 'Özeti'}</span>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${d.badge.cls}">
+                            <i data-lucide="${d.badge.icon}" class="w-3 h-3"></i>
+                            <span>${isEn ? d.badge.en : d.badge.tr}</span>
+                        </span>
+                    </div>
+                    <div class="w-32 h-11 mx-auto text-slate-800 dark:text-slate-100">${getCarSilhouetteSVG(car.bodyType || 'sedan')}</div>
+                    <div>
+                        <p class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">${Math.round(d.totalM.totalKm).toLocaleString('tr-TR')} km</p>
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            ${d.totalM.count} ${isEn ? 'fills' : 'dolum'} • ${d.totalM.totalLt.toFixed(1)} Lt • ${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Topluluğa Göre Yıllık Kıyaslama -->
+                <div class="rounded-2xl ${isBetter ? 'bg-emerald-500/12 border-emerald-500/25' : 'bg-amber-500/12 border-amber-500/25'} border p-3.5 space-y-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl ${isBetter ? 'bg-emerald-500/20 text-emerald-500' : 'bg-amber-500/20 text-amber-500'} flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-xs font-black leading-snug ${isBetter ? '' : 'text-amber-700 dark:text-amber-300'}" ${isBetter ? `style="${getPositiveGreenStyle(absPct)}"` : ''}>
+                            ${commHeadline}
+                        </p>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${commDesc}</p>
+                    <div class="grid grid-cols-2 gap-2 pt-1 text-center">
+                        <div class="rounded-xl bg-white/80 dark:bg-cockpit-950/80 py-2 px-2">
+                            <p class="text-[10px] font-bold text-slate-500">${isEn ? `Your ${d.yearStr} Avg` : `Senin ${d.yearStr} Ort.`}</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">${d.totalM.avgLt ? d.totalM.avgLt.toFixed(1) : '--'} Lt/100</p>
+                        </div>
+                        <div class="rounded-xl bg-white/80 dark:bg-cockpit-950/80 py-2 px-2">
+                            <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Community Avg' : 'Topluluk Ort.'}</p>
+                            <p class="text-sm font-black text-sky-500">${d.avgCrowdLtWeighted.toFixed(1)} Lt/100</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yıllık LPG Tasarrufu (Varsa) -->
+                ${d.yearLpgSavedTl !== null && d.yearLpgSavedTl > 0 ? `
+                <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] px-3.5 py-3 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">${isEn ? `${d.yearStr} LPG Savings vs Petrol` : `${d.yearStr} LPG Tasarrufu`}</span>
+                    </div>
+                    <span class="text-sm font-black shrink-0" style="${getPositiveGreenStyle(20)}">+${Math.round(d.yearLpgSavedTl).toLocaleString('tr-TR')} ₺</span>
+                </div>` : ''}
+
+                <!-- 2 Özet Metrik -->
+                <div class="grid grid-cols-2 gap-2 text-center">
+                    <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-3">
+                        <p class="text-[11px] font-bold text-slate-500">${isEn ? 'Total Spent' : 'Yıllık Harcama'}</p>
+                        <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-3">
+                        <p class="text-[11px] font-bold text-slate-500">${isEn ? 'Avg Cost / KM' : 'Yıllık KM Maliyeti'}</p>
+                        <p class="text-base font-black text-emerald-500 mt-0.5">${d.totalM.costPerKm ? d.totalM.costPerKm.toFixed(2) : '--'} ₺/km</p>
+                    </div>
+                </div>
+
+                <!-- Öne Çıkanlar -->
+                ${highlights.length > 0 ? `
+                <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] p-3.5 space-y-2">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">${isEn ? 'Highlights' : 'Yılın Öne Çıkanları'}</p>
+                    ${highlights.join('')}
+                </div>` : ''}
+            `;
+        }
+
+        async function shareYearSummary() {
+            const car = getActiveCar();
+            const isEn = state.lang === 'en';
+            const d = computeYearSummaryData(car, selectedSummaryYear || String(new Date().getFullYear()));
+            if (d.yearEntries.length === 0) return;
+
+            const isBetter = d.diffLt <= 0;
+            const absPct = Math.abs(d.diffPct).toFixed(0);
+            const absTl = Math.round(Math.abs(d.diffTl)).toLocaleString('tr-TR');
+            const lines = isEn
+                ? [
+                    `🚗 DepoMetre — ${d.yearStr} Year in Review`,
+                    `Vehicle: ${formatCarTitle(car)}`,
+                    `Distance: ${Math.round(d.totalM.totalKm).toLocaleString('tr-TR')} km (${d.totalM.count} fills)`,
+                    `Total Spent: ${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺ • Avg: ${d.totalM.avgLt ? d.totalM.avgLt.toFixed(1) : '--'} Lt/100km`,
+                    isBetter
+                        ? `Community: ${absPct}% less fuel than other drivers (~${absTl} ₺ saved)!`
+                        : `Community: ${absPct}% more fuel than average (~${absTl} ₺ extra)`,
+                    d.yearLpgSavedTl && d.yearLpgSavedTl > 0 ? `LPG Savings: +${Math.round(d.yearLpgSavedTl).toLocaleString('tr-TR')} ₺` : ''
+                ].filter(Boolean)
+                : [
+                    `🚗 DepoMetre — ${d.yearStr} Aracımın Yılı`,
+                    `Araç: ${formatCarTitle(car)}`,
+                    `Toplam Yol: ${Math.round(d.totalM.totalKm).toLocaleString('tr-TR')} km (${d.totalM.count} dolum)`,
+                    `Toplam Harcama: ${Math.round(d.totalM.totalTl).toLocaleString('tr-TR')} ₺ • Ort: ${d.totalM.avgLt ? d.totalM.avgLt.toFixed(1) : '--'} Lt/100km`,
+                    isBetter
+                        ? `Topluluk Kıyaslaması: Diğer sürücülere göre %${absPct} daha az yaktım (~${absTl} ₺ tasarruf)!`
+                        : `Topluluk Kıyaslaması: Diğer sürücülere göre %${absPct} daha fazla yaktım (~${absTl} ₺ fark)`,
+                    d.yearLpgSavedTl && d.yearLpgSavedTl > 0 ? `LPG Tasarrufu: +${Math.round(d.yearLpgSavedTl).toLocaleString('tr-TR')} ₺` : ''
+                ].filter(Boolean);
+
+            const shareText = lines.join('\n');
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: `DepoMetre ${d.yearStr}`, text: shareText });
+                    return;
+                } catch (_) {}
+            }
+            try {
+                await navigator.clipboard.writeText(shareText);
+                showToast(isEn ? 'Yearly summary copied to clipboard!' : 'Yıllık özet panoya kopyalandı!');
+            } catch (_) {
+                showToast(isEn ? 'Summary ready to share!' : 'Özet paylaşıma hazır!');
             }
         }
 
