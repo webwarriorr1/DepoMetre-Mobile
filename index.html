@@ -15,9 +15,140 @@
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="manifest" href="manifest.json">
     <title>DepoMetre — Akaryakıt ve Tüketim Takip</title>
+    <script>
+        (function() {
+            try {
+                var raw = localStorage.getItem('depometre_v4_clean_state');
+                if (raw) {
+                    var st = JSON.parse(raw);
+                    if (st && st.theme === 'light') {
+                        document.documentElement.classList.remove('dark');
+                        var mt = document.getElementById('meta-theme-color');
+                        if (mt) mt.setAttribute('content', '#F4F6F8');
+                    }
+                    if (st && st.lang === 'en') {
+                        document.documentElement.setAttribute('data-boot-lang', 'en');
+                    }
+                }
+            } catch (e) {}
+            setTimeout(function() {
+                var sp = document.getElementById('app-launch-splash');
+                if (sp && !sp.classList.contains('splash-done')) {
+                    sp.classList.add('splash-done');
+                    setTimeout(function() { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 420);
+                }
+            }, 2600);
+        })();
+    </script>
+    <style>
+        html, body { background-color: #F4F6F8; margin: 0; padding: 0; }
+        html.dark, html.dark body { background-color: #121417; }
+        #app-launch-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.14) 0%, rgba(244, 246, 248, 0) 58%), #F4F6F8;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        html.dark #app-launch-splash {
+            background: radial-gradient(circle at 50% 42%, rgba(38, 125, 98, 0.22) 0%, rgba(18, 20, 23, 0) 58%), #121417;
+        }
+        #app-launch-splash.splash-done {
+            opacity: 0;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+        .splash-emblem {
+            width: 82px;
+            height: 82px;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #2FA37E 0%, #1F6B54 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 40px -10px rgba(38, 125, 98, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+            animation: splashPopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .splash-title {
+            margin: 18px 0 0;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            color: #0F172A;
+            animation: splashTextIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+        }
+        html.dark .splash-title { color: #F8FAFC; }
+        .splash-sub {
+            margin: 5px 0 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #64748B;
+            animation: splashTextIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+        }
+        html.dark .splash-sub { color: #94A3B8; }
+        .splash-bar-track {
+            margin-top: 26px;
+            width: 136px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.09);
+            overflow: hidden;
+            animation: splashTextIn 0.4s ease 0.16s both;
+        }
+        html.dark .splash-bar-track { background: rgba(255, 255, 255, 0.09); }
+        .splash-bar-fill {
+            height: 100%;
+            width: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #10B981, #34D399, #38BDF8);
+            transform-origin: left center;
+            animation: splashBarSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes splashPopIn {
+            0% { opacity: 0; transform: scale(0.84) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes splashTextIn {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes splashBarSweep {
+            0% { transform: scaleX(0.12); }
+            100% { transform: scaleX(1); }
+        }
+    </style>
     <script type="module" src="/src/native.js"></script>
 </head>
 <body class="bg-slate-50 dark:bg-cockpit-950 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center">
+
+    <!-- ANINDA AÇILIŞ EKRANI (BEYAZ EKRAN FLAŞINI ENGELLER) -->
+    <div id="app-launch-splash" aria-hidden="true">
+        <div class="splash-emblem">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" x2="15" y1="22" y2="22"/>
+                <line x1="4" x2="14" y1="9" y2="9"/>
+                <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>
+                <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>
+            </svg>
+        </div>
+        <p class="splash-title">DepoMetre</p>
+        <p id="splash-sub-text" class="splash-sub">Akaryakıt &amp; Tüketim Takibi</p>
+        <div class="splash-bar-track">
+            <div class="splash-bar-fill"></div>
+        </div>
+    </div>
+    <script>
+        if (document.documentElement.getAttribute('data-boot-lang') === 'en') {
+            var ss = document.getElementById('splash-sub-text');
+            if (ss) ss.textContent = 'Fuel & Consumption Tracker';
+        }
+    </script>
 
     <!-- iOS ÜST KENAR OPAK KORUYUCU ŞERİT -->
     <div class="top-edge-guard" aria-hidden="true"></div>
@@ -6416,6 +6547,13 @@
             if (window.DepoMetreNative && typeof window.DepoMetreNative.hideSplash === 'function') {
                 window.DepoMetreNative.hideSplash();
             }
+            setTimeout(() => {
+                const splash = document.getElementById('app-launch-splash');
+                if (splash && !splash.classList.contains('splash-done')) {
+                    splash.classList.add('splash-done');
+                    setTimeout(() => { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 400);
+                }
+            }, 380);
         });
     </script>
 </body>
