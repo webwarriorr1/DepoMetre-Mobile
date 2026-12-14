@@ -1367,25 +1367,32 @@
             </div>
         </div>
 
-        <!-- ==================== MODAL 15: ÜLKE, DİL & BİRİM SEÇİCİ ==================== -->
+        <!-- ==================== MODAL 15: DİL & BİRİM SEÇİCİ (2 SÜTUN) ==================== -->
         <div id="region-modal" onclick="closeRegionModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[66] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[410px] p-4 sm:p-5 space-y-3.5 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Ülke, Dil & Birim</h3>
-                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ülke seçtiğinde dil, para ve tüketim birimleri anında uyarlanır</p>
+                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Dil & Birim Seçimi</h3>
+                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Soldan dilini, sağdan para ve tüketim birimini seç</p>
                     </div>
                     <button type="button" onclick="closeRegionModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div id="region-options-list" class="space-y-2"></div>
-                <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span id="region-lang-override-lbl" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Sadece Dili Değiştir</span>
-                        <div id="region-lang-pills" class="flex items-center gap-1"></div>
+
+                <!-- 2 Sütunlu Seçim: Sol Dil | Sağ Birim -->
+                <div class="grid grid-cols-2 gap-2.5 items-start">
+                    <div class="space-y-1.5 min-w-0">
+                        <p id="region-col-lang" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Dil</p>
+                        <div id="region-lang-list" class="space-y-1.5"></div>
+                    </div>
+                    <div class="space-y-1.5 min-w-0">
+                        <p id="region-col-unit" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Birim</p>
+                        <div id="region-options-list" class="space-y-1.5"></div>
                     </div>
                 </div>
+
+                <button type="button" id="region-modal-done-btn" onclick="closeRegionModal()" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-sm">Tamam</button>
             </div>
         </div>
 
@@ -2497,66 +2504,75 @@
         }
 
         function renderRegionModalOptions() {
-            const list = document.getElementById('region-options-list');
-            if (!list) return;
-            const currentCode = getRegion().code;
-            list.innerHTML = Object.values(REGION_PRESETS).map(r => {
-                const isSel = r.code === currentCode;
-                const label = regionName(r);
-                const meta = `${r.langLabel} • ${r.currency} • ${r.consUnit} • ${r.distUnit}`;
-                return `
-                    <button type="button" onclick="selectRegion('${r.code}')" class="w-full p-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition ${isSel ? 'border-emerald-500 bg-emerald-500/12' : 'border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-cockpit-950 hover:border-emerald-500/40'}">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="text-2xl leading-none shrink-0">${r.flag}</span>
-                            <div class="min-w-0">
-                                <p class="text-sm font-black text-slate-900 dark:text-white truncate">${label}</p>
-                                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${meta}</p>
-                            </div>
-                        </div>
-                        ${isSel
-                            ? `<span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i></span>`
-                            : `<span class="text-xs font-extrabold text-slate-400 shrink-0">${r.currency}</span>`}
-                    </button>
-                `;
-            }).join('');
-
-            const langPills = document.getElementById('region-lang-pills');
-            if (langPills) {
+            const langList = document.getElementById('region-lang-list');
+            if (langList) {
                 const langs = [
-                    { code: 'tr', label: 'TR' },
-                    { code: 'en', label: 'EN' },
-                    { code: 'de', label: 'DE' },
-                    { code: 'pl', label: 'PL' }
+                    { code: 'tr', flag: '🇹🇷', name: 'Türkçe', sub: 'TR' },
+                    { code: 'en', flag: '🇬🇧', name: 'English', sub: 'EN' },
+                    { code: 'de', flag: '🇩🇪', name: 'Deutsch', sub: 'DE' },
+                    { code: 'pl', flag: '🇵🇱', name: 'Polski', sub: 'PL' }
                 ];
-                langPills.innerHTML = langs.map(l => {
-                    const active = state.lang === l.code;
-                    return `<button type="button" onclick="setAppLanguage('${l.code}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${active ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300 hover:text-emerald-500'}">${l.label}</button>`;
+                langList.innerHTML = langs.map(l => {
+                    const isSel = state.lang === l.code;
+                    return `
+                        <button type="button" onclick="setAppLanguage('${l.code}')" class="w-full px-2.5 py-2.5 rounded-2xl border flex items-center justify-between gap-1.5 text-left transition ${isSel ? 'border-emerald-500 bg-emerald-500/12' : 'border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-cockpit-950 hover:border-emerald-500/40'}">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-lg leading-none shrink-0">${l.flag}</span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-black text-slate-900 dark:text-white truncate">${l.name}</p>
+                                    <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">${l.sub}</p>
+                                </div>
+                            </div>
+                            ${isSel ? `<span class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i></span>` : ''}
+                        </button>
+                    `;
                 }).join('');
             }
+
+            const list = document.getElementById('region-options-list');
+            if (list) {
+                const currentCode = getRegion().code;
+                list.innerHTML = Object.values(REGION_PRESETS).map(r => {
+                    const isSel = r.code === currentCode;
+                    const shortCons = r.consUnit.replace('/100km', '/100');
+                    return `
+                        <button type="button" onclick="selectRegion('${r.code}')" class="w-full px-2.5 py-2.5 rounded-2xl border flex items-center justify-between gap-1.5 text-left transition ${isSel ? 'border-emerald-500 bg-emerald-500/12' : 'border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-cockpit-950 hover:border-emerald-500/40'}">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-lg leading-none shrink-0">${r.flag}</span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-black text-slate-900 dark:text-white truncate">${r.currency} · ${shortCons}</p>
+                                    <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">${r.distUnit} / ${r.volUnit}</p>
+                                </div>
+                            </div>
+                            ${isSel ? `<span class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i></span>` : ''}
+                        </button>
+                    `;
+                }).join('');
+            }
+            lucide.createIcons();
         }
 
         function selectRegion(code) {
             if (!REGION_PRESETS[code]) return;
             const r = REGION_PRESETS[code];
             state.region = code;
-            state.lang = r.lang;
             state.regionManual = true;
             state.refPetrolPrice = null;
             if (state.isDemoPreview) repriceDemoEntriesForRegion();
             saveState();
-            closeRegionModal();
             renderAll();
-            showToast(`${r.flag} ${regionName(r)} • ${r.langLabel} (${r.currency}, ${r.consUnit})`);
+            renderRegionModalOptions();
+            showToast(`${r.flag} ${r.currency} · ${r.consUnit} · ${r.distUnit}`);
         }
 
         function setAppLanguage(langCode) {
             if (!['tr', 'en', 'de', 'pl'].includes(langCode)) return;
             state.lang = langCode;
             saveState();
-            renderRegionModalOptions();
             renderAll();
+            renderRegionModalOptions();
             const names = { tr: 'Türkçe', en: 'English', de: 'Deutsch', pl: 'Polski' };
-            showToast(`${getRegion().flag} ${names[langCode]}`);
+            showToast(`${names[langCode]}`);
         }
 
         function loadState() {
@@ -3013,9 +3029,11 @@
 
             const flagEl = document.getElementById('region-flag-icon');
             if (flagEl) flagEl.textContent = r.flag;
-            setTxt('region-modal-title', 'Ülke, Dil & Birim', 'Country, Language & Units');
-            setTxt('region-modal-sub', 'Ülke seçtiğinde dil, para ve tüketim birimleri anında uyarlanır', 'Choose a country to apply its language, currency & units');
-            setTxt('region-lang-override-lbl', 'Sadece Dili Değiştir', 'Change Language Only');
+            setTxtDirect('region-modal-title', tx('Dil & Birim Seçimi', 'Language & Units', 'Sprache & Einheiten', 'Język i jednostki'));
+            setTxtDirect('region-modal-sub', tx('Soldan dilini, sağdan para ve tüketim birimini seç', 'Pick your language on the left, currency & units on the right', 'Links Sprache, rechts Währung & Einheiten wählen', 'Po lewej wybierz język, po prawej walutę i jednostki'));
+            setTxtDirect('region-col-lang', tx('Dil', 'Language', 'Sprache', 'Język'));
+            setTxtDirect('region-col-unit', tx('Birim', 'Units', 'Einheiten', 'Jednostki'));
+            setTxt('region-modal-done-btn', 'Tamam', 'Done');
             const heroUnit = document.getElementById('hero-avg-unit');
             if (heroUnit) heroUnit.textContent = r.consUnit;
             const chartLtBtn = document.getElementById('chart-mode-lt');
