@@ -38,8 +38,8 @@
                         var mt = document.getElementById('meta-theme-color');
                         if (mt) mt.setAttribute('content', '#F4F6F8');
                     }
-                    if (st && st.lang === 'en') {
-                        document.documentElement.setAttribute('data-boot-lang', 'en');
+                    if (st && (st.lang === 'en' || st.lang === 'de' || st.lang === 'pl')) {
+                        document.documentElement.setAttribute('data-boot-lang', st.lang);
                     }
                 }
             } catch (e) {}
@@ -156,10 +156,14 @@
         </div>
     </div>
     <script>
-        if (document.documentElement.getAttribute('data-boot-lang') === 'en') {
+        (function() {
+            var bl = document.documentElement.getAttribute('data-boot-lang');
             var ss = document.getElementById('splash-sub-text');
-            if (ss) ss.textContent = 'Fuel & Consumption Tracker';
-        }
+            if (!ss) return;
+            if (bl === 'en') ss.textContent = 'Fuel & Consumption Tracker';
+            else if (bl === 'de') ss.textContent = 'Kraftstoff- & Verbrauchs-Tracker';
+            else if (bl === 'pl') ss.textContent = 'Monitor paliwa i spalania';
+        })();
     </script>
 
     <!-- iOS ÜST KENAR OPAK KORUYUCU ŞERİT -->
@@ -185,10 +189,12 @@
                     <i data-lucide="fuel" class="w-5 h-5 text-white stroke-[2.25]"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1">
+                    <div class="flex items-center gap-1.5">
                         <span class="font-black text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">DepoMetre</span>
-                        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Dil Değiştir / Switch Language" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">TR</button>
-                        <button id="region-toggle-btn" onclick="openRegionModal()" title="Ülke & Birim / Region & Units" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-white/[0.07] hover:bg-emerald-500/15 text-slate-700 dark:text-slate-200 border border-slate-300/70 dark:border-white/[0.1] whitespace-nowrap">🇹🇷 ₺</button>
+                        <button id="region-toggle-btn" onclick="openRegionModal()" title="Ülke & Dil / Country & Language" class="inline-flex items-center gap-0.5 text-sm leading-none px-1.5 py-1 rounded-lg bg-slate-200/80 dark:bg-white/[0.07] hover:bg-emerald-500/15 border border-slate-300/70 dark:border-white/[0.1] shrink-0">
+                            <span id="region-flag-icon">🇹🇷</span>
+                            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                        </button>
                     </div>
                     <p id="header-subtitle" class="text-[11px] sm:text-xs leading-tight text-slate-500 dark:text-slate-400 truncate">Akaryakıt & Tüketim Takibi</p>
                 </div>
@@ -1361,20 +1367,25 @@
             </div>
         </div>
 
-        <!-- ==================== MODAL 15: ÜLKE & BİRİM PROFİLİ SEÇİCİ ==================== -->
+        <!-- ==================== MODAL 15: ÜLKE, DİL & BİRİM SEÇİCİ ==================== -->
         <div id="region-modal" onclick="closeRegionModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[66] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl modal-panel-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Ülke & Birim Seçimi</h3>
-                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Para birimi, yakıt ve tüketim birimleri anında uyarlanır</p>
+                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Ülke, Dil & Birim</h3>
+                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ülke seçtiğinde dil, para ve tüketim birimleri anında uyarlanır</p>
                     </div>
                     <button type="button" onclick="closeRegionModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
                 <div id="region-options-list" class="space-y-2"></div>
-                <p id="region-modal-note" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed text-center">Dil (TR / EN) ve ülke birimleri birbirinden bağımsız seçilebilir.</p>
+                <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="region-lang-override-lbl" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Sadece Dili Değiştir</span>
+                        <div id="region-lang-pills" class="flex items-center gap-1"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1929,10 +1940,11 @@
 
         const REGION_PRESETS = {
             TR: {
-                code: 'TR', flag: '🇹🇷', nameTr: 'Türkiye', nameEn: 'Turkey',
+                code: 'TR', flag: '🇹🇷', lang: 'tr', langLabel: 'Türkçe',
+                nameTr: 'Türkiye', nameEn: 'Turkey', nameDe: 'Türkei', namePl: 'Turcja',
                 currency: '₺', currencyPos: 'after', locale: 'tr-TR',
                 distUnit: 'km', distFactor: 1,
-                volUnit: 'Lt', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                volUnit: 'Lt', volNameTr: 'Litre', volNameEn: 'Liter', volNameDe: 'Liter', volNamePl: 'Litr', volLiters: 1,
                 consMode: 'l100', consUnit: 'Lt/100km', consShort: 'Lt', consHigherBetter: false,
                 costUnit: '₺/km',
                 defaultPricesPerLiter: { LPG: 46.60, Benzin: 76.85, Motorin: 87.95 },
@@ -1940,10 +1952,11 @@
                 tripPresets: [100, 300, 500, 750]
             },
             EU: {
-                code: 'EU', flag: '🇪🇺', nameTr: 'Avrupa (AB / Almanya)', nameEn: 'Europe (EU)',
+                code: 'EU', flag: '🇩🇪', lang: 'de', langLabel: 'Deutsch',
+                nameTr: 'Almanya (AB)', nameEn: 'Germany (EU)', nameDe: 'Deutschland (EU)', namePl: 'Niemcy (UE)',
                 currency: '€', currencyPos: 'before', locale: 'de-DE',
                 distUnit: 'km', distFactor: 1,
-                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volNameDe: 'Liter', volNamePl: 'Litr', volLiters: 1,
                 consMode: 'l100', consUnit: 'L/100km', consShort: 'L', consHigherBetter: false,
                 costUnit: '€/km',
                 defaultPricesPerLiter: { LPG: 1.05, Benzin: 1.78, Motorin: 1.68 },
@@ -1951,10 +1964,11 @@
                 tripPresets: [100, 300, 500, 750]
             },
             UK: {
-                code: 'UK', flag: '🇬🇧', nameTr: 'Birleşik Krallık', nameEn: 'United Kingdom',
+                code: 'UK', flag: '🇬🇧', lang: 'en', langLabel: 'English (UK)',
+                nameTr: 'Birleşik Krallık', nameEn: 'United Kingdom', nameDe: 'Vereinigtes Königreich', namePl: 'Wielka Brytania',
                 currency: '£', currencyPos: 'before', locale: 'en-GB',
                 distUnit: 'mi', distFactor: KM_PER_MILE,
-                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volNameDe: 'Liter', volNamePl: 'Litr', volLiters: 1,
                 consMode: 'mpg_uk', consUnit: 'MPG', consShort: 'MPG', consHigherBetter: true,
                 costUnit: '£/mi',
                 defaultPricesPerLiter: { LPG: 0.95, Benzin: 1.44, Motorin: 1.52 },
@@ -1962,10 +1976,11 @@
                 tripPresets: [50, 150, 300, 500]
             },
             US: {
-                code: 'US', flag: '🇺🇸', nameTr: 'ABD', nameEn: 'United States',
+                code: 'US', flag: '🇺🇸', lang: 'en', langLabel: 'English (US)',
+                nameTr: 'ABD', nameEn: 'United States', nameDe: 'USA', namePl: 'USA',
                 currency: '$', currencyPos: 'before', locale: 'en-US',
                 distUnit: 'mi', distFactor: KM_PER_MILE,
-                volUnit: 'gal', volNameTr: 'Galon', volNameEn: 'Gallon', volLiters: L_PER_US_GAL,
+                volUnit: 'gal', volNameTr: 'Galon', volNameEn: 'Gallon', volNameDe: 'Gallone', volNamePl: 'Galon', volLiters: L_PER_US_GAL,
                 consMode: 'mpg_us', consUnit: 'MPG', consShort: 'MPG', consHigherBetter: true,
                 costUnit: '$/mi',
                 defaultPricesPerLiter: {
@@ -1977,10 +1992,11 @@
                 tripPresets: [50, 150, 300, 500]
             },
             PL: {
-                code: 'PL', flag: '🇵🇱', nameTr: 'Polonya', nameEn: 'Poland',
+                code: 'PL', flag: '🇵🇱', lang: 'pl', langLabel: 'Polski',
+                nameTr: 'Polonya', nameEn: 'Poland', nameDe: 'Polen', namePl: 'Polska',
                 currency: 'zł', currencyPos: 'after', locale: 'pl-PL',
                 distUnit: 'km', distFactor: 1,
-                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volLiters: 1,
+                volUnit: 'L', volNameTr: 'Litre', volNameEn: 'Liter', volNameDe: 'Liter', volNamePl: 'Litr', volLiters: 1,
                 consMode: 'l100', consUnit: 'L/100km', consShort: 'L', consHigherBetter: false,
                 costUnit: 'zł/km',
                 defaultPricesPerLiter: { LPG: 3.15, Benzin: 6.25, Motorin: 6.35 },
@@ -1988,6 +2004,336 @@
                 tripPresets: [100, 300, 500, 750]
             }
         };
+
+        // 4 Dilli (TR / EN / DE / PL) Çeviri Yardımcısı & Sözlük
+        function tx(tr, en, de, pl) {
+            const l = (typeof state !== 'undefined' && state && state.lang) ? state.lang : 'tr';
+            if (l === 'de') return de !== undefined ? de : en;
+            if (l === 'pl') return pl !== undefined ? pl : en;
+            if (l === 'en') return en;
+            return tr;
+        }
+
+        function regionName(r) {
+            return tx(r.nameTr, r.nameEn, r.nameDe, r.namePl);
+        }
+
+        function volName(r) {
+            return tx(r.volNameTr, r.volNameEn, r.volNameDe, r.volNamePl);
+        }
+
+        const I18N_DE = {
+            'Country, Language & Units': 'Land, Sprache & Einheiten',
+            'Choose a country to apply its language, currency & units': 'Land wählen für Sprache, Währung & Einheiten',
+            'Change Language Only': 'Nur Sprache ändern',
+            'My Garage': 'Meine Garage',
+            'Manage your vehicles, add cars, or view history': 'Fahrzeuge verwalten, hinzufügen oder Verlauf ansehen',
+            'Add Car': 'Fahrzeug +',
+            'Fuel & Consumption Tracker': 'Kraftstoff- & Verbrauchs-Tracker',
+            'Trip Cost': 'Fahrtkosten',
+            'Customize': 'Anpassen',
+            'Trip Cost Calculator': 'Fahrtkostenrechner',
+            'Round Trip (×2)': 'Hin & Rück (×2)',
+            'Driving Condition': 'Fahrprofil',
+            'Highway': 'Autobahn',
+            'Combined': 'Kombiniert',
+            'City': 'Stadt',
+            'Passengers': 'Personen',
+            'Cloud Account': 'Cloud-Konto',
+            'Back up your data safely and access from any device': 'Daten sicher speichern und überall abrufen',
+            'Email': 'E-Mail',
+            'Password (min 6 characters)': 'Passwort (mind. 6 Zeichen)',
+            'Privacy Policy': 'Datenschutz',
+            'Privacy Policy & Terms': 'Datenschutz & Bedingungen',
+            'Set New Password': 'Neues Passwort festlegen',
+            'Choose a new password for your account': 'Wähle ein neues Passwort für dein Konto',
+            'New Password (min 6 characters)': 'Neues Passwort (mind. 6 Zeichen)',
+            'Confirm New Password': 'Neues Passwort bestätigen',
+            'Update Password': 'Passwort aktualisieren',
+            'Permanently Delete Account': 'Konto dauerhaft löschen',
+            'Your cloud account, backups, shared community notes, and anonymous contributions will be permanently deleted. This cannot be undone.': 'Dein Cloud-Konto, Backups, Community-Notizen und anonyme Beiträge werden dauerhaft gelöscht.',
+            'Cancel': 'Abbrechen',
+            'Yes, Delete Account': 'Ja, Konto löschen',
+            'Open Full Page': 'Vollbild öffnen',
+            'Got It': 'Verstanden',
+            'Confirm Anonymous Data Contribution?': 'Anonyme Datenfreigabe bestätigen?',
+            'Only your vehicle make/model, fuel type, and average consumption will be shared anonymously to compute community averages. Your email and personal details are never shared, and you can turn it off anytime.': 'Nur Fahrzeugmodell, Kraftstoffart und Durchschnittsverbrauch werden anonym geteilt. Persönliche Daten bleiben privat.',
+            'Confirm & Join': 'Bestätigen & teilnehmen',
+            'Cost / KM': 'Kosten / km',
+            'Cost / Mi': 'Kosten / mi',
+            'Total Dist.': 'Gesamtstrecke',
+            'Total Fuel': 'Gesamtkraftstoff',
+            'No Fuel Records Yet': 'Noch keine Tankdaten',
+            '+ Add First Fuel Receipt': '+ Erste Tankfüllung erfassen',
+            'Preview with Sample Data': 'Mit Beispieldaten testen',
+            'Consumption History': 'Verbrauchsverlauf',
+            'Refuel chart and all records': 'Tankgrafik und alle Einträge',
+            'All': 'Alle',
+            'Diesel': 'Diesel',
+            'Recent Refuels Trend': 'Letzte Tankfüllungen',
+            'All Refuel Records': 'Alle Tankeinträge',
+            'New Fuel Receipt': 'Neue Tankfüllung',
+            'Snap a photo of your receipt or enter values manually': 'Beleg erfassen oder Werte schnell eingeben',
+            'AI Receipt Scanner': 'KI-Belegscanner',
+            'Not active yet — photo auto-scan is coming soon': 'Noch nicht aktiv — Foto-Scan folgt bald',
+            'Soon': 'Bald',
+            'Fuel Type': 'Kraftstoffart',
+            'Date': 'Datum',
+            'Distance Entry Type': 'Strecken-Eingabe',
+            'Trip KM': 'Gefahrene km',
+            'Trip Miles': 'Gefahrene mi',
+            'Odometer KM': 'Kilometerstand',
+            'Odometer (mi)': 'Meilenstand',
+            'Station / Note': 'Tankstelle / Notiz',
+            'e.g. Shell / BP': 'z. B. Aral / Shell',
+            'Save & Calculate Consumption': 'Speichern & Verbrauch berechnen',
+            'Save & Add Another Receipt': 'Speichern & weitere hinzufügen',
+            'Manual Receipt': 'Tankbeleg',
+            'Trip Computer': 'Bordcomputer',
+            'Distance (Optional)': 'Strecke (Optional)',
+            'Note (Optional)': 'Notiz (Optional)',
+            'e.g. Trip computer': 'z. B. Bordcomputer',
+            'Save to Records': 'Speichern',
+            'Driver Community': 'Fahrer-Community',
+            'Benchmarks, real driver notes, fuel tips & polls': 'Vergleiche, Fahrertipps & Umfragen',
+            'How Community Benchmark Works': 'So funktioniert der Vergleich',
+            'Enable anonymous contribution to compare real-world averages and ranking with drivers of the exact same vehicle.': 'Aktiviere anonyme Daten, um reale Verbrauchswerte mit Fahrern desselben Modells zu vergleichen.',
+            'Enable Anonymous Data Contribution': 'Anonyme Datenfreigabe aktivieren',
+            'Only vehicle model and average consumption are shared anonymously': 'Nur Fahrzeugmodell und Durchschnittsverbrauch werden anonym geteilt',
+            'Active Vehicle Reference': 'Aktives Fahrzeug',
+            'Your Avg': 'Dein Schnitt',
+            'Community': 'Community',
+            'Factory': 'Werksangabe',
+            'Anonymous Data Contribution': 'Anonyme Datenfreigabe',
+            'Turn off anytime to stop sharing': 'Jederzeit deaktivierbar',
+            'Driver Notes & Tips': 'Fahrernotizen & Tipps',
+            'Vehicle-tailored fuel insights and your own notes': 'Erfahrungen zu deinem Modell & eigene Notizen',
+            'Post': 'Teilen',
+            'Share a fuel tip, station review, or trip note...': 'Tipp, Tankstelle oder Erfahrung teilen...',
+            'Weekly Driver Pulse': 'Wöchentliche Umfrage',
+            'Which fuel station brand do you trust most?': 'Welche Tankstellenmarke bevorzugst du?',
+            'Vehicle Fuel & Trip History': 'Kraftstoff- & Fahrtenverlauf',
+            'View All →': 'Alle ansehen →',
+            'Inspection & Service Reminders': 'TÜV & Service-Erinnerungen',
+            'Set custom advance notice days for your vehicle': 'Erinnerungstage für dein Fahrzeug festlegen',
+            'Add': 'Neu',
+            'View': 'Ansehen',
+            'Reminder Type': 'Erinnerungstyp',
+            'Title': 'Titel',
+            'e.g. Annual Inspection': 'z. B. Hauptuntersuchung (TÜV)',
+            'Due Date': 'Fälligkeitsdatum',
+            'How many days before should we remind you?': 'Wie viele Tage vorher erinnern?',
+            'Pick one or multiple days, or add any custom day number.': 'Wähle einen oder mehrere Tage oder füge eigene Tage hinzu.',
+            'Custom days (e.g. 10)': 'Eigene Tage (z. B. 10)',
+            '+ Add Day': '+ Tag',
+            'e.g. Bring documents & registration': 'z. B. Fahrzeugschein mitnehmen',
+            'Save Reminder': 'Erinnerung speichern',
+            'Year in Review': 'Jahresrückblick',
+            'Share Summary': 'Teilen',
+            'Close': 'Schließen',
+            'Summary': 'Übersicht',
+            'Details': 'Details',
+            'Add': 'Neu',
+            'Garage': 'Garage',
+            'Select Active Vehicle': 'Aktives Fahrzeug wählen',
+            '+ Add New Vehicle to Garage': '+ Neues Fahrzeug hinzufügen',
+            'Customize Summary Cards': 'Karten anpassen',
+            'Done': 'Fertig',
+            'Add New Vehicle to Garage': 'Neues Fahrzeug hinzufügen',
+            'Smart Catalog': 'Katalog',
+            'Manual Entry': 'Manuell',
+            '1. Brand': '1. Marke',
+            '2. Model': '2. Modell',
+            '3. Year': '3. Baujahr',
+            '4. Engine & Fuel': '4. Motor & Kraftstoff',
+            'Add from Catalog': 'Aus Katalog hinzufügen',
+            'Brand': 'Marke',
+            'Model & Engine': 'Modell & Motor',
+            'Model Year': 'Baujahr',
+            'Fuel System': 'Kraftstoffsystem',
+            'Petrol + LPG (Dual Fuel)': 'Benzin + LPG (Autogas)',
+            'Petrol Only': 'Nur Benzin',
+            'Diesel Only': 'Nur Diesel',
+            'Auto-Fetch Factory Specs from Web': 'Werksdaten automatisch laden',
+            'LPG Average Consumption (Lt/100km)': 'LPG-Verbrauch (L/100km)',
+            'Custom Vehicle Name (Optional)': 'Eigener Name (Optional)',
+            'e.g. Company Car, Daily Driver...': 'z. B. Dienstwagen, Alltagsauto...',
+            'e.g. Company Car, Family Car...': 'z. B. Dienstwagen, Familienauto...',
+            'Add Manual Vehicle': 'Fahrzeug hinzufügen',
+            'Edit Vehicle Specs': 'Fahrzeugdaten bearbeiten',
+            'Save & Apply Changes': 'Änderungen speichern',
+            'Welcome to DepoMetre': 'Willkommen bei DepoMetre',
+            'Pick from the catalog or enter manually to fetch factory specs.': 'Wähle dein Fahrzeug aus dem Katalog oder trage es manuell ein.',
+            'Model': 'Modell',
+            'Year': 'Baujahr',
+            'Engine & Fuel': 'Motor & Kraftstoff',
+            'Save Vehicle & Start': 'Speichern & starten',
+            'My car has LPG': 'Mein Auto hat LPG (Autogas)',
+            'Enable dual Petrol + LPG tracking': 'Benzin + LPG gemeinsam verfolgen',
+            'Or explore the app with sample data →': 'Oder mit Beispieldaten testen →',
+            'Previewing Sample Data': 'Beispieldaten aktiv',
+            'Back to My Data': 'Zu meinen Daten'
+        };
+
+        const I18N_PL = {
+            'Country, Language & Units': 'Kraj, język i jednostki',
+            'Choose a country to apply its language, currency & units': 'Wybierz kraj, aby ustawić język, walutę i jednostki',
+            'Change Language Only': 'Zmień tylko język',
+            'My Garage': 'Mój Garaż',
+            'Manage your vehicles, add cars, or view history': 'Zarządzaj autami, dodawaj pojazdy i przeglądaj historię',
+            'Add Car': 'Dodaj auto',
+            'Fuel & Consumption Tracker': 'Monitor paliwa i spalania',
+            'Trip Cost': 'Koszt trasy',
+            'Customize': 'Dostosuj',
+            'Trip Cost Calculator': 'Kalkulator kosztu trasy',
+            'Round Trip (×2)': 'Tam i z powrotem (×2)',
+            'Driving Condition': 'Warunki jazdy',
+            'Highway': 'Trasa',
+            'Combined': 'Mieszany',
+            'City': 'Miasto',
+            'Passengers': 'Osoby',
+            'Cloud Account': 'Konto w chmurze',
+            'Back up your data safely and access from any device': 'Bezpieczna kopia danych na każdym urządzeniu',
+            'Email': 'E-mail',
+            'Password (min 6 characters)': 'Hasło (min. 6 znaków)',
+            'Privacy Policy': 'Polityka prywatności',
+            'Privacy Policy & Terms': 'Prywatność i regulamin',
+            'Set New Password': 'Ustaw nowe hasło',
+            'Choose a new password for your account': 'Wybierz nowe hasło do swojego konta',
+            'New Password (min 6 characters)': 'Nowe hasło (min. 6 znaków)',
+            'Confirm New Password': 'Potwierdź nowe hasło',
+            'Update Password': 'Zaktualizuj hasło',
+            'Permanently Delete Account': 'Trwale usuń konto',
+            'Your cloud account, backups, shared community notes, and anonymous contributions will be permanently deleted. This cannot be undone.': 'Twoje konto, kopie zapasowe i notatki społeczności zostaną trwale usunięte.',
+            'Cancel': 'Anuluj',
+            'Yes, Delete Account': 'Tak, usuń konto',
+            'Open Full Page': 'Otwórz pełną stronę',
+            'Got It': 'Rozumiem',
+            'Confirm Anonymous Data Contribution?': 'Potwierdzić anonimowy udział?',
+            'Only your vehicle make/model, fuel type, and average consumption will be shared anonymously to compute community averages. Your email and personal details are never shared, and you can turn it off anytime.': 'Udostępniany jest tylko model auta, paliwo i średnie spalanie — bez danych osobowych.',
+            'Confirm & Join': 'Potwierdź i dołącz',
+            'Cost / KM': 'Koszt / km',
+            'Cost / Mi': 'Koszt / mi',
+            'Total Dist.': 'Łączny dystans',
+            'Total Fuel': 'Łączne paliwo',
+            'No Fuel Records Yet': 'Brak wpisów tankowania',
+            '+ Add First Fuel Receipt': '+ Dodaj pierwsze tankowanie',
+            'Preview with Sample Data': 'Zobacz przykładowe dane',
+            'Consumption History': 'Historia spalania',
+            'Refuel chart and all records': 'Wykres tankowań i wszystkie wpisy',
+            'All': 'Wszystkie',
+            'Diesel': 'Diesel',
+            'Recent Refuels Trend': 'Trend ostatnich tankowań',
+            'All Refuel Records': 'Wszystkie tankowania',
+            'New Fuel Receipt': 'Nowe tankowanie',
+            'Snap a photo of your receipt or enter values manually': 'Zrób zdjęcie paragonu lub wpisz dane ręcznie',
+            'AI Receipt Scanner': 'Skaner paragonów AI',
+            'Not active yet — photo auto-scan is coming soon': 'Jeszcze nieaktywny — skanowanie zdjęć wkrótce',
+            'Soon': 'Wkrótce',
+            'Fuel Type': 'Rodzaj paliwa',
+            'Date': 'Data',
+            'Distance Entry Type': 'Typ dystansu',
+            'Trip KM': 'Przejechane km',
+            'Trip Miles': 'Przejechane mi',
+            'Odometer KM': 'Licznik km',
+            'Odometer (mi)': 'Licznik mi',
+            'Station / Note': 'Stacja / Notatka',
+            'e.g. Shell / BP': 'np. Orlen / Shell',
+            'Save & Calculate Consumption': 'Zapisz i oblicz spalanie',
+            'Save & Add Another Receipt': 'Zapisz i dodaj kolejne',
+            'Manual Receipt': 'Z paragonu',
+            'Trip Computer': 'Komputer pokł.',
+            'Distance (Optional)': 'Dystans (Opcjonalnie)',
+            'Note (Optional)': 'Notatka (Opcjonalnie)',
+            'e.g. Trip computer': 'np. Komputer pokładowy',
+            'Save to Records': 'Zapisz wpis',
+            'Driver Community': 'Społeczność kierowców',
+            'Benchmarks, real driver notes, fuel tips & polls': 'Porównania, notatki kierowców i ankiety',
+            'How Community Benchmark Works': 'Jak działa porównanie?',
+            'Enable anonymous contribution to compare real-world averages and ranking with drivers of the exact same vehicle.': 'Włącz anonimowy udział, aby porównywać spalanie z kierowcami tego samego modelu.',
+            'Enable Anonymous Data Contribution': 'Włącz anonimowy udział',
+            'Only vehicle model and average consumption are shared anonymously': 'Udostępniany jest tylko model i średnie spalanie',
+            'Active Vehicle Reference': 'Aktywny pojazd',
+            'Your Avg': 'Twoja śr.',
+            'Community': 'Społeczność',
+            'Factory': 'Katalog',
+            'Anonymous Data Contribution': 'Anonimowy udział',
+            'Turn off anytime to stop sharing': 'Możesz wyłączyć w każdej chwili',
+            'Driver Notes & Tips': 'Notatki i porady kierowców',
+            'Vehicle-tailored fuel insights and your own notes': 'Wskazówki dla Twojego auta i własne notatki',
+            'Post': 'Dodaj',
+            'Share a fuel tip, station review, or trip note...': 'Podziel się opinią o stacji lub spalaniu...',
+            'Weekly Driver Pulse': 'Cotygodniowa ankieta',
+            'Which fuel station brand do you trust most?': 'Której sieci stacji ufasz najbardziej?',
+            'Vehicle Fuel & Trip History': 'Historia paliwa i tras',
+            'View All →': 'Zobacz wszystkie →',
+            'Inspection & Service Reminders': 'Przegląd i przypomnienia',
+            'Set custom advance notice days for your vehicle': 'Ustaw dni powiadomień dla swojego auta',
+            'Add': 'Dodaj',
+            'View': 'Zobacz',
+            'Reminder Type': 'Typ przypomnienia',
+            'Title': 'Tytuł',
+            'e.g. Annual Inspection': 'np. Przegląd techniczny',
+            'Due Date': 'Termin',
+            'How many days before should we remind you?': 'Ile dni wcześniej przypomnieć?',
+            'Pick one or multiple days, or add any custom day number.': 'Wybierz jeden lub więcej dni albo dodaj własną liczbę.',
+            'Custom days (e.g. 10)': 'Własne dni (np. 10)',
+            '+ Add Day': '+ Dodaj',
+            'e.g. Bring documents & registration': 'np. Zabierz dowód rejestracyjny',
+            'Save Reminder': 'Zapisz przypomnienie',
+            'Year in Review': 'Podsumowanie roku',
+            'Share Summary': 'Udostępnij',
+            'Close': 'Zamknij',
+            'Summary': 'Przegląd',
+            'Details': 'Szczegóły',
+            'Garage': 'Garaż',
+            'Select Active Vehicle': 'Wybierz aktywne auto',
+            '+ Add New Vehicle to Garage': '+ Dodaj nowy pojazd',
+            'Customize Summary Cards': 'Dostosuj karty przeglądu',
+            'Done': 'Gotowe',
+            'Add New Vehicle to Garage': 'Dodaj nowy pojazd',
+            'Smart Catalog': 'Katalog',
+            'Manual Entry': 'Ręcznie',
+            '1. Brand': '1. Marka',
+            '2. Model': '2. Model',
+            '3. Year': '3. Rocznik',
+            '4. Engine & Fuel': '4. Silnik i paliwo',
+            'Add from Catalog': 'Dodaj z katalogu',
+            'Brand': 'Marka',
+            'Model & Engine': 'Model i silnik',
+            'Model Year': 'Rok produkcji',
+            'Fuel System': 'Układ paliwowy',
+            'Petrol + LPG (Dual Fuel)': 'Benzyna + LPG',
+            'Petrol Only': 'Tylko Benzyna',
+            'Diesel Only': 'Tylko Diesel',
+            'Auto-Fetch Factory Specs from Web': 'Pobierz dane fabryczne z sieci',
+            'LPG Average Consumption (Lt/100km)': 'Średnie spalanie LPG (L/100km)',
+            'Custom Vehicle Name (Optional)': 'Własna nazwa auta (Opcjonalnie)',
+            'e.g. Company Car, Daily Driver...': 'np. Auto służbowe, rodzinne...',
+            'e.g. Company Car, Family Car...': 'np. Auto służbowe, rodzinne...',
+            'Add Manual Vehicle': 'Dodaj pojazd ręcznie',
+            'Edit Vehicle Specs': 'Edytuj dane pojazdu',
+            'Save & Apply Changes': 'Zapisz zmiany',
+            'Welcome to DepoMetre': 'Witaj w DepoMetre',
+            'Pick from the catalog or enter manually to fetch factory specs.': 'Wybierz auto z katalogu lub wpisz ręcznie, aby pobrać dane fabryczne.',
+            'Model': 'Model',
+            'Year': 'Rocznik',
+            'Engine & Fuel': 'Silnik i paliwo',
+            'Save Vehicle & Start': 'Zapisz pojazd i zacznij',
+            'My car has LPG': 'Moje auto ma instalację LPG',
+            'Enable dual Petrol + LPG tracking': 'Śledź jednocześnie Benzynę i LPG',
+            'Or explore the app with sample data →': 'Lub sprawdź aplikację na przykładowych danych →',
+            'Previewing Sample Data': 'Tryb przykładowych danych',
+            'Back to My Data': 'Wróć do moich danych'
+        };
+
+        function translateUiText(tr, en) {
+            const l = state.lang || 'tr';
+            if (l === 'tr') return tr;
+            if (l === 'de') return I18N_DE[en] || en;
+            if (l === 'pl') return I18N_PL[en] || en;
+            return en;
+        }
 
         function getRegion() {
             const code = (typeof state !== 'undefined' && state && state.region && REGION_PRESETS[state.region]) ? state.region : 'TR';
@@ -2153,16 +2499,15 @@
         function renderRegionModalOptions() {
             const list = document.getElementById('region-options-list');
             if (!list) return;
-            const isEn = state.lang === 'en';
             const currentCode = getRegion().code;
             list.innerHTML = Object.values(REGION_PRESETS).map(r => {
                 const isSel = r.code === currentCode;
-                const label = isEn ? r.nameEn : r.nameTr;
-                const meta = `${r.currency} • ${r.consUnit} • ${r.distUnit} / ${r.volUnit}`;
+                const label = regionName(r);
+                const meta = `${r.langLabel} • ${r.currency} • ${r.consUnit} • ${r.distUnit}`;
                 return `
                     <button type="button" onclick="selectRegion('${r.code}')" class="w-full p-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition ${isSel ? 'border-emerald-500 bg-emerald-500/12' : 'border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-cockpit-950 hover:border-emerald-500/40'}">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="text-xl leading-none shrink-0">${r.flag}</span>
+                            <span class="text-2xl leading-none shrink-0">${r.flag}</span>
                             <div class="min-w-0">
                                 <p class="text-sm font-black text-slate-900 dark:text-white truncate">${label}</p>
                                 <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${meta}</p>
@@ -2174,22 +2519,44 @@
                     </button>
                 `;
             }).join('');
+
+            const langPills = document.getElementById('region-lang-pills');
+            if (langPills) {
+                const langs = [
+                    { code: 'tr', label: 'TR' },
+                    { code: 'en', label: 'EN' },
+                    { code: 'de', label: 'DE' },
+                    { code: 'pl', label: 'PL' }
+                ];
+                langPills.innerHTML = langs.map(l => {
+                    const active = state.lang === l.code;
+                    return `<button type="button" onclick="setAppLanguage('${l.code}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${active ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300 hover:text-emerald-500'}">${l.label}</button>`;
+                }).join('');
+            }
         }
 
         function selectRegion(code) {
             if (!REGION_PRESETS[code]) return;
+            const r = REGION_PRESETS[code];
             state.region = code;
+            state.lang = r.lang;
             state.regionManual = true;
             state.refPetrolPrice = null;
             if (state.isDemoPreview) repriceDemoEntriesForRegion();
             saveState();
             closeRegionModal();
             renderAll();
-            const r = getRegion();
-            const isEn = state.lang === 'en';
-            showToast(isEn
-                ? `${r.flag} ${r.nameEn} units active (${r.currency}, ${r.consUnit})`
-                : `${r.flag} ${r.nameTr} birimleri aktif (${r.currency}, ${r.consUnit})`);
+            showToast(`${r.flag} ${regionName(r)} • ${r.langLabel} (${r.currency}, ${r.consUnit})`);
+        }
+
+        function setAppLanguage(langCode) {
+            if (!['tr', 'en', 'de', 'pl'].includes(langCode)) return;
+            state.lang = langCode;
+            saveState();
+            renderRegionModalOptions();
+            renderAll();
+            const names = { tr: 'Türkçe', en: 'English', de: 'Deutsch', pl: 'Polski' };
+            showToast(`${getRegion().flag} ${names[langCode]}`);
         }
 
         function loadState() {
@@ -2559,7 +2926,7 @@
         function openMetricInfo(key) {
             const item = METRIC_INFO_DICT[key];
             if (!item) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const content = isEn ? item.en : item.tr;
             document.getElementById('metric-info-title').textContent = content.title;
             document.getElementById('metric-info-body').textContent = content.body;
@@ -2615,47 +2982,40 @@
             renderAll();
         }
 
-        function toggleLanguage() {
-            state.lang = state.lang === 'tr' ? 'en' : 'tr';
-            if (!state.regionManual) {
-                if (state.lang === 'en' && state.region === 'TR') {
-                    state.region = 'US';
-                    state.refPetrolPrice = null;
-                } else if (state.lang === 'tr' && state.region === 'US') {
-                    state.region = 'TR';
-                    state.refPetrolPrice = null;
-                }
-            }
-            if (state.isDemoPreview) repriceDemoEntriesForRegion();
-            saveState();
-            applyLanguage();
-            renderAll();
-            const r = getRegion();
-            showToast(state.lang === 'en'
-                ? `English active (${r.flag} ${r.currency} · ${r.consUnit})`
-                : `Türkçe aktif (${r.flag} ${r.currency} · ${r.consUnit})`);
-        }
-
         function fuelDisplayName(fuel) {
-            if (state.lang !== 'en') return fuel;
-            if (fuel === 'Benzin') return getRegion().code === 'US' ? 'Gasoline' : 'Petrol';
-            if (fuel === 'Motorin') return 'Diesel';
+            const l = state.lang || 'tr';
+            if (fuel === 'Benzin') {
+                if (l === 'de') return 'Benzin';
+                if (l === 'pl') return 'Benzyna';
+                if (l === 'en') return getRegion().code === 'US' ? 'Gasoline' : 'Petrol';
+                return 'Benzin';
+            }
+            if (fuel === 'Motorin') {
+                if (l === 'tr') return 'Motorin';
+                return 'Diesel';
+            }
             return fuel;
         }
 
         function applyLanguage() {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const r = getRegion();
-            document.documentElement.lang = isEn ? 'en' : 'tr';
-            document.title = isEn ? 'DepoMetre — Fuel & Consumption Tracker' : 'DepoMetre — Akaryakıt ve Tüketim Takip';
-            const setTxt = (id, tr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : tr; };
-            const setPh = (id, tr, en) => { const el = document.getElementById(id); if (el) el.placeholder = isEn ? en : tr; };
+            document.documentElement.lang = state.lang || 'tr';
+            document.title = tx(
+                'DepoMetre — Akaryakıt ve Tüketim Takip',
+                'DepoMetre — Fuel & Consumption Tracker',
+                'DepoMetre — Kraftstoff- & Verbrauchs-Tracker',
+                'DepoMetre — Monitor paliwa i spalania'
+            );
+            const setTxt = (id, tr, en) => { const el = document.getElementById(id); if (el) el.textContent = translateUiText(tr, en); };
+            const setTxtDirect = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+            const setPh = (id, tr, en) => { const el = document.getElementById(id); if (el) el.placeholder = translateUiText(tr, en); };
 
-            const regBtn = document.getElementById('region-toggle-btn');
-            if (regBtn) regBtn.textContent = `${r.flag} ${r.currency}`;
-            setTxt('region-modal-title', 'Ülke & Birim Seçimi', 'Country & Units');
-            setTxt('region-modal-sub', 'Para birimi, yakıt ve tüketim birimleri anında uyarlanır', 'Currency, volume & consumption units adapt instantly');
-            setTxt('region-modal-note', 'Dil (TR / EN) ve ülke birimleri birbirinden bağımsız seçilebilir.', 'Language (TR / EN) and country units can be chosen independently.');
+            const flagEl = document.getElementById('region-flag-icon');
+            if (flagEl) flagEl.textContent = r.flag;
+            setTxt('region-modal-title', 'Ülke, Dil & Birim', 'Country, Language & Units');
+            setTxt('region-modal-sub', 'Ülke seçtiğinde dil, para ve tüketim birimleri anında uyarlanır', 'Choose a country to apply its language, currency & units');
+            setTxt('region-lang-override-lbl', 'Sadece Dili Değiştir', 'Change Language Only');
             const heroUnit = document.getElementById('hero-avg-unit');
             if (heroUnit) heroUnit.textContent = r.consUnit;
             const chartLtBtn = document.getElementById('chart-mode-lt');
@@ -2675,18 +3035,22 @@
             setTxt('garage-subtitle', 'Araçlarını yönet, yeni araç ekle veya geçmişini gör', 'Manage your vehicles, add cars, or view history');
             setTxt('garage-add-btn-text', 'Araç Ekle', 'Add Car');
 
-            setTxt('lang-toggle-btn', 'TR', 'EN');
             setTxt('header-subtitle', 'Akaryakıt & Tüketim Takibi', 'Fuel & Consumption Tracker');
             setTxt('btn-trip-calc-label', 'Yol Hesapla', 'Trip Cost');
             setTxt('btn-customize-label', 'Özelleştir', 'Customize');
             setTxt('trip-modal-title', 'Yolculuk Maliyet Hesaplayıcı', 'Trip Cost Calculator');
-            setTxt('trip-lbl-distance', `Mesafe (${r.distUnit})`, `Distance (${r.distUnit})`);
+            setTxtDirect('trip-lbl-distance', `${tx('Mesafe', 'Distance', 'Strecke', 'Dystans')} (${r.distUnit})`);
             setTxt('trip-lbl-roundtrip', 'Gidiş-Dönüş (×2)', 'Round Trip (×2)');
             setTxt('trip-lbl-cond', 'Yol Koşulu', 'Driving Condition');
             setTxt('trip-cond-highway', 'Uzun Yol', 'Highway');
             setTxt('trip-cond-combined', 'Karma', 'Combined');
             setTxt('trip-cond-city', 'Şehir İçi', 'City');
-            setTxt('trip-lbl-price', `${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`);
+            setTxtDirect('trip-lbl-price', tx(
+                `${r.volNameTr} Fiyatı (${r.currency})`,
+                `Price / ${r.volNameEn} (${r.currency})`,
+                `Preis / ${r.volNameDe} (${r.currency})`,
+                `Cena / ${r.volNamePl} (${r.currency})`
+            ));
             setTxt('trip-lbl-people', 'Kişi Sayısı', 'Passengers');
             setTxt('auth-modal-title', 'Bulut Hesabı', 'Cloud Account');
             setTxt('auth-modal-sub', 'Verilerini güvenle yedekle ve her cihazdan eriş', 'Back up your data safely and access from any device');
@@ -2714,15 +3078,20 @@
             setTxt('lbl-total-km', 'Toplam Yol', 'Total Dist.');
             setTxt('lbl-total-lt', 'Toplam Yakıt', 'Total Fuel');
             setTxt('empty-title', 'Henüz Yakıt Kaydı Yok', 'No Fuel Records Yet');
-            setTxt('empty-desc', `Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve ${r.distUnit} başına maliyetini anında görebilirsin.`, `Log your first fuel purchase to instantly see your average consumption and cost per ${r.distUnit}.`);
+            setTxtDirect('empty-desc', tx(
+                `Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve ${r.distUnit} başına maliyetini anında görebilirsin.`,
+                `Log your first fuel purchase to instantly see your average consumption and cost per ${r.distUnit}.`,
+                `Erfasse deine erste Tankfüllung, um Verbrauch und Kosten pro ${r.distUnit} sofort zu sehen.`,
+                `Dodaj pierwsze tankowanie, aby zobaczyć średnie spalanie i koszt na ${r.distUnit}.`
+            ));
             setTxt('empty-add-btn', '+ İlk Yakıt Fişini Ekle', '+ Add First Fuel Receipt');
             setTxt('empty-demo-btn', 'Örnek Verilerle Nasıl Göründüğünü İncele', 'Preview with Sample Data');
 
             setTxt('details-title', 'Tüketim Geçmişi', 'Consumption History');
             setTxt('details-subtitle', 'Dolum bazlı grafik ve tüm kayıtlar', 'Refuel chart and all records');
             setTxt('filter-ALL', 'Tümü', 'All');
-            setTxt('filter-Benzin', 'Benzin', fuelDisplayName('Benzin'));
-            setTxt('filter-Motorin', 'Motorin', 'Diesel');
+            setTxtDirect('filter-Benzin', fuelDisplayName('Benzin'));
+            setTxtDirect('filter-Motorin', fuelDisplayName('Motorin'));
             setTxt('details-trend-title', 'Son Dolumlar Trendi', 'Recent Refuels Trend');
             setTxt('details-records-heading', 'Tüm Dolum Kayıtları', 'All Refuel Records');
 
@@ -2732,18 +3101,35 @@
             setTxt('ai-card-desc', 'Şu an aktif değil — yakında fiş fotoğrafından otomatik okuyacak', 'Not active yet — photo auto-scan is coming soon');
             setTxt('ai-scan-badge', 'Yakında', 'Soon');
             setTxt('lbl-form-fuel', 'Yakıt Türü', 'Fuel Type');
-            setTxt('form-fuel-Benzin', 'Benzin', fuelDisplayName('Benzin'));
-            setTxt('form-fuel-Motorin', 'Motorin', 'Diesel');
+            setTxtDirect('form-fuel-Benzin', fuelDisplayName('Benzin'));
+            setTxtDirect('form-fuel-Motorin', fuelDisplayName('Motorin'));
             setTxt('lbl-form-date', 'Tarih', 'Date');
-            setTxt('lbl-form-unit-price', `${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`);
-            setTxt('lbl-form-liters', `Alınan ${r.volNameTr} (${r.volUnit})`, `${r.volNameEn}s Filled (${r.volUnit})`);
-            setTxt('lbl-form-total-tl', `Toplam Tutar (${r.currency})`, `Total Amount (${r.currency})`);
+            setTxtDirect('lbl-form-unit-price', tx(
+                `${r.volNameTr} Fiyatı (${r.currency})`,
+                `Price / ${r.volNameEn} (${r.currency})`,
+                `Preis / ${r.volNameDe} (${r.currency})`,
+                `Cena / ${r.volNamePl} (${r.currency})`
+            ));
+            setTxtDirect('lbl-form-liters', tx(
+                `Alınan ${r.volNameTr} (${r.volUnit})`,
+                `${r.volNameEn}s Filled (${r.volUnit})`,
+                `Getankte ${r.volNameDe} (${r.volUnit})`,
+                `Zatankowano (${r.volUnit})`
+            ));
+            setTxtDirect('lbl-form-total-tl', tx(
+                `Toplam Tutar (${r.currency})`,
+                `Total Amount (${r.currency})`,
+                `Gesamtbetrag (${r.currency})`,
+                `Łączna kwota (${r.currency})`
+            ));
             setTxt('lbl-form-distance', 'Mesafe Giriş Tipi', 'Distance Entry Type');
             setTxt('dist-mode-trip', r.distUnit === 'mi' ? 'Yapılan Mil' : 'Yapılan KM', r.distUnit === 'mi' ? 'Trip Miles' : 'Trip KM');
             setTxt('dist-mode-odo', r.distUnit === 'mi' ? 'Kadran (mi)' : 'Kadran KM', r.distUnit === 'mi' ? 'Odometer (mi)' : 'Odometer KM');
             const exTrip = r.distUnit === 'mi' ? '280 mi' : '445 km';
             const exOdo = r.distUnit === 'mi' ? '92400 mi' : '148920 km';
-            setPh('entry-distance', distanceInputMode === 'trip' ? `Örn: ${exTrip}` : `Örn: ${exOdo}`, distanceInputMode === 'trip' ? `e.g. ${exTrip}` : `e.g. ${exOdo}`);
+            const exPrefix = tx('Örn:', 'e.g.', 'z. B.', 'np.');
+            const distInpEl = document.getElementById('entry-distance');
+            if (distInpEl) distInpEl.placeholder = distanceInputMode === 'trip' ? `${exPrefix} ${exTrip}` : `${exPrefix} ${exOdo}`;
             setTxt('lbl-form-condition', 'Kullanım Koşulu', 'Driving Condition');
             setTxt('opt-cond-combined', 'Karma Sürüş', 'Combined');
             setTxt('opt-cond-city', 'Şehir İçi', 'City');
@@ -2755,11 +3141,22 @@
             setTxt('add-mode-manual-btn', 'Fişten Elle Gir', 'Manual Receipt');
             setTxt('add-mode-display-btn', 'Yol Bilgisayarı', 'Trip Computer');
             setTxt('lbl-dash-fuel', 'Yakıt Türü', 'Fuel Type');
-            setTxt('lbl-dash-lt100', `Ortalama (${r.consUnit})`, `Average (${r.consUnit})`);
-            setTxt('lbl-dash-price', `${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`);
+            setTxtDirect('lbl-dash-lt100', tx(
+                `Ortalama (${r.consUnit})`,
+                `Average (${r.consUnit})`,
+                `Durchschnitt (${r.consUnit})`,
+                `Średnia (${r.consUnit})`
+            ));
+            setTxtDirect('lbl-dash-price', tx(
+                `${r.volNameTr} Fiyatı (${r.currency})`,
+                `Price / ${r.volNameEn} (${r.currency})`,
+                `Preis / ${r.volNameDe} (${r.currency})`,
+                `Cena / ${r.volNamePl} (${r.currency})`
+            ));
             setTxt('lbl-dash-date', 'Tarih', 'Date');
             setTxt('lbl-dash-km', `Mesafe (Opsiyonel)`, `Distance (Optional)`);
-            setPh('dash-entry-km', `100 ${r.distUnit}`, `100 ${r.distUnit}`);
+            const dashKmEl = document.getElementById('dash-entry-km');
+            if (dashKmEl) dashKmEl.placeholder = `100 ${r.distUnit}`;
             setTxt('lbl-dash-condition', 'Kullanım Koşulu', 'Driving Condition');
             setTxt('opt-dash-cond-combined', 'Karma Sürüş', 'Combined');
             setTxt('opt-dash-cond-city', 'Şehir İçi', 'City');
@@ -2789,10 +3186,10 @@
             setTxt('comm-poll-question', 'En çok hangi istasyonun yakıtından memnunsun?', 'Which fuel station brand do you trust most?');
             const tagSel = document.getElementById('comm-post-tag');
             if (tagSel && tagSel.options.length >= 4) {
-                tagSel.options[0].text = isEn ? 'Tip' : 'İpucu';
-                tagSel.options[1].text = isEn ? 'Station' : 'İstasyon';
-                tagSel.options[2].text = isEn ? 'Highway' : 'Uzun Yol';
-                tagSel.options[3].text = isEn ? 'Maintenance' : 'Bakım';
+                tagSel.options[0].text = tx('İpucu', 'Tip', 'Tipp', 'Porada');
+                tagSel.options[1].text = tx('İstasyon', 'Station', 'Tankstelle', 'Stacja');
+                tagSel.options[2].text = tx('Uzun Yol', 'Highway', 'Autobahn', 'Trasa');
+                tagSel.options[3].text = tx('Bakım', 'Maintenance', 'Wartung', 'Serwis');
             }
             setTxt('garage-history-title', 'Araç Yakıt & Yol Geçmişi', 'Vehicle Fuel & Trip History');
             setTxt('garage-all-history-btn', 'Tümünü Gör →', 'View All →');
@@ -3228,7 +3625,7 @@
             const box = document.getElementById('dash-cost-preview-box');
             if (!box) return;
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const r = getRegion();
             const fuel = window._selectedFormFuel || car.fuels[0];
             const rawCons = parseFloat(document.getElementById('dash-entry-lt100')?.value);
@@ -3239,8 +3636,8 @@
             if (isNaN(rawCons) || rawCons <= 0 || isNaN(rawPricePerVol) || rawPricePerVol <= 0) {
                 box.innerHTML = `
                     <div class="text-center py-1.5 space-y-0.5">
-                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${isEn ? `Enter your trip computer ${r.consUnit} & fuel price` : `Yol bilgisayarındaki ${r.consUnit} ve yakıt fiyatını yaz`}</p>
-                        <p class="text-[11px] text-slate-400">${isEn ? `Cost per ${r.distUnit} (${r.costUnit}) calculates instantly here` : `${r.distUnit === 'mi' ? 'Mil' : 'Kilometre'} başına maliyet (${r.costUnit}) burada anında hesaplanır`}</p>
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${tx(`Yol bilgisayarındaki ${r.consUnit} ve yakıt fiyatını yaz`, `Enter your trip computer ${r.consUnit} & fuel price`, `Bordcomputer-${r.consUnit} & Kraftstoffpreis eingeben`, `Wpisz ${r.consUnit} z komputera i cenę paliwa`)}</p>
+                        <p class="text-[11px] text-slate-400">${tx(`${r.distUnit === 'mi' ? 'Mil' : 'Kilometre'} başına maliyet (${r.costUnit}) burada anında hesaplanır`, `Cost per ${r.distUnit} (${r.costUnit}) calculates instantly here`, `Kosten pro ${r.distUnit} (${r.costUnit}) werden sofort berechnet`, `Koszt na ${r.distUnit} (${r.costUnit}) oblicza się od razu`)}</p>
                     </div>
                 `;
                 return;
@@ -3260,7 +3657,7 @@
             box.innerHTML = `
                 <div class="flex items-end justify-between gap-2">
                     <div>
-                        <p class="text-[11px] font-bold text-slate-500">${isEn ? (r.distUnit === 'mi' ? 'Cost Per Mile' : 'Cost Per Kilometer') : (r.distUnit === 'mi' ? 'Mil Başına Maliyet' : 'Kilometre Başına Maliyet')}</p>
+                        <p class="text-[11px] font-bold text-slate-500">${tx(r.distUnit === 'mi' ? 'Mil Başına Maliyet' : 'Kilometre Başına Maliyet', r.distUnit === 'mi' ? 'Cost Per Mile' : 'Cost Per Kilometer', r.distUnit === 'mi' ? 'Kosten pro Meile' : 'Kosten pro Kilometer', r.distUnit === 'mi' ? 'Koszt na milę' : 'Koszt za kilometr')}</p>
                         <p class="text-3xl font-black text-emerald-500 tracking-tight mt-0.5">${fmtMoney(costPerDist, 2)} <span class="text-base font-extrabold">/${r.distUnit}</span></p>
                     </div>
                     ${hasCustomDist ? `
@@ -3288,7 +3685,7 @@
         function handleSaveCarDisplayEntry(e) {
             e.preventDefault();
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const fuel = window._selectedFormFuel || car.fuels[0];
             const rawCons = parseFloat(document.getElementById('dash-entry-lt100')?.value);
             const rawPricePerVol = parseFloat(document.getElementById('dash-entry-price')?.value);
@@ -3454,7 +3851,7 @@
             if (!isNaN(val) && val > 0) {
                 state.refPetrolPrice = Number(fromDisplayPricePerVol(val).toFixed(4));
                 saveState();
-                showToast(state.lang === 'en' ? 'Reference petrol price updated!' : 'Referans benzin fiyatı güncellendi!');
+                showToast(state.lang !== 'tr' ? 'Reference petrol price updated!' : 'Referans benzin fiyatı güncellendi!');
             }
             editingRefPetrolPrice = false;
             renderDetails();
@@ -3485,9 +3882,9 @@
                 editingLpgPayback = false;
                 saveState();
                 renderDetails();
-                showToast(state.lang === 'en' ? 'LPG payback estimate updated!' : 'LPG amortisman hesabı güncellendi!');
+                showToast(state.lang !== 'tr' ? 'LPG payback estimate updated!' : 'LPG amortisman hesabı güncellendi!');
             } else {
-                showToast(state.lang === 'en' ? 'Enter a valid LPG kit cost.' : 'Geçerli bir LPG kit maliyeti gir.');
+                showToast(state.lang !== 'tr' ? 'Enter a valid LPG kit cost.' : 'Geçerli bir LPG kit maliyeti gir.');
             }
         }
 
@@ -3499,7 +3896,7 @@
             editingLpgPayback = false;
             saveState();
             renderDetails();
-            showToast(state.lang === 'en' ? 'LPG payback tracker removed' : 'LPG amortisman takibi kaldırıldı');
+            showToast(state.lang !== 'tr' ? 'LPG payback tracker removed' : 'LPG amortisman takibi kaldırıldı');
         }
 
         function formatPaybackDuration(monthsFloat, isEn) {
@@ -3517,7 +3914,7 @@
 
         function openTripCalcModal() {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const r = getRegion();
             const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
             const sub = document.getElementById('trip-modal-sub');
@@ -3575,7 +3972,7 @@
 
         function updateTripCalc() {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
 
             ['highway', 'combined', 'city'].forEach(c => {
@@ -3680,7 +4077,7 @@
 
         function renderDashboard() {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const r = getRegion();
             document.getElementById('header-car-name').textContent = formatCarShortLabel(car);
             const sil = document.getElementById('hero-car-silhouette');
@@ -3695,8 +4092,8 @@
                 switcher.classList.remove('hidden');
                 const btnLpg = document.getElementById('dash-fuel-lpg');
                 const btnBenzin = document.getElementById('dash-fuel-benzin');
-                btnLpg.textContent = isEn ? 'LPG Consumption' : 'LPG Tüketimi';
-                btnBenzin.textContent = isEn ? `${fuelDisplayName('Benzin')} Consumption` : 'Benzin Tüketimi';
+                btnLpg.textContent = tx('LPG Tüketimi', 'LPG Consumption', 'LPG-Verbrauch', 'Spalanie LPG');
+                btnBenzin.textContent = tx('Benzin Tüketimi', `${fuelDisplayName('Benzin')} Consumption`, 'Benzin-Verbrauch', 'Spalanie Benzyny');
                 btnLpg.className = state.activeFuel === 'LPG'
                     ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow'
                     : 'py-2 rounded-xl text-xs font-bold text-slate-500';
@@ -3708,7 +4105,7 @@
             }
 
             const fName = fuelDisplayName(state.activeFuel);
-            document.getElementById('gauge-fuel-badge').textContent = isEn ? `${fName} Average` : `${fName} Ortalaması`;
+            document.getElementById('gauge-fuel-badge').textContent = tx(`${fName} Ortalaması`, `${fName} Average`, `${fName} Schnitt`, `Średnia ${fName}`);
 
             const entries = getCarEntries(car.id, state.activeFuel);
             const m = computeMetrics(entries);
@@ -3732,7 +4129,7 @@
             if (m.avgLt === null) {
                 document.getElementById('hero-avg-lt').textContent = '--';
                 const heroStatusEl = document.getElementById('hero-status-text');
-                heroStatusEl.textContent = isEn ? 'Awaiting first fuel record' : 'İlk yakıt kaydı bekleniyor';
+                heroStatusEl.textContent = tx('İlk yakıt kaydı bekleniyor', 'Awaiting first fuel record', 'Warte auf erste Tankfüllung', 'Oczekiwanie na pierwsze tankowanie');
                 heroStatusEl.style.cssText = '';
                 document.getElementById('hero-cost-km').textContent = r.currencyPos === 'before' ? `${r.currency}--` : `-- ${r.currency}`;
                 document.getElementById('hero-total-km').textContent = `0 ${r.distUnit}`;
@@ -3760,8 +4157,8 @@
 
                 if (isBetterFactory) {
                     heroStatusEl.textContent = r.consHigherBetter
-                        ? (isEn ? `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg` : `Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} yüksek`)
-                        : (isEn ? `${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg` : `Fabrika ortalamasından ${dispDiffVal.toFixed(1)} ${r.consShort} düşük`);
+                        ? tx(`Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} yüksek`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über Werk`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej katalogu`)
+                        : tx(`Fabrika ortalamasından ${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg`, `${dispDiffVal.toFixed(1)} ${r.consShort} unter Werksangabe`, `${dispDiffVal.toFixed(1)} ${r.consShort} poniżej katalogu`);
                     heroStatusEl.style.cssText = getPositiveGreenStyle(betterPct) + ' font-weight:800;';
 
                     // Görünümle Eko Övgü: kademeli zümrüt parıltı + üst ışık çizgisi + yaprak rozeti
@@ -3781,8 +4178,8 @@
                     }
                 } else {
                     heroStatusEl.textContent = r.consHigherBetter
-                        ? (isEn ? `-${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg` : `Fabrika ortalamasından -${dispDiffVal.toFixed(1)} ${r.consShort} düşük`)
-                        : (isEn ? `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg` : `Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} fazla`);
+                        ? tx(`Fabrika ortalamasından -${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `-${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg`, `-${dispDiffVal.toFixed(1)} ${r.consShort} unter Werk`, `-${dispDiffVal.toFixed(1)} ${r.consShort} poniżej katalogu`)
+                        : tx(`Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} fazla`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über Werksangabe`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej katalogu`);
                     heroStatusEl.style.cssText = '';
                 }
 
@@ -3826,8 +4223,8 @@
                     const deltaStr = fmtConsDelta(lLt100, pLt100);
                     prevCompareBadge = `
                         <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${isDown ? 'eco-pill-glow' : 'bg-rose-500/10 text-rose-500'} text-xs font-extrabold" ${posStyle ? `style="${posStyle}"` : ''}>
-                            <span class="inline-flex items-center gap-1.5">${isDown ? buildEcoTrendSvg(true, 13) : buildEcoTrendSvg(false, 13)}<span>${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</span></span>
-                            <span>${deltaStr} (${isDown ? (isEn ? `${pctPrev.toFixed(0)}% less` : `%${pctPrev.toFixed(0)} az`) : (isEn ? `${pctPrev.toFixed(0)}% more` : `%${pctPrev.toFixed(0)} fazla`)})</span>
+                            <span class="inline-flex items-center gap-1.5">${isDown ? buildEcoTrendSvg(true, 13) : buildEcoTrendSvg(false, 13)}<span>${tx('Önceki Doluma Göre', 'vs Previous Tank', 'Zur letzten Füllung', 'Do poprz. tankowania')}</span></span>
+                            <span>${deltaStr} (${isDown ? tx(`%${pctPrev.toFixed(0)} az`, `${pctPrev.toFixed(0)}% less`, `${pctPrev.toFixed(0)}% weniger`, `${pctPrev.toFixed(0)}% mniej`) : tx(`%${pctPrev.toFixed(0)} fazla`, `${pctPrev.toFixed(0)}% more`, `${pctPrev.toFixed(0)}% mehr`, `${pctPrev.toFixed(0)}% więcej`)})</span>
                         </div>
                     `;
                 } else if (spec && lLt100 <= spec.combined) {
@@ -3838,7 +4235,7 @@
                     <div class="premium-card ${lastIsEcoWin ? 'eco-mini-praise' : ''} rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Last Refuel Summary' : 'Son Dolum Özeti'}</span>
+                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Son Dolum Özeti', 'Last Refuel Summary', 'Letzte Tankfüllung', 'Ostatnie tankowanie')}</span>
                                 ${lastIsEcoWin ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full eco-pill-glow" style="${getPositiveGreenStyle(lastBetterPct)}">${buildEcoLeafSvg(11)}</span>` : ''}
                                 <button type="button" onclick="openMetricInfo('last_fill')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
@@ -3846,15 +4243,15 @@
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center pt-0.5">
                             <div class="${lastIsEcoWin ? 'eco-tile-praise' : 'bg-slate-100 dark:bg-white/[0.03]'} rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${isEn ? 'Consumption' : 'Tüketim'}</p>
+                                <p class="text-xs text-slate-500">${tx('Tüketim', 'Consumption', 'Verbrauch', 'Spalanie')}</p>
                                 <p class="text-base font-black text-emerald-500" ${lastIsEcoWin ? `style="${getPositiveGreenStyle(lastBetterPct)}"` : ''}>${fmtCons(lLt100, true)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${isEn ? 'Distance' : 'Mesafe'}</p>
+                                <p class="text-xs text-slate-500">${tx('Mesafe', 'Distance', 'Strecke', 'Dystans')}</p>
                                 <p class="text-base font-black text-slate-900 dark:text-white">${fmtDist(last.distanceKm)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${isEn ? 'Amount' : 'Tutar'}</p>
+                                <p class="text-xs text-slate-500">${tx('Tutar', 'Amount', 'Betrag', 'Kwota')}</p>
                                 <p class="text-base font-black text-slate-900 dark:text-white">${fmtMoney(last.totalTl, 0)}</p>
                             </div>
                         </div>
@@ -3868,22 +4265,22 @@
                     <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? `Factory Reference (${fName})` : `Fabrika Verisi (${fName})`}</span>
+                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx(`Fabrika Verisi (${fName})`, `Factory Reference (${fName})`, `Werksangabe (${fName})`, `Dane katalogowe (${fName})`)}</span>
                                 <button type="button" onclick="openMetricInfo('factory_ref')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
-                            <button onclick="openEditSpecsModal('${car.id}')" class="text-xs font-bold text-emerald-500 hover:underline">${isEn ? 'Edit' : 'Düzenle'}</button>
+                            <button onclick="openEditSpecsModal('${car.id}')" class="text-xs font-bold text-emerald-500 hover:underline">${tx('Düzenle', 'Edit', 'Bearbeiten', 'Edytuj')}</button>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
+                                <p class="text-xs text-slate-500">${tx('Şehir İçi', 'City', 'Stadt', 'Miasto')}</p>
                                 <p class="text-base font-black text-slate-900 dark:text-white">${fmtCons(spec.city, true)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
+                                <p class="text-xs text-slate-500">${tx('Karma', 'Combined', 'Kombiniert', 'Mieszany')}</p>
                                 <p class="text-base font-black text-amber-500">${fmtCons(spec.combined, true)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
+                                <p class="text-xs text-slate-500">${tx('Şehir Dışı', 'Highway', 'Autobahn', 'Trasa')}</p>
                                 <p class="text-base font-black text-emerald-500">${fmtCons(spec.highway, true)}</p>
                             </div>
                         </div>
@@ -3897,22 +4294,20 @@
                     const lastLt = (entries[0].liters / entries[0].distanceKm) * 100;
                     const prevLt = (entries[1].liters / entries[1].distanceKm) * 100;
                     const dStr = fmtConsDelta(lastLt, prevLt);
-                    prevTankText = isEn
-                        ? ` • vs Last Tank: ${dStr}`
-                        : ` • Önceki Doluma Göre: ${dStr}`;
+                    prevTankText = tx(` • Önceki Doluma Göre: ${dStr}`, ` • vs Last Tank: ${dStr}`, ` • Letzte Füllung: ${dStr}`, ` • Poprz. tankowanie: ${dStr}`);
                 }
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
-                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'General Statistics' : 'Genel İstatistikler'}</p>
+                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Genel İstatistikler', 'General Statistics', 'Gesamtstatistik', 'Statystyki ogólne')}</p>
                                 <button type="button" onclick="openMetricInfo('general_stats')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
-                            <p class="text-xs text-slate-500 truncate">${isEn ? `${m.count} refuels` : `${m.count} dolum`}${prevTankText}</p>
+                            <p class="text-xs text-slate-500 truncate">${tx(`${m.count} dolum`, `${m.count} refuels`, `${m.count} Tankungen`, `${m.count} tankowań`)}${prevTankText}</p>
                         </div>
                         <div class="text-right shrink-0">
                             <p class="text-base font-black text-slate-900 dark:text-white">${fmtMoney(m.totalTl, 0)}</p>
-                            <p class="text-xs text-slate-500">${isEn ? 'Total Spent' : 'Toplam Tutar'}</p>
+                            <p class="text-xs text-slate-500">${tx('Toplam Tutar', 'Total Spent', 'Gesamtausgaben', 'Łącznie wydano')}</p>
                         </div>
                     </div>
                 `);
@@ -3921,18 +4316,18 @@
             if (state.visibleWidgets.community_card && spec) {
                 const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
                 const subCommText = state.anonymousShare
-                    ? (isEn ? `Crowd Avg: ${fmtCons(crowdAvg)}` : `Topluluk Ort: ${fmtCons(crowdAvg)}`)
-                    : (isEn ? 'Enable anonymous contribution to compare' : 'Kıyaslamak için anonim katkıyı açın');
+                    ? tx(`Topluluk Ort: ${fmtCons(crowdAvg)}`, `Crowd Avg: ${fmtCons(crowdAvg)}`, `Community-Schnitt: ${fmtCons(crowdAvg)}`, `Śr. społeczności: ${fmtCons(crowdAvg)}`)
+                    : tx('Kıyaslamak için anonim katkıyı açın', 'Enable anonymous contribution to compare', 'Anonyme Daten aktivieren zum Vergleichen', 'Włącz anonimowy udział, aby porównać');
                 cards.push(`
                     <div onclick="switchTab('community')" class="premium-card rounded-3xl p-4 flex items-center justify-between cursor-pointer pressable">
                         <div>
                             <div class="flex items-center gap-1.5">
-                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Community Benchmark' : 'Topluluk Kıyaslaması'}</p>
+                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Topluluk Kıyaslaması', 'Community Benchmark', 'Community-Vergleich', 'Porównanie społeczności')}</p>
                                 <button type="button" onclick="event.stopPropagation(); openMetricInfo('community_benchmark');" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <p class="text-xs text-slate-500">${subCommText}</p>
                         </div>
-                        <span class="text-xs font-extrabold text-sky-500">${isEn ? 'Details →' : 'Detay →'}</span>
+                        <span class="text-xs font-extrabold text-sky-500">${tx('Detay →', 'Details →', 'Details →', 'Szczegóły →')}</span>
                     </div>
                 `);
             }
@@ -3947,7 +4342,7 @@
                     <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
                         <div>
                             <div class="flex items-center gap-1.5">
-                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Monthly Fuel Budget' : 'Bu Ayki Yakıt Gideri'}</p>
+                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Bu Ayki Yakıt Gideri', 'Monthly Fuel Budget', 'Monatliche Ausgaben', 'Miesięczne wydatki')}</p>
                                 <button type="button" onclick="openMetricInfo('monthly_budget')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <p class="text-xs text-slate-500">${ym}</p>
@@ -4034,7 +4429,7 @@
 
         function renderDetails() {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const supportedFuels = Array.isArray(car.fuels) && car.fuels.length > 0 ? car.fuels : ['Benzin'];
 
             if (detailsFuelFilter !== 'ALL' && !supportedFuels.includes(detailsFuelFilter)) {
@@ -4382,9 +4777,9 @@
                     const avgUnitPrice = entries.reduce((s, e) => s + Number(e.unitPrice || 0), 0) / entries.length;
 
                     const condKeys = [
-                        { key: 'city', tr: 'Şehir İçi', en: 'City' },
-                        { key: 'combined', tr: 'Karma Sürüş', en: 'Combined' },
-                        { key: 'highway', tr: 'Şehir Dışı', en: 'Highway' }
+                        { key: 'city', tr: 'Şehir İçi', en: 'City', de: 'Stadt', pl: 'Miasto' },
+                        { key: 'combined', tr: 'Karma Sürüş', en: 'Combined', de: 'Kombiniert', pl: 'Mieszany' },
+                        { key: 'highway', tr: 'Şehir Dışı', en: 'Highway', de: 'Autobahn', pl: 'Trasa' }
                     ];
                     const condCards = condKeys.map(c => {
                         const sub = entries.filter(e => (e.condition || 'combined') === c.key);
@@ -4392,7 +4787,7 @@
                         const sm = computeMetrics(sub);
                         return `
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3 text-center">
-                                <p class="text-xs font-semibold text-slate-500">${isEn ? c.en : c.tr}</p>
+                                <p class="text-xs font-semibold text-slate-500">${tx(c.tr, c.en, c.de, c.pl)}</p>
                                 <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtCons(sm.avgLt, true)}</p>
                                 <p class="text-xs font-bold text-emerald-500">${fmtCostPerDist(sm.costPerKm)}</p>
                             </div>
@@ -4406,7 +4801,7 @@
                         <div class="premium-card rounded-3xl p-4 space-y-3">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-1.5">
-                                    <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'Quick Comparison' : 'Hızlı Kıyaslama'}</h3>
+                                    <h3 class="text-sm font-black text-slate-900 dark:text-white">${tx('Hızlı Kıyaslama', 'Quick Comparison', 'Schnellvergleich', 'Szybkie porównanie')}</h3>
                                     <button type="button" onclick="openMetricInfo('factory_delta')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                                 </div>
                                 <span class="text-xs font-bold text-slate-400">${fuelDisplayName(activeRefFuel)}</span>
@@ -4415,12 +4810,12 @@
                             <div class="grid grid-cols-2 gap-2.5">
                                 ${prevBoxHtml}
                                 <div class="${factoryDiff <= 0 ? 'eco-tile-praise' : 'bg-slate-100/90 dark:bg-white/[0.03]'} rounded-2xl p-3.5 text-center">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Factory Spec' : 'Fabrika Verisine Göre'}</p>
+                                    <p class="text-xs font-semibold text-slate-500">${tx('Fabrika Verisine Göre', 'vs Factory Spec', 'Zur Werksangabe', 'Do katalogu')}</p>
                                     <p class="text-lg font-black ${factoryDiff <= 0 ? '' : 'text-amber-500'} mt-1 inline-flex items-center justify-center gap-1" ${factoryDiff <= 0 ? `style="${getPositiveGreenStyle(factoryBetterPct)}"` : ''}>
                                         ${factoryDiff <= 0 ? buildEcoLeafSvg(14) : ''}<span>${fmtConsDelta(userAvg, spec.combined)}</span>
                                     </p>
                                     <p class="text-xs font-bold text-slate-400 mt-0.5">
-                                        ${isEn ? `Factory: ${fmtCons(spec.combined, true)}` : `Fabrika: ${fmtCons(spec.combined, true)}`}
+                                        ${tx(`Fabrika: ${fmtCons(spec.combined, true)}`, `Factory: ${fmtCons(spec.combined, true)}`, `Werk: ${fmtCons(spec.combined, true)}`, `Katalog: ${fmtCons(spec.combined, true)}`)}
                                     </p>
                                 </div>
                             </div>
@@ -4429,20 +4824,20 @@
                         <!-- Kart 2: Özet Rekorlar (3 Temiz Kutu) -->
                         <div class="premium-card rounded-3xl p-4 space-y-3">
                             <div class="flex items-center gap-1.5">
-                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'Consumption Summary' : 'Tüketim Özeti'}</h3>
+                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${tx('Tüketim Özeti', 'Consumption Summary', 'Verbrauchsübersicht', 'Podsumowanie spalania')}</h3>
                                 <button type="button" onclick="openMetricInfo('records_price')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <div class="grid grid-cols-3 gap-2 text-center">
                                 <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Best' : 'En Ekonomik'}</p>
+                                    <p class="text-xs font-semibold text-slate-500">${tx('En Ekonomik', 'Best', 'Sparsamster', 'Najlepszy')}</p>
                                     <p class="text-base font-black text-emerald-500 mt-0.5">${fmtCons(bestLt, true)}</p>
                                 </div>
                                 <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? (r.consHigherBetter ? 'Lowest' : 'Highest') : (r.consHigherBetter ? 'En Düşük' : 'En Yüksek')}</p>
+                                    <p class="text-xs font-semibold text-slate-500">${r.consHigherBetter ? tx('En Düşük', 'Lowest', 'Niedrigster', 'Najniższy') : tx('En Yüksek', 'Highest', 'Höchster', 'Najwyższy')}</p>
                                     <p class="text-base font-black text-rose-500 mt-0.5">${fmtCons(worstLt, true)}</p>
                                 </div>
                                 <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Avg Price' : 'Ort. Fiyat'}</p>
+                                    <p class="text-xs font-semibold text-slate-500">${tx('Ort. Fiyat', 'Avg Price', 'Ø Preis', 'Śr. cena')}</p>
                                     <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtPricePerVol(avgUnitPrice)}</p>
                                 </div>
                             </div>
@@ -4452,7 +4847,7 @@
                         ${condCards ? `
                         <div class="premium-card rounded-3xl p-4 space-y-3">
                             <div class="flex items-center gap-1.5">
-                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'By Driving Type' : 'Yol Tipine Göre'}</h3>
+                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${tx('Yol Tipine Göre', 'By Driving Type', 'Nach Fahrprofil', 'Według stylu jazdy')}</h3>
                                 <button type="button" onclick="openMetricInfo('driving_condition')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <div class="grid grid-cols-3 gap-2">${condCards}</div>
@@ -4486,18 +4881,18 @@
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <i data-lucide="fuel" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                                <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? `Full Tank & Range (${fuelDisplayName(tankFuel)})` : `Tam Depo & Menzil (${fuelDisplayName(tankFuel)})`}</h3>
+                                <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${tx(`Tam Depo & Menzil (${fuelDisplayName(tankFuel)})`, `Full Tank & Range (${fuelDisplayName(tankFuel)})`, `Volltank & Reichweite (${fuelDisplayName(tankFuel)})`, `Pełny bak i zasięg (${fuelDisplayName(tankFuel)})`)}</h3>
                                 <button type="button" onclick="openMetricInfo('full_tank')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                             </div>
                             <button type="button" onclick="openEditSpecsModal('${car.id}')" class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0">${fmtVol(tankLt, 0)} ✎</button>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Full Tank' : 'Tam Depo'}</p>
+                                <p class="text-[11px] font-semibold text-slate-500">${tx('Tam Depo', 'Full Tank', 'Volltank', 'Pełny bak')}</p>
                                 <p class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">~${fmtMoney(estFullCost, 0)}</p>
                             </div>
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Est. Range' : 'Tahmini Menzil'}</p>
+                                <p class="text-[11px] font-semibold text-slate-500">${tx('Tahmini Menzil', 'Est. Range', 'Reichweite', 'Zasięg')}</p>
                                 <p class="text-base font-black text-emerald-500 mt-0.5 whitespace-nowrap">~${fmtDist(estRangeKm)}</p>
                             </div>
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
@@ -4526,7 +4921,7 @@
                                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                                 </div>
                                 <div class="min-w-0">
-                                    <p class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? `${latestYear} Year in Review` : `Aracımın Yılı (${latestYear})`}</p>
+                                    <p class="text-sm font-black text-slate-900 dark:text-white truncate">${tx(`Aracımın Yılı (${latestYear})`, `${latestYear} Year in Review`, `Jahresrückblick ${latestYear}`, `Podsumowanie roku ${latestYear}`)}</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${isEn ? `${latestYearCount} fills • Community comparison & recap` : `${latestYearCount} dolum • Topluluk kıyaslaması ve yıllık karne`}</p>
                                 </div>
                             </div>
@@ -4565,10 +4960,13 @@
                     } else {
                         const monthNamesTr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
                         const monthNamesEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        const monthNamesDe = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+                        const monthNamesPl = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru'];
                         const fmtYm = (ym) => {
                             const [y, mm] = ym.split('-');
                             const idx = parseInt(mm, 10) - 1;
-                            const mName = (isEn ? monthNamesEn[idx] : monthNamesTr[idx]) || mm;
+                            const arr = state.lang === 'de' ? monthNamesDe : (state.lang === 'pl' ? monthNamesPl : (state.lang === 'en' ? monthNamesEn : monthNamesTr));
+                            const mName = arr[idx] || mm;
                             return `${mName} ${y}`;
                         };
 
@@ -4629,7 +5027,7 @@
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <i data-lucide="calendar" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                                        <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${isEn ? 'Monthly Spending' : 'Aylık Harcama Kıyaslaması'}</h3>
+                                        <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${tx('Aylık Harcama Kıyaslaması', 'Monthly Spending', 'Monatliche Ausgaben', 'Miesięczne wydatki')}</h3>
                                         <button type="button" onclick="openMetricInfo('monthly_compare')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                     </div>
                                     ${headerDeltaHtml}
@@ -4797,7 +5195,7 @@
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                                        <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
+                                        <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${tx('LPG Tasarruf Sayacı', 'LPG Savings Counter', 'LPG-Sparzähler', 'Licznik oszczędności LPG')}</span>
                                         <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                     </div>
                                     ${isPositive ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 shrink-0" style="${getPositiveGreenStyle(savedPct)}">%${Math.round(savedPct)} ${isEn ? 'cheaper' : 'ekonomik'}</span>` : ''}
@@ -4879,7 +5277,7 @@
             state.entries = state.entries.filter(e => e.id !== entryId);
             saveState();
             renderAll();
-            showToast(state.lang === 'en' ? 'Receipt deleted' : 'Kayıt silindi');
+            showToast(state.lang !== 'tr' ? 'Receipt deleted' : 'Kayıt silindi');
         }
 
         function escapeCommunityHtml(str) {
@@ -5036,7 +5434,7 @@
             const input = document.getElementById('comm-post-input');
             const tagEl = document.getElementById('comm-post-tag');
             const text = (input?.value || '').trim();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             if (text.length < 4) {
                 showToast(isEn ? 'Write at least 4 characters to share.' : 'Paylaşmak için en az 4 karakter yaz.');
                 return;
@@ -5091,7 +5489,7 @@
                 if (res.ok) {
                     liveCommunity.posts = liveCommunity.posts.filter(p => p.id !== postId);
                     renderCommunity();
-                    showToast(state.lang === 'en' ? 'Note removed from community' : 'Not topluluktan silindi');
+                    showToast(state.lang !== 'tr' ? 'Note removed from community' : 'Not topluluktan silindi');
                     return;
                 }
             }
@@ -5099,14 +5497,14 @@
             state.communityPosts = state.communityPosts.filter(p => p.id !== postId);
             saveState();
             renderCommunity();
-            showToast(state.lang === 'en' ? 'Note removed' : 'Not silindi');
+            showToast(state.lang !== 'tr' ? 'Note removed' : 'Not silindi');
         }
 
         async function toggleCommunityLike(postId) {
             const livePost = liveCommunity.posts.find(p => p.id === postId);
             if (livePost) {
                 if (!window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) {
-                    showToast(state.lang === 'en' ? 'Sign in from Garage to like live community posts.' : 'Canlı topluluk notlarını beğenmek için Garajım’dan giriş yapabilirsin.');
+                    showToast(state.lang !== 'tr' ? 'Sign in from Garage to like live community posts.' : 'Canlı topluluk notlarını beğenmek için Garajım’dan giriş yapabilirsin.');
                     return;
                 }
                 const currentlyLiked = liveCommunity.likedIds.has(postId);
@@ -5129,7 +5527,7 @@
         }
 
         async function voteCommunityPoll(optionId) {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             state.communityPollVote = optionId;
             saveState();
             if (window.DepoMetreCloud && window.DepoMetreCloud.getUser() && !state.isDemoPreview) {
@@ -5149,7 +5547,7 @@
 
         function renderCommunity() {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const optInCard = document.getElementById('community-optin-card');
             const benchCard = document.getElementById('community-benchmark-card');
             const optInChk = document.getElementById('anonymous-share-optin');
@@ -5397,7 +5795,7 @@
             }
             renderDashboard();
             syncMyCommunityBenchmark();
-            showToast(state.lang === 'en' ? 'Community comparison unlocked!' : 'Topluluk kıyaslaması açıldı!');
+            showToast(state.lang !== 'tr' ? 'Community comparison unlocked!' : 'Topluluk kıyaslaması açıldı!');
         }
 
         async function setAnonymousShare(enabled) {
@@ -5421,11 +5819,11 @@
                 await window.DepoMetreCloud.deleteMyCommunityBenchmarks();
                 refreshLiveCommunityData();
             }
-            showToast(state.lang === 'en' ? 'Anonymous sharing disabled' : 'Anonim veri katkısı kapatıldı');
+            showToast(state.lang !== 'tr' ? 'Anonymous sharing disabled' : 'Anonim veri katkısı kapatıldı');
         }
 
         function renderGarage() {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const list = document.getElementById('garage-cars-list');
             if (list) {
                 list.innerHTML = state.cars.map(car => {
@@ -5507,7 +5905,7 @@
             state.activeFuel = car.fuels[0];
             saveState();
             renderAll();
-            showToast(state.lang === 'en' ? `${formatCarShortLabel(car)} selected` : `${formatCarShortLabel(car)} seçildi`);
+            showToast(state.lang !== 'tr' ? `${formatCarShortLabel(car)} selected` : `${formatCarShortLabel(car)} seçildi`);
         }
 
         function deleteCar(carId) {
@@ -5516,7 +5914,7 @@
             if (!car) return;
             pendingDeleteCarId = carId;
 
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const carLabel = formatCarTitle(car);
             const entryCount = getCarEntries(car.id, 'ALL').length;
 
@@ -5559,7 +5957,7 @@
             closeDeleteCarModal();
             saveState();
             renderAll();
-            showToast(state.lang === 'en' ? 'Vehicle removed' : 'Araç garajdan silindi');
+            showToast(state.lang !== 'tr' ? 'Vehicle removed' : 'Araç garajdan silindi');
         }
 
         function recalcFromUnitOrLiters() {
@@ -5579,7 +5977,7 @@
 
         function setDistanceMode(mode) {
             distanceInputMode = mode;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const r = getRegion();
             const btnTrip = document.getElementById('dist-mode-trip');
             const btnOdo = document.getElementById('dist-mode-odo');
@@ -5608,7 +6006,7 @@
             const stayOnForm = _stayOnAddFormAfterSave;
             _stayOnAddFormAfterSave = false;
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const fuel = window._selectedFormFuel || car.fuels[0];
             const date = document.getElementById('entry-date').value;
             const rawPricePerVol = parseFloat(document.getElementById('entry-unit-price').value);
@@ -5681,7 +6079,7 @@
         }
 
         function onAiReceiptPreviewTap() {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             showToast(isEn
                 ? 'AI Receipt Scanner is coming soon! Enter values manually below for now.'
                 : 'AI Fiş Tarayıcı şu an aktif değil — yakında eklenecek! Şimdilik değerleri aşağıdan hızlıca girebilirsin.');
@@ -5689,7 +6087,7 @@
 
         function openCarSelectorModal() {
             const list = document.getElementById('modal-car-list');
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             list.innerHTML = state.cars.map(c => {
                 const isAct = c.id === state.activeCarId;
                 return `
@@ -5713,7 +6111,7 @@
 
         function openCustomizeModal() {
             const list = document.getElementById('customize-toggles-list');
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             list.innerHTML = WIDGET_DEFINITIONS.map(w => `
                 <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] cursor-pointer">
                     <div>
@@ -5761,7 +6159,7 @@
             const fuelSys = document.getElementById(`${prefix}-man-fuel`).value;
             const lpgBox = document.getElementById(`${prefix}-man-lpg-box`);
             const primLabel = document.getElementById(`${prefix}-man-primary-label`);
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             if (fuelSys === 'dual_lpg') {
                 lpgBox.classList.remove('hidden');
                 primLabel.textContent = isEn ? 'Petrol Factory Consumption (Lt/100km)' : 'Benzin Fabrika Tüketimi (Lt/100km)';
@@ -5780,7 +6178,7 @@
             const year = document.getElementById(`${prefix}-man-year`).value.trim();
             const fuelSys = document.getElementById(`${prefix}-man-fuel`).value;
             const statusEl = document.getElementById(`${prefix}-man-fetch-status`);
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
 
             if (!brand || !model) {
                 statusEl.classList.remove('hidden', 'text-sky-500', 'text-emerald-500');
@@ -5956,7 +6354,7 @@
             const { engine } = getSelectedSmartEngineObj(prefix);
             if (!engine || !preview) return;
             const resolved = buildEngineConfigWithLpgOption(prefix, engine);
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             preview.innerHTML = Object.entries(resolved.specs).map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
                 return `<div class="space-y-1.5">
@@ -6025,7 +6423,7 @@
             saveState();
             closeAddCarModal();
             renderAll();
-            showToast(state.lang === 'en' ? `${formatCarShortLabel(newCar)} added to garage!` : `${formatCarShortLabel(newCar)} garaja eklendi!`);
+            showToast(state.lang !== 'tr' ? `${formatCarShortLabel(newCar)} added to garage!` : `${formatCarShortLabel(newCar)} garaja eklendi!`);
         }
 
         function handleOnboardingSubmit(e) {
@@ -6054,7 +6452,7 @@
             document.getElementById('onboarding-modal').classList.add('hidden');
             document.getElementById('onboarding-modal').classList.remove('flex');
             renderAll();
-            showToast(state.lang === 'en' ? 'Your vehicle is ready!' : 'Aracın kaydedildi, hoş geldin!');
+            showToast(state.lang !== 'tr' ? 'Your vehicle is ready!' : 'Aracın kaydedildi, hoş geldin!');
         }
 
         function handleAddManualCar(e, prefix) {
@@ -6108,14 +6506,14 @@
             state.activeFuel = newCar.fuels[0];
             saveState();
             renderAll();
-            showToast(state.lang === 'en' ? `${formatCarShortLabel(newCar)} added!` : `${formatCarShortLabel(newCar)} eklendi!`);
+            showToast(state.lang !== 'tr' ? `${formatCarShortLabel(newCar)} added!` : `${formatCarShortLabel(newCar)} eklendi!`);
         }
 
         function openEditSpecsModal(carId) {
             editingCarId = carId;
             const car = state.cars.find(c => c.id === carId);
             if (!car) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const fields = document.getElementById('edit-specs-fields');
             const isPetrolCar = car.fuels.includes('Benzin') || car.fuels.includes('LPG');
             const hasLpg = car.fuels.includes('LPG');
@@ -6259,7 +6657,7 @@
             saveState();
             closeEditSpecsModal();
             renderAll();
-            showToast(state.lang === 'en' ? 'Vehicle details updated!' : 'Araç bilgileri güncellendi!');
+            showToast(state.lang !== 'tr' ? 'Vehicle details updated!' : 'Araç bilgileri güncellendi!');
         }
 
         let _modeTransitioning = false;
@@ -6318,10 +6716,10 @@
                         id: 'demo_rem_1',
                         carId: demoCar.id,
                         type: 'inspection',
-                        title: state.lang === 'en' ? 'Vehicle Inspection' : 'TÜVTÜRK Muayene',
+                        title: state.lang !== 'tr' ? 'Vehicle Inspection' : 'TÜVTÜRK Muayene',
                         dueDate: demoDueStr,
                         notifyDays: [30, 15, 7, 1],
-                        note: state.lang === 'en' ? 'Exhaust emission + first aid kit check' : 'Egzoz emisyon + ilk yardım çantası kontrolü'
+                        note: state.lang !== 'tr' ? 'Exhaust emission + first aid kit check' : 'Egzoz emisyon + ilk yardım çantası kontrolü'
                     }
                 ];
                 state.entries = [
@@ -6338,7 +6736,7 @@
                 renderAll();
                 window.scrollTo(0, 0);
             }, () => {
-                showToast(state.lang === 'en' ? 'Sample data loaded! Tap "Back to My Data" anytime.' : 'Örnek veriler yüklendi! İstediğin an üstten kendi verilerine dönebilirsin.');
+                showToast(state.lang !== 'tr' ? 'Sample data loaded! Tap "Back to My Data" anytime.' : 'Örnek veriler yüklendi! İstediğin an üstten kendi verilerine dönebilirsin.');
             });
         }
 
@@ -6381,7 +6779,7 @@
                     onb.classList.add('flex');
                 }
             }, () => {
-                showToast(state.lang === 'en' ? 'Restored your real garage and records!' : 'Gerçek aracına ve verilerine geri dönüldü!');
+                showToast(state.lang !== 'tr' ? 'Restored your real garage and records!' : 'Gerçek aracına ve verilerine geri dönüldü!');
             });
         }
 
@@ -6416,7 +6814,7 @@
 
         function switchAuthMode(mode) {
             authModalMode = mode === 'signup' ? 'signup' : 'login';
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const loginTab = document.getElementById('auth-tab-login');
             const signupTab = document.getElementById('auth-tab-signup');
             const submitBtn = document.getElementById('auth-submit-btn');
@@ -6479,7 +6877,7 @@
         async function handleAuthSubmit(event) {
             event.preventDefault();
             if (!window.DepoMetreCloud) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const email = (document.getElementById('auth-email')?.value || '').trim();
             const password = document.getElementById('auth-password')?.value || '';
             const btn = document.getElementById('auth-submit-btn');
@@ -6532,7 +6930,7 @@
 
         async function handleForgotPassword() {
             if (!window.DepoMetreCloud) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const email = (document.getElementById('auth-email')?.value || '').trim();
             if (!email) {
                 setAuthStatusMessage(isEn ? 'Please enter your email address first.' : 'Önce yukarıya e-posta adresini yaz.', 'error');
@@ -6550,12 +6948,12 @@
             if (!window.DepoMetreCloud) return;
             await window.DepoMetreCloud.signOut();
             renderCloudAccountCard();
-            showToast(state.lang === 'en' ? 'Signed out. Local data remains on this device.' : 'Çıkış yapıldı. Yerel verilerin bu cihazda kalmaya devam eder.');
+            showToast(state.lang !== 'tr' ? 'Signed out. Local data remains on this device.' : 'Çıkış yapıldı. Yerel verilerin bu cihazda kalmaya devam eder.');
         }
 
         async function handleManualCloudSync() {
             if (!window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             if (state.isDemoPreview) {
                 showToast(isEn ? 'Exit sample data preview first to sync.' : 'Eşitlemek için önce örnek veri önizlemesinden çık.');
                 return;
@@ -6572,7 +6970,7 @@
             if (_cloudSyncInFlight || !window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) return;
             if (state.isDemoPreview) return;
             _cloudSyncInFlight = true;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             try {
                 const pulled = await window.DepoMetreCloud.pullBackup();
                 if (!pulled.ok) return;
@@ -6650,7 +7048,7 @@
         };
 
         window.onCloudEmailVerified = function() {
-            showToast(state.lang === 'en'
+            showToast(state.lang !== 'tr'
                 ? 'Email verified! Your cloud backup is now active.'
                 : 'E-posta adresin doğrulandı! Bulut yedeklemen artık aktif.');
         };
@@ -6679,7 +7077,7 @@
         async function handleSaveNewPassword(event) {
             event.preventDefault();
             if (!window.DepoMetreCloud) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const p1 = document.getElementById('pwd-rec-new')?.value || '';
             const p2 = document.getElementById('pwd-rec-confirm')?.value || '';
             const st = document.getElementById('pwd-rec-status');
@@ -6725,7 +7123,7 @@
 
         async function confirmDeleteCloudAccount() {
             if (!window.DepoMetreCloud) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const btn = document.getElementById('del-acc-confirm-btn');
             const st = document.getElementById('del-acc-status');
             if (btn) btn.disabled = true;
@@ -6747,7 +7145,7 @@
         }
 
         function openPrivacyModal() {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const bodyEl = document.getElementById('privacy-modal-body');
             if (bodyEl) {
                 bodyEl.innerHTML = isEn
@@ -6777,7 +7175,7 @@
         function renderCloudAccountCard() {
             const box = document.getElementById('cloud-account-card');
             if (!box) return;
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const cloud = window.DepoMetreCloud;
             const user = cloud ? cloud.getUser() : null;
 
@@ -6897,7 +7295,7 @@
                 return;
             }
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const urgent = getCarReminders(car.id)
                 .map(r => {
                     const daysLeft = getDaysUntilDate(r.dueDate);
@@ -6954,7 +7352,7 @@
             const permBox = document.getElementById('garage-notif-perm-box');
             if (!listEl) return;
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const reminders = getCarReminders(car.id);
 
             if (reminders.length === 0) {
@@ -7059,7 +7457,7 @@
 
         function openReminderModal(remId = null) {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const existing = remId ? (state.reminders || []).find(r => r.id === remId) : null;
             editingReminderId = existing ? existing.id : null;
 
@@ -7114,7 +7512,7 @@
         }
 
         function selectReminderType(typeId) {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const prevDef = REMINDER_TYPE_DEFS.find(t => t.id === reminderModalType);
             const nextDef = REMINDER_TYPE_DEFS.find(t => t.id === typeId) || REMINDER_TYPE_DEFS[5];
             reminderModalType = nextDef.id;
@@ -7133,7 +7531,7 @@
         }
 
         function renderReminderModalChips() {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const typeBox = document.getElementById('rem-type-chips');
             if (typeBox) {
                 typeBox.innerHTML = REMINDER_TYPE_DEFS.map(t => {
@@ -7182,7 +7580,7 @@
             const idx = reminderModalDays.indexOf(day);
             if (idx >= 0) {
                 if (reminderModalDays.length === 1) {
-                    showToast(state.lang === 'en' ? 'Keep at least 1 notification day selected.' : 'En az 1 bildirim günü seçili kalmalıdır.');
+                    showToast(state.lang !== 'tr' ? 'Keep at least 1 notification day selected.' : 'En az 1 bildirim günü seçili kalmalıdır.');
                     return;
                 }
                 reminderModalDays.splice(idx, 1);
@@ -7197,7 +7595,7 @@
             const inp = document.getElementById('rem-custom-day-input');
             const val = parseInt(inp?.value, 10);
             if (isNaN(val) || val < 0 || val > 365) {
-                showToast(state.lang === 'en' ? 'Enter a number between 0 and 365.' : '0 ile 365 arasında bir gün sayısı gir.');
+                showToast(state.lang !== 'tr' ? 'Enter a number between 0 and 365.' : '0 ile 365 arasında bir gün sayısı gir.');
                 return;
             }
             if (!reminderModalDays.includes(val)) {
@@ -7211,7 +7609,7 @@
         function handleSaveReminder(e) {
             e.preventDefault();
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const title = (document.getElementById('rem-title-input')?.value || '').trim();
             const dueDate = document.getElementById('rem-date-input')?.value || '';
             const note = (document.getElementById('rem-note-input')?.value || '').trim();
@@ -7254,7 +7652,7 @@
             state.reminders = (state.reminders || []).filter(r => r.id !== remId);
             saveState();
             renderAll();
-            showToast(state.lang === 'en' ? 'Reminder deleted' : 'Hatırlatıcı silindi');
+            showToast(state.lang !== 'tr' ? 'Reminder deleted' : 'Hatırlatıcı silindi');
         }
 
         function escapeIcsText(str) {
@@ -7269,7 +7667,7 @@
             const rem = (state.reminders || []).find(r => r.id === remId);
             if (!rem || !rem.dueDate) return;
             const car = state.cars.find(c => c.id === rem.carId) || getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const ymd = rem.dueDate.replace(/-/g, '');
             const nowUtc = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
             const carName = formatCarShortLabel(car);
@@ -7329,7 +7727,7 @@
         }
 
         async function requestReminderNotificationPermission() {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             if (typeof Notification === 'undefined') {
                 showToast(isEn ? 'Use "Add to Calendar" for alerts on this device.' : 'Bu cihazda kilit ekranı bildirimi için "Takvime Ekle"yi kullanabilirsin.');
                 return;
@@ -7351,7 +7749,7 @@
             const todayKey = new Date().toISOString().split('T')[0];
             let sentMap = {};
             try { sentMap = JSON.parse(localStorage.getItem('depometre_sent_notifs') || '{}'); } catch (_) {}
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             let changed = false;
 
             (state.reminders || []).forEach(r => {
@@ -7391,7 +7789,7 @@
         }
 
         function computeYearSummaryData(car, yearStr) {
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const yearEntries = getCarEntries(car.id, 'ALL').filter(e => (e.date || '').startsWith(yearStr));
             const totalM = computeMetrics(yearEntries);
 
@@ -7552,7 +7950,7 @@
 
         function renderYearSummaryModal() {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const years = getAvailableYearsForCar(car.id);
             if (!selectedSummaryYear || (years.length > 0 && !years.includes(selectedSummaryYear))) {
                 selectedSummaryYear = years[0] || String(new Date().getFullYear());
@@ -7709,7 +8107,7 @@
 
         async function shareYearSummary() {
             const car = getActiveCar();
-            const isEn = state.lang === 'en';
+            const isEn = state.lang !== 'tr';
             const d = computeYearSummaryData(car, selectedSummaryYear || String(new Date().getFullYear()));
             if (d.yearEntries.length === 0) return;
 
