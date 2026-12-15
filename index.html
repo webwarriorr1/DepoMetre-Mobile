@@ -2450,8 +2450,47 @@
             return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
         }
 
-        function buildLpgCylinderSvg(size = 18, cls = '') {
-            return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M7.5 17l-1 2.5"/><path d="M16.5 17l1 2.5"/><circle cx="12" cy="12" r="2"/><path d="M12 7V4.8"/><path d="M10.5 4.8h3"/></svg>`;
+        let _lpgSvgUid = 0;
+
+        function buildLpgCylinderSvg(width = 44, cls = '') {
+            const uid = 'lpg' + (++_lpgSvgUid);
+            const h = Math.round(width * 34 / 64);
+            return `<svg width="${width}" height="${h}" viewBox="0 0 64 34" fill="none" class="${cls}" aria-hidden="true">
+                <defs>
+                    <linearGradient id="${uid}_b" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#4B5563"/>
+                        <stop offset="28%" stop-color="#1F242D"/>
+                        <stop offset="72%" stop-color="#11151B"/>
+                        <stop offset="100%" stop-color="#272E3A"/>
+                    </linearGradient>
+                    <linearGradient id="${uid}_g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7DC79"/>
+                        <stop offset="55%" stop-color="#D4A237"/>
+                        <stop offset="100%" stop-color="#9A6F1C"/>
+                    </linearGradient>
+                </defs>
+                <path d="M10.5 27.2 L7.5 31.6 L10.6 31.6 L12.8 28.1 Z" fill="#1E242E"/>
+                <path d="M51.5 27.2 L54.5 31.6 L51.4 31.6 L49.2 28.1 Z" fill="#1E242E"/>
+                <rect x="10" y="25.2" width="42" height="2.8" rx="0.9" fill="#334155"/>
+                <rect x="3.5" y="4.5" width="54" height="21.2" rx="10.6" fill="url(#${uid}_b)" stroke="rgba(148,163,184,0.35)" stroke-width="0.9"/>
+                <rect x="9.5" y="7" width="42" height="2.8" rx="1.4" fill="#FFFFFF" opacity="0.22"/>
+                <rect x="11" y="22.4" width="38" height="1.4" rx="0.7" fill="#34D399" opacity="0.28"/>
+                <path d="M13 4.6 Q10 15.1 13 25.6" fill="none" stroke="#090C10" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M48.5 4.6 Q51.5 15.1 48.5 25.6" fill="none" stroke="#090C10" stroke-width="2.3" stroke-linecap="round"/>
+                <circle cx="13.4" cy="26.6" r="1.05" fill="#CBD5E1"/>
+                <circle cx="48.2" cy="26.6" r="1.05" fill="#CBD5E1"/>
+                <rect x="23" y="9.8" width="13.5" height="4.4" rx="0.9" fill="#F1F5F9" opacity="0.92"/>
+                <rect x="23" y="13.2" width="13.5" height="1.1" rx="0.4" fill="#EF4444"/>
+                <rect x="24.6" y="15.7" width="10.2" height="4.2" rx="0.9" fill="#28313E" stroke="rgba(203,213,225,0.35)" stroke-width="0.6"/>
+                <circle cx="45" cy="16.2" r="3.9" fill="#181D25" stroke="#94A3B8" stroke-width="0.75"/>
+                <circle cx="45" cy="16.2" r="2.6" fill="url(#${uid}_g)"/>
+                <circle cx="45" cy="16.9" r="1.1" fill="#F8FAFC"/>
+                <path d="M47.6 14.3 L53 11.4 L50.8 6.4" fill="none" stroke="url(#${uid}_g)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M47.5 18.1 L52.2 19.3 L56.2 16.6" fill="none" stroke="url(#${uid}_g)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="51.4" y="9.4" width="4.6" height="1.9" rx="0.7" transform="rotate(-18 53.7 10.3)" fill="#EF4444"/>
+                <circle cx="57.8" cy="16.2" r="2.75" fill="url(#${uid}_g)" stroke="#78350F" stroke-width="0.6"/>
+                <circle cx="57.8" cy="16.2" r="1.45" fill="#FEF08A" opacity="0.88"/>
+            </svg>`;
         }
 
         function buildEcoTrendSvg(better, size = 13) {
@@ -4535,8 +4574,8 @@
                         <div onclick="jumpToLpgPayback(false)" class="premium-card ${isPaidOff ? 'eco-mini-praise' : ''} rounded-3xl p-3.5 space-y-2 cursor-pointer pressable">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
-                                    <div class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                                        ${buildLpgCylinderSvg(18)}
+                                    <div class="w-12 h-8 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 px-0.5">
+                                        ${buildLpgCylinderSvg(42)}
                                     </div>
                                     <div class="min-w-0">
                                         <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortismanı', 'LPG Kit Payback', 'LPG-Amortisation', 'Zwrot instalacji LPG')}</p>
@@ -4559,8 +4598,8 @@
                     cards.push(`
                         <div onclick="jumpToLpgPayback(true)" class="premium-card rounded-3xl px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer pressable">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                                    ${buildLpgCylinderSvg(19)}
+                                <div class="w-12 h-8 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 px-0.5">
+                                    ${buildLpgCylinderSvg(44)}
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortisman & Tasarruf', 'LPG Payback & Savings', 'LPG-Amortisation & Sparzähler', 'Zwrot LPG i oszczędności')}</p>
@@ -5487,7 +5526,7 @@
                             <div class="premium-card rounded-3xl p-4 space-y-2.5">
                                 <div class="space-y-1">
                                     <div class="flex items-center gap-1.5">
-                                        ${buildLpgCylinderSvg(19, 'text-emerald-500 shrink-0')}
+                                        ${buildLpgCylinderSvg(38, 'shrink-0')}
                                         <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
                                         <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                                     </div>
@@ -5510,7 +5549,7 @@
                             <div class="premium-card rounded-3xl p-4 space-y-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5 min-w-0">
-                                        ${buildLpgCylinderSvg(19, 'text-emerald-500 shrink-0')}
+                                        ${buildLpgCylinderSvg(38, 'shrink-0')}
                                         <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${tx('LPG Tasarruf Sayacı', 'LPG Savings Counter', 'LPG-Sparzähler', 'Licznik oszczędności LPG')}</span>
                                         <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                     </div>
@@ -8408,7 +8447,7 @@
                 ${d.yearLpgSavedTl !== null && d.yearLpgSavedTl > 0 ? `
                 <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] px-3.5 py-3 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
-                        ${buildLpgCylinderSvg(19, 'text-emerald-500 shrink-0')}
+                        ${buildLpgCylinderSvg(38, 'shrink-0')}
                         <span class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">${isEn ? `${d.yearStr} LPG Savings` : `${d.yearStr} LPG Tasarrufu`}</span>
                     </div>
                     <span class="text-sm font-black shrink-0" style="${getPositiveGreenStyle(20)}">${fmtMoney(d.yearLpgSavedTl, 0, true)}</span>
