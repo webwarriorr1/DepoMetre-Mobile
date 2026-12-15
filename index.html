@@ -4140,22 +4140,34 @@
                 car.lpgMonthlyKm = monthlyKm;
                 editingLpgPayback = false;
                 saveState();
-                renderDetails();
-                showToast(state.lang !== 'tr' ? 'LPG payback estimate updated!' : 'LPG amortisman hesabı güncellendi!');
+                renderAll();
+                showToast(tx('LPG amortisman hesabı güncellendi!', 'LPG payback estimate updated!', 'LPG-Amortisation aktualisiert!', 'Zaktualizowano zwrot LPG!'));
             } else {
-                showToast(state.lang !== 'tr' ? 'Enter a valid LPG kit cost.' : 'Geçerli bir LPG kit maliyeti gir.');
+                showToast(tx('Geçerli bir LPG kit maliyeti gir.', 'Enter a valid LPG kit cost.', 'Bitte gültige LPG-Kosten eingeben.', 'Wpisz poprawny koszt instalacji LPG.'));
             }
         }
 
         function clearLpgPaybackSettings() {
             const car = getActiveCar();
             if (!car) return;
-            delete car.lpgKitCost;
-            delete car.lpgMonthlyKm;
-            editingLpgPayback = false;
-            saveState();
-            renderDetails();
-            showToast(state.lang !== 'tr' ? 'LPG payback tracker removed' : 'LPG amortisman takibi kaldırıldı');
+            openDeleteConfirmModal({
+                title: tx('LPG Amortisman Takibini Kaldır?', 'Remove LPG Payback Tracker?', 'LPG-Amortisation entfernen?', 'Usunąć śledzenie zwrotu LPG?'),
+                desc: tx(
+                    'Girilen LPG kit maliyeti ve amortisman sayacı sıfırlanacak. İstediğin zaman tekrar ekleyebilirsin.',
+                    'The entered LPG kit cost and payback tracker will be cleared. You can add it again anytime.',
+                    'Die LPG-Umrüstungskosten und der Amortisationszähler werden zurückgesetzt. Du kannst sie jederzeit neu eintragen.',
+                    'Wpisany koszt instalacji LPG i licznik zwrotu zostaną usunięte. Możesz je dodać ponownie w każdej chwili.'
+                ),
+                confirmLabel: tx('Evet, Kaldır', 'Yes, Remove', 'Ja, entfernen', 'Tak, usuń'),
+                onConfirm: () => {
+                    delete car.lpgKitCost;
+                    delete car.lpgMonthlyKm;
+                    editingLpgPayback = false;
+                    saveState();
+                    renderAll();
+                    showToast(tx('LPG amortisman takibi kaldırıldı', 'LPG payback tracker removed', 'LPG-Amortisation entfernt', 'Usunięto śledzenie zwrotu LPG'));
+                }
+            });
         }
 
         function formatPaybackDuration(monthsFloat) {
@@ -5496,9 +5508,14 @@
                                             <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${tx('LPG Kit Amortismanı', 'LPG Kit Payback', 'LPG-Amortisation', 'Zwrot instalacji LPG')}</span>
                                             <button type="button" onclick="openMetricInfo('lpg_payback')" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                         </div>
-                                        <button type="button" onclick="toggleEditLpgPayback()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
-                                            ${fmtMoney(kitCost, 0)} ✎
-                                        </button>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <button type="button" onclick="toggleEditLpgPayback()" class="px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">
+                                                ${fmtMoney(kitCost, 0)} ✎
+                                            </button>
+                                            <button type="button" onclick="clearLpgPaybackSettings()" class="px-2 py-1 rounded-lg bg-rose-500/12 hover:bg-rose-500/20 border border-rose-500/25 text-[11px] font-extrabold text-rose-500">
+                                                ${tx('İptal Et', 'Remove', 'Entfernen', 'Usuń')}
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="space-y-1">
                                         <div class="flex items-center justify-between text-[11px] font-bold">
