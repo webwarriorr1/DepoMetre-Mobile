@@ -1508,11 +1508,12 @@
         };
 
         const WIDGET_DEFINITIONS = [
-            { id: 'last_fill', title: 'Son Dolum Özeti', titleEn: 'Last Refuel Summary', desc: 'En son yakıt alımının detayları', descEn: 'Details of your latest fuel purchase' },
-            { id: 'general_stats', title: 'Genel İstatistikler', titleEn: 'General Statistics', desc: 'Toplam harcama ve dolum sayısı', descEn: 'Total spending and refuel count' },
-            { id: 'factory_ref', title: 'Fabrika Referansı', titleEn: 'Factory Reference', desc: 'Şehir içi, karma ve şehir dışı fabrika verisi', descEn: 'City, combined and highway factory specs' },
-            { id: 'community_card', title: 'Topluluk Özeti', titleEn: 'Community Summary', desc: 'Aynı araca sahip kullanıcılarla kıyaslama', descEn: 'Comparison with drivers of the same car' },
-            { id: 'monthly_budget', title: 'Aylık Bütçe', titleEn: 'Monthly Budget', desc: 'Bu ayki toplam yakıt gideri', descEn: 'Total fuel spending this month' }
+            { id: 'last_fill', title: 'Son Dolum Özeti', titleEn: 'Last Refuel Summary', titleDe: 'Letzte Tankfüllung', titlePl: 'Ostatnie tankowanie', desc: 'En son yakıt alımının detayları', descEn: 'Details of your latest fuel purchase', descDe: 'Details zur letzten Tankfüllung', descPl: 'Szczegóły ostatniego tankowania' },
+            { id: 'lpg_savings', title: 'LPG Amortisman & Tasarruf', titleEn: 'LPG Payback & Savings', titleDe: 'LPG-Amortisation & Ersparnis', titlePl: 'Zwrot LPG i oszczędności', desc: 'LPG araçlarda amortisman ve tasarruf kısayolu', descEn: 'Quick payback & savings strip for LPG cars', descDe: 'Amortisations- & Spar-Überblick für LPG', descPl: 'Skrót zwrotu instalacji i oszczędności LPG' },
+            { id: 'general_stats', title: 'Genel İstatistikler', titleEn: 'General Statistics', titleDe: 'Gesamtstatistik', titlePl: 'Statystyki ogólne', desc: 'Toplam harcama ve dolum sayısı', descEn: 'Total spending and refuel count', descDe: 'Gesamtausgaben und Tankungen', descPl: 'Łączne wydatki i liczba tankowań' },
+            { id: 'factory_ref', title: 'Fabrika Referansı', titleEn: 'Factory Reference', titleDe: 'Werksangabe', titlePl: 'Dane katalogowe', desc: 'Şehir içi, karma ve şehir dışı fabrika verisi', descEn: 'City, combined and highway factory specs', descDe: 'Stadt-, Kombiniert- und Autobahnwerte', descPl: 'Spalanie w mieście, mieszane i w trasie' },
+            { id: 'community_card', title: 'Topluluk Özeti', titleEn: 'Community Summary', titleDe: 'Community-Vergleich', titlePl: 'Porównanie społeczności', desc: 'Aynı araca sahip kullanıcılarla kıyaslama', descEn: 'Comparison with drivers of the same car', descDe: 'Vergleich mit Fahrern desselben Modells', descPl: 'Porównanie z kierowcami tego samego auta' },
+            { id: 'monthly_budget', title: 'Aylık Bütçe', titleEn: 'Monthly Budget', titleDe: 'Monatsbudget', titlePl: 'Miesięczny budżet', desc: 'Bu ayki toplam yakıt gideri', descEn: 'Total fuel spending this month', descDe: 'Kraftstoffausgaben in diesem Monat', descPl: 'Łączne wydatki na paliwo w tym miesiącu' }
         ];
 
         const SMART_VEHICLE_DB = {
@@ -2702,56 +2703,100 @@
         const METRIC_INFO_DICT = {
             avg_consumption: {
                 tr: {
-                    title: 'Ortalama Yakıt Tüketimi (Lt/100km)',
-                    body: 'Aracının 100 kilometrede ortalama kaç litre yakıt tükettiğini gösterir. Girdiğin tüm dolumların toplam yakıt miktarı, kat edilen toplam kilometreye bölünerek hesaplanır.'
+                    title: 'Ortalama Yakıt Tüketimi',
+                    body: 'Aracının ortalama yakıt verimliliğini gösterir. Girdiğin tüm dolumların toplam yakıt miktarı ve kat edilen toplam mesafe üzerinden hesaplanır.'
                 },
                 en: {
-                    title: 'Average Fuel Consumption (Lt/100km)',
-                    body: 'Shows how many liters of fuel your car consumes per 100 kilometers on average, calculated across all your logged refuels.'
+                    title: 'Average Fuel Consumption',
+                    body: 'Shows your vehicle’s average fuel efficiency across all logged refuels based on total fuel filled and total distance driven.'
+                },
+                de: {
+                    title: 'Durchschnittlicher Kraftstoffverbrauch',
+                    body: 'Zeigt den durchschnittlichen Verbrauch deines Fahrzeugs über alle erfassten Tankfüllungen anhand von Gesamtmenge und Strecke.'
+                },
+                pl: {
+                    title: 'Średnie zużycie paliwa',
+                    body: 'Pokazuje średnie spalanie Twojego pojazdu na podstawie wszystkich zapisanych tankowań, łącznego paliwa i przejechanego dystansu.'
                 }
             },
             cost_per_km: {
                 tr: {
-                    title: 'Kilometre Başına Maliyet (₺/km)',
-                    body: 'Aracınla gittiğin her 1 kilometrenin sana yakıt olarak kaç Türk Lirasına mal olduğunu gösterir. Pompa fiyatlarındaki değişimleri doğrudan yansıtır.'
+                    title: 'Mesafe Başına Yakıt Maliyeti',
+                    body: 'Aracınla gittiğin her birim mesafenin (km veya mil) sana yakıt olarak ne kadara mal olduğunu gösterir. Pompa fiyatlarındaki değişimleri doğrudan yansıtır.'
                 },
                 en: {
-                    title: 'Cost Per Kilometer (₺/km)',
-                    body: 'Shows how much each single kilometer costs you in fuel, reflecting real pump prices you paid.'
+                    title: 'Fuel Cost Per Distance',
+                    body: 'Shows how much each single kilometer or mile costs you in fuel, directly reflecting the real pump prices you paid.'
+                },
+                de: {
+                    title: 'Kraftstoffkosten pro Strecke',
+                    body: 'Zeigt, wie viel dich jeder gefahrene Kilometer bzw. jede Meile an Kraftstoff kostet – direkt auf Basis deiner gezahlten Tankpreise.'
+                },
+                pl: {
+                    title: 'Koszt paliwa na dystans',
+                    body: 'Pokazuje, ile kosztuje Cię każdy przejechany kilometr lub mila, dokładnie według cen zapłaconych na stacji.'
                 }
             },
             total_km: {
                 tr: {
-                    title: 'Toplam Kayıtlı Yol (km)',
+                    title: 'Toplam Kayıtlı Yol',
                     body: 'Seçili araç ve aktif yakıt türü için uygulama üzerinden takip ettiğin toplam sürüş mesafesidir.',
                     formula: 'Kapsam: Aktif yakıt türüne ait tüm dolum mesafeleri toplamı'
                 },
                 en: {
-                    title: 'Total Recorded Distance (km)',
+                    title: 'Total Recorded Distance',
                     body: 'The cumulative driving distance tracked for the active vehicle and selected fuel type.',
                     formula: 'Scope: Sum of distances across all refuels for this fuel'
+                },
+                de: {
+                    title: 'Gesamte erfasste Strecke',
+                    body: 'Die gesamte gefahrene Strecke für das aktive Fahrzeug und die gewählte Kraftstoffart.',
+                    formula: 'Umfang: Summe aller erfassten Tankstrecken für diesen Kraftstoff'
+                },
+                pl: {
+                    title: 'Łączny zapisany dystans',
+                    body: 'Całkowity dystans zarejestrowany dla aktywnego pojazdu i wybranego rodzaju paliwa.',
+                    formula: 'Zakres: Suma dystansów ze wszystkich tankowań tego paliwa'
                 }
             },
             total_lt: {
                 tr: {
-                    title: 'Toplam Alınan Yakıt (Lt)',
+                    title: 'Toplam Alınan Yakıt',
                     body: 'Seçili araç ve aktif yakıt türü için şimdiye kadar istasyonlardan aldığın toplam yakıt miktarıdır.',
-                    formula: 'Kapsam: Aktif yakıt türüne ait tüm fişlerin litre toplamı'
+                    formula: 'Kapsam: Aktif yakıt türüne ait tüm fişlerin yakıt toplamı'
                 },
                 en: {
-                    title: 'Total Fuel Filled (Lt)',
+                    title: 'Total Fuel Filled',
                     body: 'Total volume of fuel purchased so far for the selected vehicle and fuel type.',
-                    formula: 'Scope: Sum of liters from all logged receipts for this fuel'
+                    formula: 'Scope: Sum of fuel volume from all logged receipts for this fuel'
+                },
+                de: {
+                    title: 'Gesamte Kraftstoffmenge',
+                    body: 'Die bisher getankte Gesamtmenge für das ausgewählte Fahrzeug und die aktive Kraftstoffart.',
+                    formula: 'Umfang: Summe aller erfassten Tankmengen dieses Kraftstoffs'
+                },
+                pl: {
+                    title: 'Łączne zatankowane paliwo',
+                    body: 'Całkowita ilość paliwa zakupiona dotychczas dla wybranego pojazdu i rodzaju paliwa.',
+                    formula: 'Zakres: Suma ilości paliwa ze wszystkich paragonów'
                 }
             },
             last_fill: {
                 tr: {
                     title: 'Son Dolum Özeti',
-                    body: 'En son girdiğin yakıt fişindeki tüketim performansını, yapılan kilometreyi ve ödenen toplam tutarı tek bakışta özetler.'
+                    body: 'En son girdiğin yakıt fişindeki tüketim performansını, yapılan mesafeyi ve ödenen toplam tutarı tek bakışta özetler.'
                 },
                 en: {
                     title: 'Last Refuel Summary',
                     body: 'Summarizes consumption efficiency, trip distance, and total cost from your most recent fuel receipt.'
+                },
+                de: {
+                    title: 'Letzte Tankfüllung',
+                    body: 'Fasst Verbrauch, gefahrene Strecke und Gesamtbetrag deiner letzten Tankfüllung auf einen Blick zusammen.'
+                },
+                pl: {
+                    title: 'Podsumowanie ostatniego tankowania',
+                    body: 'Podsumowuje spalanie, przejechany dystans i łączny koszt z Twojego ostatniego wpisu.'
                 }
             },
             factory_ref: {
@@ -2764,30 +2809,60 @@
                     title: 'Factory Reference Specs',
                     body: 'Average official City, Combined, and Highway consumption values for this engine. Actual figures may vary depending on transmission (manual/automatic), trim, and driving conditions; you can calibrate them via Edit.',
                     formula: 'Benchmark: Your real average is compared against these averages'
+                },
+                de: {
+                    title: 'Werksangaben (Referenz)',
+                    body: 'Durchschnittliche Herstellerangaben für Stadt, Kombiniert und Autobahn. Werte können je nach Getriebe, Ausstattung und Fahrstil abweichen und lassen sich über „Bearbeiten“ anpassen.',
+                    formula: 'Vergleich: Dein realer Schnitt wird mit diesen Werten verglichen'
+                },
+                pl: {
+                    title: 'Dane katalogowe producenta',
+                    body: 'Średnie wartości spalania producenta (miasto, cykl mieszany, trasa). Rzeczywiste wyniki zależą od skrzyni biegów, wersji i stylu jazdy – możesz je dostosować w opcji „Edytuj”.',
+                    formula: 'Porównanie: Twoja średnia jest zestawiana z tymi wartościami'
                 }
             },
             general_stats: {
                 tr: {
                     title: 'Genel İstatistikler',
                     body: 'Seçili yakıt türü için sisteme kaydettiğin toplam fiş adedini ve bugüne kadar ödediğin toplam yakıt tutarını gösterir.',
-                    formula: 'Kapsam: Tüm kayıtlı fişlerin ₺ toplamı'
+                    formula: 'Kapsam: Tüm kayıtlı fişlerin toplam harcaması'
                 },
                 en: {
                     title: 'General Statistics',
                     body: 'Shows total number of refuel receipts logged and cumulative fuel expenditure for the selected fuel type.',
-                    formula: 'Scope: Sum of total ₺ across all receipts'
+                    formula: 'Scope: Cumulative spending across all logged receipts'
+                },
+                de: {
+                    title: 'Gesamtstatistik',
+                    body: 'Zeigt die Gesamtanzahl der erfassten Tankfüllungen und deine bisherigen Gesamtausgaben für diesen Kraftstoff.',
+                    formula: 'Umfang: Summe aller gespeicherten Tankbelege'
+                },
+                pl: {
+                    title: 'Statystyki ogólne',
+                    body: 'Pokazuje łączną liczbę zapisanych tankowań oraz całkowite wydatki na wybrane paliwo.',
+                    formula: 'Zakres: Suma wydatków ze wszystkich wpisów'
                 }
             },
             community_benchmark: {
                 tr: {
                     title: 'Topluluk Kıyaslaması',
                     body: 'Senin aracınla aynı marka, model ve motora sahip diğer DepoMetre sürücülerinin gerçek yol koşullarında elde ettiği ortalama tüketim değeridir.',
-                    formula: 'Referans: Gerçek kullanıcı ortalaması (Fabrika verisinden ~%4 yüksek)'
+                    formula: 'Referans: Gerçek kullanıcı ortalaması'
                 },
                 en: {
                     title: 'Community Benchmark',
                     body: 'Average real-world fuel consumption achieved by other DepoMetre drivers with the exact same vehicle and engine.',
-                    formula: 'Reference: Real-world crowd average (~4% above factory spec)'
+                    formula: 'Reference: Real-world crowd average'
+                },
+                de: {
+                    title: 'Community-Vergleich',
+                    body: 'Realer Durchschnittsverbrauch anderer DepoMetre-Fahrer mit genau demselben Fahrzeug und Motor.',
+                    formula: 'Referenz: Realer Durchschnittswert der Community'
+                },
+                pl: {
+                    title: 'Porównanie ze społecznością',
+                    body: 'Rzeczywiste średnie spalanie osiągane przez innych kierowców DepoMetre z dokładnie takim samym modelem i silnikiem.',
+                    formula: 'Odniesienie: Rzeczywista średnia kierowców'
                 }
             },
             trip_calc: {
@@ -2798,120 +2873,222 @@
                 en: {
                     title: 'Trip Cost Calculator',
                     body: 'Estimate your trip fuel cost based on distance and driving condition (Highway, Combined, or City). Uses your real logged consumption when available or your car’s factory spec, and splits the cost per passenger if traveling together.'
+                },
+                de: {
+                    title: 'Fahrtkostenrechner',
+                    body: 'Berechne die geschätzten Kraftstoffkosten anhand von Strecke und Fahrprofil (Autobahn, Kombiniert, Stadt). Nutzt deinen realen Verbrauch oder die Werksangabe und teilt auf Wunsch durch die Personenanzahl.'
+                },
+                pl: {
+                    title: 'Kalkulator kosztu trasy',
+                    body: 'Oszacuj koszt paliwa na trasę według dystansu i warunków jazdy (Trasa, Mieszany, Miasto). Korzysta z Twojego realnego spalania lub danych katalogowych i dzieli koszt na liczbę pasażerów.'
                 }
             },
             lpg_savings: {
                 tr: {
                     title: 'LPG Tasarruf Sayacı',
-                    body: 'LPG ile yaptığın toplam kilometreyi aynı araçla Benzin kullanarak gitseydin ödeyeceğin tahmini tutarla kıyaslar. Benzin tüketiminde kendi Benzin kaydın varsa onu, yoksa aracın Benzin fabrika ortalamasını baz alır.'
+                    body: 'LPG ile yaptığın toplam mesafeyi aynı araçla Benzin kullanarak gitseydin ödeyeceğin tahmini tutarla kıyaslar. Benzin tüketiminde kendi Benzin kaydın varsa onu, yoksa aracın Benzin fabrika ortalamasını baz alır.'
                 },
                 en: {
                     title: 'LPG Savings Counter',
                     body: 'Compares your total LPG spending against what the exact same mileage would have cost on Petrol, using your real Petrol average if available or the factory Petrol spec.'
+                },
+                de: {
+                    title: 'LPG-Sparzähler',
+                    body: 'Vergleicht deine LPG-Ausgaben mit den geschätzten Benzinkosten für dieselbe Strecke – auf Basis deines realen Benzinverbrauchs oder der Werksangabe.'
+                },
+                pl: {
+                    title: 'Licznik oszczędności LPG',
+                    body: 'Porównuje Twoje wydatki na LPG z szacowanym kosztem przejechania tego samego dystansu na benzynie, na podstawie realnego spalania lub danych fabrycznych.'
                 }
             },
             lpg_payback: {
                 tr: {
                     title: 'LPG Kit Amortisman Süresi',
-                    body: 'Aracına yeni LPG taktırdıysan kurulum tutarını ve aylık ortalama yaptığın kilometreyi girerek kitin kaç kilometrede ve yaklaşık kaç ayda kendini amorti edeceğini görebilirsin. Dolum girdikçe kalan süre ve ilerleme çubuğu otomatik güncellenir.',
-                    formula: 'İpucu: Aylık km değerini kendi kullanımına göre istediğin zaman güncelleyebilirsin'
+                    body: 'Aracına yeni LPG taktırdıysan kurulum tutarını ve aylık ortalama yaptığın mesafeyi girerek kitin kaç km/mil ve yaklaşık kaç ayda kendini amorti edeceğini görebilirsin. Dolum girdikçe kalan süre ve ilerleme çubuğu otomatik güncellenir.',
+                    formula: 'İpucu: Aylık mesafe değerini kendi kullanımına göre istediğin zaman güncelleyebilirsin'
                 },
                 en: {
                     title: 'LPG Kit Payback Period',
-                    body: 'Enter your LPG conversion cost and average monthly mileage to see how many kilometers and months it takes to break even. As you log LPG fills, the progress bar and remaining distance update automatically.',
+                    body: 'Enter your LPG conversion cost and average monthly mileage to see how much distance and how many months it takes to break even. As you log LPG fills, the progress bar and remaining distance update automatically.',
                     formula: 'Tip: You can update your monthly mileage or kit cost anytime'
+                },
+                de: {
+                    title: 'LPG-Amortisationsdauer',
+                    body: 'Gib die Umrüstungskosten und deine monatliche Fahrleistung ein, um zu sehen, nach welcher Strecke und wie vielen Monaten sich die LPG-Anlage bezahlt macht. Mit jeder Tankung aktualisiert sich der Fortschritt automatisch.',
+                    formula: 'Tipp: Monatliche Fahrleistung und Kosten lassen sich jederzeit anpassen'
+                },
+                pl: {
+                    title: 'Czas zwrotu instalacji LPG',
+                    body: 'Wpisz koszt montażu LPG oraz średni miesięczny przebieg, aby sprawdzić, po jakim dystansie i ilu miesiącach instalacja się zwróci. Postęp aktualizuje się automatycznie z każdym tankowaniem.',
+                    formula: 'Wskazówka: Koszt i miesięczny przebieg możesz zmienić w każdej chwili'
                 }
             },
             monthly_budget: {
                 tr: {
                     title: 'Aylık Yakıt Bütçesi',
                     body: 'İçinde bulunduğun takvim ayı boyunca aktif aracın için yaptığın tüm yakıt harcamalarının toplamıdır.',
-                    formula: 'Dönem: Ayın 1. gününden bugüne toplam harcama (₺)'
+                    formula: 'Dönem: Ayın 1. gününden bugüne toplam harcama'
                 },
                 en: {
                     title: 'Monthly Fuel Budget',
                     body: 'Total fuel spending logged for the active vehicle during the current calendar month.',
-                    formula: 'Period: Total spending (₺) from the 1st of this month'
+                    formula: 'Period: Total spending from the 1st of this month'
+                },
+                de: {
+                    title: 'Monatliches Kraftstoffbudget',
+                    body: 'Alle erfassten Kraftstoffausgaben für das aktive Fahrzeug im laufenden Kalendermonat.',
+                    formula: 'Zeitraum: Gesamtausgaben ab dem 1. dieses Monats'
+                },
+                pl: {
+                    title: 'Miesięczny budżet paliwowy',
+                    body: 'Suma wszystkich wydatków na paliwo zapisanych dla aktywnego pojazdu w bieżącym miesiącu kalendarzowym.',
+                    formula: 'Okres: Wydatki od 1. dnia bieżącego miesiąca'
                 }
             },
             trend_chart: {
                 tr: {
                     title: 'Son Dolumlar Trend Grafiği',
-                    body: 'Son 7 dolumundaki tüketim (Lt/100km) veya kilometre maliyeti (₺/km) değişimini çubuk grafik olarak gösterir; sürüş tarzının ve hava koşullarının etkisini izlemeni sağlar.',
-                    formula: 'Sağ üstteki düğmelerle Lt/100km ve ₺/km arasında geçiş yapabilirsin'
+                    body: 'Son 7 dolumundaki tüketim veya mesafe maliyeti değişimini çubuk grafik olarak gösterir; sürüş tarzının ve hava koşullarının etkisini izlemeni sağlar.',
+                    formula: 'Sağ üstteki düğmelerle tüketim ve maliyet görünümü arasında geçiş yapabilirsin'
                 },
                 en: {
                     title: 'Recent Refuels Trend Chart',
-                    body: 'Displays your consumption (Lt/100km) or cost per km (₺/km) over the last 7 refuels so you can track efficiency changes over time.',
-                    formula: 'Toggle between Lt/100km and ₺/km using the top-right switch'
+                    body: 'Displays your consumption or cost per distance over the last 7 refuels so you can track efficiency changes over time.',
+                    formula: 'Toggle between consumption and cost using the top-right switch'
+                },
+                de: {
+                    title: 'Verbrauchstrend (letzte Tankungen)',
+                    body: 'Zeigt deinen Verbrauch oder die Streckenkosten der letzten 7 Tankfüllungen, damit du Einflüsse von Fahrstil und Wetter erkennst.',
+                    formula: 'Oben rechts zwischen Verbrauch und Streckenkosten wechseln'
+                },
+                pl: {
+                    title: 'Wykres trendu tankowań',
+                    body: 'Przedstawia spalanie lub koszt na dystans z ostatnich 7 tankowań, pozwalając śledzić wpływ stylu jazdy i pogody.',
+                    formula: 'Przełączaj widok spalania i kosztu przyciskami w prawym górnym rogu'
                 }
             },
             factory_delta: {
                 tr: {
                     title: 'Fabrika & Geçmiş Dolum Kıyaslaması',
-                    body: 'Gerçek ortalamanın fabrika karma verisinden kaç litre iyi veya fazla olduğunu, ayrıca son dolumunun bir önceki doluma göre yüzdesel değişimini gösterir.'
+                    body: 'Gerçek ortalamanın fabrika karma verisinden ne kadar iyi veya fazla olduğunu, ayrıca son dolumunun bir önceki doluma göre yüzdesel değişimini gösterir.'
                 },
                 en: {
                     title: 'Factory & Previous Fill Comparison',
-                    body: 'Shows how many liters under or over factory combined specs you are, plus the percentage change between your last two refuels.'
+                    body: 'Shows how your real average compares against factory combined specs, plus the percentage change between your last two refuels.'
+                },
+                de: {
+                    title: 'Werks- & Vortank-Vergleich',
+                    body: 'Zeigt die Abweichung deines Schnitts zur Werksangabe sowie die prozentuale Veränderung im Vergleich zur vorherigen Tankfüllung.'
+                },
+                pl: {
+                    title: 'Porównanie z katalogiem i poprzednim tankowaniem',
+                    body: 'Pokazuje różnicę między Twoją średnią a danymi producenta oraz procentową zmianę względem poprzedniego tankowania.'
                 }
             },
             records_price: {
                 tr: {
                     title: 'Tüketim Rekorları & Pompa Fiyatı',
-                    body: 'Bugüne kadar tek depoda yakaladığın en düşük (en ekonomik) ve en yüksek tüketim değerleri ile ortalama litre alış fiyatını gösterir.'
+                    body: 'Bugüne kadar tek depoda yakaladığın en ekonomik ve en yüksek tüketim değerleri ile ortalama yakıt alış fiyatını gösterir.'
                 },
                 en: {
                     title: 'Efficiency Records & Pump Price',
-                    body: 'Displays your lowest (most economical) and highest single-tank consumption records alongside your average price paid per liter.'
+                    body: 'Displays your best (most economical) and worst single-tank consumption records alongside your average fuel price paid.'
+                },
+                de: {
+                    title: 'Verbrauchsrekorde & Durchschnittspreis',
+                    body: 'Zeigt deinen sparsamsten und höchsten Einzelverbrauch sowie den durchschnittlich gezahlten Kraftstoffpreis.'
+                },
+                pl: {
+                    title: 'Rekordy spalania i średnia cena',
+                    body: 'Pokazuje Twój najlepszy i najgorszy wynik spalania na jednym baku oraz średnią cenę paliwa.'
                 }
             },
             driving_condition: {
                 tr: {
                     title: 'Sürüş Koşuluna Göre Tüketim',
-                    body: 'Fiş eklerken seçtiğin Şehir İçi, Karma Sürüş ve Şehir Dışı etiketlerine göre aracının her kullanım senaryosundaki gerçek tüketimini ve km maliyetini ayırır.',
-                    formula: 'Her koşul kendi dolumlarının toplam litre ve km verisinden hesaplanır'
+                    body: 'Fiş eklerken seçtiğin Şehir İçi, Karma Sürüş ve Şehir Dışı etiketlerine göre aracının her kullanım senaryosundaki gerçek tüketimini ve mesafe maliyetini ayırır.',
+                    formula: 'Her koşul kendi dolum verilerinden bağımsız hesaplanır'
                 },
                 en: {
                     title: 'Driving Condition Breakdown',
-                    body: 'Separates your real consumption and cost/km across City, Combined, and Highway conditions based on the tags selected on your receipts.',
+                    body: 'Separates your real consumption and cost across City, Combined, and Highway conditions based on the tags selected on your receipts.',
                     formula: 'Calculated independently from receipts tagged for each condition'
+                },
+                de: {
+                    title: 'Verbrauch nach Fahrprofil',
+                    body: 'Trennt deinen realen Verbrauch und die Streckenkosten nach Stadt, Kombiniert und Autobahn anhand deiner Tank-Markierungen.',
+                    formula: 'Jedes Fahrprofil wird separat aus den markierten Tankungen berechnet'
+                },
+                pl: {
+                    title: 'Spalanie według warunków jazdy',
+                    body: 'Rozdziela Twoje realne spalanie i koszt na Miasto, Cykl mieszany i Trasę na podstawie oznaczeń w tankowaniach.',
+                    formula: 'Obliczane niezależnie dla każdego wybranego typu jazdy'
                 }
             },
             monthly_compare: {
                 tr: {
                     title: 'Aylık Harcama Kıyaslaması',
-                    body: 'Aktif aracın için her takvim ayında toplam ne kadar yakıt harcadığını, kaç km yol yaptığını ve bir önceki aya göre harcamanın ne kadar azalıp arttığını gösterir.',
-                    formula: 'Son 6 ayın toplam tutar (₺), mesafe (km) ve dolum sayıları gruplanır'
+                    body: 'Aktif aracın için her takvim ayında toplam ne kadar yakıt harcadığını, ne kadar yol yaptığını ve bir önceki aya göre harcamanın ne kadar değiştiğini gösterir.',
+                    formula: 'Son 6 ayın toplam tutar, mesafe ve dolum sayıları gruplanır'
                 },
                 en: {
                     title: 'Monthly Spending Comparison',
                     body: 'Groups your active vehicle fuel spending, distance, and fill count by calendar month so you can compare how much more or less you spent versus last month.',
-                    formula: 'Aggregates total spend (₺), distance (km), and fills for the last 6 months'
+                    formula: 'Aggregates total spend, distance, and fills for the last 6 months'
+                },
+                de: {
+                    title: 'Monatlicher Ausgabenvergleich',
+                    body: 'Gruppiert Kraftstoffausgaben, Strecke und Tankungen nach Kalendermonat und zeigt die Veränderung zum Vormonat.',
+                    formula: 'Fasst die letzten 6 Monate übersichtlich zusammen'
+                },
+                pl: {
+                    title: 'Porównanie miesięcznych wydatków',
+                    body: 'Grupuje wydatki na paliwo, dystans i liczbę tankowań według miesięcy, pokazując zmianę względem poprzedniego miesiąca.',
+                    formula: 'Obejmuje ostatnie 6 miesięcy kalendarzowych'
                 }
             },
             full_tank: {
                 tr: {
                     title: 'Tam Depo Maliyeti & Menzil Tahmini',
-                    body: 'Aracının depo kapasitesi, en güncel yakıt birim fiyatın ve ortalama tüketimine göre tek bir tam deponun kaça dolacağını ve ortalama kaç km menzil sunacağını hesaplar.',
+                    body: 'Aracının depo kapasitesi, en güncel yakıt birim fiyatın ve ortalama tüketimine göre tek bir tam deponun kaça dolacağını ve ortalama ne kadar menzil sunacağını hesaplar.',
                     formula: 'İpucu: Depo kapasitesini sağ üstteki ✎ butonundan kendi aracına göre güncelleyebilirsin'
                 },
                 en: {
                     title: 'Full Tank Cost & Range Estimate',
-                    body: 'Estimates how much one full tank costs and how many kilometers you can drive on a full tank using your tank size, latest pump price, and average consumption.',
+                    body: 'Estimates how much one full tank costs and how far you can drive on a full tank using your tank size, latest pump price, and average consumption.',
                     formula: 'Tip: You can customize your tank capacity anytime using the top-right ✎ button'
+                },
+                de: {
+                    title: 'Volltank-Kosten & Reichweite',
+                    body: 'Schätzt die Kosten einer kompletten Tankfüllung sowie die voraussichtliche Reichweite anhand von Tankgröße, aktuellem Preis und Durchschnittsverbrauch.',
+                    formula: 'Tipp: Die Tankgröße kannst du jederzeit über das ✎-Symbol anpassen'
+                },
+                pl: {
+                    title: 'Koszt pełnego baku i zasięg',
+                    body: 'Szacuje koszt zatankowania do pełna oraz orientacyjny zasięg na jednym baku według pojemności zbiornika, ostatniej ceny i średniego spalania.',
+                    formula: 'Wskazówka: Pojemność baku możesz zmienić w dowolnym momencie ikoną ✎'
                 }
             },
             reminders: {
                 tr: {
                     title: 'Muayene, Sigorta & Bakım Hatırlatıcıları',
-                    body: 'TÜVTÜRK muayene, trafik sigortası, kasko, yağ veya LPG bakımı gibi önemli tarihleri takip eder. Kaç gün önceden bildirim almak istediğini 1 veya birden fazla gün olarak seçebilirsin.',
-                    formula: 'İpucu: "Takvime Ekle" ile seçtiğin tüm günler iPhone Takvim’e kilit ekranı uyarılı olarak eklenir'
+                    body: 'Muayene, trafik sigortası, kasko, yağ veya LPG bakımı gibi önemli tarihleri takip eder. Kaç gün önceden bildirim almak istediğini 1 veya birden fazla gün olarak seçebilirsin.',
+                    formula: 'İpucu: "Takvime Ekle" ile seçtiğin tüm günler telefon takvimine uyarılı olarak eklenir'
                 },
                 en: {
                     title: 'Inspection & Maintenance Reminders',
                     body: 'Tracks important vehicle dates like inspection, insurance, oil change, or LPG service. Choose one or multiple advance reminder days.',
                     formula: 'Tip: "Add to Calendar" exports all chosen alarm days to your phone Calendar for lock-screen alerts'
+                },
+                de: {
+                    title: 'TÜV-, Versicherungs- & Service-Erinnerungen',
+                    body: 'Behält wichtige Termine wie Hauptuntersuchung, Versicherung, Ölwechsel oder LPG-Service im Blick – mit frei wählbaren Vorlauf-Tagen.',
+                    formula: 'Tipp: Mit „Zum Kalender“ werden alle Erinnerungen direkt im Smartphone-Kalender gespeichert'
+                },
+                pl: {
+                    title: 'Przypomnienia o przeglądzie i serwisie',
+                    body: 'Śledzi ważne terminy takie jak przegląd techniczny, ubezpieczenie, wymiana oleju czy serwis LPG z wybranymi dniami przypomnienia.',
+                    formula: 'Wskazówka: „Dodaj do kalendarza” eksportuje alarmy prosto do kalendarza w telefonie'
                 }
             },
             year_summary: {
@@ -2924,18 +3101,38 @@
                     title: 'Year in Review',
                     body: 'Summarizes your total mileage, fuel spending, best fill, LPG savings, and how much less or more you consumed compared to community drivers of the same car across the selected year.',
                     formula: 'Tip: Use "Share Summary" below to copy or share your yearly driving recap'
+                },
+                de: {
+                    title: 'Jahresrückblick',
+                    body: 'Fasst Gesamtstrecke, Kraftstoffausgaben, sparsamste Tankung, LPG-Ersparnis und deinen Community-Vergleich für das gewählte Jahr kompakt zusammen.',
+                    formula: 'Tipp: Mit „Teilen“ kannst du deinen Jahresrückblick direkt weitergeben'
+                },
+                pl: {
+                    title: 'Podsumowanie roku',
+                    body: 'Podsumowuje roczny przebieg, wydatki na paliwo, najlepsze tankowanie, oszczędności LPG oraz porównanie ze społecznością tego samego modelu.',
+                    formula: 'Wskazówka: Użyj „Udostępnij”, aby wysłać swoje roczne podsumowanie'
                 }
             },
             car_display_mode: {
                 tr: {
                     title: '3 Farklı Veri Ekleme Yöntemi',
-                    body: 'Fişten Elle Gir ile istasyon fişindeki litre ve km değerlerini kaydedebilir; Yol Bilgisayarı seçeneğiyle aracın ekranındaki Lt/100km ve güncel litre fiyatını yazıp anında kilometre başı TL maliyetini görerek doğrudan kayıtlara ekleyebilirsin. AI Fiş Tarayıcı ise yakında aktif olacak.',
-                    formula: 'İpucu: Yol Bilgisayarı modunda mesafe girmezsen kayıt 100 km baz alınarak eklenir'
+                    body: 'Fişten Elle Gir ile istasyon fişindeki miktar ve mesafe değerlerini kaydedebilir; Yol Bilgisayarı seçeneğiyle aracın ekranındaki ortalama tüketim ve güncel yakıt fiyatını yazıp anında birim maliyetini görerek doğrudan kayıtlara ekleyebilirsin. AI Fiş Tarayıcı ise yakında aktif olacak.',
+                    formula: 'İpucu: Yol Bilgisayarı modunda mesafe girmezsen kayıt 100 birim mesafe baz alınarak eklenir'
                 },
                 en: {
                     title: '3 Ways to Log Fuel Data',
-                    body: 'Use Manual Receipt for exact liters & trip km, or switch to Trip Computer to type your car\'s Lt/100km and pump price to instantly see cost per km (₺/km) and save it directly. AI Receipt Scanner is coming soon.',
-                    formula: 'Tip: Leaving distance empty in Trip Computer mode logs a 100 km baseline entry'
+                    body: 'Use Manual Receipt for exact fuel volume & trip distance, or switch to Trip Computer to type your car’s dashboard average and pump price to instantly see cost per distance and save it directly. AI Receipt Scanner is coming soon.',
+                    formula: 'Tip: Leaving distance empty in Trip Computer mode logs a 100-unit baseline entry'
+                },
+                de: {
+                    title: '3 Wege zur Datenerfassung',
+                    body: 'Erfasse mit „Tankbeleg“ exakte Menge & Strecke oder gib unter „Bordcomputer“ direkt Durchschnittsverbrauch und Kraftstoffpreis ein, um sofort deine Streckenkosten zu sehen und zu speichern. KI-Belegscanner folgt bald.',
+                    formula: 'Tipp: Ohne Streckenangabe wird im Bordcomputer-Modus ein 100-Einheiten-Eintrag gespeichert'
+                },
+                pl: {
+                    title: '3 sposoby dodawania danych',
+                    body: 'W trybie „Z paragonu” wpiszesz dokładną ilość i dystans, a w „Komputer pokł.” wystarczy średnie spalanie z deski i cena paliwa, aby od razu zobaczyć koszt na kilometr/milę i zapisać wpis. Skaner AI już wkrótce.',
+                    formula: 'Wskazówka: Pozostawienie pustego dystansu zapisuje wpis bazowy dla 100 jednostek'
                 }
             }
         };
@@ -2943,8 +3140,7 @@
         function openMetricInfo(key) {
             const item = METRIC_INFO_DICT[key];
             if (!item) return;
-            const isEn = state.lang !== 'tr';
-            const content = isEn ? item.en : item.tr;
+            const content = item[state.lang] || item.en || item.tr;
             document.getElementById('metric-info-title').textContent = content.title;
             document.getElementById('metric-info-body').textContent = content.body;
             const formulaBox = document.getElementById('metric-info-formula-box');
@@ -2957,7 +3153,7 @@
                     formulaBox.classList.add('hidden');
                 }
             }
-            document.getElementById('metric-info-ok-btn').textContent = isEn ? 'Got It' : 'Anladım';
+            document.getElementById('metric-info-ok-btn').textContent = tx('Anladım', 'Got It', 'Verstanden', 'Rozumiem');
             const modal = document.getElementById('metric-info-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -3926,17 +4122,28 @@
             showToast(state.lang !== 'tr' ? 'LPG payback tracker removed' : 'LPG amortisman takibi kaldırıldı');
         }
 
-        function formatPaybackDuration(monthsFloat, isEn) {
+        function formatPaybackDuration(monthsFloat) {
             const totalMonths = Math.max(1, Math.ceil(monthsFloat));
             if (totalMonths < 12) {
-                return isEn ? `~${totalMonths} mo` : `~${totalMonths} ay`;
+                return tx(`~${totalMonths} ay`, `~${totalMonths} mo`, `~${totalMonths} Mon.`, `~${totalMonths} mies.`);
             }
             const years = Math.floor(totalMonths / 12);
             const remMonths = totalMonths % 12;
             if (remMonths === 0) {
-                return isEn ? `~${years} yr` : `~${years} yıl`;
+                return tx(`~${years} yıl`, `~${years} yr`, `~${years} J.`, `~${years} r.`);
             }
-            return isEn ? `~${years} yr ${remMonths} mo` : `~${years} yıl ${remMonths} ay`;
+            return tx(`~${years} yıl ${remMonths} ay`, `~${years} yr ${remMonths} mo`, `~${years} J. ${remMonths} Mon.`, `~${years} r. ${remMonths} mies.`);
+        }
+
+        function jumpToLpgPayback(openForm = false) {
+            editingLpgPayback = !!openForm;
+            switchTab('details');
+            setTimeout(() => {
+                const target = document.getElementById('details-lpg-savings-container');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 90);
         }
 
         function openTripCalcModal() {
@@ -4035,8 +4242,8 @@
             const srcEl = document.getElementById('trip-rate-source');
             if (srcEl) {
                 srcEl.textContent = rateInfo.isReal
-                    ? (isEn ? `Your avg: ${fmtCons(lt100)}` : `Gerçek ortalaman: ${fmtCons(lt100)}`)
-                    : (isEn ? `Factory est: ${fmtCons(lt100)}` : `Fabrika verisi: ${fmtCons(lt100)}`);
+                    ? tx(`Gerçek ortalaman: ${fmtCons(lt100)}`, `Your avg: ${fmtCons(lt100)}`, `Dein Schnitt: ${fmtCons(lt100)}`, `Twoja śr.: ${fmtCons(lt100)}`)
+                    : tx(`Fabrika verisi: ${fmtCons(lt100)}`, `Factory est: ${fmtCons(lt100)}`, `Werksangabe: ${fmtCons(lt100)}`, `Katalog: ${fmtCons(lt100)}`);
             }
 
             let lpgCompareHtml = '';
@@ -4052,7 +4259,7 @@
                     const savePct = (diffTl / petrolTripTl) * 100;
                     lpgCompareHtml = `
                         <div class="rounded-xl bg-emerald-500/12 border border-emerald-500/25 px-3 py-2 flex items-center justify-between gap-2 text-xs font-extrabold" style="${getPositiveGreenStyle(savePct)}">
-                            <span>${isEn ? `LPG vs ${fuelDisplayName('Benzin')} Savings:` : 'Bu Yolda LPG Tasarrufu:'}</span>
+                            <span>${tx('Bu Yolda LPG Tasarrufu:', `LPG vs ${fuelDisplayName('Benzin')} Savings:`, 'LPG-Ersparnis auf dieser Strecke:', 'Oszczędność LPG na tej trasie:')}</span>
                             <span>${fmtMoney(diffTl, 0, true)} (%${Math.round(savePct)})</span>
                         </div>
                     `;
@@ -4069,33 +4276,33 @@
                 resBox.innerHTML = `
                     <div class="flex items-end justify-between gap-2">
                         <div>
-                            <p class="text-xs font-bold text-slate-500">${isEn ? `Estimated Cost (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})` : `Tahmini Yol Maliyeti (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})`}</p>
+                            <p class="text-xs font-bold text-slate-500">${tx(`Tahmini Yol Maliyeti (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})`, `Estimated Cost (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})`, `Geschätzte Kosten (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})`, `Szacowany koszt (${Math.round(totalDistDisplay).toLocaleString(r.locale)} ${r.distUnit})`)}</p>
                             <p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5">${fmtMoney(totalCost, 0)}</p>
                         </div>
                         ${tripCalcPeople > 1 ? `
                         <div class="text-right bg-emerald-500/12 border border-emerald-500/20 rounded-xl px-3 py-1.5">
-                            <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">${isEn ? `Per Person (${tripCalcPeople})` : `Kişi Başı (${tripCalcPeople} kişi)`}</p>
+                            <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">${tx(`Kişi Başı (${tripCalcPeople} kişi)`, `Per Person (${tripCalcPeople})`, `Pro Person (${tripCalcPeople})`, `Na osobę (${tripCalcPeople})`)}</p>
                             <p class="text-base font-black text-emerald-500">${fmtMoney(perPerson, 0)}</p>
                         </div>` : ''}
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Fuel Needed' : 'Gerekli Yakıt'}</p>
-                            <p class="text-sm font-black text-slate-900 dark:text-white">${fmtVol(litersNeeded, 1)}${tanksNeeded >= 1 ? ` <span class="text-[11px] font-bold text-slate-400">(${tanksNeeded.toFixed(1)} ${isEn ? 'tank' : 'depo'})</span>` : ''}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${tx('Gerekli Yakıt', 'Fuel Needed', 'Kraftstoffbedarf', 'Potrzebne paliwo')}</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">${fmtVol(litersNeeded, 1)}${tanksNeeded >= 1 ? ` <span class="text-[11px] font-bold text-slate-400">(${tanksNeeded.toFixed(1)} ${tx('depo', 'tank', 'Tank', 'baku')})</span>` : ''}</p>
                         </div>
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? (r.distUnit === 'mi' ? 'Cost / Mi' : 'Cost / KM') : (r.distUnit === 'mi' ? 'Mil Maliyeti' : 'KM Maliyeti')}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${tx(r.distUnit === 'mi' ? 'Mil Maliyeti' : 'KM Maliyeti', r.distUnit === 'mi' ? 'Cost / Mi' : 'Cost / KM', `Kosten / ${r.distUnit}`, `Koszt / ${r.distUnit}`)}</p>
                             <p class="text-sm font-black text-emerald-500">${fmtCostPerDist(costPerKm)}</p>
                         </div>
                     </div>
                     <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] px-3 py-2 flex items-center justify-between gap-2 text-xs">
                         <div class="min-w-0">
-                            <span class="font-bold text-slate-500">${isEn ? `1 Full Tank (${fmtVol(tankCap, 0)}):` : `1 Tam Depo (${fmtVol(tankCap, 0)}):`}</span>
+                            <span class="font-bold text-slate-500">${tx(`1 Tam Depo (${fmtVol(tankCap, 0)}):`, `1 Full Tank (${fmtVol(tankCap, 0)}):`, `1 Volltank (${fmtVol(tankCap, 0)}):`, `1 Pełny bak (${fmtVol(tankCap, 0)}):`)}</span>
                             <strong class="text-slate-900 dark:text-white ml-1">~${fmtMoney(fullTankCost, 0)}</strong>
                             <span class="text-slate-400 mx-1">•</span>
                             <strong class="text-emerald-600 dark:text-emerald-400">~${fmtDist(fullTankRange)}</strong>
                         </div>
-                        <button type="button" onclick="closeTripCalcModal(); openEditSpecsModal('${car.id}');" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">${isEn ? 'Tank ✎' : 'Depo ✎'}</button>
+                        <button type="button" onclick="closeTripCalcModal(); openEditSpecsModal('${car.id}');" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">${tx('Depo ✎', 'Tank ✎', 'Tank ✎', 'Bak ✎')}</button>
                     </div>
                     ${lpgCompareHtml}
                 `;
@@ -4285,6 +4492,81 @@
                         ${prevCompareBadge}
                     </div>
                 `);
+            }
+
+            if (state.visibleWidgets.lpg_savings && car.fuels.includes('LPG') && car.fuels.includes('Benzin')) {
+                const lpgEntries = getCarEntries(car.id, 'LPG');
+                const petrolEntries = getCarEntries(car.id, 'Benzin');
+                const petrolSpec = car.specs['Benzin'] || Object.values(car.specs)[0];
+                const lpgSpec = car.specs['LPG'] || petrolSpec;
+                const petrolLt100 = petrolEntries.length > 0 ? computeMetrics(petrolEntries).avgLt : (petrolSpec ? petrolSpec.combined : 7.0);
+                const kitCost = Number(car.lpgKitCost) > 0 ? Number(car.lpgKitCost) : 0;
+                const monthlyKm = Number(car.lpgMonthlyKm) || 1000;
+
+                let savedTl = 0;
+                let savedPer100 = 0;
+                if (lpgEntries.length > 0) {
+                    const lpgM = computeMetrics(lpgEntries);
+                    const latestLpgP = Number(lpgEntries[0].unitPrice) || getDefaultFuelPrice('LPG');
+                    const pPrice = getReferencePetrolPrice(car, latestLpgP).price;
+                    const pEquiv = (lpgM.totalKm / 100) * petrolLt100 * pPrice;
+                    savedTl = pEquiv - lpgM.totalTl;
+                    savedPer100 = lpgM.totalKm > 0 ? (savedTl / lpgM.totalKm) * 100 : 0;
+                } else {
+                    const estLpgP = getDefaultFuelPrice('LPG');
+                    const estPetP = getReferencePetrolPrice(car, estLpgP).price;
+                    savedPer100 = (petrolLt100 * estPetP) - ((lpgSpec ? lpgSpec.combined : 8.5) * estLpgP);
+                }
+
+                if (kitCost > 0) {
+                    const paidBack = Math.max(0, savedTl);
+                    const pct = Math.min(100, (paidBack / kitCost) * 100);
+                    const isPaidOff = paidBack >= kitCost;
+                    const remTl = Math.max(0, kitCost - paidBack);
+                    const monthsLeft = savedPer100 > 0.1 ? ((remTl / savedPer100) * 100) / monthlyKm : null;
+                    const subMeta = isPaidOff
+                        ? tx(`+${fmtMoney(paidBack - kitCost, 0)} net kâr`, `+${fmtMoney(paidBack - kitCost, 0)} net profit`, `+${fmtMoney(paidBack - kitCost, 0)} Reingewinn`, `+${fmtMoney(paidBack - kitCost, 0)} zysku netto`)
+                        : `${fmtMoney(paidBack, 0)} / ${fmtMoney(kitCost, 0)}${monthsLeft ? ` • ${formatPaybackDuration(monthsLeft)}` : ''}`;
+                    cards.push(`
+                        <div onclick="jumpToLpgPayback(false)" class="premium-card ${isPaidOff ? 'eco-mini-praise' : ''} rounded-3xl p-3.5 space-y-2 cursor-pointer pressable">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                        <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortismanı', 'LPG Kit Payback', 'LPG-Amortisation', 'Zwrot instalacji LPG')}</p>
+                                        <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${subMeta}</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-black px-2 py-0.5 rounded-full ${isPaidOff ? 'eco-pill-glow' : 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'} shrink-0" ${isPaidOff ? `style="${getPositiveGreenStyle(20)}"` : ''}>
+                                    ${isPaidOff ? tx('Amorti Oldu', 'Paid Off', 'Amortisiert', 'Zwrócone') : `%${pct.toFixed(0)}`}
+                                </span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
+                                <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${Math.max(paidBack > 0 ? 5 : 2, pct).toFixed(1)}%;"></div>
+                            </div>
+                        </div>
+                    `);
+                } else {
+                    const subText = lpgEntries.length > 0 && savedTl > 0
+                        ? tx(`${fmtMoney(savedTl, 0, true)} tasarruf • Amortisman süreni gör`, `${fmtMoney(savedTl, 0, true)} saved • Check payback time`, `${fmtMoney(savedTl, 0, true)} gespart • Amortisation prüfen`, `${fmtMoney(savedTl, 0, true)} oszczędności • Sprawdź zwrot`)
+                        : tx('LPG kitinin kendini ne zaman ödeyeceğini gör', 'See when your LPG kit pays for itself', 'Berechne, wann sich deine LPG-Anlage lohnt', 'Sprawdź, kiedy zwróci się instalacja LPG');
+                    cards.push(`
+                        <div onclick="jumpToLpgPayback(true)" class="premium-card rounded-3xl px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer pressable">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortisman & Tasarruf', 'LPG Payback & Savings', 'LPG-Amortisation & Sparzähler', 'Zwrot LPG i oszczędności')}</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${subText}</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 whitespace-nowrap shrink-0">${tx('Hesapla →', 'Calculate →', 'Rechnen →', 'Oblicz →')}</span>
+                        </div>
+                    `);
+                }
             }
 
             if (state.visibleWidgets.factory_ref && spec) {
@@ -4634,12 +4916,12 @@
                                 <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border ${showChartFactoryLine ? 'border-amber-500/50' : 'border-slate-200/80 dark:border-white/[0.06]'} text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
                                     <input type="checkbox" ${showChartFactoryLine ? 'checked' : ''} onchange="toggleChartRefLine('factory', this.checked)" class="w-3.5 h-3.5 accent-amber-500 rounded">
                                     <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                                    <span>${isEn ? 'Factory Avg' : 'Fabrika Ort.'}${factoryRefVal !== null ? ` (${factoryRefVal.toFixed(dec)})` : ''}</span>
+                                    <span>${tx('Fabrika Ort.', 'Factory Avg', 'Werksangabe', 'Katalog')}${factoryRefVal !== null ? ` (${factoryRefVal.toFixed(dec)})` : ''}</span>
                                 </label>
                                 <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border ${showChartCommunityLine ? 'border-sky-500/50' : 'border-slate-200/80 dark:border-white/[0.06]'} text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
                                     <input type="checkbox" ${showChartCommunityLine ? 'checked' : ''} onchange="toggleChartRefLine('community', this.checked)" class="w-3.5 h-3.5 accent-sky-500 rounded">
                                     <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                                    <span>${isEn ? 'Community Avg' : 'Topluluk Ort.'}${communityRefVal !== null ? ` (${communityRefVal.toFixed(dec)})` : ''}</span>
+                                    <span>${tx('Topluluk Ort.', 'Community Avg', 'Community', 'Społeczność')}${communityRefVal !== null ? ` (${communityRefVal.toFixed(dec)})` : ''}</span>
                                 </label>
                             </div>
 
@@ -4706,9 +4988,9 @@
                                 <!-- Renk Açıklaması + Trend Rozeti -->
                                 <div class="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-slate-200/70 dark:border-white/[0.06] px-1">
                                     <div class="flex items-center gap-2.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${isEn ? 'Eco' : 'Ekonomik'}</span>
-                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>${isEn ? 'Average' : 'Ortalama'}</span>
-                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>${isEn ? 'High' : 'Yüksek'}</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${tx('Ekonomik', 'Eco', 'Sparsam', 'Eko')}</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>${tx('Ortalama', 'Average', 'Schnitt', 'Średnia')}</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>${tx('Yüksek', 'High', 'Hoch', 'Wysokie')}</span>
                                     </div>
                                     ${trendBadgeHtml}
                                 </div>
@@ -4734,15 +5016,15 @@
                             <!-- Alt Özet: En İyi / Ortalama / En Yüksek -->
                             <div class="grid grid-cols-3 gap-2 text-center">
                                 <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
-                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Best' : 'En Ekonomik'}</p>
+                                    <p class="text-[10px] font-bold text-slate-500">${tx('En Ekonomik', 'Best', 'Sparsamster', 'Najlepszy')}</p>
                                     <p class="text-xs font-black text-emerald-500 mt-0.5">${bestVal.toFixed(dec)} ${unit}</p>
                                 </div>
                                 <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
-                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? 'Average' : 'Ortalama'}</p>
+                                    <p class="text-[10px] font-bold text-slate-500">${tx('Ortalama', 'Average', 'Schnitt', 'Średnia')}</p>
                                     <p class="text-xs font-black text-amber-500 mt-0.5">${avgVal.toFixed(dec)} ${unit}</p>
                                 </div>
                                 <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.025] py-2 px-1.5">
-                                    <p class="text-[10px] font-bold text-slate-500">${isEn ? (higherBetter ? 'Lowest' : 'Highest') : (higherBetter ? 'En Düşük' : 'En Yüksek')}</p>
+                                    <p class="text-[10px] font-bold text-slate-500">${higherBetter ? tx('En Düşük', 'Lowest', 'Niedrigster', 'Najniższy') : tx('En Yüksek', 'Highest', 'Höchster', 'Najwyższy')}</p>
                                     <p class="text-xs font-black text-rose-400 mt-0.5">${worstVal.toFixed(dec)} ${unit}</p>
                                 </div>
                             </div>
@@ -4779,21 +5061,21 @@
                         const betterStyle = isBetter ? getPositiveGreenStyle(pctDiff) : '';
                         prevBoxHtml = `
                             <div class="${isBetter ? 'eco-tile-praise' : 'bg-slate-100/90 dark:bg-white/[0.03]'} rounded-2xl p-3.5 text-center">
-                                <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</p>
+                                <p class="text-xs font-semibold text-slate-500">${tx('Önceki Doluma Göre', 'vs Previous Tank', 'Zur letzten Füllung', 'Do poprz. tankowania')}</p>
                                 <p class="text-lg font-black ${isBetter ? '' : 'text-rose-500'} mt-1 inline-flex items-center justify-center gap-1" ${betterStyle ? `style="${betterStyle}"` : ''}>
                                     ${isBetter ? buildEcoTrendSvg(true, 15) : ''}<span>${fmtConsDelta(latestLt, prevLt)}</span>
                                 </p>
                                 <p class="text-xs font-bold ${isBetter ? '' : 'text-rose-500'} mt-0.5" ${betterStyle ? `style="${betterStyle}"` : ''}>
-                                    ${isBetter ? (isEn ? `${pctDiff.toFixed(0)}% less` : `%${pctDiff.toFixed(0)} daha az`) : (isEn ? `${pctDiff.toFixed(0)}% more` : `%${pctDiff.toFixed(0)} daha fazla`)}
+                                    ${isBetter ? tx(`%${pctDiff.toFixed(0)} daha az`, `${pctDiff.toFixed(0)}% less`, `${pctDiff.toFixed(0)}% weniger`, `${pctDiff.toFixed(0)}% mniej`) : tx(`%${pctDiff.toFixed(0)} daha fazla`, `${pctDiff.toFixed(0)}% more`, `${pctDiff.toFixed(0)}% mehr`, `${pctDiff.toFixed(0)}% więcej`)}
                                 </p>
                             </div>
                         `;
                     } else {
                         prevBoxHtml = `
                             <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
-                                <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</p>
+                                <p class="text-xs font-semibold text-slate-500">${tx('Önceki Doluma Göre', 'vs Previous Tank', 'Zur letzten Füllung', 'Do poprz. tankowania')}</p>
                                 <p class="text-base font-black text-slate-400 mt-1">--</p>
-                                <p class="text-xs text-slate-400 mt-0.5">${isEn ? 'Needs 2nd fill' : '2. dolumda açılır'}</p>
+                                <p class="text-xs text-slate-400 mt-0.5">${tx('2. dolumda açılır', 'Needs 2nd fill', 'Ab 2. Tankung', 'Od 2. tankowania')}</p>
                             </div>
                         `;
                     }
@@ -4949,10 +5231,10 @@
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-sm font-black text-slate-900 dark:text-white truncate">${tx(`Aracımın Yılı (${latestYear})`, `${latestYear} Year in Review`, `Jahresrückblick ${latestYear}`, `Podsumowanie roku ${latestYear}`)}</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${isEn ? `${latestYearCount} fills • Community comparison & recap` : `${latestYearCount} dolum • Topluluk kıyaslaması ve yıllık karne`}</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${tx(`${latestYearCount} dolum • Topluluk kıyaslaması ve yıllık karne`, `${latestYearCount} fills • Community comparison & recap`, `${latestYearCount} Tankungen • Community-Vergleich & Rückblick`, `${latestYearCount} tankowań • Porównanie i podsumowanie`)}</p>
                                 </div>
                             </div>
-                            <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-extrabold whitespace-nowrap shrink-0">${isEn ? 'Open →' : 'Özeti Aç →'}</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-extrabold whitespace-nowrap shrink-0">${tx('Özeti Aç →', 'Open →', 'Öffnen →', 'Otwórz →')}</span>
                         </div>
                     `;
                 }
@@ -5085,22 +5367,22 @@
                         const formMarkup = `
                             <form id="lpg-payback-form" onsubmit="saveLpgPaybackSettings(event)" class="pt-3 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${isEn ? 'LPG Kit Payback Calculator' : 'LPG Kit Amortisman Hesabı'}</span>
-                                    <button type="button" onclick="toggleEditLpgPayback()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-extrabold text-rose-500 shrink-0">${isEn ? 'Cancel' : 'Vazgeç'}</button>
+                                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${tx('LPG Kit Amortisman Hesabı', 'LPG Kit Payback Calculator', 'LPG-Amortisationsrechner', 'Kalkulator zwrotu LPG')}</span>
+                                    <button type="button" onclick="toggleEditLpgPayback()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-extrabold text-rose-500 shrink-0">${tx('Vazgeç', 'Cancel', 'Abbrechen', 'Anuluj')}</button>
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? `Kit Install Cost (${r.currency})` : `LPG Taktırma Tutarı (${r.currency})`}</label>
+                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${tx(`LPG Taktırma Tutarı (${r.currency})`, `Kit Install Cost (${r.currency})`, `Umrüstungskosten (${r.currency})`, `Koszt montażu (${r.currency})`)}</label>
                                         <input type="number" id="lpg-kit-cost-input" min="50" step="50" required value="${kitCost > 0 ? kitCost : ''}" placeholder="${r.kitCostPlaceholder}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${isEn ? `Avg Monthly ${r.distUnit.toUpperCase()}` : `Aylık Ort. ${r.distUnit.toUpperCase()}`}</label>
+                                        <label class="block text-[11px] font-bold text-slate-500 mb-1">${tx(`Aylık Ort. ${r.distUnit.toUpperCase()}`, `Avg Monthly ${r.distUnit.toUpperCase()}`, `Ø ${r.distUnit.toUpperCase()} / Monat`, `Śr. ${r.distUnit.toUpperCase()} / mies.`)}</label>
                                         <input type="number" id="lpg-monthly-km-input" min="30" step="50" required value="${Math.round(toDisplayDist(monthlyKm))}" placeholder="${Math.round(toDisplayDist(1000))}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <button type="submit" class="flex-1 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold">${isEn ? 'Calculate & Save' : 'Hesapla & Kaydet'}</button>
-                                    ${kitCost > 0 ? `<button type="button" onclick="clearLpgPaybackSettings()" class="px-3 h-9 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-extrabold">${isEn ? 'Remove' : 'Kaldır'}</button>` : ''}
+                                    <button type="submit" class="flex-1 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold">${tx('Hesapla & Kaydet', 'Calculate & Save', 'Berechnen & speichern', 'Oblicz i zapisz')}</button>
+                                    ${kitCost > 0 ? `<button type="button" onclick="clearLpgPaybackSettings()" class="px-3 h-9 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-extrabold">${tx('Kaldır', 'Remove', 'Entfernen', 'Usuń')}</button>` : ''}
                                 </div>
                             </form>
                         `;
@@ -5110,7 +5392,7 @@
                             summaryMarkup = `
                                 <div class="pt-2.5">
                                     <button type="button" onclick="toggleEditLpgPayback()" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.03] hover:bg-emerald-500/10 border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs font-extrabold text-slate-700 dark:text-slate-200">
-                                        <span>${isEn ? 'Calculate LPG Payback Period' : 'LPG Amortisman Süresi Hesapla'}</span>
+                                        <span>${tx('LPG Amortisman Süresi Hesapla', 'Calculate LPG Payback Period', 'LPG-Amortisation berechnen', 'Oblicz zwrot instalacji LPG')}</span>
                                         <span class="text-emerald-600 dark:text-emerald-400 shrink-0">→</span>
                                     </button>
                                 </div>
@@ -5126,9 +5408,12 @@
                                 const netProfit = Math.round(paidBack - kitCost);
                                 detailHtml = `
                                     <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/25 px-3 py-2 text-xs font-extrabold" style="${getPositiveGreenStyle(20)}">
-                                        ${isEn
-                                            ? `🎉 LPG kit fully paid off! (${fmtMoney(netProfit, 0, true)} net profit)`
-                                            : `🎉 LPG kiti kendini tamamen amorti etti! (${fmtMoney(netProfit, 0, true)} net kâr)`}
+                                        ${tx(
+                                            `🎉 LPG kiti kendini tamamen amorti etti! (${fmtMoney(netProfit, 0, true)} net kâr)`,
+                                            `🎉 LPG kit fully paid off! (${fmtMoney(netProfit, 0, true)} net profit)`,
+                                            `🎉 LPG-Anlage vollständig amortisiert! (${fmtMoney(netProfit, 0, true)} Gewinn)`,
+                                            `🎉 Instalacja LPG już się zwróciła! (${fmtMoney(netProfit, 0, true)} zysku)`
+                                        )}
                                     </div>
                                 `;
                             } else if (savedPer100 > 0.1) {
@@ -5139,25 +5424,25 @@
                                 detailHtml = `
                                     <div class="grid grid-cols-2 gap-2 text-center">
                                         <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
-                                            <p class="text-[10px] font-bold text-slate-500">${paidBack > 0 ? (isEn ? 'Remaining Dist.' : 'Kalan Mesafe') : (isEn ? 'Break-Even Dist.' : 'Amortisman Yolu')}</p>
+                                            <p class="text-[10px] font-bold text-slate-500">${paidBack > 0 ? tx('Kalan Mesafe', 'Remaining Dist.', 'Reststrecke', 'Pozostały dystans') : tx('Amortisman Yolu', 'Break-Even Dist.', 'Amortisationsstrecke', 'Dystans zwrotu')}</p>
                                             <p class="text-xs font-black text-slate-900 dark:text-white mt-0.5">~${fmtDist(paidBack > 0 ? remainingKm : totalBreakEvenKm)}</p>
                                         </div>
                                         <div class="rounded-xl bg-slate-100/90 dark:bg-white/[0.03] py-2 px-2">
-                                            <p class="text-[10px] font-bold text-slate-500">${isEn ? `Est. Time (${fmtDist(monthlyKm)}/mo)` : `Tahmini Süre (${fmtDist(monthlyKm)}/ay)`}</p>
-                                            <p class="text-xs font-black text-emerald-500 mt-0.5">${formatPaybackDuration(monthsLeft, isEn)}</p>
+                                            <p class="text-[10px] font-bold text-slate-500">${tx(`Tahmini Süre (${fmtDist(monthlyKm)}/ay)`, `Est. Time (${fmtDist(monthlyKm)}/mo)`, `Geschätzte Zeit (${fmtDist(monthlyKm)}/M.)`, `Szac. czas (${fmtDist(monthlyKm)}/mies.)`)}</p>
+                                            <p class="text-xs font-black text-emerald-500 mt-0.5">${formatPaybackDuration(monthsLeft)}</p>
                                         </div>
                                     </div>
-                                    ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${isEn ? `Estimated at ~${fmtMoney(savedPer100Dist, 0)} saved per 100 ${r.distUnit} (updates with real fills)` : `100 ${r.distUnit}’de tahmini ~${fmtMoney(savedPer100Dist, 0)} tasarrufa göre (dolum girdikçe netleşir)`}</p>` : ''}
+                                    ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${tx(`100 ${r.distUnit}’de tahmini ~${fmtMoney(savedPer100Dist, 0)} tasarrufa göre (dolum girdikçe netleşir)`, `Estimated at ~${fmtMoney(savedPer100Dist, 0)} saved per 100 ${r.distUnit} (updates with real fills)`, `Geschätzt bei ~${fmtMoney(savedPer100Dist, 0)} Ersparnis je 100 ${r.distUnit}`, `Szacowano dla ~${fmtMoney(savedPer100Dist, 0)} oszczędności na 100 ${r.distUnit}`)}</p>` : ''}
                                 `;
                             } else {
-                                detailHtml = `<p class="text-[11px] text-slate-500">${isEn ? 'Cannot estimate payback with current fuel price difference.' : 'Mevcut yakıt fiyat farkıyla amortisman hesaplanamıyor.'}</p>`;
+                                detailHtml = `<p class="text-[11px] text-slate-500">${tx('Mevcut yakıt fiyat farkıyla amortisman hesaplanamıyor.', 'Cannot estimate payback with current fuel price difference.', 'Amortisation bei aktueller Preisdifferenz nicht berechenbar.', 'Nie można obliczyć zwrotu przy obecnej różnicy cen.')}</p>`;
                             }
 
                             summaryMarkup = `
                                 <div class="pt-3 space-y-2">
                                     <div class="flex items-center justify-between gap-2">
                                         <div class="flex items-center gap-1.5 min-w-0">
-                                            <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${isEn ? 'LPG Kit Payback' : 'LPG Kit Amortismanı'}</span>
+                                            <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${tx('LPG Kit Amortismanı', 'LPG Kit Payback', 'LPG-Amortisation', 'Zwrot instalacji LPG')}</span>
                                             <button type="button" onclick="openMetricInfo('lpg_payback')" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                         </div>
                                         <button type="button" onclick="toggleEditLpgPayback()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
@@ -5614,11 +5899,11 @@
                 const rankBanner = document.getElementById('comm-rank-banner');
                 if (m.avgLt === null) {
                     document.getElementById('comm-user-avg').textContent = '--';
-                    chip.textContent = isEn ? 'Awaiting Data' : 'Kayıt Bekleniyor';
+                    chip.textContent = tx('Kayıt Bekleniyor', 'Awaiting Data', 'Warte auf Daten', 'Brak danych');
                     chip.style.cssText = '';
                     if (rankBanner) {
                         rankBanner.style.cssText = '';
-                        rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${isEn ? 'Log your first refuel to see your economy rank among same-model drivers.' : 'İlk yakıt fişini eklediğinde aynı araç sahipleri arasındaki ekonomi dilimin burada görünür.'}</span>`;
+                        rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${tx('İlk yakıt fişini eklediğinde aynı araç sahipleri arasındaki ekonomi dilimin burada görünür.', 'Log your first refuel to see your economy rank among same-model drivers.', 'Erfasse deine erste Tankfüllung, um dein Effizienz-Ranking für dein Modell zu sehen.', 'Dodaj pierwsze tankowanie, aby zobaczyć swój ranking oszczędności wśród kierowców tego modelu.')}</span>`;
                     }
                 } else {
                     const r = getRegion();
@@ -5627,16 +5912,16 @@
                     const crowdBetterPct = diff <= 0 && crowdAvg > 0 ? (Math.abs(diff) / crowdAvg) * 100 : 0;
                     const dispDiffAbs = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(crowdAvg)).toFixed(1);
                     chip.textContent = diff <= 0
-                        ? (isEn ? `${dispDiffAbs} ${r.consShort} better than crowd` : `Topluluktan ${dispDiffAbs} ${r.consShort} iyi`)
-                        : (isEn ? `${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} vs crowd` : `Topluluktan ${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} fark`);
+                        ? tx(`Topluluktan ${dispDiffAbs} ${r.consShort} iyi`, `${dispDiffAbs} ${r.consShort} better than crowd`, `${dispDiffAbs} ${r.consShort} besser als Community`, `${dispDiffAbs} ${r.consShort} lepiej od społeczności`)
+                        : tx(`Topluluktan ${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} fark`, `${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} vs crowd`, `${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} zur Community`, `${r.consHigherBetter ? '-' : '+'}${dispDiffAbs} ${r.consShort} do społeczności`);
                     chip.style.cssText = diff <= 0 ? getPositiveGreenStyle(crowdBetterPct) : '';
                     const pctRank = Math.max(8, Math.min(92, Math.round(50 + (diff / Math.max(crowdAvg, 1)) * 160)));
                     if (rankBanner) {
                         rankBanner.style.cssText = diff <= 0 ? getPositiveGreenStyle(crowdBetterPct) : '';
                         rankBanner.innerHTML = `<i data-lucide="award" class="w-4 h-4 shrink-0"></i><span>${
                             diff <= 0
-                                ? (isEn ? `Economy Rank: Top ${pctRank}% most efficient among ${car.brand} ${car.model} drivers` : `Ekonomi Dilimi: ${car.brand} ${car.model} sürücülerinin en tasarruflu %${pctRank}’lik dilimindesin`)
-                                : (isEn ? `Driving Profile: Slightly above community average (${fmtConsDelta(m.avgLt, crowdAvg)}) — check tips below` : `Sürüş Profili: Topluluk ortalamasının üzerindesin (${fmtConsDelta(m.avgLt, crowdAvg)}) — aşağıdaki ipuçlarına göz at`)
+                                ? tx(`Ekonomi Dilimi: ${car.brand} ${car.model} sürücülerinin en tasarruflu %${pctRank}’lik dilimindesin`, `Economy Rank: Top ${pctRank}% most efficient among ${car.brand} ${car.model} drivers`, `Effizienz-Rang: Top ${pctRank}% der sparsamsten ${car.brand} ${car.model}-Fahrer`, `Ranking eko: Top ${pctRank}% najoszczędniejszych kierowców ${car.brand} ${car.model}`)
+                                : tx(`Sürüş Profili: Topluluk ortalamasının üzerindesin (${fmtConsDelta(m.avgLt, crowdAvg)}) — aşağıdaki ipuçlarına göz at`, `Driving Profile: Slightly above community average (${fmtConsDelta(m.avgLt, crowdAvg)}) — check tips below`, `Fahrprofil: Leicht über dem Community-Schnitt (${fmtConsDelta(m.avgLt, crowdAvg)}) – Tipps siehe unten`, `Profil jazdy: Lekko powyżej średniej społeczności (${fmtConsDelta(m.avgLt, crowdAvg)}) – sprawdź porady poniżej`)
                         }</span>`;
                     }
                 }
@@ -5647,15 +5932,15 @@
                 if (condBox) {
                     condBox.innerHTML = `
                         <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd City' : 'Topl. Şehir İçi'}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${tx('Topl. Şehir İçi', 'Crowd City', 'Community Stadt', 'Społ. Miasto')}</p>
                             <p class="text-sm font-black text-slate-800 dark:text-slate-200 mt-0.5">${fmtCons(crowdCity, true)}</p>
                         </div>
                         <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd Combined' : 'Topl. Karma'}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${tx('Topl. Karma', 'Crowd Combined', 'Community Komb.', 'Społ. Mieszany')}</p>
                             <p class="text-sm font-black text-sky-500 mt-0.5">${fmtCons(crowdAvg, true)}</p>
                         </div>
                         <div class="rounded-2xl bg-slate-100/70 dark:bg-white/[0.025] py-2 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Crowd Highway' : 'Topl. Uzun Yol'}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${tx('Topl. Uzun Yol', 'Crowd Highway', 'Community Autob.', 'Społ. Trasa')}</p>
                             <p class="text-sm font-black text-emerald-500 mt-0.5">${fmtCons(crowdHw, true)}</p>
                         </div>
                     `;
@@ -5878,15 +6163,15 @@
                             </div>
                             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                                 <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
-                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${isEn ? 'Total Dist.' : 'Toplam Yol'}</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${tx('Toplam Yol', 'Total Dist.', 'Strecke', 'Dystans')}</p>
                                     <p class="text-sm font-black text-slate-900 dark:text-white whitespace-nowrap">${fmtDist(m.totalKm)}</p>
                                 </div>
                                 <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
-                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${isEn ? 'Spent' : 'Harcama'}</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${tx('Harcama', 'Spent', 'Ausgaben', 'Wydatki')}</p>
                                     <p class="text-sm font-black text-emerald-500 whitespace-nowrap">${fmtMoney(m.totalTl, 0)}</p>
                                 </div>
                                 <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
-                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${isEn ? 'Refuels' : 'Kayıt'}</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">${tx('Kayıt', 'Refuels', 'Einträge', 'Wpisy')}</p>
                                     <p class="text-sm font-black text-slate-900 dark:text-white whitespace-nowrap">${m.count}</p>
                                 </div>
                             </div>
@@ -6138,12 +6423,11 @@
 
         function openCustomizeModal() {
             const list = document.getElementById('customize-toggles-list');
-            const isEn = state.lang !== 'tr';
             list.innerHTML = WIDGET_DEFINITIONS.map(w => `
                 <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] cursor-pointer">
                     <div>
-                        <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? w.titleEn : w.title}</p>
-                        <p class="text-xs text-slate-500">${isEn ? w.descEn : w.desc}</p>
+                        <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx(w.title, w.titleEn, w.titleDe, w.titlePl)}</p>
+                        <p class="text-xs text-slate-500">${tx(w.desc, w.descEn, w.descDe, w.descPl)}</p>
                     </div>
                     <input type="checkbox" ${state.visibleWidgets[w.id] ? 'checked' : ''} onchange="toggleWidgetVisibility('${w.id}')" class="w-5 h-5 accent-emerald-500">
                 </label>
@@ -7214,27 +7498,27 @@
                                 <i data-lucide="cloud-off" class="w-5 h-5"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-sm font-black text-slate-900 dark:text-white leading-snug">${isEn ? 'Cloud Backup (Guest)' : 'Bulut Yedekleme'}</p>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">${isEn ? 'Sign in so your data never gets lost.' : 'Verilerinin kaybolmaması için hesabını bağla.'}</p>
+                                <p class="text-sm font-black text-slate-900 dark:text-white leading-snug">${tx('Bulut Yedekleme', 'Cloud Backup (Guest)', 'Cloud-Backup (Gast)', 'Kopia w chmurze')}</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">${tx('Verilerinin kaybolmaması için hesabını bağla.', 'Sign in so your data never gets lost.', 'Anmelden, damit deine Daten sicher bleiben.', 'Zaloguj się, aby nigdy nie stracić danych.')}</p>
                             </div>
                         </div>
                         <button type="button" onclick="openAuthModal('signup')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold shrink-0">
-                            ${isEn ? 'Sign In' : 'Giriş / Kayıt'}
+                            ${tx('Giriş / Kayıt', 'Sign In', 'Anmelden', 'Zaloguj')}
                         </button>
                     </div>
                 `;
             } else {
                 const syncStatus = cloud.getSyncStatus();
                 const syncedAt = cloud.getLastSyncedAt();
-                let statusText = isEn ? 'Auto-backup active' : 'Otomatik yedekleme aktif';
+                let statusText = tx('Otomatik yedekleme aktif', 'Auto-backup active', 'Auto-Backup aktiv', 'Auto-kopia aktywna');
                 if (syncStatus === 'syncing') {
-                    statusText = isEn ? 'Auto-backing up...' : 'Otomatik yedekleniyor...';
+                    statusText = tx('Otomatik yedekleniyor...', 'Auto-backing up...', 'Wird gesichert...', 'Zapisywanie kopii...');
                 } else if (syncStatus === 'error') {
-                    statusText = isEn ? 'Offline — auto-syncs when online' : 'Çevrimdışı — bağlantı gelince otomatik yedeklenir';
+                    statusText = tx('Çevrimdışı — bağlantı gelince otomatik yedeklenir', 'Offline — auto-syncs when online', 'Offline – automatische Synchronisation online', 'Offline – synchronizacja po połączeniu');
                 } else if (syncedAt) {
                     const d = new Date(syncedAt);
-                    const hhmm = d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-                    statusText = isEn ? `Auto-backup active • ${hhmm}` : `Otomatik yedekleme aktif • ${hhmm}`;
+                    const hhmm = d.toLocaleTimeString(getRegion().locale, { hour: '2-digit', minute: '2-digit' });
+                    statusText = `${tx('Otomatik yedekleme aktif', 'Auto-backup active', 'Auto-Backup aktiv', 'Auto-kopia aktywna')} • ${hhmm}`;
                 }
 
                 box.innerHTML = `
@@ -7251,14 +7535,14 @@
                             </div>
                             <button type="button" onclick="handleCloudSignOut()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 text-xs font-bold inline-flex items-center gap-1.5 shrink-0">
                                 <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                                <span>${isEn ? 'Sign Out' : 'Çıkış Yap'}</span>
+                                <span>${tx('Çıkış Yap', 'Sign Out', 'Abmelden', 'Wyloguj')}</span>
                             </button>
                         </div>
                         <div class="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-slate-500 dark:text-slate-400">${isEn ? 'All changes save to cloud automatically' : 'Tüm değişikliklerin otomatik buluta kaydedilir'}</span>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400">${tx('Tüm değişikliklerin otomatik buluta kaydedilir', 'All changes save to cloud automatically', 'Alle Änderungen werden automatisch gesichert', 'Wszystkie zmiany zapisują się w chmurze')}</span>
                             <button type="button" onclick="openDeleteAccountModal()" class="text-[11px] font-bold text-rose-500 hover:underline inline-flex items-center gap-1 shrink-0">
                                 <i data-lucide="trash-2" class="w-3 h-3"></i>
-                                <span>${isEn ? 'Delete Account' : 'Hesabı Sil'}</span>
+                                <span>${tx('Hesabı Sil', 'Delete Account', 'Konto löschen', 'Usuń konto')}</span>
                             </button>
                         </div>
                     </div>
@@ -7386,13 +7670,16 @@
                 listEl.innerHTML = `
                     <div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-dashed border-slate-300 dark:border-white/[0.08] p-4 text-center space-y-2">
                         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                            ${isEn
-                                ? 'No reminders for this car yet. Add TÜVTÜRK inspection, insurance, or oil service and pick how many days in advance you want alerts.'
-                                : 'Bu araç için henüz hatırlatıcı yok. TÜVTÜRK muayene, trafik sigortası, kasko veya bakım tarihini ekleyip kaç gün önceden bildirim istediğini seçebilirsin.'}
+                            ${tx(
+                                'Bu araç için henüz hatırlatıcı yok. Muayene, trafik sigortası, kasko veya bakım tarihini ekleyip kaç gün önceden bildirim istediğini seçebilirsin.',
+                                'No reminders for this car yet. Add inspection, insurance, or oil service and pick how many days in advance you want alerts.',
+                                'Noch keine Erinnerungen für dieses Auto. Füge TÜV, Versicherung oder Ölwechsel mit eigenen Vorlauf-Tagen hinzu.',
+                                'Brak przypomnień dla tego auta. Dodaj przegląd, ubezpieczenie lub wymianę oleju i wybierz dni powiadomień.'
+                            )}
                         </p>
                         <button type="button" onclick="openReminderModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">
                             <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-                            <span>${isEn ? 'Add First Reminder' : 'İlk Hatırlatıcıyı Ekle'}</span>
+                            <span>${tx('İlk Hatırlatıcıyı Ekle', 'Add First Reminder', 'Erste Erinnerung erstellen', 'Dodaj pierwsze przypomnienie')}</span>
                         </button>
                     </div>
                 `;
@@ -7411,17 +7698,17 @@
                     } else if (daysLeft < 0) {
                         badgeCls = 'bg-rose-500/15 text-rose-500';
                         iconCls = 'bg-rose-500/15 text-rose-500';
-                        badgeTxt = isEn ? `${Math.abs(daysLeft)}d overdue` : `${Math.abs(daysLeft)} gün geçti`;
+                        badgeTxt = tx(`${Math.abs(daysLeft)} gün geçti`, `${Math.abs(daysLeft)}d overdue`, `${Math.abs(daysLeft)} T. überfällig`, `${Math.abs(daysLeft)} dni po terminie`);
                     } else if (daysLeft === 0) {
                         badgeCls = 'bg-rose-500 text-white';
                         iconCls = 'bg-rose-500/15 text-rose-500';
-                        badgeTxt = isEn ? 'Today!' : 'Bugün!';
+                        badgeTxt = tx('Bugün!', 'Today!', 'Heute!', 'Dziś!');
                     } else if (daysLeft <= maxNotify) {
                         badgeCls = 'bg-amber-500/18 text-amber-600 dark:text-amber-400';
                         iconCls = 'bg-amber-500/15 text-amber-500';
-                        badgeTxt = isEn ? `${daysLeft} days left` : `${daysLeft} gün kaldı`;
+                        badgeTxt = tx(`${daysLeft} gün kaldı`, `${daysLeft} days left`, `noch ${daysLeft} T.`, `za ${daysLeft} dni`);
                     } else {
-                        badgeTxt = isEn ? `${daysLeft} days left` : `${daysLeft} gün kaldı`;
+                        badgeTxt = tx(`${daysLeft} gün kaldı`, `${daysLeft} days left`, `noch ${daysLeft} T.`, `za ${daysLeft} dni`);
                     }
 
                     const daysSummary = notifyDays.map(d => formatSingleNotifyDay(d, isEn)).join(' • ');
@@ -7439,11 +7726,11 @@
                                             <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${badgeCls} shrink-0">${badgeTxt}</span>
                                         </div>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                            ${isEn ? 'Due:' : 'Tarih:'} <strong class="text-slate-700 dark:text-slate-200">${formatShortDateDisplay(r.dueDate)}</strong>
+                                            ${tx('Tarih:', 'Due:', 'Termin:', 'Termin:')} <strong class="text-slate-700 dark:text-slate-200">${formatShortDateDisplay(r.dueDate)}</strong>
                                         </p>
                                         <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1 flex-wrap">
                                             <i data-lucide="bell" class="w-3 h-3 shrink-0"></i>
-                                            <span>${isEn ? 'Alerts:' : 'Bildirimler:'} ${daysSummary}</span>
+                                            <span>${tx('Bildirimler:', 'Alerts:', 'Erinnerungen:', 'Alerty:')} ${daysSummary}</span>
                                         </p>
                                         ${r.note ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeCommunityHtml(r.note)}</p>` : ''}
                                     </div>
@@ -7452,7 +7739,7 @@
                             <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06]">
                                 <button type="button" onclick="exportReminderIcs('${r.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold">
                                     <i data-lucide="calendar-plus" class="w-3.5 h-3.5 shrink-0"></i>
-                                    <span class="truncate">${isEn ? 'Add to Calendar (with Alerts)' : 'Takvime Ekle (Bildirimli)'}</span>
+                                    <span class="truncate">${tx('Takvime Ekle (Bildirimli)', 'Add to Calendar (with Alerts)', 'Zum Kalender (mit Alarm)', 'Dodaj do kalendarza')}</span>
                                 </button>
                                 <button type="button" onclick="openReminderModal('${r.id}')" aria-label="${isEn ? 'Edit' : 'Düzenle'}" class="w-8 h-8 rounded-xl bg-white dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -8018,20 +8305,32 @@
             const absLt = Math.abs(d.diffLt);
             const absTl = Math.abs(d.diffTl);
             const commHeadline = isBetter
-                ? (isEn
-                    ? `You burned ${absPct.toFixed(0)}% less than the community in ${d.yearStr}!`
-                    : `Topluluğa göre ${d.yearStr}’da %${absPct.toFixed(0)} daha az yaktın!`)
-                : (isEn
-                    ? `You burned ${absPct.toFixed(0)}% more than the community in ${d.yearStr}`
-                    : `Topluluğa göre ${d.yearStr}’da %${absPct.toFixed(0)} daha fazla yaktın`);
+                ? tx(
+                    `Topluluğa göre ${d.yearStr}’da %${absPct.toFixed(0)} daha az yaktın!`,
+                    `You burned ${absPct.toFixed(0)}% less than the community in ${d.yearStr}!`,
+                    `Du hast ${d.yearStr} ${absPct.toFixed(0)}% weniger verbraucht als die Community!`,
+                    `W ${d.yearStr} zużyłeś o ${absPct.toFixed(0)}% mniej paliwa niż społeczność!`
+                )
+                : tx(
+                    `Topluluğa göre ${d.yearStr}’da %${absPct.toFixed(0)} daha fazla yaktın`,
+                    `You burned ${absPct.toFixed(0)}% more than the community in ${d.yearStr}`,
+                    `Du hast ${d.yearStr} ${absPct.toFixed(0)}% mehr verbraucht als die Community`,
+                    `W ${d.yearStr} zużyłeś o ${absPct.toFixed(0)}% więcej paliwa niż społeczność`
+                );
             const r = getRegion();
             const commDesc = isBetter
-                ? (isEn
-                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) less fuel this year.`
-                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) daha az yakıt harcadın.`)
-                : (isEn
-                    ? `Compared to other ${car.brand} ${car.model} drivers, you used ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) more fuel this year.`
-                    : `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) daha fazla yakıt tükettin.`);
+                ? tx(
+                    `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) daha az yakıt harcadın.`,
+                    `Compared to other ${car.brand} ${car.model} drivers, you used ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) less fuel this year.`,
+                    `Im Vergleich zu anderen ${car.brand} ${car.model}-Fahrern hast du ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) gespart.`,
+                    `W porównaniu do innych kierowców ${car.brand} ${car.model} zaoszczędziłeś ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}).`
+                )
+                : tx(
+                    `Aynı araca sahip diğer sürücülere göre bu yıl tahmini ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) daha fazla yakıt tükettin.`,
+                    `Compared to other ${car.brand} ${car.model} drivers, you used ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) more fuel this year.`,
+                    `Im Vergleich zu anderen ${car.brand} ${car.model}-Fahrern hast du ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) mehr verbraucht.`,
+                    `W porównaniu do innych kierowców ${car.brand} ${car.model} zużyłeś ~${fmtVol(absLt, 1)} (~${fmtMoney(absTl, 0)}) więcej.`
+                );
 
             const highlights = [];
             if (d.bestEntry && d.bestLt100 !== null) {
