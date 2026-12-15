@@ -521,6 +521,10 @@ async function fetchCarSpecsAI({ brand, model, year, fuel }) {
     return await callDepoAiFunction({ action: 'car_specs', brand, model, year, fuel }, 25000);
 }
 
+async function fetchLiveFuelPricesAI({ country = 'TR' } = {}) {
+    return await callDepoAiFunction({ action: 'fuel_prices', country }, 20000);
+}
+
 async function scanReceiptAI({ imageBase64, mimeType = 'image/jpeg', country = 'TR' }) {
     return await callDepoAiFunction({ action: 'scan_receipt', imageBase64, mimeType, country }, 30000);
 }
@@ -546,6 +550,7 @@ window.DepoMetreCloud = {
     fetchCommunityPoll,
     castCommunityPollVote,
     fetchCarSpecsAI,
+    fetchLiveFuelPricesAI,
     scanReceiptAI,
     getUser: () => currentUser,
     getLastSyncedAt: () => lastSyncedAt,

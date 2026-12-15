@@ -2678,6 +2678,7 @@
             state.region = code;
             state.regionManual = true;
             state.refPetrolPrice = null;
+            state.refLpgPrice = null;
             if (state.isDemoPreview) repriceDemoEntriesForRegion();
             saveState();
             renderAll();
@@ -2730,6 +2731,7 @@
                             communityLikes: parsed.communityLikes && typeof parsed.communityLikes === 'object' ? parsed.communityLikes : {},
                             communityPollVote: parsed.communityPollVote || null,
                             refPetrolPrice: Number(parsed.refPetrolPrice) > 0 ? Number(parsed.refPetrolPrice) : null,
+                            refLpgPrice: Number(parsed.refLpgPrice) > 0 ? Number(parsed.refLpgPrice) : null,
                             reminders: Array.isArray(parsed.reminders) ? parsed.reminders : [],
                             dismissedReminderAlerts: parsed.dismissedReminderAlerts && typeof parsed.dismissedReminderAlerts === 'object' ? parsed.dismissedReminderAlerts : {}
                         };
@@ -2758,6 +2760,7 @@
                 communityLikes: {},
                 communityPollVote: null,
                 refPetrolPrice: null,
+                refLpgPrice: null,
                 reminders: [],
                 dismissedReminderAlerts: {}
             };
@@ -4080,6 +4083,17 @@
             return isDark ? 'color:#46BF8D;' : 'color:#10966B;';
         }
 
+        function getReferenceLpgPrice(car) {
+            if (state.refLpgPrice && Number(state.refLpgPrice) > 0) {
+                return { price: Number(state.refLpgPrice), source: 'custom' };
+            }
+            const lpgEntries = car ? getCarEntries(car.id, 'LPG') : [];
+            if (lpgEntries.length > 0 && Number(lpgEntries[0].unitPrice) > 0) {
+                return { price: Number(lpgEntries[0].unitPrice), source: 'entry' };
+            }
+            return { price: getDefaultFuelPrice('LPG'), source: 'default' };
+        }
+
         function getReferencePetrolPrice(car, latestLpgPrice) {
             if (state.refPetrolPrice && Number(state.refPetrolPrice) > 0) {
                 return { price: Number(state.refPetrolPrice), source: 'custom' };
@@ -4134,16 +4148,94 @@
             if (!car) return;
             const cost = parseFloat(document.getElementById('lpg-kit-cost-input')?.value);
             const monthlyDistDisplay = parseFloat(document.getElementById('lpg-monthly-km-input')?.value);
+            const lpgPriceDisp = parseFloat(document.getElementById('lpg-payback-lpg-price')?.value);
+            const petrolPriceDisp = parseFloat(document.getElementById('lpg-payback-petrol-price')?.value);
             if (!isNaN(cost) && cost > 0) {
                 car.lpgKitCost = Math.round(cost);
-                const monthlyKm = (!isNaN(monthlyDistDisplay) && monthlyDistDisplay >= 30) ? Math.round(fromDisplayDist(monthlyDistDisplay)) : 1000;
+                const monthlyKm = (!isNaN(monthlyDistDisplay) && monthlyDistDisplay >= 10) ? Math.round(fromDisplayDist(monthlyDistDisplay)) : 1000;
                 car.lpgMonthlyKm = monthlyKm;
+                if (!isNaN(lpgPriceDisp) && lpgPriceDisp > 0) {
+                    state.refLpgPrice = Number(fromDisplayPricePerVol(lpgPriceDisp).toFixed(4));
+                }
+                if (!isNaN(petrolPriceDisp) && petrolPriceDisp > 0) {
+                    state.refPetrolPrice = Number(fromDisplayPricePerVol(petrolPriceDisp).toFixed(4));
+                }
                 editingLpgPayback = false;
                 saveState();
                 renderAll();
                 showToast(tx('LPG amortisman hesabı güncellendi!', 'LPG payback estimate updated!', 'LPG-Amortisation aktualisiert!', 'Zaktualizowano zwrot LPG!'));
             } else {
                 showToast(tx('Geçerli bir LPG kit maliyeti gir.', 'Enter a valid LPG kit cost.', 'Bitte gültige LPG-Kosten eingeben.', 'Wpisz poprawny koszt instalacji LPG.'));
+            }
+        }
+
+        async function fetchLivePumpPricesForLpg() {
+            const btn = document.getElementById('btn-lpg-fetch-prices');
+            const statusEl = document.getElementById('lpg-fetch-prices-status');
+            const icon = btn?.querySelector('svg, i');
+            const r = getRegion();
+
+            if (btn) btn.disabled = true;
+            if (icon) icon.classList.add('ai-icon-spin');
+            if (statusEl) {
+                statusEl.classList.remove('hidden', 'text-emerald-600', 'dark:text-emerald-400', 'text-rose-500');
+                statusEl.classList.add('text-sky-500');
+                statusEl.textContent = tx('Güncel pompa fiyatları getiriliyor...', 'Fetching current pump prices...', 'Aktuelle Kraftstoffpreise werden geladen...', 'Pobieranie aktualnych cen paliw...');
+            }
+
+            try {
+                if (!window.DepoMetreCloud?.fetchLiveFuelPricesAI) throw new Error('unavailable');
+                const res = await window.DepoMetreCloud.fetchLiveFuelPricesAI({ country: r.id || 'TR' });
+                if (!res.ok || !res.data) throw new Error(res.error || 'failed');
+
+                const d = res.data;
+                let lpgDisp = Number(d.lpg) || 0;
+                let petrolDisp = Number(d.petrol) || 0;
+                if (d.unit === 'L' && r.volIsGallon) {
+                    lpgDisp *= L_PER_US_GAL;
+                    petrolDisp *= L_PER_US_GAL;
+                } else if (d.unit === 'gal' && !r.volIsGallon) {
+                    lpgDisp /= L_PER_US_GAL;
+                    petrolDisp /= L_PER_US_GAL;
+                }
+
+                const lpgInp = document.getElementById('lpg-payback-lpg-price');
+                const petInp = document.getElementById('lpg-payback-petrol-price');
+                if (lpgInp && lpgDisp > 0) lpgInp.value = lpgDisp.toFixed(2);
+                if (petInp && petrolDisp > 0) petInp.value = petrolDisp.toFixed(2);
+                flashAiFilledFields(['lpg-payback-lpg-price', 'lpg-payback-petrol-price']);
+
+                if (statusEl) {
+                    statusEl.classList.remove('text-sky-500');
+                    statusEl.classList.add('text-emerald-600', 'dark:text-emerald-400');
+                    statusEl.textContent = d.grounded
+                        ? tx(
+                            `Güncel ${r.id} pompa ortalaması dolduruldu (dilersen düzenleyebilirsin)`,
+                            `Live ${r.id} pump averages filled (editable)`,
+                            `Aktuelle ${r.id}-Durchschnittspreise geladen (anpassbar)`,
+                            `Pobrano aktualne średnie ceny ${r.id} (możesz edytować)`
+                        )
+                        : tx(
+                            `Tahmini ${r.id} ortalaması dolduruldu — kendi pompa fiyatını girebilirsin`,
+                            `Estimated ${r.id} average filled — feel free to adjust`,
+                            `Geschätzter ${r.id}-Durchschnitt geladen – gerne anpassen`,
+                            `Uzupełniono szacowaną średnią ${r.id} – możesz poprawić`
+                        );
+                }
+            } catch (_) {
+                if (statusEl) {
+                    statusEl.classList.remove('text-sky-500');
+                    statusEl.classList.add('text-rose-500');
+                    statusEl.textContent = tx(
+                        'Güncel fiyatlar alınamadı, kutulara kendi pompa fiyatını yazabilirsin.',
+                        'Could not fetch live prices — enter your local pump prices manually.',
+                        'Preise konnten nicht geladen werden – bitte manuell eingeben.',
+                        'Nie udało się pobrać cen – wpisz własne ceny ręcznie.'
+                    );
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+                if (icon) icon.classList.remove('ai-icon-spin');
             }
         }
 
@@ -4576,7 +4668,7 @@
                     savedTl = pEquiv - lpgM.totalTl;
                     savedPer100 = lpgM.totalKm > 0 ? (savedTl / lpgM.totalKm) * 100 : 0;
                 } else {
-                    const estLpgP = getDefaultFuelPrice('LPG');
+                    const estLpgP = getReferenceLpgPrice(car).price;
                     const estPetP = getReferencePetrolPrice(car, estLpgP).price;
                     savedPer100 = (petrolLt100 * estPetP) - ((lpgSpec ? lpgSpec.combined : 8.5) * estLpgP);
                 }
@@ -5426,6 +5518,8 @@
                     const buildLpgPaybackHtml = (savedTl, savedPer100, isRealPace) => {
                         const kitCost = Number(car.lpgKitCost) || 0;
                         const monthlyKm = Number(car.lpgMonthlyKm) || 1000;
+                        const curLpgPrice = getReferenceLpgPrice(car).price;
+                        const curPetrolPrice = getReferencePetrolPrice(car, curLpgPrice).price;
 
                         const formMarkup = `
                             <form id="lpg-payback-form" onsubmit="saveLpgPaybackSettings(event)" class="pt-3 space-y-2.5">
@@ -5442,6 +5536,26 @@
                                         <label class="block text-[11px] font-bold text-slate-500 mb-1">${tx(`Aylık Ort. ${r.distUnit.toUpperCase()}`, `Avg Monthly ${r.distUnit.toUpperCase()}`, `Ø ${r.distUnit.toUpperCase()} / Monat`, `Śr. ${r.distUnit.toUpperCase()} / mies.`)}</label>
                                         <input type="number" id="lpg-monthly-km-input" min="10" step="1" required value="${Math.round(toDisplayDist(monthlyKm))}" placeholder="${Math.round(toDisplayDist(1000))}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
+                                </div>
+                                <div class="space-y-1.5 pt-0.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[11px] font-bold text-slate-500">${tx(`Hesaplama Fiyatları (${r.currency}/${r.volUnit})`, `Calc Prices (${r.currency}/${r.volUnit})`, `Rechenpreise (${r.currency}/${r.volUnit})`, `Ceny do obliczeń (${r.currency}/${r.volUnit})`)}</span>
+                                        <button type="button" id="btn-lpg-fetch-prices" onclick="fetchLivePumpPricesForLpg()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-[11px] font-extrabold text-sky-600 dark:text-sky-400 shrink-0">
+                                            <i data-lucide="globe" class="w-3 h-3"></i>
+                                            <span>${tx('Güncel Fiyatları Getir', 'Fetch Live Prices', 'Aktuelle Preise laden', 'Pobierz aktualne ceny')}</span>
+                                        </button>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">${tx(`LPG (${r.currency}/${r.volUnit})`, `LPG (${r.currency}/${r.volUnit})`, `LPG (${r.currency}/${r.volUnit})`, `LPG (${r.currency}/${r.volUnit})`)}</label>
+                                            <input type="number" id="lpg-payback-lpg-price" min="0.1" step="0.01" required value="${toDisplayPricePerVol(curLpgPrice).toFixed(2)}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">${fuelDisplayName('Benzin')} (${r.currency}/${r.volUnit})</label>
+                                            <input type="number" id="lpg-payback-petrol-price" min="0.1" step="0.01" required value="${toDisplayPricePerVol(curPetrolPrice).toFixed(2)}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
+                                        </div>
+                                    </div>
+                                    <p id="lpg-fetch-prices-status" class="hidden text-[11px] font-bold text-center"></p>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <button type="submit" class="flex-1 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold">${tx('Hesapla & Kaydet', 'Calculate & Save', 'Berechnen & speichern', 'Oblicz i zapisz')}</button>
@@ -5495,7 +5609,7 @@
                                             <p class="text-xs font-black text-emerald-500 mt-0.5">${formatPaybackDuration(monthsLeft)}</p>
                                         </div>
                                     </div>
-                                    ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${tx(`100 ${r.distUnit}’de tahmini ~${fmtMoney(savedPer100Dist, 0)} tasarrufa göre (dolum girdikçe netleşir)`, `Estimated at ~${fmtMoney(savedPer100Dist, 0)} saved per 100 ${r.distUnit} (updates with real fills)`, `Geschätzt bei ~${fmtMoney(savedPer100Dist, 0)} Ersparnis je 100 ${r.distUnit}`, `Szacowano dla ~${fmtMoney(savedPer100Dist, 0)} oszczędności na 100 ${r.distUnit}`)}</p>` : ''}
+                                    ${!isRealPace ? `<p class="text-[10px] text-slate-400 text-center">${tx(`LPG ${fmtPricePerVol(curLpgPrice)} • Benzin ${fmtPricePerVol(curPetrolPrice)} bazında 100 ${r.distUnit}’de ~${fmtMoney(savedPer100Dist, 0)} tasarruf`, `Based on LPG ${fmtPricePerVol(curLpgPrice)} • ${fuelDisplayName('Benzin')} ${fmtPricePerVol(curPetrolPrice)} (~${fmtMoney(savedPer100Dist, 0)}/100 ${r.distUnit})`, `Basis: LPG ${fmtPricePerVol(curLpgPrice)} • Benzin ${fmtPricePerVol(curPetrolPrice)} (~${fmtMoney(savedPer100Dist, 0)}/100 ${r.distUnit})`, `Dla LPG ${fmtPricePerVol(curLpgPrice)} • Benzyna ${fmtPricePerVol(curPetrolPrice)} (~${fmtMoney(savedPer100Dist, 0)}/100 ${r.distUnit})`)}</p>` : ''}
                                 `;
                             } else {
                                 detailHtml = `<p class="text-[11px] text-slate-500">${tx('Mevcut yakıt fiyat farkıyla amortisman hesaplanamıyor.', 'Cannot estimate payback with current fuel price difference.', 'Amortisation bei aktueller Preisdifferenz nicht berechenbar.', 'Nie można obliczyć zwrotu przy obecnej różnicy cen.')}</p>`;
@@ -5544,7 +5658,7 @@
                     };
 
                     if (lpgEntries.length === 0) {
-                        const estLpgPrice = getDefaultFuelPrice('LPG');
+                        const estLpgPrice = getReferenceLpgPrice(car).price;
                         const estPetrolPrice = getReferencePetrolPrice(car, estLpgPrice).price;
                         const estSavedPer100 = (petrolLt100 * estPetrolPrice) - (lpgSpec.combined * estLpgPrice);
                         lpgBox.innerHTML = `
