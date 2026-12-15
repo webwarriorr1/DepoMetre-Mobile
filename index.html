@@ -262,7 +262,6 @@
                     <div class="flex items-center justify-between gap-1.5 mb-2 relative z-[3]">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span id="gauge-fuel-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 whitespace-nowrap">LPG Ortalaması</span>
-                            <span id="hero-eco-pill" class="hidden items-center gap-0.5 text-[11px] font-black px-1.5 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
                             <button type="button" onclick="openMetricInfo('avg_consumption')" aria-label="Bilgi" class="w-6 h-6 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-slate-500 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center text-xs font-black shrink-0">i</button>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -296,25 +295,28 @@
                                 <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">--</span>
                                 <span id="hero-avg-unit" class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
                             </div>
-                            <p id="hero-status-text" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">İlk yakıt kaydı bekleniyor</p>
+                            <div class="flex items-center justify-center gap-1.5 flex-wrap mt-0.5">
+                                <span id="hero-eco-pill" class="hidden items-center gap-0.5 text-[11px] font-black px-1.5 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
+                                <p id="hero-status-text" class="text-xs font-semibold text-slate-500 dark:text-slate-400">İlk yakıt kaydı bekleniyor</p>
+                            </div>
                         </div>
                     </div>
 
                     <!-- 3 Alt Metrik -->
                     <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
-                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative">
+                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative min-w-0">
                             <button type="button" onclick="openMetricInfo('cost_per_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-cost-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 pr-3">KM Maliyeti</p>
+                            <p id="lbl-cost-km" class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 pr-5 truncate">KM Maliyeti</p>
                             <p id="hero-cost-km" class="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5">-- ₺</p>
                         </div>
-                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative">
+                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative min-w-0">
                             <button type="button" onclick="openMetricInfo('total_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-total-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 pr-3">Toplam Yol</p>
+                            <p id="lbl-total-km" class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 pr-5 truncate">Toplam Yol</p>
                             <p id="hero-total-km" class="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">0 km</p>
                         </div>
-                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative">
+                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative min-w-0">
                             <button type="button" onclick="openMetricInfo('total_lt')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-total-lt" class="text-xs font-bold text-slate-500 dark:text-slate-400 pr-3">Toplam Yakıt</p>
+                            <p id="lbl-total-lt" class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 pr-5 truncate">Toplam Yakıt</p>
                             <p id="hero-total-lt" class="text-lg font-black text-slate-900 dark:text-white mt-0.5">0 Lt</p>
                         </div>
                     </div>
@@ -2069,8 +2071,8 @@
             'Confirm & Join': 'Bestätigen & teilnehmen',
             'Cost / KM': 'Kosten / km',
             'Cost / Mi': 'Kosten / mi',
-            'Total Dist.': 'Gesamtstrecke',
-            'Total Fuel': 'Gesamtkraftstoff',
+            'Total Dist.': 'Strecke',
+            'Total Fuel': 'Kraftstoff',
             'No Fuel Records Yet': 'Noch keine Tankdaten',
             '+ Add First Fuel Receipt': '+ Erste Tankfüllung erfassen',
             'Preview with Sample Data': 'Mit Beispieldaten testen',
@@ -2621,13 +2623,30 @@
 
         function selectRegion(code) {
             if (!REGION_PRESETS[code]) return;
+            const prevR = getRegion();
             const r = REGION_PRESETS[code];
+            const consInput = document.getElementById('dash-entry-lt100');
+            if (consInput && consInput.value && prevR.consUnit !== r.consUnit) {
+                const rawVal = parseFloat(consInput.value);
+                if (!isNaN(rawVal) && rawVal > 0) {
+                    const canonicalLt100 = fromDisplayCons(rawVal);
+                    state.region = code;
+                    consInput.value = toDisplayCons(canonicalLt100).toFixed(1);
+                } else {
+                    consInput.value = '';
+                }
+            }
+            const priceInput = document.getElementById('dash-entry-price');
+            if (priceInput && prevR.currency !== r.currency) {
+                priceInput.value = '';
+            }
             state.region = code;
             state.regionManual = true;
             state.refPetrolPrice = null;
             if (state.isDemoPreview) repriceDemoEntriesForRegion();
             saveState();
             renderAll();
+            if (typeof recalcCarDisplayPreview === 'function') recalcCarDisplayPreview();
             renderRegionModalOptions();
             showToast(`${r.flag} ${r.currency} · ${r.consUnit} · ${r.distUnit}`);
         }
@@ -3830,7 +3849,7 @@
                     </div>
                     ${hasCustomDist ? `
                     <div class="text-right bg-emerald-500/12 border border-emerald-500/20 rounded-xl px-2.5 py-1.5">
-                        <p class="text-[10px] font-bold text-slate-500">${Math.round(customDistDisplay).toLocaleString(r.locale)} ${r.distUnit} ${isEn ? 'total' : 'tutarı'}</p>
+                        <p class="text-[10px] font-bold text-slate-500">${Math.round(customDistDisplay).toLocaleString(r.locale)} ${r.distUnit} ${tx('tutarı', 'total', 'gesamt', 'razem')}</p>
                         <p class="text-sm font-black text-slate-900 dark:text-white">${fmtMoney(customTotal, 0)}</p>
                     </div>` : ''}
                 </div>
@@ -3845,7 +3864,7 @@
                     </div>
                 </div>
                 <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
-                    ${isEn ? `Full tank (${fmtVol(tankCapL, 0)}):` : `Tam depo (${fmtVol(tankCapL, 0)}):`} <strong class="text-slate-800 dark:text-slate-200">~${fmtMoney(fullTankCost, 0)}</strong> • <strong class="text-emerald-600 dark:text-emerald-400">~${fmtDist(fullTankRangeKm)}</strong>
+                    ${tx(`Tam depo (${fmtVol(tankCapL, 0)}):`, `Full tank (${fmtVol(tankCapL, 0)}):`, `Voller Tank (${fmtVol(tankCapL, 0)}):`, `Pełny bak (${fmtVol(tankCapL, 0)}):`)} <strong class="text-slate-800 dark:text-slate-200">~${fmtMoney(fullTankCost, 0)}</strong> • <strong class="text-emerald-600 dark:text-emerald-400">~${fmtDist(fullTankRangeKm)}</strong>
                 </p>
             `;
         }
