@@ -281,14 +281,9 @@
                         <svg viewBox="0 0 240 135" class="w-full max-w-[275px] overflow-visible">
                             <defs>
                                 <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" stop-color="#10b981"/>
-                                    <stop offset="55%" stop-color="#38bdf8"/>
-                                    <stop offset="100%" stop-color="#f59e0b"/>
-                                </linearGradient>
-                                <linearGradient id="gaugeGradEco" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" stop-color="#059669"/>
-                                    <stop offset="52%" stop-color="#10b981"/>
-                                    <stop offset="100%" stop-color="#34f5a3"/>
+                                    <stop id="gauge-stop-0" offset="0%" stop-color="#10b981"/>
+                                    <stop id="gauge-stop-1" offset="52%" stop-color="#34d399"/>
+                                    <stop id="gauge-stop-2" offset="100%" stop-color="#f59e0b"/>
                                 </linearGradient>
                             </defs>
                             <path d="M 24 115 A 96 96 0 0 1 216 115" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.07]"/>
@@ -2451,6 +2446,53 @@
             return 0;
         }
 
+        function lerpHex(hexA, hexB, t) {
+            const k = Math.max(0, Math.min(1, t));
+            const pa = parseInt(hexA.slice(1), 16);
+            const pb = parseInt(hexB.slice(1), 16);
+            const r = Math.round(((pa >> 16) & 255) + (((pb >> 16) & 255) - ((pa >> 16) & 255)) * k);
+            const g = Math.round(((pa >> 8) & 255) + (((pb >> 8) & 255) - ((pa >> 8) & 255)) * k);
+            const b = Math.round((pa & 255) + ((pb & 255) - (pa & 255)) * k);
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        function sampleHeroGaugePalette(rel, isDark) {
+            // rel = (avgLt - factoryCombined) / factoryCombined
+            // negatif = fabrikadan ekonomik (yeşil), ~0 = fabrika civarı (sarı/kehribar), pozitif = yüksek (kırmızı)
+            const stops = isDark ? [
+                { p: -0.18, s0: '#059669', s1: '#10E892', s2: '#38FFB0', text: '#2CFF9B', glow: 'rgba(44, 255, 155, 0.58)', glowPx: 13 },
+                { p: -0.07, s0: '#0D9488', s1: '#10B981', s2: '#34D399', text: '#34D996', glow: 'rgba(52, 211, 153, 0.42)', glowPx: 9 },
+                { p:  0.00, s0: '#B45309', s1: '#F59E0B', s2: '#FCD34D', text: '#FBBF24', glow: 'rgba(245, 158, 11, 0.36)', glowPx: 7 },
+                { p:  0.09, s0: '#C2410C', s1: '#F97316', s2: '#FB7185', text: '#FB923C', glow: 'rgba(249, 115, 22, 0.44)', glowPx: 9 },
+                { p:  0.20, s0: '#991B1B', s1: '#EF4444', s2: '#FF5C77', text: '#F87171', glow: 'rgba(239, 68, 68, 0.56)', glowPx: 12 }
+            ] : [
+                { p: -0.18, s0: '#047857', s1: '#059669', s2: '#10B981', text: '#047857', glow: 'rgba(16, 185, 129, 0.46)', glowPx: 10 },
+                { p: -0.07, s0: '#059669', s1: '#10B981', s2: '#34D399', text: '#059669', glow: 'rgba(16, 185, 129, 0.34)', glowPx: 7 },
+                { p:  0.00, s0: '#B45309', s1: '#D97706', s2: '#F59E0B', text: '#B45309', glow: 'rgba(217, 119, 6, 0.28)', glowPx: 6 },
+                { p:  0.09, s0: '#C2410C', s1: '#EA580C', s2: '#F97316', text: '#C2410C', glow: 'rgba(234, 88, 12, 0.34)', glowPx: 7 },
+                { p:  0.20, s0: '#991B1B', s1: '#DC2626', s2: '#EF4444', text: '#DC2626', glow: 'rgba(220, 38, 38, 0.44)', glowPx: 10 }
+            ];
+            if (rel <= stops[0].p) return stops[0];
+            if (rel >= stops[stops.length - 1].p) return stops[stops.length - 1];
+            for (let i = 0; i < stops.length - 1; i++) {
+                const a = stops[i];
+                const b = stops[i + 1];
+                if (rel >= a.p && rel <= b.p) {
+                    const t = (rel - a.p) / (b.p - a.p);
+                    const pickGlow = t < 0.5 ? a.glow : b.glow;
+                    return {
+                        s0: lerpHex(a.s0, b.s0, t),
+                        s1: lerpHex(a.s1, b.s1, t),
+                        s2: lerpHex(a.s2, b.s2, t),
+                        text: lerpHex(a.text, b.text, t),
+                        glow: pickGlow,
+                        glowPx: Math.round(a.glowPx + (b.glowPx - a.glowPx) * t)
+                    };
+                }
+            }
+            return stops[2];
+        }
+
         function buildEcoLeafSvg(size = 12) {
             return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
         }
@@ -4366,10 +4408,11 @@
             const arc = document.getElementById('gauge-arc-progress');
             const emptyBox = document.getElementById('empty-dashboard-state');
 
-            if (heroCard) heroCard.classList.remove('eco-card-tier-1', 'eco-card-tier-2', 'eco-card-tier-3');
+            if (heroCard) heroCard.classList.remove('eco-card-tier-1', 'eco-card-tier-2', 'eco-card-tier-3', 'gauge-zone-amber', 'gauge-zone-red');
             if (arc) {
                 arc.classList.remove('eco-gauge-glow-1', 'eco-gauge-glow-2', 'eco-gauge-glow-3');
                 arc.setAttribute('stroke', 'url(#gaugeGrad)');
+                arc.style.filter = '';
             }
             if (ecoPill) {
                 ecoPill.classList.add('hidden');
@@ -4400,37 +4443,49 @@
                 document.getElementById('hero-total-lt').textContent = fmtVol(m.totalLt, 1);
 
                 const diffLt = m.avgLt - spec.combined;
+                const relDiff = spec.combined > 0 ? (diffLt / spec.combined) : 0;
                 const heroStatusEl = document.getElementById('hero-status-text');
                 const isBetterFactory = diffLt <= 0;
                 const betterPct = isBetterFactory && spec.combined > 0 ? (Math.abs(diffLt) / spec.combined) * 100 : 0;
                 const dispDiffVal = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(spec.combined));
 
+                // Sürekli renk geçişli kokpit kadranı: Düşük = Yeşil, Fabrika Civarı = Sarı/Kehribar, Yüksek = Kırmızı
+                const isDark = state.theme === 'dark';
+                const gPal = sampleHeroGaugePalette(relDiff, isDark);
+                const st0 = document.getElementById('gauge-stop-0');
+                const st1 = document.getElementById('gauge-stop-1');
+                const st2 = document.getElementById('gauge-stop-2');
+                if (st0) st0.setAttribute('stop-color', gPal.s0);
+                if (st1) st1.setAttribute('stop-color', gPal.s1);
+                if (st2) st2.setAttribute('stop-color', gPal.s2);
+                if (arc) arc.style.filter = `drop-shadow(0 0 ${gPal.glowPx}px ${gPal.glow})`;
+
+                if (relDiff <= -0.04) {
+                    const tier = getEcoPraiseTier(betterPct);
+                    if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
+                } else if (relDiff < 0.06) {
+                    if (heroCard) heroCard.classList.add('gauge-zone-amber');
+                } else {
+                    if (heroCard) heroCard.classList.add('gauge-zone-red');
+                }
+
                 if (isBetterFactory) {
                     heroStatusEl.textContent = r.consHigherBetter
                         ? tx(`Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} yüksek`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über Werk`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej katalogu`)
                         : tx(`Fabrika ortalamasından ${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg`, `${dispDiffVal.toFixed(1)} ${r.consShort} unter Werksangabe`, `${dispDiffVal.toFixed(1)} ${r.consShort} poniżej katalogu`);
-                    heroStatusEl.style.cssText = getPositiveGreenStyle(betterPct) + ' font-weight:800;';
+                    heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
 
-                    // Görünümle Eko Övgü: kademeli zümrüt parıltı + üst ışık çizgisi + yaprak rozeti
-                    const tier = getEcoPraiseTier(betterPct);
-                    if (tier > 0) {
-                        if (heroCard) heroCard.classList.add(`eco-card-tier-${tier}`);
-                        if (arc) {
-                            arc.setAttribute('stroke', 'url(#gaugeGradEco)');
-                            arc.classList.add(`eco-gauge-glow-${tier}`);
-                        }
-                        if (ecoPill && betterPct >= 2) {
-                            ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(betterPct)}%</span>`;
-                            ecoPill.style.cssText = getPositiveGreenStyle(betterPct);
-                            ecoPill.classList.remove('hidden');
-                            ecoPill.classList.add('inline-flex');
-                        }
+                    if (ecoPill && betterPct >= 2) {
+                        ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(betterPct)}%</span>`;
+                        ecoPill.style.cssText = getPositiveGreenStyle(betterPct);
+                        ecoPill.classList.remove('hidden');
+                        ecoPill.classList.add('inline-flex');
                     }
                 } else {
                     heroStatusEl.textContent = r.consHigherBetter
                         ? tx(`Fabrika ortalamasından -${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `-${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg`, `-${dispDiffVal.toFixed(1)} ${r.consShort} unter Werk`, `-${dispDiffVal.toFixed(1)} ${r.consShort} poniżej katalogu`)
                         : tx(`Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} fazla`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über Werksangabe`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej katalogu`);
-                    heroStatusEl.style.cssText = '';
+                    heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
                 }
 
                 // Kayıt sonrası 1 kerelik zarif kokpit ışık dalgası
