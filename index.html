@@ -1373,8 +1373,8 @@
             <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[410px] p-4 sm:p-5 space-y-3.5 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Dil & Birim Seçimi</h3>
-                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Soldan dilini, sağdan para ve tüketim birimini seç</p>
+                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Dil & Birim Tercihleri</h3>
+                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Uygulama dilini ve para, mesafe ile tüketim birimlerini birbirinden bağımsız ayarlayabilirsin. Tüm grafikler ve hesaplamalar anında güncellenir.</p>
                     </div>
                     <button type="button" onclick="closeRegionModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
@@ -3033,8 +3033,13 @@
             if (flagEl) flagEl.textContent = langFlags[state.lang] || r.flag;
             const unitBadgeEl = document.getElementById('region-unit-badge');
             if (unitBadgeEl) unitBadgeEl.textContent = r.currency;
-            setTxtDirect('region-modal-title', tx('Dil & Birim Seçimi', 'Language & Units', 'Sprache & Einheiten', 'Język i jednostki'));
-            setTxtDirect('region-modal-sub', tx('Soldan dilini, sağdan para ve tüketim birimini seç', 'Pick your language on the left, currency & units on the right', 'Links Sprache, rechts Währung & Einheiten wählen', 'Po lewej wybierz język, po prawej walutę i jednostki'));
+            setTxtDirect('region-modal-title', tx('Dil & Birim Tercihleri', 'Language & Unit Preferences', 'Sprache & Einheiten', 'Język i jednostki'));
+            setTxtDirect('region-modal-sub', tx(
+                'Uygulama dilini ve para, mesafe ile tüketim birimlerini birbirinden bağımsız ayarlayabilirsin. Tüm grafikler ve hesaplamalar anında güncellenir.',
+                'Customize your app language independently from your currency, distance, and fuel units. All charts and calculations adapt instantly.',
+                'Stelle Sprache sowie Währungs-, Strecken- und Verbrauchseinheiten unabhängig voneinander ein. Alle Grafiken und Berechnungen passen sich sofort an.',
+                'Dostosuj język aplikacji niezależnie od waluty, dystansu i jednostek spalania. Wszystkie wykresy i obliczenia aktualizują się natychmiast.'
+            ));
             setTxtDirect('region-col-lang', tx('Dil', 'Language', 'Sprache', 'Język'));
             setTxtDirect('region-col-unit', tx('Birim', 'Units', 'Einheiten', 'Jednostki'));
             setTxt('region-modal-done-btn', 'Tamam', 'Done');
