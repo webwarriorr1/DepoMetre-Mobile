@@ -2440,8 +2440,8 @@
 
         function getEcoPraiseTier(betterPct) {
             const p = Number(betterPct) || 0;
-            if (p >= 14) return 3;
-            if (p >= 5) return 2;
+            if (p >= 10) return 3;
+            if (p >= 4) return 2;
             if (p > 0.2) return 1;
             return 0;
         }
@@ -2458,19 +2458,20 @@
 
         function sampleHeroGaugePalette(rel, isDark) {
             // rel = (avgLt - factoryCombined) / factoryCombined
-            // negatif = fabrikadan ekonomik (yeşil), ~0 = fabrika civarı (sarı/kehribar), pozitif = yüksek (kırmızı)
+            // Gerçek sürüş koşullarına kalibre edilmiş sürekli renk geçişi:
+            // -12% ve altı = En Parlak Yeşil, -4% = Yeşil, +2% = Fabrika Civarı Sarı, +13% = Turuncu, +23% = Tam Kırmızı
             const stops = isDark ? [
-                { p: -0.18, s0: '#059669', s1: '#10E892', s2: '#38FFB0', text: '#2CFF9B', glow: 'rgba(44, 255, 155, 0.58)', glowPx: 13 },
-                { p: -0.07, s0: '#0D9488', s1: '#10B981', s2: '#34D399', text: '#34D996', glow: 'rgba(52, 211, 153, 0.42)', glowPx: 9 },
-                { p:  0.00, s0: '#B45309', s1: '#F59E0B', s2: '#FCD34D', text: '#FBBF24', glow: 'rgba(245, 158, 11, 0.36)', glowPx: 7 },
-                { p:  0.09, s0: '#C2410C', s1: '#F97316', s2: '#FB7185', text: '#FB923C', glow: 'rgba(249, 115, 22, 0.44)', glowPx: 9 },
-                { p:  0.20, s0: '#991B1B', s1: '#EF4444', s2: '#FF5C77', text: '#F87171', glow: 'rgba(239, 68, 68, 0.56)', glowPx: 12 }
+                { p: -0.12, s0: '#059669', s1: '#10E892', s2: '#38FFB0', text: '#2CFF9B', glow: 'rgba(44, 255, 155, 0.58)', glowPx: 13 },
+                { p: -0.04, s0: '#0D9488', s1: '#10B981', s2: '#34D399', text: '#34D996', glow: 'rgba(52, 211, 153, 0.42)', glowPx: 9 },
+                { p:  0.02, s0: '#B45309', s1: '#F59E0B', s2: '#FCD34D', text: '#FBBF24', glow: 'rgba(245, 158, 11, 0.36)', glowPx: 7 },
+                { p:  0.13, s0: '#C2410C', s1: '#F97316', s2: '#FB7185', text: '#FB923C', glow: 'rgba(249, 115, 22, 0.44)', glowPx: 9 },
+                { p:  0.23, s0: '#991B1B', s1: '#EF4444', s2: '#FF5C77', text: '#F87171', glow: 'rgba(239, 68, 68, 0.56)', glowPx: 12 }
             ] : [
-                { p: -0.18, s0: '#047857', s1: '#059669', s2: '#10B981', text: '#047857', glow: 'rgba(16, 185, 129, 0.46)', glowPx: 10 },
-                { p: -0.07, s0: '#059669', s1: '#10B981', s2: '#34D399', text: '#059669', glow: 'rgba(16, 185, 129, 0.34)', glowPx: 7 },
-                { p:  0.00, s0: '#B45309', s1: '#D97706', s2: '#F59E0B', text: '#B45309', glow: 'rgba(217, 119, 6, 0.28)', glowPx: 6 },
-                { p:  0.09, s0: '#C2410C', s1: '#EA580C', s2: '#F97316', text: '#C2410C', glow: 'rgba(234, 88, 12, 0.34)', glowPx: 7 },
-                { p:  0.20, s0: '#991B1B', s1: '#DC2626', s2: '#EF4444', text: '#DC2626', glow: 'rgba(220, 38, 38, 0.44)', glowPx: 10 }
+                { p: -0.12, s0: '#047857', s1: '#059669', s2: '#10B981', text: '#047857', glow: 'rgba(16, 185, 129, 0.46)', glowPx: 10 },
+                { p: -0.04, s0: '#059669', s1: '#10B981', s2: '#34D399', text: '#059669', glow: 'rgba(16, 185, 129, 0.34)', glowPx: 7 },
+                { p:  0.02, s0: '#B45309', s1: '#D97706', s2: '#F59E0B', text: '#B45309', glow: 'rgba(217, 119, 6, 0.28)', glowPx: 6 },
+                { p:  0.13, s0: '#C2410C', s1: '#EA580C', s2: '#F97316', text: '#C2410C', glow: 'rgba(234, 88, 12, 0.34)', glowPx: 7 },
+                { p:  0.23, s0: '#991B1B', s1: '#DC2626', s2: '#EF4444', text: '#DC2626', glow: 'rgba(220, 38, 38, 0.44)', glowPx: 10 }
             ];
             if (rel <= stops[0].p) return stops[0];
             if (rel >= stops[stops.length - 1].p) return stops[stops.length - 1];
@@ -4340,10 +4341,10 @@
                 if (arc) arc.style.filter = `drop-shadow(0 0 ${gPal.glowPx}px ${gPal.glow})`;
                 if (sil) sil.style.color = gPal.text;
 
-                if (relDiff <= -0.04) {
+                if (relDiff <= -0.03) {
                     const tier = getEcoPraiseTier(betterPct);
                     if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
-                } else if (relDiff < 0.06) {
+                } else if (relDiff < 0.09) {
                     if (heroCard) heroCard.classList.add('gauge-zone-amber');
                 } else {
                     if (heroCard) heroCard.classList.add('gauge-zone-red');
