@@ -229,7 +229,7 @@
         </div>
 
         <!-- YAKLAŞAN MUAYENE / BAKIM UYARI ŞERİDİ -->
-        <div id="reminder-alert-banner" class="hidden bg-rose-500/12 border-b border-rose-500/25 px-4 py-2.5 items-center justify-between gap-2 z-20">
+        <div id="reminder-alert-banner" class="hidden reminder-banner-smooth bg-rose-500/12 border-b border-rose-500/25 px-4 py-2.5 items-center justify-between gap-2 z-20">
             <div onclick="goToGarageReminders()" class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
                 <i data-lucide="bell-ring" class="w-4 h-4 text-rose-500 shrink-0"></i>
                 <span id="reminder-banner-text" class="text-xs font-extrabold text-rose-700 dark:text-rose-300 truncate"></span>
@@ -413,7 +413,8 @@
                     <input type="file" id="receipt-file-input" accept="image/*" class="hidden" onchange="handleReceiptFileSelected(event)">
                     <button type="button" id="ai-receipt-btn" onclick="triggerAiReceiptScan()" class="w-full text-left premium-card rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer pressable border-emerald-500/30 hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div id="ai-receipt-icon-box" class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <div id="ai-receipt-icon-box" class="ai-scan-box w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <span class="ai-scan-beam" aria-hidden="true"></span>
                                 <i data-lucide="camera" class="w-5 h-5"></i>
                             </div>
                             <div class="min-w-0">
@@ -3313,6 +3314,30 @@
             saveState();
             applyTheme();
             renderAll();
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                icon.classList.remove('theme-icon-spin');
+                void icon.offsetWidth;
+                icon.classList.add('theme-icon-spin');
+            }
+        }
+
+        function flashAiFilledFields(ids) {
+            (ids || []).forEach(id => {
+                const el = typeof id === 'string' ? document.getElementById(id) : id;
+                if (!el) return;
+                el.classList.remove('ai-field-flash');
+                void el.offsetWidth;
+                el.classList.add('ai-field-flash');
+            });
+        }
+
+        function triggerCarSilhouetteGlide() {
+            const sil = document.getElementById('hero-car-silhouette');
+            if (!sil) return;
+            sil.classList.remove('car-glide-in');
+            void sil.offsetWidth;
+            sil.classList.add('car-glide-in');
         }
 
         function fuelDisplayName(fuel) {
@@ -3767,10 +3792,20 @@
                     if (t === tabId) {
                         nav.classList.remove('text-slate-400');
                         nav.classList.add('text-emerald-500');
+                        const ico = nav.querySelector('svg, i');
+                        if (ico) {
+                            ico.classList.remove('nav-icon-pop');
+                            void ico.offsetWidth;
+                            ico.classList.add('nav-icon-pop');
+                        }
                     } else {
                         nav.classList.add('text-slate-400');
                         nav.classList.remove('text-emerald-500');
                     }
+                } else if (nav && t === 'add' && t === tabId) {
+                    nav.classList.remove('nav-icon-pop');
+                    void nav.offsetWidth;
+                    nav.classList.add('nav-icon-pop');
                 }
             });
             if (tabId === 'dashboard') renderDashboard();
@@ -3792,6 +3827,7 @@
             state.activeFuel = fuel;
             saveState();
             renderDashboard();
+            triggerCarSilhouetteGlide();
         }
 
         function setAddEntryMode(mode) {
@@ -5853,6 +5889,7 @@
         }
 
         async function toggleCommunityLike(postId) {
+            window._lastLikedPostId = postId;
             const livePost = liveCommunity.posts.find(p => p.id === postId);
             if (livePost) {
                 if (!window.DepoMetreCloud || !window.DepoMetreCloud.getUser()) {
@@ -6055,7 +6092,7 @@
                                             ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                                             : 'bg-white dark:bg-white/[0.05] text-slate-500 dark:text-slate-400'
                                     }">
-                                        <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+                                        <i data-lucide="thumbs-up" class="w-3.5 h-3.5 ${window._lastLikedPostId === p.id && liked ? 'like-pop' : ''}"></i>
                                         <span>${isEn ? 'Helpful' : 'Faydalı'} (${likeCount})</span>
                                     </button>
                                     ${p.isMine ? `<button type="button" onclick="deleteCommunityPost('${p.id}')" class="text-xs font-bold text-rose-500 hover:underline px-2 py-1">${isEn ? 'Delete' : 'Sil'}</button>` : ''}
@@ -6257,6 +6294,7 @@
             state.activeFuel = car.fuels[0];
             saveState();
             renderAll();
+            triggerCarSilhouetteGlide();
             showToast(state.lang !== 'tr' ? `${formatCarShortLabel(car)} selected` : `${formatCarShortLabel(car)} seçildi`);
         }
 
@@ -6521,8 +6559,13 @@
 
             const btn = document.getElementById('ai-receipt-btn');
             const badge = document.getElementById('ai-scan-badge');
+            const iconBox = document.getElementById('ai-receipt-icon-box');
             window._aiReceiptScanning = true;
-            if (btn) btn.disabled = true;
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('ai-card-scanning');
+            }
+            if (iconBox) iconBox.classList.add('is-scanning');
             if (badge) badge.textContent = tx('Okunuyor...', 'Scanning...', 'Scannt...', 'Skanowanie...');
             setAiScanStatus(
                 tx('Fiş fotoğrafı yapay zeka ile okunuyor...', 'Reading receipt photo with AI...', 'Belegfoto wird per KI gelesen...', 'Odczytywanie paragonu przez AI...'),
@@ -6588,13 +6631,17 @@
                 const litersEl = document.getElementById('entry-liters');
                 const noteEl = document.getElementById('entry-note');
 
-                if (dispUnitPrice > 0 && priceEl) priceEl.value = dispUnitPrice.toFixed(2);
-                if (dispVol > 0 && litersEl) litersEl.value = dispVol.toFixed(2);
+                const filledIds = [];
+                if (d.date) filledIds.push('entry-date');
+                if (dispUnitPrice > 0 && priceEl) { priceEl.value = dispUnitPrice.toFixed(2); filledIds.push('entry-unit-price'); }
+                if (dispVol > 0 && litersEl) { litersEl.value = dispVol.toFixed(2); filledIds.push('entry-liters'); }
                 recalcFromUnitOrLiters();
 
                 if (d.station && noteEl && !noteEl.value.trim()) {
                     noteEl.value = d.station;
+                    filledIds.push('entry-note');
                 }
+                flashAiFilledFields(filledIds);
 
                 const summaryParts = [];
                 if (d.station) summaryParts.push(d.station);
@@ -6624,7 +6671,11 @@
                 setAiScanStatus(errMsg, 'err');
             } finally {
                 window._aiReceiptScanning = false;
-                if (btn) btn.disabled = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('ai-card-scanning');
+                }
+                if (iconBox) iconBox.classList.remove('is-scanning');
                 if (badge) badge.textContent = tx('Tara', 'Scan', 'Scannen', 'Skanuj');
             }
         }
@@ -6724,6 +6775,7 @@
             const fuelSys = document.getElementById(`${prefix}-man-fuel`).value;
             const statusEl = document.getElementById(`${prefix}-man-fetch-status`);
             const fetchBtn = document.getElementById(`btn-${prefix}-fetch-web`)?.closest('button');
+            const fetchIcon = fetchBtn?.querySelector('svg, i');
 
             if (!brand || !model) {
                 statusEl.classList.remove('hidden', 'text-sky-500', 'text-emerald-500');
@@ -6738,6 +6790,7 @@
             }
 
             if (fetchBtn) fetchBtn.disabled = true;
+            if (fetchIcon) fetchIcon.classList.add('ai-icon-spin');
             statusEl.classList.remove('hidden', 'text-rose-500', 'text-emerald-500');
             statusEl.classList.add('text-sky-500');
             statusEl.textContent = tx(
@@ -6767,11 +6820,14 @@
                     document.getElementById(`${prefix}-man-city`).value = Number(parsed.city).toFixed(1);
                     document.getElementById(`${prefix}-man-combined`).value = Number(parsed.combined).toFixed(1);
                     document.getElementById(`${prefix}-man-highway`).value = Number(parsed.highway).toFixed(1);
+                    const flashIds = [`${prefix}-man-city`, `${prefix}-man-combined`, `${prefix}-man-highway`];
                     if (fuelSys === 'dual_lpg') {
                         document.getElementById(`${prefix}-man-lpg-city`).value = (Number(parsed.city) * 1.2).toFixed(1);
                         document.getElementById(`${prefix}-man-lpg-combined`).value = (Number(parsed.combined) * 1.2).toFixed(1);
                         document.getElementById(`${prefix}-man-lpg-highway`).value = (Number(parsed.highway) * 1.2).toFixed(1);
+                        flashIds.push(`${prefix}-man-lpg-city`, `${prefix}-man-lpg-combined`, `${prefix}-man-lpg-highway`);
                     }
+                    flashAiFilledFields(flashIds);
                     if (parsed.bodyType) {
                         window._lastFetchedManualBodyType[prefix] = parsed.bodyType;
                     }
@@ -6795,6 +6851,7 @@
                     : tx('Otomatik bulunamadı, değerleri elle girebilirsin.', 'Could not fetch automatically, please enter manually.', 'Konnte nicht automatisch geladen werden, bitte manuell eingeben.', 'Nie udało się pobrać automatycznie, wpisz ręcznie.');
             } finally {
                 if (fetchBtn) fetchBtn.disabled = false;
+                if (fetchIcon) fetchIcon.classList.remove('ai-icon-spin');
             }
         }
 
@@ -7922,7 +7979,16 @@
                 if (r.bucketKey) state.dismissedReminderAlerts[r.bucketKey] = true;
             });
             saveState();
-            renderReminderAlertBanner();
+            const banner = document.getElementById('reminder-alert-banner');
+            if (banner) {
+                banner.classList.add('reminder-banner-closing');
+                setTimeout(() => {
+                    banner.classList.remove('reminder-banner-closing');
+                    renderReminderAlertBanner();
+                }, 240);
+            } else {
+                renderReminderAlertBanner();
+            }
             showToast(tx(
                 'Bir sonraki hatırlatma gününe kadar gizlendi',
                 'Hidden until the next reminder milestone',
