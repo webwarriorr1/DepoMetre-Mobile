@@ -183,18 +183,18 @@
         </div>
 
         <!-- ÜST HEADER (NET, OPAK VE BLURSUZ) -->
-        <header class="sticky top-0 z-40 bg-slate-50 dark:bg-cockpit-950 border-b border-slate-200 dark:border-white/[0.08] px-3.5 pb-3 safe-top-header flex items-center justify-between gap-1.5">
+        <header class="sticky top-0 z-40 bg-slate-50 dark:bg-cockpit-950 border-b border-slate-200 dark:border-white/[0.08] px-3 sm:px-3.5 pb-3 safe-top-header flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-2 min-w-0 flex-1">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shrink-0">
-                    <i data-lucide="fuel" class="w-5 h-5 text-white stroke-[2.25]"></i>
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shrink-0">
+                    <i data-lucide="fuel" class="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-[2.25]"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-black text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">DepoMetre</span>
-                        <button id="region-toggle-btn" onclick="openRegionModal()" title="Dil & Birim / Language & Units" class="inline-flex items-center gap-1 leading-none px-1.5 py-1 rounded-lg bg-slate-200/80 dark:bg-white/[0.07] hover:bg-emerald-500/15 border border-slate-300/70 dark:border-white/[0.1] shrink-0">
-                            <span id="region-flag-icon" class="text-sm leading-none">🇹🇷</span>
+                    <div class="flex items-center gap-1 min-w-0">
+                        <span class="font-black text-[15px] sm:text-lg tracking-tight text-slate-900 dark:text-white shrink-0">DepoMetre</span>
+                        <button id="region-toggle-btn" onclick="openRegionModal()" title="Dil & Birim / Language & Units" class="inline-flex items-center gap-0.5 leading-none px-1.5 py-1 rounded-lg bg-slate-200/80 dark:bg-white/[0.07] hover:bg-emerald-500/15 border border-slate-300/70 dark:border-white/[0.1] shrink-0">
+                            <span id="region-flag-icon" class="text-xs sm:text-sm leading-none">🇹🇷</span>
                             <span id="region-unit-badge" class="text-[11px] font-extrabold text-slate-700 dark:text-slate-200">₺</span>
-                            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                            <i data-lucide="chevron-down" class="w-2.5 h-2.5 text-slate-400"></i>
                         </button>
                     </div>
                     <p id="header-subtitle" class="text-[11px] sm:text-xs leading-tight text-slate-500 dark:text-slate-400 truncate">Akaryakıt & Tüketim Takibi</p>
@@ -202,12 +202,12 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openCarSelectorModal()" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[132px] sm:max-w-[165px]">
+                <button onclick="openCarSelectorModal()" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[106px] sm:max-w-[155px]">
                     <i data-lucide="car-front" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                     <span id="header-car-name" class="truncate">Fiat Egea 1.4</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                 </button>
-                <button onclick="toggleTheme()" aria-label="Tema Değiştir" class="w-9 h-9 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <button onclick="toggleTheme()" aria-label="Tema Değiştir" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0">
                     <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -261,18 +261,18 @@
                     <div id="hero-praise-sweep" class="eco-praise-sweep" aria-hidden="true"></div>
                     <div class="flex items-center justify-between gap-1.5 mb-2 relative z-[3]">
                         <div class="flex items-center gap-1.5 min-w-0">
-                            <span id="gauge-fuel-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 truncate">LPG Ortalaması</span>
-                            <span id="hero-eco-pill" class="hidden items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
+                            <span id="gauge-fuel-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 whitespace-nowrap">LPG Ortalaması</span>
+                            <span id="hero-eco-pill" class="hidden items-center gap-0.5 text-[11px] font-black px-1.5 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
                             <button type="button" onclick="openMetricInfo('avg_consumption')" aria-label="Bilgi" class="w-6 h-6 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-slate-500 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center text-xs font-black shrink-0">i</button>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="openTripCalcModal()" class="flex items-center gap-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-400 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/15">
-                                <i data-lucide="route" class="w-3.5 h-3.5"></i>
+                            <button type="button" onclick="openTripCalcModal()" class="flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-emerald-600 dark:text-emerald-400 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/15 whitespace-nowrap">
+                                <i data-lucide="route" class="w-3.5 h-3.5 shrink-0"></i>
                                 <span id="btn-trip-calc-label">Yol Hesapla</span>
                             </button>
-                            <button onclick="openCustomizeModal()" aria-label="Özelleştir" title="Özelleştir" class="flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-500 px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04]">
+                            <button onclick="openCustomizeModal()" aria-label="Özelleştir" title="Özelleştir" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-slate-400 hover:text-emerald-500 flex items-center justify-center shrink-0">
                                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                                <span id="btn-customize-label" class="hidden sm:inline">Özelleştir</span>
+                                <span id="btn-customize-label" class="sr-only">Özelleştir</span>
                             </button>
                         </div>
                     </div>
@@ -1151,7 +1151,7 @@
                             <p id="trip-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate">Aktif aracının tüketimine göre tahmini yol tutarı</p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeTripCalcModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button type="button" onclick="closeTripCalcModal()" aria-label="Kapat / Close" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -2359,6 +2359,11 @@
                 : `${sign}${absStr} ${r.currency}`;
         }
 
+        function fmtPct(val) {
+            const p = Math.round(Number(val) || 0);
+            return (state.lang || 'tr') === 'tr' ? `%${p}` : `${p}%`;
+        }
+
         function toDisplayCostPerDist(costPerKm) {
             return (Number(costPerKm) || 0) * getRegion().distFactor;
         }
@@ -2491,6 +2496,12 @@
                 const up = Number((base * mult).toFixed(4));
                 e.unitPrice = up;
                 e.totalTl = Number((e.liters * up).toFixed(2));
+            });
+            const r = getRegion();
+            (state.cars || []).forEach(c => {
+                if (Number(c.lpgKitCost) > 0) {
+                    c.lpgKitCost = r.kitCostPlaceholder;
+                }
             });
         }
 
@@ -4545,7 +4556,7 @@
                                     </div>
                                 </div>
                                 <span class="text-xs font-black px-2 py-0.5 rounded-full ${isPaidOff ? 'eco-pill-glow' : 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'} shrink-0" ${isPaidOff ? `style="${getPositiveGreenStyle(20)}"` : ''}>
-                                    ${isPaidOff ? tx('Amorti Oldu', 'Paid Off', 'Amortisiert', 'Zwrócone') : `%${pct.toFixed(0)}`}
+                                    ${isPaidOff ? tx('Amorti Oldu', 'Paid Off', 'Amortisiert', 'Zwrócone') : fmtPct(pct)}
                                 </span>
                             </div>
                             <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
@@ -4877,11 +4888,11 @@
                         const absStr = Math.abs(deltaFirstLast).toFixed(dec);
                         const trendTxt = higherBetter
                             ? (isImproving
-                                ? (isEn ? `↗ +${absStr} ${unit} better` : `↗ +${absStr} ${unit} iyi`)
-                                : (isEn ? `↘ -${absStr} ${unit} lower` : `↘ -${absStr} ${unit} düşük`))
+                                ? tx(`↗ +${absStr} ${unit} iyi`, `↗ +${absStr} ${unit} better`, `↗ +${absStr} ${unit} besser`, `↗ +${absStr} ${unit} lepiej`)
+                                : tx(`↘ -${absStr} ${unit} düşük`, `↘ -${absStr} ${unit} lower`, `↘ -${absStr} ${unit} tiefer`, `↘ -${absStr} ${unit} mniej`))
                             : (isImproving
-                                ? (isEn ? `↘ ${absStr} ${unit} down` : `↘ ${absStr} ${unit} düşüş`)
-                                : (isEn ? `↗ +${absStr} ${unit} up` : `↗ +${absStr} ${unit} artış`));
+                                ? tx(`↘ ${absStr} ${unit} düşüş`, `↘ ${absStr} ${unit} down`, `↘ ${absStr} ${unit} runter`, `↘ ${absStr} ${unit} mniej`)
+                                : tx(`↗ +${absStr} ${unit} artış`, `↗ +${absStr} ${unit} up`, `↗ +${absStr} ${unit} höher`, `↗ +${absStr} ${unit} więcej`));
                         trendBadgeHtml = `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg whitespace-nowrap shrink-0 ${trColor}">${trendTxt}</span>`;
                     }
 
@@ -4906,11 +4917,11 @@
                     const selVal = vals[selectedIdx];
                     const selPal = getChartBarPalette(selVal, avgVal, isDark, higherBetter);
                     const selCondMap = {
-                        city: isEn ? 'City' : 'Şehir İçi',
-                        combined: isEn ? 'Combined' : 'Karma',
-                        highway: isEn ? 'Highway' : 'Uzun Yol'
+                        city: tx('Şehir İçi', 'City', 'Stadt', 'Miasto'),
+                        combined: tx('Karma', 'Combined', 'Kombiniert', 'Mieszany'),
+                        highway: tx('Uzun Yol', 'Highway', 'Autobahn', 'Trasa')
                     };
-                    const selCond = selCondMap[activeSelected.condition || 'combined'] || (isEn ? 'Combined' : 'Karma');
+                    const selCond = selCondMap[activeSelected.condition || 'combined'] || tx('Karma', 'Combined', 'Kombiniert', 'Mieszany');
                     const selLt100 = (activeSelected.liters / activeSelected.distanceKm) * 100;
                     const selTlKm = activeSelected.totalTl / activeSelected.distanceKm;
 
@@ -5187,8 +5198,8 @@
                 const estFullCost = tankLt * latestPrice;
                 const estRangeKm = estAvgLt > 0 ? (tankLt / estAvgLt) * 100 : 0;
                 const priceSourceLbl = tankEntries.length > 0
-                    ? (isEn ? 'Last pump price' : 'Son alış fiyatı')
-                    : (isEn ? 'Estimated price' : 'Tahmini fiyat');
+                    ? tx('Son alış fiyatı', 'Last pump price', 'Letzter Preis', 'Ostatnia cena')
+                    : tx('Tahmini fiyat', 'Estimated price', 'Schätzpreis', 'Szac. cena');
 
                 fullTankBox.innerHTML = `
                     <div class="premium-card rounded-3xl p-4 space-y-3">
@@ -5294,11 +5305,11 @@
                             const isDown = diffTl <= 0;
                             headerDeltaHtml = `
                                 <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isDown ? 'eco-pill-glow' : 'bg-rose-500/12 text-rose-500'} shrink-0" ${isDown ? `style="${getPositiveGreenStyle(pct)}"` : ''}>
-                                    ${fmtMoney(diffTl, 0, true)} (${isDown ? (isEn ? `${Math.round(pct)}% less` : `%${Math.round(pct)} az`) : (isEn ? `${Math.round(pct)}% more` : `%${Math.round(pct)} fazla`)})
+                                    ${fmtMoney(diffTl, 0, true)} (${isDown ? tx(`%${Math.round(pct)} az`, `${Math.round(pct)}% less`, `${Math.round(pct)}% weniger`, `${Math.round(pct)}% mniej`) : tx(`%${Math.round(pct)} fazla`, `${Math.round(pct)}% more`, `${Math.round(pct)}% mehr`, `${Math.round(pct)}% więcej`)})
                                 </span>
                             `;
                         } else {
-                            headerDeltaHtml = `<span class="text-[11px] font-bold text-slate-400 shrink-0">${isEn ? '1 month logged' : '1 ay kayıtlı'}</span>`;
+                            headerDeltaHtml = `<span class="text-[11px] font-bold text-slate-400 shrink-0">${tx('1 ay kayıtlı', '1 month logged', '1 Monat erfasst', '1 miesiąc')}</span>`;
                         }
 
                         const rowsHtml = months.map((mo, idx) => {
@@ -5318,10 +5329,10 @@
                                         <div class="min-w-0">
                                             <div class="flex items-center gap-1.5">
                                                 <span class="text-xs font-black text-slate-900 dark:text-white">${fmtYm(mo.ym)}</span>
-                                                ${isLatest ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${isEn ? 'Latest' : 'Son Ay'}</span>` : ''}
+                                                ${isLatest ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${tx('Son Ay', 'Latest', 'Aktuell', 'Ostatni')}</span>` : ''}
                                             </div>
                                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                                                ${mo.count} ${isEn ? 'fills' : 'dolum'} • ${fmtDist(mo.totalKm)} • ${fmtVol(mo.totalLt, 1)}
+                                                ${mo.count} ${tx('dolum', 'fills', 'Tank.', 'tank.')} • ${fmtDist(mo.totalKm)} • ${fmtVol(mo.totalLt, 1)}
                                             </p>
                                         </div>
                                         <div class="text-right shrink-0">
@@ -5378,11 +5389,11 @@
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-500 mb-1">${tx(`LPG Taktırma Tutarı (${r.currency})`, `Kit Install Cost (${r.currency})`, `Umrüstungskosten (${r.currency})`, `Koszt montażu (${r.currency})`)}</label>
-                                        <input type="number" id="lpg-kit-cost-input" min="50" step="50" required value="${kitCost > 0 ? kitCost : ''}" placeholder="${r.kitCostPlaceholder}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
+                                        <input type="number" id="lpg-kit-cost-input" min="1" step="1" required value="${kitCost > 0 ? kitCost : ''}" placeholder="${r.kitCostPlaceholder}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-500 mb-1">${tx(`Aylık Ort. ${r.distUnit.toUpperCase()}`, `Avg Monthly ${r.distUnit.toUpperCase()}`, `Ø ${r.distUnit.toUpperCase()} / Monat`, `Śr. ${r.distUnit.toUpperCase()} / mies.`)}</label>
-                                        <input type="number" id="lpg-monthly-km-input" min="30" step="50" required value="${Math.round(toDisplayDist(monthlyKm))}" placeholder="${Math.round(toDisplayDist(1000))}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
+                                        <input type="number" id="lpg-monthly-km-input" min="10" step="1" required value="${Math.round(toDisplayDist(monthlyKm))}" placeholder="${Math.round(toDisplayDist(1000))}" class="w-full h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-2.5 text-xs font-black text-slate-900 dark:text-white">
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2">
@@ -5457,7 +5468,7 @@
                                     <div class="space-y-1">
                                         <div class="flex items-center justify-between text-[11px] font-bold">
                                             <span class="text-slate-500 dark:text-slate-400">${fmtMoney(paidBack, 0)} / ${fmtMoney(kitCost, 0)}</span>
-                                            <span class="text-emerald-600 dark:text-emerald-400">%${pct.toFixed(0)}</span>
+                                            <span class="text-emerald-600 dark:text-emerald-400">${fmtPct(pct)}</span>
                                         </div>
                                         <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
                                             <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${Math.max(paidBack > 0 ? 4 : 0, pct).toFixed(1)}%;"></div>
@@ -5515,34 +5526,34 @@
                                         <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${tx('LPG Tasarruf Sayacı', 'LPG Savings Counter', 'LPG-Sparzähler', 'Licznik oszczędności LPG')}</span>
                                         <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                     </div>
-                                    ${isPositive ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 shrink-0" style="${getPositiveGreenStyle(savedPct)}">%${Math.round(savedPct)} ${isEn ? 'cheaper' : 'ekonomik'}</span>` : ''}
+                                    ${isPositive ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 shrink-0" style="${getPositiveGreenStyle(savedPct)}">${fmtPct(savedPct)} ${tx('ekonomik', 'cheaper', 'günstiger', 'taniej')}</span>` : ''}
                                 </div>
 
                                 <div class="flex items-baseline justify-between gap-2">
                                     <div>
-                                        <p class="text-[11px] font-bold text-slate-500">${isEn ? `Saved over ${fmtDist(lpgM.totalKm)} on LPG` : `${fmtDist(lpgM.totalKm)} LPG sürüşünde cebinde kalan`}</p>
+                                        <p class="text-[11px] font-bold text-slate-500">${tx(`${fmtDist(lpgM.totalKm)} LPG sürüşünde cebinde kalan`, `Saved over ${fmtDist(lpgM.totalKm)} on LPG`, `Ersparnis auf ${fmtDist(lpgM.totalKm)} mit LPG`, `Zaoszczędzono na ${fmtDist(lpgM.totalKm)} (LPG)`)}</p>
                                         <p class="text-2xl font-black tracking-tight mt-0.5" style="${isPositive ? getPositiveGreenStyle(savedPct) : 'color:#D46E6E;'}">
                                             ${fmtMoney(savedTl, 0, true)}
                                         </p>
                                     </div>
                                     <div class="text-right">
-                                        <p class="text-[11px] font-semibold text-slate-500">${isEn ? `Per 100 ${r.distUnit}` : `100 ${r.distUnit}’de`}</p>
+                                        <p class="text-[11px] font-semibold text-slate-500">${tx(`100 ${r.distUnit}’de`, `Per 100 ${r.distUnit}`, `Je 100 ${r.distUnit}`, `Na 100 ${r.distUnit}`)}</p>
                                         <p class="text-sm font-black text-slate-900 dark:text-white">${fmtMoney(savedPer100 * r.distFactor, 0, true)}</p>
                                     </div>
                                 </div>
 
                                 <div class="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs">
                                     <span class="text-slate-500 dark:text-slate-400">
-                                        ${isEn ? `If ${fuelDisplayName('Benzin')}` : 'Benzin Olsaydı'}: <strong class="text-slate-800 dark:text-slate-200">${fmtMoney(petrolEquivTl, 0)}</strong>
+                                        ${tx('Benzin Olsaydı', `If ${fuelDisplayName('Benzin')}`, 'Mit Benzin', 'Na benzynie')}: <strong class="text-slate-800 dark:text-slate-200">${fmtMoney(petrolEquivTl, 0)}</strong>
                                     </span>
                                     <button type="button" onclick="toggleEditRefPetrolPrice()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">
-                                        ${isEn ? `${fuelDisplayName('Benzin')}: ${fmtPricePerVol(petrolPriceInfo.price)}` : `Benzin Baz: ${fmtPricePerVol(petrolPriceInfo.price)}`} ✎
+                                        ${tx(`Benzin Baz: ${fmtPricePerVol(petrolPriceInfo.price)}`, `${fuelDisplayName('Benzin')}: ${fmtPricePerVol(petrolPriceInfo.price)}`, `Benzin: ${fmtPricePerVol(petrolPriceInfo.price)}`, `Benzyna: ${fmtPricePerVol(petrolPriceInfo.price)}`)} ✎
                                     </button>
                                 </div>
                                 ${editingRefPetrolPrice ? `
                                 <form onsubmit="saveRefPetrolPrice(event)" class="flex items-center gap-2 pt-1">
                                     <input type="number" id="ref-petrol-price-input" step="0.01" min="0.1" value="${toDisplayPricePerVol(petrolPriceInfo.price).toFixed(2)}" class="flex-1 h-9 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 text-xs font-black text-slate-900 dark:text-white">
-                                    <button type="submit" class="px-3 h-9 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">${isEn ? 'Save' : 'Kaydet'}</button>
+                                    <button type="submit" class="px-3 h-9 rounded-xl bg-emerald-500 text-white text-xs font-extrabold">${tx('Kaydet', 'Save', 'Speichern', 'Zapisz')}</button>
                                 </form>` : ''}
                                 ${buildLpgPaybackHtml(savedTl, savedPer100, true)}
                             </div>
@@ -5552,7 +5563,7 @@
             }
 
             const countBadge = document.getElementById('details-records-count');
-            if (countBadge) countBadge.textContent = isEn ? `${entries.length} records` : `${entries.length} kayıt`;
+            if (countBadge) countBadge.textContent = tx(`${entries.length} kayıt`, `${entries.length} records`, `${entries.length} Einträge`, `${entries.length} wpisów`);
 
             const listBox = document.getElementById('entries-list-container');
             if (listBox) {
@@ -7630,20 +7641,14 @@
             const top = urgent[0];
             let msg = '';
             if (top.daysLeft < 0) {
-                msg = isEn
-                    ? `${top.title}: overdue by ${Math.abs(top.daysLeft)} days!`
-                    : `${top.title}: ${Math.abs(top.daysLeft)} gün geçti!`;
+                msg = tx(`${top.title}: ${Math.abs(top.daysLeft)} gün geçti!`, `${top.title}: overdue by ${Math.abs(top.daysLeft)} days!`, `${top.title}: ${Math.abs(top.daysLeft)} Tage überfällig!`, `${top.title}: ${Math.abs(top.daysLeft)} dni po terminie!`);
             } else if (top.daysLeft === 0) {
-                msg = isEn
-                    ? `${top.title}: due TODAY!`
-                    : `${top.title}: BUGÜN son gün!`;
+                msg = tx(`${top.title}: BUGÜN son gün!`, `${top.title}: due TODAY!`, `${top.title}: HEUTE fällig!`, `${top.title}: DZIŚ termin!`);
             } else {
-                msg = isEn
-                    ? `${top.title}: ${top.daysLeft} days left`
-                    : `${top.title} için ${top.daysLeft} gün kaldı`;
+                msg = tx(`${top.title} için ${top.daysLeft} gün kaldı`, `${top.title}: ${top.daysLeft} days left`, `${top.title}: noch ${top.daysLeft} Tage`, `${top.title}: za ${top.daysLeft} dni`);
             }
             if (urgent.length > 1) {
-                msg += isEn ? ` (+${urgent.length - 1} more)` : ` (+${urgent.length - 1} diğer)`;
+                msg += tx(` (+${urgent.length - 1} diğer)`, ` (+${urgent.length - 1} more)`, ` (+${urgent.length - 1} weitere)`, ` (+${urgent.length - 1} więcej)`);
             }
             textEl.textContent = msg;
             banner.classList.remove('hidden');
