@@ -406,19 +406,23 @@
                     <p id="add-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Fişin fotoğrafını çek veya değerleri hızlıca gir</p>
                 </div>
 
-                <!-- AI Fiş Tarayıcı Kartı (Yakında Önizleme) -->
-                <button type="button" onclick="onAiReceiptPreviewTap()" class="w-full text-left premium-card rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer pressable border-amber-500/25">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-2xl bg-amber-500/12 text-amber-500 flex items-center justify-center shrink-0">
-                            <i data-lucide="camera" class="w-5 h-5"></i>
+                <!-- AI Fiş Tarayıcı Kartı (Canlı) -->
+                <div class="space-y-1.5">
+                    <input type="file" id="receipt-file-input" accept="image/*" class="hidden" onchange="handleReceiptFileSelected(event)">
+                    <button type="button" id="ai-receipt-btn" onclick="triggerAiReceiptScan()" class="w-full text-left premium-card rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer pressable border-emerald-500/30 hover:border-emerald-500/50 transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="ai-receipt-icon-box" class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="camera" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p id="ai-card-title" class="text-sm font-black text-slate-900 dark:text-white truncate">AI Fiş Tarayıcı</p>
+                                <p id="ai-card-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Fiş fotoğrafını çek veya seç; yakıt, litre ve fiyatı otomatik doldur</p>
+                            </div>
                         </div>
-                        <div class="min-w-0">
-                            <p id="ai-card-title" class="text-sm font-black text-slate-900 dark:text-white truncate">AI Fiş Tarayıcı</p>
-                            <p id="ai-card-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Şu an aktif değil — yakında fiş fotoğrafından otomatik okuyacak</p>
-                        </div>
-                    </div>
-                    <span id="ai-scan-badge" class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[11px] font-extrabold whitespace-nowrap shrink-0">Yakında</span>
-                </button>
+                        <span id="ai-scan-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-extrabold whitespace-nowrap shrink-0 shadow-sm">Tara</span>
+                    </button>
+                    <p id="ai-scan-status" class="hidden text-xs font-bold px-3 py-2 rounded-2xl leading-snug"></p>
+                </div>
 
                 <!-- Veri Giriş Yöntemi Seçici (1: Fişten Elle / 2: Araç Ekranından) -->
                 <div class="flex items-center gap-2">
@@ -2079,7 +2083,8 @@
             'New Fuel Receipt': 'Neue Tankfüllung',
             'Snap a photo of your receipt or enter values manually': 'Beleg erfassen oder Werte schnell eingeben',
             'AI Receipt Scanner': 'KI-Belegscanner',
-            'Not active yet — photo auto-scan is coming soon': 'Noch nicht aktiv — Foto-Scan folgt bald',
+            'Snap or upload a receipt photo to auto-fill fuel, volume & price': 'Beleg fotografieren oder wählen – Kraftstoff, Menge & Preis automatisch ausfüllen',
+            'Scan': 'Scannen',
             'Soon': 'Bald',
             'Fuel Type': 'Kraftstoffart',
             'Date': 'Datum',
@@ -2232,7 +2237,8 @@
             'New Fuel Receipt': 'Nowe tankowanie',
             'Snap a photo of your receipt or enter values manually': 'Zrób zdjęcie paragonu lub wpisz dane ręcznie',
             'AI Receipt Scanner': 'Skaner paragonów AI',
-            'Not active yet — photo auto-scan is coming soon': 'Jeszcze nieaktywny — skanowanie zdjęć wkrótce',
+            'Snap or upload a receipt photo to auto-fill fuel, volume & price': 'Zrób lub wybierz zdjęcie paragonu – paliwo, litry i cena uzupełnią się automatycznie',
+            'Scan': 'Skanuj',
             'Soon': 'Wkrótce',
             'Fuel Type': 'Rodzaj paliwa',
             'Date': 'Data',
@@ -3380,8 +3386,10 @@
             setTxt('add-title', 'Yeni Akaryakıt Fişi', 'New Fuel Receipt');
             setTxt('add-subtitle', 'Fişin fotoğrafını çek veya değerleri hızlıca gir', 'Snap a photo of your receipt or enter values manually');
             setTxt('ai-card-title', 'AI Fiş Tarayıcı', 'AI Receipt Scanner');
-            setTxt('ai-card-desc', 'Şu an aktif değil — yakında fiş fotoğrafından otomatik okuyacak', 'Not active yet — photo auto-scan is coming soon');
-            setTxt('ai-scan-badge', 'Yakında', 'Soon');
+            setTxt('ai-card-desc', 'Fiş fotoğrafını çek veya seç; yakıt, litre ve fiyatı otomatik doldur', 'Snap or upload a receipt photo to auto-fill fuel, volume & price');
+            if (!window._aiReceiptScanning) {
+                setTxt('ai-scan-badge', 'Tara', 'Scan');
+            }
             setTxt('lbl-form-fuel', 'Yakıt Türü', 'Fuel Type');
             setTxtDirect('form-fuel-Benzin', fuelDisplayName('Benzin'));
             setTxtDirect('form-fuel-Motorin', fuelDisplayName('Motorin'));
@@ -6342,11 +6350,186 @@
             }
         }
 
-        function onAiReceiptPreviewTap() {
-            const isEn = state.lang !== 'tr';
-            showToast(isEn
-                ? 'AI Receipt Scanner is coming soon! Enter values manually below for now.'
-                : 'AI Fiş Tarayıcı şu an aktif değil — yakında eklenecek! Şimdilik değerleri aşağıdan hızlıca girebilirsin.');
+        function triggerAiReceiptScan() {
+            if (window._aiReceiptScanning) return;
+            const input = document.getElementById('receipt-file-input');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        function resizeReceiptImageForOcr(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('read_failed'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('img_failed'));
+                    img.onload = () => {
+                        const MAX_DIM = 1400;
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w > MAX_DIM || h > MAX_DIM) {
+                            const scale = MAX_DIM / Math.max(w, h);
+                            w = Math.round(w * scale);
+                            h = Math.round(h * scale);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+                        const base64 = dataUrl.split(',')[1] || '';
+                        resolve({ imageBase64: base64, mimeType: 'image/jpeg' });
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function setAiScanStatus(msg, tone) {
+            const el = document.getElementById('ai-scan-status');
+            if (!el) return;
+            if (!msg) {
+                el.classList.add('hidden');
+                el.textContent = '';
+                return;
+            }
+            el.classList.remove(
+                'hidden',
+                'bg-sky-500/10', 'text-sky-600', 'dark:text-sky-400',
+                'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-400',
+                'bg-amber-500/10', 'text-amber-700', 'dark:text-amber-400',
+                'bg-rose-500/10', 'text-rose-600', 'dark:text-rose-400'
+            );
+            if (tone === 'loading') {
+                el.classList.add('bg-sky-500/10', 'text-sky-600', 'dark:text-sky-400');
+            } else if (tone === 'ok') {
+                el.classList.add('bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-400');
+            } else if (tone === 'warn') {
+                el.classList.add('bg-amber-500/10', 'text-amber-700', 'dark:text-amber-400');
+            } else {
+                el.classList.add('bg-rose-500/10', 'text-rose-600', 'dark:text-rose-400');
+            }
+            el.textContent = msg;
+        }
+
+        async function handleReceiptFileSelected(e) {
+            const file = e?.target?.files?.[0];
+            if (!file) return;
+
+            const btn = document.getElementById('ai-receipt-btn');
+            const badge = document.getElementById('ai-scan-badge');
+            window._aiReceiptScanning = true;
+            if (btn) btn.disabled = true;
+            if (badge) badge.textContent = tx('Okunuyor...', 'Scanning...', 'Scannt...', 'Skanowanie...');
+            setAiScanStatus(
+                tx('Fiş fotoğrafı yapay zeka ile okunuyor...', 'Reading receipt photo with AI...', 'Belegfoto wird per KI gelesen...', 'Odczytywanie paragonu przez AI...'),
+                'loading'
+            );
+
+            try {
+                if (!window.DepoMetreCloud?.scanReceiptAI) {
+                    throw new Error('cloud_unavailable');
+                }
+                const { imageBase64, mimeType } = await resizeReceiptImageForOcr(file);
+                const r = getRegion();
+                const res = await window.DepoMetreCloud.scanReceiptAI({
+                    imageBase64,
+                    mimeType,
+                    country: r.id || 'TR'
+                });
+
+                if (!res.ok) {
+                    throw new Error(res.code || res.error || 'scan_failed');
+                }
+
+                const d = res.data || {};
+                if (!d.isFuelReceipt || (d.liters <= 0 && d.unitPrice <= 0 && d.totalAmount <= 0)) {
+                    setAiScanStatus(
+                        tx('Bu fotoğrafta net akaryakıt fişi verisi okunamadı. Daha net ve yakından çekmeyi deneyebilirsin.', 'Could not read fuel receipt values clearly. Try a closer, sharper photo.', 'Keine klaren Tankbeleg-Daten erkannt. Bitte schärfer fotografieren.', 'Nie udało się odczytać danych paragonu. Spróbuj wyraźniejszego zdjęcia.'),
+                        'warn'
+                    );
+                    return;
+                }
+
+                // Fişten Elle Gir moduna geç
+                setAddEntryMode('manual');
+
+                const car = getActiveCar();
+                if (d.fuel && d.fuel !== 'unknown' && car?.fuels?.includes(d.fuel)) {
+                    selectFormFuel(d.fuel);
+                }
+
+                if (d.date) {
+                    const dateEl = document.getElementById('entry-date');
+                    if (dateEl) dateEl.value = d.date;
+                }
+
+                // Birim dönüşümü (fiş Litre veya Galon olabilir)
+                let dispVol = Number(d.liters) || 0;
+                let dispUnitPrice = Number(d.unitPrice) || 0;
+                const totalAmt = Number(d.totalAmount) || 0;
+
+                if (d.volumeUnit === 'gal' && !r.volIsGallon) {
+                    dispVol = dispVol * L_PER_US_GAL;
+                    if (dispUnitPrice > 0) dispUnitPrice = dispUnitPrice / L_PER_US_GAL;
+                } else if (d.volumeUnit === 'L' && r.volIsGallon) {
+                    dispVol = dispVol / L_PER_US_GAL;
+                    if (dispUnitPrice > 0) dispUnitPrice = dispUnitPrice * L_PER_US_GAL;
+                }
+
+                if (dispVol > 0 && totalAmt > 0 && dispUnitPrice <= 0) {
+                    dispUnitPrice = totalAmt / dispVol;
+                }
+
+                const priceEl = document.getElementById('entry-unit-price');
+                const litersEl = document.getElementById('entry-liters');
+                const noteEl = document.getElementById('entry-note');
+
+                if (dispUnitPrice > 0 && priceEl) priceEl.value = dispUnitPrice.toFixed(2);
+                if (dispVol > 0 && litersEl) litersEl.value = dispVol.toFixed(2);
+                recalcFromUnitOrLiters();
+
+                if (d.station && noteEl && !noteEl.value.trim()) {
+                    noteEl.value = d.station;
+                }
+
+                const summaryParts = [];
+                if (d.station) summaryParts.push(d.station);
+                if (d.fuel && d.fuel !== 'unknown') summaryParts.push(fuelDisplayName(d.fuel));
+                if (dispVol > 0) summaryParts.push(`${dispVol.toFixed(2)} ${r.volUnit}`);
+                if (totalAmt > 0) summaryParts.push(fmtMoney(totalAmt, 2));
+
+                const summaryStr = summaryParts.length ? ` (${summaryParts.join(' • ')})` : '';
+                setAiScanStatus(
+                    tx(
+                        `Fiş okundu${summaryStr}! Değerleri kontrol edip sadece mesafeyi girmen yeterli.`,
+                        `Receipt scanned${summaryStr}! Just verify values and enter distance.`,
+                        `Beleg erkannt${summaryStr}! Werte prüfen und nur noch Strecke eingeben.`,
+                        `Paragon zeskanowany${summaryStr}! Sprawdź dane i wpisz tylko dystans.`
+                    ),
+                    'ok'
+                );
+                showToast(tx('Fiş bilgileri otomatik dolduruldu!', 'Receipt fields auto-filled!', 'Belegdaten automatisch ausgefüllt!', 'Dane paragonu uzupełnione!'));
+
+                const distEl = document.getElementById('entry-distance');
+                if (distEl) setTimeout(() => distEl.focus(), 220);
+            } catch (err) {
+                const errCode = String(err?.message || '');
+                const errMsg = errCode === 'MISSING_SECRET'
+                    ? tx('AI servisi anahtarı henüz aktif edilmedi.', 'AI service key is not configured yet.', 'KI-Schlüssel noch nicht eingerichtet.', 'Klucz AI nie jest jeszcze skonfigurowany.')
+                    : tx('Fiş okunurken bağlantı hatası oluştu. Değerleri aşağıdan elle girebilirsin.', 'Connection error while reading receipt. You can enter values manually below.', 'Verbindungsfehler beim Scannen. Du kannst die Werte unten manuell eingeben.', 'Błąd połączenia podczas skanowania. Możesz wpisać dane ręcznie poniżej.');
+                setAiScanStatus(errMsg, 'err');
+            } finally {
+                window._aiReceiptScanning = false;
+                if (btn) btn.disabled = false;
+                if (badge) badge.textContent = tx('Tara', 'Scan', 'Scannen', 'Skanuj');
+            }
         }
 
         function openCarSelectorModal() {
@@ -6435,44 +6618,54 @@
             }
         }
 
+        window._lastFetchedManualBodyType = {};
+
         async function fetchFactorySpecsFromWeb(prefix) {
             const brand = document.getElementById(`${prefix}-man-brand`).value.trim();
             const model = document.getElementById(`${prefix}-man-model`).value.trim();
             const year = document.getElementById(`${prefix}-man-year`).value.trim();
             const fuelSys = document.getElementById(`${prefix}-man-fuel`).value;
             const statusEl = document.getElementById(`${prefix}-man-fetch-status`);
-            const isEn = state.lang !== 'tr';
+            const fetchBtn = document.getElementById(`btn-${prefix}-fetch-web`)?.closest('button');
 
             if (!brand || !model) {
                 statusEl.classList.remove('hidden', 'text-sky-500', 'text-emerald-500');
                 statusEl.classList.add('text-rose-500');
-                statusEl.textContent = isEn
-                    ? 'Please enter Brand and Model & Engine first.'
-                    : 'Önce Marka ve Model & Motor bilgisini yazmalısın.';
+                statusEl.textContent = tx(
+                    'Önce Marka ve Model & Motor bilgisini yazmalısın.',
+                    'Please enter Brand and Model & Engine first.',
+                    'Bitte zuerst Marke sowie Modell & Motor eingeben.',
+                    'Najpierw wpisz Markę oraz Model i Silnik.'
+                );
                 return;
             }
 
+            if (fetchBtn) fetchBtn.disabled = true;
             statusEl.classList.remove('hidden', 'text-rose-500', 'text-emerald-500');
             statusEl.classList.add('text-sky-500');
-            statusEl.textContent = isEn ? 'Searching factory consumption specs...' : 'İnternetten fabrika verileri aranıyor...';
+            statusEl.textContent = tx(
+                'İnternetten fabrika verileri aranıyor...',
+                'Searching official factory specs online...',
+                'Werksangaben werden online gesucht...',
+                'Wyszukiwanie danych katalogowych online...'
+            );
 
             try {
-                const apiKey = "";
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-                const prompt = `Find official factory fuel consumption (L/100km) for ${year} ${brand} ${model} (${fuelSys === 'Motorin' ? 'Diesel' : 'Petrol'}). Return ONLY valid JSON: {"city": number, "combined": number, "highway": number}`;
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: prompt }] }],
-                        tools: [{ google_search: {} }],
-                        generationConfig: { responseMimeType: 'application/json' }
-                    })
+                if (!window.DepoMetreCloud?.fetchCarSpecsAI) {
+                    throw new Error('cloud_unavailable');
+                }
+                const res = await window.DepoMetreCloud.fetchCarSpecsAI({
+                    brand,
+                    model,
+                    year,
+                    fuel: fuelSys
                 });
-                const data = await res.json();
-                const rawTxt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-                const parsed = JSON.parse(rawTxt);
 
+                if (!res.ok || !res.data) {
+                    throw new Error(res.code || res.error || 'not_found');
+                }
+
+                const parsed = res.data;
                 if (parsed.city && parsed.combined && parsed.highway) {
                     document.getElementById(`${prefix}-man-city`).value = Number(parsed.city).toFixed(1);
                     document.getElementById(`${prefix}-man-combined`).value = Number(parsed.combined).toFixed(1);
@@ -6482,16 +6675,29 @@
                         document.getElementById(`${prefix}-man-lpg-combined`).value = (Number(parsed.combined) * 1.2).toFixed(1);
                         document.getElementById(`${prefix}-man-lpg-highway`).value = (Number(parsed.highway) * 1.2).toFixed(1);
                     }
+                    if (parsed.bodyType) {
+                        window._lastFetchedManualBodyType[prefix] = parsed.bodyType;
+                    }
                     statusEl.classList.remove('text-sky-500');
                     statusEl.classList.add('text-emerald-500');
-                    statusEl.textContent = isEn ? 'Factory specs fetched and filled!' : 'Fabrika verileri bulundu ve kutulara dolduruldu!';
+                    statusEl.textContent = tx(
+                        'Fabrika verileri internetten bulundu ve kutulara dolduruldu!',
+                        'Factory specs fetched online and filled!',
+                        'Werksangaben online gefunden und ausgefüllt!',
+                        'Dane katalogowe pobrane i uzupełnione!'
+                    );
                 } else {
                     throw new Error('No values');
                 }
             } catch (e) {
                 statusEl.classList.remove('text-sky-500');
                 statusEl.classList.add('text-rose-500');
-                statusEl.textContent = isEn ? 'Could not fetch automatically, please enter manually.' : 'Otomatik bulunamadı, değerleri elle girebilirsin.';
+                const code = String(e?.message || '');
+                statusEl.textContent = code === 'MISSING_SECRET'
+                    ? tx('AI servisi anahtarı henüz aktif değil.', 'AI service key is not configured yet.', 'KI-Schlüssel noch nicht eingerichtet.', 'Klucz AI nie jest jeszcze skonfigurowany.')
+                    : tx('Otomatik bulunamadı, değerleri elle girebilirsin.', 'Could not fetch automatically, please enter manually.', 'Konnte nicht automatisch geladen werden, bitte manuell eingeben.', 'Nie udało się pobrać automatycznie, wpisz ręcznie.');
+            } finally {
+                if (fetchBtn) fetchBtn.disabled = false;
             }
         }
 
@@ -6750,9 +6956,10 @@
             const newCar = {
                 id: 'car_' + Date.now(),
                 brand, model, nickname, year,
-                bodyType: 'sedan',
+                bodyType: (window._lastFetchedManualBodyType && window._lastFetchedManualBodyType[prefix]) || 'sedan',
                 fuels, specs
             };
+            if (window._lastFetchedManualBodyType) delete window._lastFetchedManualBodyType[prefix];
             if (nickEl) nickEl.value = '';
 
             if (prefix === 'onb') {

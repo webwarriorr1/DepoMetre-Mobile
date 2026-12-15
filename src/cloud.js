@@ -483,6 +483,48 @@ async function castCommunityPollVote(optionId) {
     }
 }
 
+async function callDepoAiFunction(payload, timeoutMs = 28000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/depometre-ai`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'apikey': SUPABASE_PUBLISHABLE_KEY
+            },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data?.ok) {
+            return {
+                ok: false,
+                code: data?.code || `HTTP_${res.status}`,
+                error: data?.error || `HTTP ${res.status}`
+            };
+        }
+        return { ok: true, data: data.data };
+    } catch (err) {
+        const isTimeout = err?.name === 'AbortError';
+        return {
+            ok: false,
+            code: isTimeout ? 'TIMEOUT' : 'NETWORK',
+            error: isTimeout ? 'timeout' : (err?.message || 'network')
+        };
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function fetchCarSpecsAI({ brand, model, year, fuel }) {
+    return await callDepoAiFunction({ action: 'car_specs', brand, model, year, fuel }, 25000);
+}
+
+async function scanReceiptAI({ imageBase64, mimeType = 'image/jpeg', country = 'TR' }) {
+    return await callDepoAiFunction({ action: 'scan_receipt', imageBase64, mimeType, country }, 30000);
+}
+
 window.DepoMetreCloud = {
     init,
     signUp,
@@ -503,6 +545,8 @@ window.DepoMetreCloud = {
     toggleCommunityPostLike,
     fetchCommunityPoll,
     castCommunityPollVote,
+    fetchCarSpecsAI,
+    scanReceiptAI,
     getUser: () => currentUser,
     getLastSyncedAt: () => lastSyncedAt,
     getSyncStatus: () => syncStatus
