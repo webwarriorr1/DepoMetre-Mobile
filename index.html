@@ -2450,6 +2450,10 @@
             return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
         }
 
+        function buildLpgCylinderSvg(size = 16, cls = '') {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true"><path d="M9.5 2.5h5"/><path d="M12 2.5v3"/><path d="M8.5 7.5V6a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 6v1.5"/><rect x="6" y="7.5" width="12" height="14" rx="4"/><path d="M6 12.5h12"/><path d="M10 16.5h4"/></svg>`;
+        }
+
         function buildEcoTrendSvg(better, size = 13) {
             const r = getRegion();
             const arrowUp = r.consHigherBetter ? better : !better;
@@ -4532,7 +4536,7 @@
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
                                     <div class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                                        <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
+                                        ${buildLpgCylinderSvg(15)}
                                     </div>
                                     <div class="min-w-0">
                                         <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortismanı', 'LPG Kit Payback', 'LPG-Amortisation', 'Zwrot instalacji LPG')}</p>
@@ -4556,7 +4560,7 @@
                         <div onclick="jumpToLpgPayback(true)" class="premium-card rounded-3xl px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer pressable">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                                    <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+                                    ${buildLpgCylinderSvg(17)}
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortisman & Tasarruf', 'LPG Payback & Savings', 'LPG-Amortisation & Sparzähler', 'Zwrot LPG i oszczędności')}</p>
@@ -5483,7 +5487,7 @@
                             <div class="premium-card rounded-3xl p-4 space-y-2.5">
                                 <div class="space-y-1">
                                     <div class="flex items-center gap-1.5">
-                                        <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500"></i>
+                                        ${buildLpgCylinderSvg(16, 'text-emerald-500 shrink-0')}
                                         <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'LPG Savings Counter' : 'LPG Tasarruf Sayacı'}</span>
                                         <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                                     </div>
@@ -5506,7 +5510,7 @@
                             <div class="premium-card rounded-3xl p-4 space-y-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5 min-w-0">
-                                        <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                        ${buildLpgCylinderSvg(16, 'text-emerald-500 shrink-0')}
                                         <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${tx('LPG Tasarruf Sayacı', 'LPG Savings Counter', 'LPG-Sparzähler', 'Licznik oszczędności LPG')}</span>
                                         <button type="button" onclick="openMetricInfo('lpg_savings')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
                                     </div>
@@ -8404,7 +8408,7 @@
                 ${d.yearLpgSavedTl !== null && d.yearLpgSavedTl > 0 ? `
                 <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] px-3.5 py-3 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
-                        <i data-lucide="piggy-bank" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                        ${buildLpgCylinderSvg(16, 'text-emerald-500 shrink-0')}
                         <span class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">${isEn ? `${d.yearStr} LPG Savings` : `${d.yearStr} LPG Tasarrufu`}</span>
                     </div>
                     <span class="text-sm font-black shrink-0" style="${getPositiveGreenStyle(20)}">${fmtMoney(d.yearLpgSavedTl, 0, true)}</span>
