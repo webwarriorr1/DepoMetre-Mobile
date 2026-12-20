@@ -624,17 +624,26 @@ button:active, .pressable:active {
     scroll-margin-top: 90px;
 }
 
-/* Neon çerçeveli AI Yorumu kartı (Neon Pembe + Açık Mavi) */
+/* Neon çerçeveli AI Yorumu kartı (Neon Pembe + Açık Mavi — Yumuşak Akış) */
+@keyframes aiNeonBorderFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 .ai-neon-card {
     position: relative;
     border-radius: 24px;
     padding: 1.75px;
-    background: linear-gradient(135deg, #FF2E97 0%, #F472B6 38%, #38BDF8 72%, #00E5FF 100%);
-    box-shadow: 0 0 24px -4px rgba(255, 46, 151, 0.36), 0 0 22px -4px rgba(0, 229, 255, 0.34);
+    background: linear-gradient(125deg, #FF2E97 0%, #F472B6 24%, #38BDF8 50%, #00E5FF 76%, #FF2E97 100%);
+    background-size: 260% 260%;
+    animation: aiNeonBorderFlow 7s ease-in-out infinite;
+    box-shadow: 0 0 24px -4px rgba(255, 46, 151, 0.34), 0 0 22px -4px rgba(0, 229, 255, 0.32);
 }
 .dark .ai-neon-card {
-    background: linear-gradient(135deg, #FF3EA5 0%, #FF6EC7 36%, #38BDF8 72%, #00F0FF 100%);
-    box-shadow: 0 0 28px -3px rgba(255, 62, 165, 0.45), 0 0 26px -3px rgba(0, 240, 255, 0.42);
+    background: linear-gradient(125deg, #FF3EA5 0%, #FF6EC7 24%, #38BDF8 50%, #00F0FF 76%, #FF3EA5 100%);
+    background-size: 260% 260%;
+    animation: aiNeonBorderFlow 7s ease-in-out infinite;
+    box-shadow: 0 0 28px -3px rgba(255, 62, 165, 0.42), 0 0 26px -3px rgba(0, 240, 255, 0.40);
 }
 .ai-neon-card-inner {
     background: #FFFFFF;
@@ -642,4 +651,10 @@ button:active, .pressable:active {
 }
 .dark .ai-neon-card-inner {
     background: #171A20;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ai-neon-card, .dark .ai-neon-card {
+        animation: none;
+        background-position: 0% 50%;
+    }
 }

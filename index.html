@@ -1497,12 +1497,12 @@
                 <div class="space-y-1.5">
                     <h3 id="briefing-invite-title" class="text-base font-black text-slate-900 dark:text-white">DepoMetre’yi 1 Dakikada Tanı</h3>
                     <p id="briefing-invite-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Kısa, 9 adımlık görsel bir turla uygulamanın tüm temel özelliklerini ekranlar üzerinde hızlıca keşfetmek ister misin?
+                        Kısa, 10 adımlık görsel bir turla DepoMetre’nin ne işe yaradığını ve tüm temel özelliklerini ekranlar üzerinde hızlıca keşfetmek ister misin?
                     </p>
                 </div>
                 <div class="space-y-2 pt-1">
                     <button type="button" id="briefing-invite-start-btn" onclick="startAppBriefing(false)" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-lg shadow-emerald-500/20">
-                        Turu Başlat (9 Adım)
+                        Turu Başlat (10 Adım)
                     </button>
                     <button type="button" id="briefing-invite-skip-btn" onclick="skipAppBriefing()" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 font-bold text-xs">
                         Şimdi Değil, Atla
@@ -2176,8 +2176,8 @@
             'AI Seasonal Analysis': 'KI-Saisonanalyse',
             'Replay App Tour': 'App-Tour erneut ansehen',
             'Get to Know DepoMetre in 1 Minute': 'DepoMetre in 1 Minute kennenlernen',
-            'Want a quick 9-step visual tour to discover all key features directly on the app screens?': 'Möchtest du in 9 kurzen Schritten alle wichtigen Funktionen direkt auf den Bildschirmen entdecken?',
-            'Start Tour (9 Steps)': 'Tour starten (9 Schritte)',
+            'Want a quick 10-step visual tour to discover what DepoMetre does and explore all key features on the screens?': 'Möchtest du in 10 kurzen Schritten erfahren, was DepoMetre kann, und alle Funktionen direkt auf den Bildschirmen entdecken?',
+            'Start Tour (10 Steps)': 'Tour starten (10 Schritte)',
             'Not Now, Skip': 'Später, überspringen',
             'Refuel chart and all records': 'Tankgrafik und alle Einträge',
             'All': 'Alle',
@@ -2336,8 +2336,8 @@
             'AI Seasonal Analysis': 'Analiza sezonowa AI',
             'Replay App Tour': 'Obejrzyj przewodnik ponownie',
             'Get to Know DepoMetre in 1 Minute': 'Poznaj DepoMetre w 1 minutę',
-            'Want a quick 9-step visual tour to discover all key features directly on the app screens?': 'Chcesz w 9 krótkich krokach poznać wszystkie najważniejsze funkcje bezpośrednio na ekranach aplikacji?',
-            'Start Tour (9 Steps)': 'Rozpocznij (9 kroków)',
+            'Want a quick 10-step visual tour to discover what DepoMetre does and explore all key features on the screens?': 'Chcesz w 10 krótkich krokach poznać możliwości DepoMetre i wszystkie kluczowe funkcje bezpośrednio na ekranach?',
+            'Start Tour (10 Steps)': 'Rozpocznij (10 kroków)',
             'Not Now, Skip': 'Nie teraz, pomiń',
             'Refuel chart and all records': 'Wykres tankowań i wszystkie wpisy',
             'All': 'Wszystkie',
@@ -3540,8 +3540,8 @@
             setTxt('details-ai-section-title', 'AI Dönem Yorumu', 'AI Seasonal Analysis');
             setTxt('garage-replay-briefing-text', 'Uygulama Turunu Tekrar İzle', 'Replay App Tour');
             setTxt('briefing-invite-title', 'DepoMetre’yi 1 Dakikada Tanı', 'Get to Know DepoMetre in 1 Minute');
-            setTxt('briefing-invite-desc', 'Kısa, 9 adımlık görsel bir turla uygulamanın tüm temel özelliklerini ekranlar üzerinde hızlıca keşfetmek ister misin?', 'Want a quick 9-step visual tour to discover all key features directly on the app screens?');
-            setTxt('briefing-invite-start-btn', 'Turu Başlat (9 Adım)', 'Start Tour (9 Steps)');
+            setTxt('briefing-invite-desc', 'Kısa, 10 adımlık görsel bir turla DepoMetre’nin ne işe yaradığını ve tüm temel özelliklerini ekranlar üzerinde hızlıca keşfetmek ister misin?', 'Want a quick 10-step visual tour to discover what DepoMetre does and explore all key features on the screens?');
+            setTxt('briefing-invite-start-btn', 'Turu Başlat (10 Adım)', 'Start Tour (10 Steps)');
             setTxt('briefing-invite-skip-btn', 'Şimdi Değil, Atla', 'Not Now, Skip');
             setTxt('filter-ALL', 'Tümü', 'All');
             setTxtDirect('filter-Benzin', fuelDisplayName('Benzin'));
@@ -9446,6 +9446,21 @@
 
         function getBriefingSteps() {
             return [
+                {
+                    tab: 'dashboard',
+                    targetId: null,
+                    title: tx('DepoMetre Nedir?', 'What is DepoMetre?', 'Was ist DepoMetre?', 'Czym jest DepoMetre?'),
+                    desc: tx(
+                        'DepoMetre; aracının gerçekte ne kadar yaktığını, kilometrede kaç lira harcadığını ve yakıttan nasıl tasarruf edebileceğini tek yerde gösteren akıllı yakıt asistanındır. Karmaşık hesaplarla uğraşmadan fişini okut veya yol bilgisayarını yaz; gerisini fabrika, topluluk ve yapay zeka desteğiyle senin yerine takip eder.',
+                        'DepoMetre is your smart fuel assistant that shows how much your car truly burns, what every kilometer or mile costs, and how to save more. No manual math — just scan a receipt or enter your dashboard average, and let factory specs, community data, and AI do the rest.',
+                        'DepoMetre ist dein smarter Kraftstoff-Assistent: Er zeigt dir echten Verbrauch, Kosten pro Kilometer und Sparpotenzial an einem Ort. Kein Rechnen nötig – Beleg scannen oder Bordcomputer eingeben, den Rest erledigen Werksdaten, Community und KI.',
+                        'DepoMetre to inteligentny asystent paliwowy, który w jednym miejscu pokazuje realne spalanie, koszt przejazdu i sposoby na oszczędność. Bez ręcznego liczenia — zeskanuj paragon lub wpisz wynik z komputera, a resztą zajmą się dane katalogowe, społeczność i AI.'
+                    ),
+                    pills: [
+                        tx('Gerçek Tüketim & Maliyet', 'Real Consumption & Cost', 'Echter Verbrauch & Kosten', 'Realne spalanie i koszty'),
+                        tx('Yapay Zeka & Topluluk', 'AI & Community Support', 'KI- & Community-Analyse', 'Wsparcie AI i społeczności')
+                    ]
+                },
                 {
                     tab: 'dashboard',
                     targetId: 'hero-gauge-card',
