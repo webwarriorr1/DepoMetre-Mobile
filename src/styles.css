@@ -595,7 +595,31 @@ button:active, .pressable:active {
 
 @media (prefers-reduced-motion: reduce) {
     .ai-scan-beam, .ai-card-scanning, .ai-field-flash, .ai-icon-spin,
-    .car-glide-in, .theme-icon-spin, .nav-icon-pop, .like-pop {
+    .car-glide-in, .theme-icon-spin, .nav-icon-pop, .like-pop,
+    .briefing-spotlight-target, .ai-shimmer-line {
         animation: none !important;
     }
+}
+
+/* ==================== v57 AI YORUMU & İNTERAKTİF BRİFİNG ==================== */
+@keyframes aiShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.ai-shimmer-line {
+    background: linear-gradient(90deg, rgba(148,163,184,0.14) 25%, rgba(16,185,129,0.20) 50%, rgba(148,163,184,0.14) 75%);
+    background-size: 200% 100%;
+    animation: aiShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes briefingRingPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.85), 0 0 24px 4px rgba(16, 185, 129, 0.28); }
+    50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.95), 0 0 32px 8px rgba(52, 211, 153, 0.38); }
+}
+.briefing-spotlight-target {
+    position: relative !important;
+    z-index: 46 !important;
+    border-radius: 22px;
+    animation: briefingRingPulse 1.8s ease-in-out infinite;
+    scroll-margin-top: 90px;
 }

@@ -345,15 +345,24 @@
 
             <!-- ==================== SEKME 2: DETAYLAR & TREND ==================== -->
             <section id="tab-details" class="hidden space-y-4 tab-panel-anim">
-                <div class="flex items-center justify-between">
-                    <div>
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
                         <h2 id="details-title" class="text-xl font-black text-slate-900 dark:text-white">Tüketim Geçmişi</h2>
                         <p id="details-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Dolum bazlı grafik ve tüm kayıtlar</p>
                     </div>
-                    <div class="flex bg-slate-200/80 dark:bg-cockpit-900 p-1 rounded-xl border border-slate-200 dark:border-white/[0.06]">
+                    <div id="details-chart-mode-toggle" class="flex bg-slate-200/80 dark:bg-cockpit-900 p-1 rounded-xl border border-slate-200 dark:border-white/[0.06] shrink-0">
                         <button id="chart-mode-lt" onclick="setChartMode('lt')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950">Lt/100km</button>
                         <button id="chart-mode-tl" onclick="setChartMode('tl')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500">₺/km</button>
                     </div>
+                </div>
+
+                <!-- Detay Alt Sekme Geçişi: Genel Bakış | AI Yorumu -->
+                <div id="details-subtab-bar" class="grid grid-cols-2 gap-1 bg-slate-200/75 dark:bg-cockpit-900 p-1 rounded-2xl border border-slate-200 dark:border-white/[0.06]">
+                    <button type="button" id="details-subtab-overview" onclick="setDetailsSubTab('overview')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow transition">Genel Bakış</button>
+                    <button type="button" id="details-subtab-ai" onclick="setDetailsSubTab('ai')" class="py-2 rounded-xl text-xs font-bold text-slate-500 transition inline-flex items-center justify-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span id="details-subtab-ai-label">AI Yorumu</span>
+                    </button>
                 </div>
 
                 <!-- Yakıt Filtresi -->
@@ -364,41 +373,47 @@
                     <button id="filter-Motorin" onclick="setDetailsFilter('Motorin')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-cockpit-900 text-slate-500">Motorin</button>
                 </div>
 
-                <!-- Trend Grafiği (Zengin, İnteraktif ve Anlamlı Renk Kodlu) -->
-                <div class="premium-card rounded-3xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <span id="details-trend-title" class="text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">Son Dolumlar Trendi</span>
-                            <button type="button" onclick="openMetricInfo('trend_chart')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                <!-- 1. GENEL BAKIŞ PANELİ (Mevcut tüm grafik, analiz, LPG ve kayıtlar) -->
+                <div id="details-overview-panel" class="space-y-4">
+                    <!-- Trend Grafiği (Zengin, İnteraktif ve Anlamlı Renk Kodlu) -->
+                    <div class="premium-card rounded-3xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span id="details-trend-title" class="text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">Son Dolumlar Trendi</span>
+                                <button type="button" onclick="openMetricInfo('trend_chart')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                            </div>
+                            <span id="chart-avg-tag" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">Ort: --</span>
                         </div>
-                        <span id="chart-avg-tag" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">Ort: --</span>
+                        <div id="trend-chart-container" class="w-full"></div>
                     </div>
-                    <div id="trend-chart-container" class="w-full"></div>
+
+                    <!-- Derin Analiz & Kıyaslama Kartları -->
+                    <div id="details-analytics-container" class="space-y-3"></div>
+
+                    <!-- Tam Depo Maliyeti & Menzil Tahmini -->
+                    <div id="details-full-tank-container"></div>
+
+                    <!-- Aracımın Yılı (Yıllık Özet) Giriş Kartı -->
+                    <div id="details-year-summary-cta"></div>
+
+                    <!-- Aylık Harcama Kıyaslaması -->
+                    <div id="details-monthly-container"></div>
+
+                    <!-- LPG Tasarruf Sayacı (Sadece LPG'li Araçlarda Görünür) -->
+                    <div id="details-lpg-savings-container"></div>
+
+                    <!-- Fiş Listesi -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between px-1">
+                            <span id="details-records-heading" class="text-sm font-extrabold text-slate-800 dark:text-slate-200">Tüm Dolum Kayıtları</span>
+                            <span id="details-records-count" class="text-xs font-bold text-slate-400">0 kayıt</span>
+                        </div>
+                        <div id="entries-list-container" class="space-y-2.5"></div>
+                    </div>
                 </div>
 
-                <!-- Derin Analiz & Kıyaslama Kartları -->
-                <div id="details-analytics-container" class="space-y-3"></div>
-
-                <!-- Tam Depo Maliyeti & Menzil Tahmini -->
-                <div id="details-full-tank-container"></div>
-
-                <!-- Aracımın Yılı (Yıllık Özet) Giriş Kartı -->
-                <div id="details-year-summary-cta"></div>
-
-                <!-- Aylık Harcama Kıyaslaması -->
-                <div id="details-monthly-container"></div>
-
-                <!-- LPG Tasarruf Sayacı (Sadece LPG'li Araçlarda Görünür) -->
-                <div id="details-lpg-savings-container"></div>
-
-                <!-- Fiş Listesi -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between px-1">
-                        <span id="details-records-heading" class="text-sm font-extrabold text-slate-800 dark:text-slate-200">Tüm Dolum Kayıtları</span>
-                        <span id="details-records-count" class="text-xs font-bold text-slate-400">0 kayıt</span>
-                    </div>
-                    <div id="entries-list-container" class="space-y-2.5"></div>
-                </div>
+                <!-- 2. AI YORUMU PANELİ (Dönem Koşullarına Göre Yapay Zeka Değerlendirmesi) -->
+                <div id="details-ai-panel" class="hidden space-y-3 tab-panel-anim"></div>
             </section>
 
             <!-- ==================== SEKME 3: EKLE (YENİ YAKIT FİŞİ) ==================== -->
@@ -732,8 +747,12 @@
                     <div id="garage-history-list" class="space-y-2"></div>
                 </div>
 
-                <!-- Gizlilik Politikası & Kullanım Koşulları Alt Satırı -->
-                <div class="pt-1 pb-2 text-center">
+                <!-- Uygulama Turunu Tekrar İzle & Gizlilik Politikası Alt Satırı -->
+                <div class="pt-1 pb-2 flex flex-col items-center gap-2.5">
+                    <button type="button" onclick="startAppBriefing(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/25 text-xs font-extrabold text-emerald-600 dark:text-emerald-400 transition">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                        <span id="garage-replay-briefing-text">Uygulama Turunu Tekrar İzle</span>
+                    </button>
                     <button type="button" onclick="openPrivacyModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition">
                         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                         <span id="garage-privacy-link-text">Gizlilik Politikası & Kullanım Koşulları</span>
@@ -1473,6 +1492,51 @@
             </div>
         </div>
 
+        <!-- ==================== MODAL 16: İLK AÇILIŞ İSTEĞE BAĞLI UYGULAMA BRİFİNGİ DAVETİ ==================== -->
+        <div id="briefing-invite-modal" onclick="skipAppBriefing()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[74] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 id="briefing-invite-title" class="text-base font-black text-slate-900 dark:text-white">DepoMetre’yi 30 Saniyede Tanı</h3>
+                    <p id="briefing-invite-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Kısa, 5 adımlık görsel bir turla uygulamanın ne işe yaradığını ve hangi özelliklerin nerede olduğunu hızlıca görmek ister misin?
+                    </p>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <button type="button" id="briefing-invite-start-btn" onclick="startAppBriefing(false)" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-lg shadow-emerald-500/20">
+                        Turu Başlat (5 Adım)
+                    </button>
+                    <button type="button" id="briefing-invite-skip-btn" onclick="skipAppBriefing()" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 font-bold text-xs">
+                        Şimdi Değil, Atla
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== OVERLAY: ADIM ADIM İNTERAKTİF BRİFİNG KARTI ==================== -->
+        <div id="briefing-tour-backdrop" class="fixed inset-0 bg-slate-950/45 z-[44] hidden pointer-events-auto" onclick="skipAppBriefing()"></div>
+        <div id="briefing-tour-card" class="fixed left-1/2 -translate-x-1/2 bottom-[84px] w-[calc(100%-24px)] max-w-[430px] z-[55] hidden">
+            <div class="bg-white dark:bg-cockpit-900 border border-emerald-500/35 rounded-3xl p-4 shadow-2xl space-y-3 modal-panel-anim">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="briefing-step-badge" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-black shrink-0">1 / 5</span>
+                        <h4 id="briefing-step-title" class="text-sm font-black text-slate-900 dark:text-white truncate"></h4>
+                    </div>
+                    <button type="button" id="briefing-skip-inline" onclick="skipAppBriefing()" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1.5 py-0.5 shrink-0">Atla</button>
+                </div>
+                <p id="briefing-step-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <div id="briefing-dots" class="flex items-center gap-1.5"></div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="briefing-prev-btn" onclick="prevBriefingStep()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 text-xs font-extrabold">Geri</button>
+                        <button type="button" id="briefing-next-btn" onclick="nextBriefingStep()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-black shadow-sm">İleri</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- ==================== MODAL 15: ANONİM VERİ KATKISI ONAYI ==================== -->
         <div id="anonymous-consent-modal" onclick="closeAnonymousConsentModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[71] hidden items-center justify-center p-4 modal-backdrop-anim">
             <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
@@ -2112,6 +2176,13 @@
             '+ Add First Fuel Receipt': '+ Erste Tankfüllung erfassen',
             'Preview with Sample Data': 'Mit Beispieldaten testen',
             'Consumption History': 'Verbrauchsverlauf',
+            'Overview': 'Übersicht',
+            'AI Insights': 'KI-Analyse',
+            'Replay App Tour': 'App-Tour erneut ansehen',
+            'Get to Know DepoMetre in 30 Seconds': 'DepoMetre in 30 Sekunden kennenlernen',
+            'Want a quick 5-step visual tour showing what the app does and where every feature lives?': 'Möchtest du in 5 kurzen Schritten sehen, was die App kann und wo du alles findest?',
+            'Start Tour (5 Steps)': 'Tour starten (5 Schritte)',
+            'Not Now, Skip': 'Später, überspringen',
             'Refuel chart and all records': 'Tankgrafik und alle Einträge',
             'All': 'Alle',
             'Diesel': 'Diesel',
@@ -2266,6 +2337,13 @@
             '+ Add First Fuel Receipt': '+ Dodaj pierwsze tankowanie',
             'Preview with Sample Data': 'Zobacz przykładowe dane',
             'Consumption History': 'Historia spalania',
+            'Overview': 'Przegląd',
+            'AI Insights': 'Analiza AI',
+            'Replay App Tour': 'Obejrzyj przewodnik ponownie',
+            'Get to Know DepoMetre in 30 Seconds': 'Poznaj DepoMetre w 30 sekund',
+            'Want a quick 5-step visual tour showing what the app does and where every feature lives?': 'Chcesz w 5 krótkich krokach zobaczyć, jak działa aplikacja i gdzie znajdziesz każdą funkcję?',
+            'Start Tour (5 Steps)': 'Rozpocznij (5 kroków)',
+            'Not Now, Skip': 'Nie teraz, pomiń',
             'Refuel chart and all records': 'Wykres tankowań i wszystkie wpisy',
             'All': 'Wszystkie',
             'Diesel': 'Diesel',
@@ -2733,7 +2811,8 @@
                             refPetrolPrice: Number(parsed.refPetrolPrice) > 0 ? Number(parsed.refPetrolPrice) : null,
                             refLpgPrice: Number(parsed.refLpgPrice) > 0 ? Number(parsed.refLpgPrice) : null,
                             reminders: Array.isArray(parsed.reminders) ? parsed.reminders : [],
-                            dismissedReminderAlerts: parsed.dismissedReminderAlerts && typeof parsed.dismissedReminderAlerts === 'object' ? parsed.dismissedReminderAlerts : {}
+                            dismissedReminderAlerts: parsed.dismissedReminderAlerts && typeof parsed.dismissedReminderAlerts === 'object' ? parsed.dismissedReminderAlerts : {},
+                            briefingSeen: !!parsed.briefingSeen
                         };
                         if (key !== STORAGE_KEY) {
                             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) {}
@@ -2762,7 +2841,8 @@
                 refPetrolPrice: null,
                 refLpgPrice: null,
                 reminders: [],
-                dismissedReminderAlerts: {}
+                dismissedReminderAlerts: {},
+                briefingSeen: false
             };
         }
 
@@ -2784,7 +2864,9 @@
                 communityLikes: state.communityLikes || {},
                 communityPollVote: state.communityPollVote || null,
                 refPetrolPrice: state.refPetrolPrice || null,
-                reminders: state.reminders || []
+                refLpgPrice: state.refLpgPrice || null,
+                reminders: state.reminders || [],
+                briefingSeen: !!state.briefingSeen
             };
         }
 
@@ -3460,6 +3542,13 @@
 
             setTxt('details-title', 'Tüketim Geçmişi', 'Consumption History');
             setTxt('details-subtitle', 'Dolum bazlı grafik ve tüm kayıtlar', 'Refuel chart and all records');
+            setTxt('details-subtab-overview', 'Genel Bakış', 'Overview');
+            setTxt('details-subtab-ai-label', 'AI Yorumu', 'AI Insights');
+            setTxt('garage-replay-briefing-text', 'Uygulama Turunu Tekrar İzle', 'Replay App Tour');
+            setTxt('briefing-invite-title', 'DepoMetre’yi 30 Saniyede Tanı', 'Get to Know DepoMetre in 30 Seconds');
+            setTxt('briefing-invite-desc', 'Kısa, 5 adımlık görsel bir turla uygulamanın ne işe yaradığını ve hangi özelliklerin nerede olduğunu hızlıca görmek ister misin?', 'Want a quick 5-step visual tour showing what the app does and where every feature lives?');
+            setTxt('briefing-invite-start-btn', 'Turu Başlat (5 Adım)', 'Start Tour (5 Steps)');
+            setTxt('briefing-invite-skip-btn', 'Şimdi Değil, Atla', 'Not Now, Skip');
             setTxt('filter-ALL', 'Tümü', 'All');
             setTxtDirect('filter-Benzin', fuelDisplayName('Benzin'));
             setTxtDirect('filter-Motorin', fuelDisplayName('Motorin'));
@@ -4891,7 +4980,391 @@
             };
         }
 
+        let detailsSubTab = 'overview';
+        const AI_INSIGHTS_CACHE_KEY = 'depometre_ai_insights_v1';
+        let _aiInsightsMemCache = {};
+        try {
+            const rawAiCache = localStorage.getItem(AI_INSIGHTS_CACHE_KEY);
+            if (rawAiCache) _aiInsightsMemCache = JSON.parse(rawAiCache) || {};
+        } catch (_) {}
+        let _aiInsightsLoadingKey = null;
+
+        function setDetailsSubTab(subTab) {
+            detailsSubTab = subTab === 'ai' ? 'ai' : 'overview';
+            renderDetails();
+        }
+
+        function getCurrentSeasonMeta() {
+            const m = new Date().getMonth();
+            const months = {
+                tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+                en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                pl: ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień']
+            };
+            const l = state.lang || 'tr';
+            const monthLabel = (months[l] || months.tr)[m];
+            if (m === 11 || m <= 1) {
+                return { code: 'winter', label: tx('Kış', 'Winter', 'Winter', 'Zima'), monthLabel };
+            }
+            if (m >= 2 && m <= 4) {
+                return { code: 'spring', label: tx('İlkbahar', 'Spring', 'Frühling', 'Wiosna'), monthLabel };
+            }
+            if (m >= 5 && m <= 7) {
+                return { code: 'summer', label: tx('Yaz', 'Summer', 'Sommer', 'Lato'), monthLabel };
+            }
+            return { code: 'autumn', label: tx('Sonbahar', 'Autumn', 'Herbst', 'Jesień'), monthLabel };
+        }
+
+        function buildAiInsightsContext(car, entries, fuelKey) {
+            const r = getRegion();
+            const m = computeMetrics(entries);
+            const spec = car.specs[fuelKey] || Object.values(car.specs)[0] || { city: 8.5, combined: 7.0, highway: 5.8 };
+            const comm = getCommunityBenchmark(car, fuelKey);
+            const seasonMeta = getCurrentSeasonMeta();
+
+            const userAvgLt = m.avgLt;
+            const factoryLt = Number(spec.combined) || 7.0;
+            const commLt = Number(comm?.avgLt) || factoryLt;
+            const vsFactoryPct = userAvgLt !== null && factoryLt > 0 ? Number((((userAvgLt - factoryLt) / factoryLt) * 100).toFixed(1)) : null;
+            const vsCommunityPct = userAvgLt !== null && commLt > 0 ? Number((((userAvgLt - commLt) / commLt) * 100).toFixed(1)) : null;
+
+            const priced = entries.filter(e => Number(e.unitPrice) > 0);
+            let priceChangePct = null;
+            let latestUnitPrice = null;
+            if (priced.length > 0) {
+                latestUnitPrice = Number(priced[0].unitPrice);
+                if (priced.length >= 2) {
+                    const oldestPrice = Number(priced[priced.length - 1].unitPrice);
+                    if (oldestPrice > 0) {
+                        priceChangePct = Number((((latestUnitPrice - oldestPrice) / oldestPrice) * 100).toFixed(1));
+                    }
+                }
+            }
+
+            let recentConsDeltaPct = null;
+            if (entries.length >= 2) {
+                const newestLt = (entries[0].liters / entries[0].distanceKm) * 100;
+                const prevLt = (entries[1].liters / entries[1].distanceKm) * 100;
+                if (prevLt > 0) recentConsDeltaPct = Number((((newestLt - prevLt) / prevLt) * 100).toFixed(1));
+            }
+
+            const cityCount = entries.filter(e => e.condition === 'city').length;
+            const hwyCount = entries.filter(e => e.condition === 'highway').length;
+
+            return {
+                vehicle: `${car.year} ${car.brand} ${car.model}`,
+                fuel: fuelDisplayName(fuelKey),
+                fuelKey,
+                consUnit: r.consUnit,
+                currency: r.currency,
+                distUnit: r.distUnit,
+                entryCount: entries.length,
+                season: seasonMeta.label,
+                seasonCode: seasonMeta.code,
+                monthLabel: seasonMeta.monthLabel,
+                userAvgLt,
+                factoryLt,
+                commLt,
+                userAvgDisplay: userAvgLt !== null ? Number(toDisplayCons(userAvgLt).toFixed(1)) : null,
+                factoryCombinedDisplay: Number(toDisplayCons(factoryLt).toFixed(1)),
+                communityAvgDisplay: Number(toDisplayCons(commLt).toFixed(1)),
+                vsFactoryPct,
+                vsCommunityPct,
+                costPerDistDisplay: m.costPerKm !== null ? Number(toDisplayCostPerDist(m.costPerKm).toFixed(2)) : null,
+                recentConsDeltaPct,
+                priceChangePct,
+                latestUnitPriceDisplay: latestUnitPrice !== null ? Number(toDisplayPricePerVol(latestUnitPrice).toFixed(2)) : null,
+                citySharePct: entries.length ? Math.round((cityCount / entries.length) * 100) : 0,
+                highwaySharePct: entries.length ? Math.round((hwyCount / entries.length) * 100) : 0,
+                totalDistDisplay: Math.round(toDisplayDist(m.totalKm || 0))
+            };
+        }
+
+        function buildLocalSmartInsights(ctx) {
+            const vf = ctx.vsFactoryPct ?? 0;
+            const vc = ctx.vsCommunityPct ?? 0;
+            const tone = vf <= -3 ? 'eco' : (vf < 9 ? 'normal' : 'high');
+
+            const headline = tone === 'eco'
+                ? tx(`${ctx.season} şartlarına rağmen çok ekonomiksin!`, `Very economical despite ${ctx.season} conditions!`, `Sehr sparsam trotz ${ctx.season}-Bedingungen!`, `Bardzo oszczędnie mimo warunków (${ctx.season})!`)
+                : tone === 'normal'
+                    ? tx(`${ctx.season} döneminde tüketimin dengeli seyrediyor`, `Your consumption is balanced for ${ctx.season}`, `Dein Verbrauch ist im ${ctx.season} ausgewogen`, `Twoje spalanie jest stabilne jak na ${ctx.season}`)
+                    : tx(`${ctx.season} koşullarında tüketimin ortalamanın üstünde`, `Consumption is above average this ${ctx.season}`, `Verbrauch liegt im ${ctx.season} über dem Schnitt`, `Spalanie jest powyżej średniej (${ctx.season})`);
+
+            const summary = tx(
+                `${ctx.vehicle} (${ctx.fuel}) ortalaman ${ctx.userAvgDisplay} ${ctx.consUnit}. Fabrika verisi (${ctx.factoryCombinedDisplay}) ve topluluk ortalaması (${ctx.communityAvgDisplay}) ile kıyaslandığında ${vf <= 0 ? `%${Math.abs(vf).toFixed(0)} daha ekonomik` : `%${vf.toFixed(0)} daha yüksek`} bir tablo görünüyor. ${ctx.monthLabel} (${ctx.season}) koşulları ve ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} maliyeti birlikte değerlendirildiğinde sürüşün ${tone === 'high' ? 'iyileştirmeye açık' : 'gayet sağlıklı'}.`,
+                `Your ${ctx.vehicle} (${ctx.fuel}) averages ${ctx.userAvgDisplay} ${ctx.consUnit}. Compared to factory (${ctx.factoryCombinedDisplay}) and community (${ctx.communityAvgDisplay}), you are ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% more efficient` : `${vf.toFixed(0)}% higher`}. Factoring in ${ctx.monthLabel} (${ctx.season}) conditions and ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, your efficiency looks ${tone === 'high' ? 'ready for a quick tune-up' : 'solid'}.`,
+                `Dein ${ctx.vehicle} (${ctx.fuel}) liegt im Schnitt bei ${ctx.userAvgDisplay} ${ctx.consUnit}. Gegenüber Werk (${ctx.factoryCombinedDisplay}) und Community (${ctx.communityAvgDisplay}) bist du ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% sparsamer` : `${vf.toFixed(0)}% höher`}. Mit Blick auf ${ctx.monthLabel} (${ctx.season}) und ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} ist dein Ergebnis ${tone === 'high' ? 'ausbaufähig' : 'sehr ordentlich'}.`,
+                `Twój ${ctx.vehicle} (${ctx.fuel}) spala średnio ${ctx.userAvgDisplay} ${ctx.consUnit}. W porównaniu z katalogiem (${ctx.factoryCombinedDisplay}) i społecznością (${ctx.communityAvgDisplay}) wynik jest ${vf <= 0 ? `o ${Math.abs(vf).toFixed(0)}% niższy` : `o ${vf.toFixed(0)}% wyższy`}. Uwzględniając warunki (${ctx.monthLabel}, ${ctx.season}) oraz koszt ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, wynik jest ${tone === 'high' ? 'do poprawy' : 'bardzo dobry'}.`
+            );
+
+            const seasonDetail = ctx.seasonCode === 'winter'
+                ? tx(`${ctx.monthLabel} ayında soğuk motor, kalorifer ve kış lastiği tüketimi doğal olarak %6–12 artırır. Bu döneme göre değerin makul.`, `Cold starts, cabin heating, and winter tires in ${ctx.monthLabel} naturally add 6–12% to fuel use.`, `Kaltstarts, Heizung und Winterreifen im ${ctx.monthLabel} erhöhen den Verbrauch typischerweise um 6–12%.`, `Zimny silnik, ogrzewanie i opony zimowe w miesiącu ${ctx.monthLabel} naturalnie podnoszą spalanie o 6–12%.`)
+                : ctx.seasonCode === 'summer'
+                    ? tx(`${ctx.monthLabel} sıcağında klima kullanımı tüketimi %5–10 yukarı çekebilir; özellikle şehir içinde etkisini gösterir.`, `Summer A/C load in ${ctx.monthLabel} can raise fuel consumption by 5–10%, especially in city traffic.`, `Klimaanlagenbetrieb im ${ctx.monthLabel} kann den Verbrauch besonders in der Stadt um 5–10% erhöhen.`, `Klimatyzacja w miesiącu ${ctx.monthLabel} może podnieść spalanie o 5–10%, szczególnie w mieście.`)
+                    : tx(`${ctx.monthLabel} (${ctx.season}) ılıman havasıyla en verimli yakıt tüketimi için ideal bir dönem.`, `${ctx.monthLabel} (${ctx.season}) offers mild temperatures ideal for achieving peak fuel efficiency.`, `${ctx.monthLabel} (${ctx.season}) bietet milde Temperaturen – ideal für niedrigen Verbrauch.`, `${ctx.monthLabel} (${ctx.season}) to umiarkowane temperatury – idealny czas na niskie spalanie.`);
+
+            const priceDetail = ctx.priceChangePct === null
+                ? tx(`Son dolum birim fiyatın ${ctx.latestUnitPriceDisplay} ${ctx.currency}. 2 ve üzeri dolum girdikçe fiyat değişim etkisi burada netleşir.`, `Latest unit price is ${ctx.latestUnitPriceDisplay} ${ctx.currency}. Add 2+ fills to track price-change impact.`, `Letzter Literpreis: ${ctx.latestUnitPriceDisplay} ${ctx.currency}. Ab 2 Tankfüllungen wird der Preistrend sichtbar.`, `Ostatnia cena: ${ctx.latestUnitPriceDisplay} ${ctx.currency}. Po 2+ tankowaniach zobaczysz wpływ zmian cen.`)
+                : ctx.priceChangePct > 1.5
+                    ? tx(`Kayıtların arasında yakıt birim fiyatı +%${ctx.priceChangePct} yükseldi; bu artış doğrudan ${ctx.distUnit} başına maliyetine (${ctx.costPerDistDisplay} ${ctx.currency}) yansıyor.`, `Fuel unit price rose by +${ctx.priceChangePct}% across your records, directly lifting your cost per ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`, `Der Kraftstoffpreis stieg in deinen Einträgen um +${ctx.priceChangePct}%, was die Kosten pro ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}) anhebt.`, `Cena paliwa wzrosła w Twoich wpisach o +${ctx.priceChangePct}%, co wpływa na koszt za ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`)
+                    : ctx.priceChangePct < -1.5
+                        ? tx(`Kayıtların arasında yakıt birim fiyatı %${Math.abs(ctx.priceChangePct)} geriledi; ${ctx.distUnit} maliyetin (${ctx.costPerDistDisplay} ${ctx.currency}) bütçeni rahatlattı.`, `Fuel unit price dropped by ${Math.abs(ctx.priceChangePct)}% across your fills, easing your cost per ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`, `Der Kraftstoffpreis sank um ${Math.abs(ctx.priceChangePct)}% und entlastet deine Kosten pro ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`, `Cena paliwa spadła o ${Math.abs(ctx.priceChangePct)}%, obniżając koszt za ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`)
+                        : tx(`Kayıtların boyunca yakıt birim fiyatı (${ctx.latestUnitPriceDisplay} ${ctx.currency}) oldukça stabil seyretti.`, `Fuel prices (${ctx.latestUnitPriceDisplay} ${ctx.currency}) stayed steady across your logged refuels.`, `Die Kraftstoffpreise (${ctx.latestUnitPriceDisplay} ${ctx.currency}) blieben über deine Einträge stabil.`, `Ceny paliwa (${ctx.latestUnitPriceDisplay} ${ctx.currency}) utrzymywały się na stabilnym poziomie.`);
+
+            const benchDetail = tx(
+                `Fabrika karma verisine göre ${vf <= 0 ? `%${Math.abs(vf).toFixed(1)} daha düşük` : `+%${vf.toFixed(1)} fazla`}, aynı araçtaki topluluk sürücülerine göre ${vc <= 0 ? `%${Math.abs(vc).toFixed(1)} daha ekonomik` : `+%${vc.toFixed(1)} yüksek`}.`,
+                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% below` : `+${vf.toFixed(1)}% above`} factory spec, and ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% more efficient than` : `+${vc.toFixed(1)}% above`} community drivers.`,
+                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% unter` : `+${vf.toFixed(1)}% über`} Werksangabe und ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% sparsamer als` : `+${vc.toFixed(1)}% über`} der Community.`,
+                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% poniżej` : `+${vf.toFixed(1)}% powyżej`} katalogu oraz ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% oszczędniej niż` : `+${vc.toFixed(1)}% powyżej`} społeczności.`
+            );
+
+            const tips = [
+                ctx.seasonCode === 'winter'
+                    ? tx('Sabahları aracı yerinde uzun süre ısıtmak yerine 30–60 saniye sonra düşük devirde yola çıkmak soğuk tüketimini belirgin azaltır.', 'Drive off gently after 30–60 seconds instead of long idling in cold weather to cut winter fuel use.', 'Im Winter nach 30–60 Sekunden sanft losfahren statt lange im Stand warmlaufen zu lassen.', 'Zimą ruszaj delikatnie po 30–60 sekundach zamiast długo rozgrzewać auto na postoju.')
+                    : tx('Lastik basınçlarını ayda bir fabrika değerine göre kontrol etmek tüketimi %3–5 iyileştirir.', 'Checking tire pressure monthly against factory specs easily saves 3–5% fuel.', 'Reifendruck monatlich prüfen spart problemlos 3–5% Kraftstoff.', 'Comiesięczna kontrola ciśnienia w oponach pozwala oszczędzić 3–5% paliwa.'),
+                tx('Mümkün olduğunda sabit hızda ve erken vites geçişiyle sürmek özellikle şehir içi tüketimi dengeler.', 'Smooth acceleration and steady cruising make the biggest difference in city fuel costs.', 'Gleichmäßiges Fahren und frühes Hochschalten senken vor allem den Stadtverbrauch.', 'Płynna jazda i wcześniejsza zmiana biegów najbardziej obniżają spalanie w mieście.')
+            ];
+
+            return {
+                headline,
+                verdictTone: tone,
+                summary,
+                highlights: [
+                    { kind: 'season', title: tx(`${ctx.season} Koşulları`, `${ctx.season} Conditions`, `${ctx.season}-Einfluss`, `Warunki (${ctx.season})`), detail: seasonDetail, tone: ctx.seasonCode === 'winter' || ctx.seasonCode === 'summer' ? 'neutral' : 'positive' },
+                    { kind: 'price', title: tx('Fiyat & Maliyet Trendi', 'Price & Cost Trend', 'Preis- & Kostentrend', 'Trend cen i kosztów'), detail: priceDetail, tone: (ctx.priceChangePct || 0) > 3 ? 'warning' : 'neutral' },
+                    { kind: 'benchmark', title: tx('Fabrika & Topluluk', 'Factory & Community', 'Werk & Community', 'Katalog i społeczność'), detail: benchDetail, tone: tone === 'eco' ? 'positive' : (tone === 'high' ? 'warning' : 'neutral') }
+                ],
+                tips,
+                source: 'local'
+            };
+        }
+
+        function renderAiInsightsCard(panel, data, ctx) {
+            const toneBadge = data.verdictTone === 'eco'
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                : data.verdictTone === 'high'
+                    ? 'bg-rose-500/15 text-rose-500 border-rose-500/30'
+                    : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+
+            const kindIconMap = { season: 'cloud-sun', price: 'banknote', benchmark: 'users' };
+            const hlToneCls = {
+                positive: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400',
+                warning: 'bg-rose-500/10 border-rose-500/25 text-rose-500',
+                neutral: 'bg-sky-500/10 border-sky-500/25 text-sky-600 dark:text-sky-400'
+            };
+
+            const sourcePill = data.source === 'ai'
+                ? tx('Canlı AI Yorumu', 'Live AI Analysis', 'Live KI-Analyse', 'Analiza AI na żywo')
+                : tx('Akıllı Yerel Analiz', 'Smart Local Analysis', 'Smarte lokale Analyse', 'Inteligentna analiza lokalna');
+
+            panel.innerHTML = `
+                <div class="premium-card rounded-3xl p-4 space-y-3.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-10 h-10 rounded-2xl border ${toneBadge} flex items-center justify-center shrink-0">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">${sourcePill}</span>
+                                    <span class="text-[11px] font-bold text-slate-400">${ctx.monthLabel} • ${ctx.season}</span>
+                                </div>
+                                <h3 class="text-sm font-black text-slate-900 dark:text-white leading-snug mt-0.5">${escapeCommunityHtml(data.headline)}</h3>
+                            </div>
+                        </div>
+                        <button type="button" onclick="refreshDetailsAiInsights(true)" aria-label="Yeniden Yorumla" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-emerald-500/15 text-slate-600 dark:text-slate-300 hover:text-emerald-500 text-[11px] font-extrabold inline-flex items-center gap-1 shrink-0">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                            <span>${tx('Yenile', 'Refresh', 'Neu', 'Odśwież')}</span>
+                        </button>
+                    </div>
+
+                    ${ctx.entryCount === 1 ? `
+                        <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 px-3 py-2 text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                            ${tx('İlk kaydına göre ön değerlendirme — 2–3 dolumdan sonra mevsim ve fiyat trendi daha da netleşir.', 'Initial snapshot from 1 fill — seasonal and price trends sharpen after 2–3 fills.', 'Erste Einschätzung aus 1 Tankfüllung – ab 2–3 Einträgen werden Trends noch präziser.', 'Wstępna ocena z 1 wpisu – po 2–3 tankowaniach trendy staną się dokładniejsze.')}
+                        </div>
+                    ` : ''}
+
+                    <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">${escapeCommunityHtml(data.summary)}</p>
+
+                    <div class="grid grid-cols-3 gap-2 text-center pt-0.5">
+                        <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-2">
+                            <p class="text-[10px] font-bold text-slate-500">${tx('Senin Ort.', 'Your Avg', 'Dein Ø', 'Twoja śr.')}</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white mt-0.5">${ctx.userAvgDisplay}</p>
+                        </div>
+                        <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-2">
+                            <p class="text-[10px] font-bold text-slate-500">${tx('Fabrika', 'Factory', 'Werk', 'Katalog')}</p>
+                            <p class="text-sm font-black text-amber-500 mt-0.5">${ctx.factoryCombinedDisplay}</p>
+                        </div>
+                        <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-2">
+                            <p class="text-[10px] font-bold text-slate-500">${tx('Topluluk', 'Community', 'Community', 'Społeczność')}</p>
+                            <p class="text-sm font-black text-sky-500 mt-0.5">${ctx.communityAvgDisplay}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    ${(data.highlights || []).map(h => `
+                        <div class="premium-card rounded-3xl p-3.5 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-2xl border ${hlToneCls[h.tone] || hlToneCls.neutral} flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="${kindIconMap[h.kind] || 'sparkles'}" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-black text-slate-900 dark:text-white">${escapeCommunityHtml(h.title)}</p>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">${escapeCommunityHtml(h.detail)}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                ${Array.isArray(data.tips) && data.tips.length > 0 ? `
+                    <div class="premium-card rounded-3xl p-4 space-y-2">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-500"></i>
+                            <span class="text-xs font-black text-slate-900 dark:text-white">${tx('Bu Dönem İçin Pratik Öneriler', 'Practical Tips for This Period', 'Praktische Tipps für diese Zeit', 'Praktyczne wskazówki na ten okres')}</span>
+                        </div>
+                        <ul class="space-y-1.5">
+                            ${data.tips.map(t => `
+                                <li class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                                    <span>${escapeCommunityHtml(t)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+            `;
+            lucide.createIcons();
+        }
+
+        async function refreshDetailsAiInsights(forceRefresh = false) {
+            const panel = document.getElementById('details-ai-panel');
+            if (!panel || detailsSubTab !== 'ai') return;
+
+            const car = getActiveCar();
+            const fuelKey = detailsFuelFilter === 'ALL'
+                ? (car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0])
+                : detailsFuelFilter;
+            const entries = getCarEntries(car.id, detailsFuelFilter);
+
+            if (entries.length === 0) {
+                panel.innerHTML = `
+                    <div class="premium-card rounded-3xl p-6 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/12 text-emerald-500 flex items-center justify-center mx-auto">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="text-base font-black text-slate-900 dark:text-white">${tx('AI Yorumu İçin Veri Bekleniyor', 'Waiting for Data to Analyze', 'Warte auf Daten für KI-Analyse', 'Brak danych do analizy AI')}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                ${tx(
+                                    'En az 1 yakıt kaydı girdiğinde mevsim koşulları, fiyat değişimi, fabrika ve topluluk verileri birlikte yorumlanır.',
+                                    'Once you log at least 1 fuel entry, AI will analyze your consumption with seasonal conditions, fuel prices, factory and community averages.',
+                                    'Sobald du mindestens 1 Tankfüllung einträgst, wertet die KI Verbrauch, Saison, Preise, Werk und Community gemeinsam aus.',
+                                    'Gdy dodasz co najmniej 1 tankowanie, AI przeanalizuje spalanie z uwzględnieniem pory roku, cen paliw, katalogu i społeczności.'
+                                )}
+                            </p>
+                        </div>
+                        <div class="space-y-2 pt-1">
+                            <button type="button" onclick="switchTab('add')" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow">
+                                ${tx('+ İlk Yakıt Fişini Ekle', '+ Add First Fuel Receipt', '+ Erste Tankfüllung erfassen', '+ Dodaj pierwsze tankowanie')}
+                            </button>
+                            ${!state.isDemoPreview ? `
+                            <button type="button" onclick="loadDemoDataForPreview()" class="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 font-bold text-xs">
+                                ${tx('Örnek Verilerle İncele', 'Preview with Sample Data', 'Mit Beispieldaten testen', 'Zobacz z przykładowymi danymi')}
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const ctx = buildAiInsightsContext(car, entries, fuelKey);
+            const cacheKey = `${car.id}|${detailsFuelFilter}|${entries.length}|${entries[0]?.id}|${state.lang}|${state.region}|${ctx.monthLabel}`;
+
+            if (!forceRefresh && _aiInsightsMemCache[cacheKey]) {
+                renderAiInsightsCard(panel, _aiInsightsMemCache[cacheKey], ctx);
+                return;
+            }
+
+            if (_aiInsightsLoadingKey === cacheKey) return;
+            _aiInsightsLoadingKey = cacheKey;
+
+            panel.innerHTML = `
+                <div class="premium-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-4 h-4 ai-icon-spin"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-black text-slate-900 dark:text-white">${tx('Dönem koşulları ve verilerin analiz ediliyor...', 'Analyzing your data and seasonal conditions...', 'Daten und Saisonbedingungen werden analysiert...', 'Analizowanie danych i warunków sezonowych...')}</p>
+                            <p class="text-[11px] text-slate-500">${ctx.vehicle} • ${ctx.monthLabel} (${ctx.season})</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-1">
+                        <div class="h-3 rounded-full ai-shimmer-line w-11/12"></div>
+                        <div class="h-3 rounded-full ai-shimmer-line w-4/5"></div>
+                        <div class="h-3 rounded-full ai-shimmer-line w-2/3"></div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+
+            let result = null;
+            try {
+                if (navigator.onLine !== false && window.DepoMetreCloud?.fetchAiInsights) {
+                    const res = await window.DepoMetreCloud.fetchAiInsights({ lang: state.lang || 'tr', context: ctx });
+                    if (res.ok && res.data) {
+                        result = res.data;
+                    }
+                }
+            } catch (_) {}
+
+            if (!result) {
+                result = buildLocalSmartInsights(ctx);
+            }
+
+            _aiInsightsLoadingKey = null;
+            _aiInsightsMemCache[cacheKey] = result;
+            try {
+                const keys = Object.keys(_aiInsightsMemCache);
+                if (keys.length > 12) delete _aiInsightsMemCache[keys[0]];
+                localStorage.setItem(AI_INSIGHTS_CACHE_KEY, JSON.stringify(_aiInsightsMemCache));
+            } catch (_) {}
+
+            if (detailsSubTab === 'ai') {
+                renderAiInsightsCard(panel, result, ctx);
+            }
+        }
+
         function renderDetails() {
+            const overviewPanel = document.getElementById('details-overview-panel');
+            const aiPanel = document.getElementById('details-ai-panel');
+            const chartModeToggle = document.getElementById('details-chart-mode-toggle');
+            const subOverviewBtn = document.getElementById('details-subtab-overview');
+            const subAiBtn = document.getElementById('details-subtab-ai');
+
+            if (subOverviewBtn && subAiBtn) {
+                subOverviewBtn.className = detailsSubTab === 'overview'
+                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow transition'
+                    : 'py-2 rounded-xl text-xs font-bold text-slate-500 transition';
+                subAiBtn.className = detailsSubTab === 'ai'
+                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow transition inline-flex items-center justify-center gap-1.5'
+                    : 'py-2 rounded-xl text-xs font-bold text-slate-500 transition inline-flex items-center justify-center gap-1.5';
+            }
+            if (overviewPanel && aiPanel) {
+                if (detailsSubTab === 'ai') {
+                    overviewPanel.classList.add('hidden');
+                    aiPanel.classList.remove('hidden');
+                    if (chartModeToggle) chartModeToggle.classList.add('hidden');
+                } else {
+                    overviewPanel.classList.remove('hidden');
+                    aiPanel.classList.add('hidden');
+                    if (chartModeToggle) chartModeToggle.classList.remove('hidden');
+                }
+            }
+
             const car = getActiveCar();
             const isEn = state.lang !== 'tr';
             const supportedFuels = Array.isArray(car.fuels) && car.fuels.length > 0 ? car.fuels : ['Benzin'];
@@ -4908,13 +5381,18 @@
                     filterContainer.classList.remove('hidden');
                     const filterItems = ['ALL', ...supportedFuels];
                     filterContainer.innerHTML = filterItems.map(f => {
-                        const label = f === 'ALL' ? (isEn ? 'All' : 'Tümü') : fuelDisplayName(f);
+                        const label = f === 'ALL' ? tx('Tümü', 'All', 'Alle', 'Wszystkie') : fuelDisplayName(f);
                         const cls = detailsFuelFilter === f
                             ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shrink-0'
                             : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-cockpit-900 text-slate-500 shrink-0';
                         return `<button id="filter-${f}" onclick="setDetailsFilter('${f}')" class="${cls}">${label}</button>`;
                     }).join('');
                 }
+            }
+
+            if (detailsSubTab === 'ai') {
+                refreshDetailsAiInsights(false);
+                return;
             }
 
             const btnLt = document.getElementById('chart-mode-lt');
@@ -7207,6 +7685,7 @@
             document.getElementById('onboarding-modal').classList.remove('flex');
             renderAll();
             showToast(state.lang !== 'tr' ? 'Your vehicle is ready!' : 'Aracın kaydedildi, hoş geldin!');
+            setTimeout(() => openBriefingInviteIfNeeded(), 420);
         }
 
         function handleAddManualCar(e, prefix) {
@@ -7252,6 +7731,7 @@
                 state.onboarded = true;
                 document.getElementById('onboarding-modal').classList.add('hidden');
                 document.getElementById('onboarding-modal').classList.remove('flex');
+                setTimeout(() => openBriefingInviteIfNeeded(), 420);
             } else {
                 state.cars.push(newCar);
                 closeAddCarModal();
@@ -7450,7 +7930,9 @@
                         activeCarId: state.activeCarId,
                         activeFuel: state.activeFuel,
                         onboarded: state.onboarded,
-                        refPetrolPrice: state.refPetrolPrice || null
+                        refPetrolPrice: state.refPetrolPrice || null,
+                        refLpgPrice: state.refLpgPrice || null,
+                        briefingSeen: !!state.briefingSeen
                     };
                 }
                 const demoCar = JSON.parse(JSON.stringify(DEFAULT_BASE_CAR));
@@ -7506,6 +7988,8 @@
                     state.activeFuel = backup.activeFuel || state.cars[0].fuels[0];
                     state.onboarded = backup.onboarded;
                     state.refPetrolPrice = backup.refPetrolPrice || null;
+                    state.refLpgPrice = backup.refLpgPrice || null;
+                    state.briefingSeen = !!backup.briefingSeen;
                 } else {
                     state.cars = [JSON.parse(JSON.stringify(DEFAULT_BASE_CAR))];
                     state.entries = [];
@@ -7514,6 +7998,7 @@
                     state.activeFuel = DEFAULT_BASE_CAR.fuels[0];
                     state.onboarded = false;
                     state.refPetrolPrice = null;
+                    state.refLpgPrice = null;
                 }
                 editingRefPetrolPrice = false;
                 editingLpgPayback = false;
@@ -8979,6 +9464,201 @@
             renderCloudAccountCard();
         }
 
+        // ==================== İSTEĞE BAĞLI ADIM ADIM UYGULAMA BRİFİNGİ ====================
+        let briefingActive = false;
+        let briefingStepIdx = 0;
+        let briefingCurrentTargetEl = null;
+
+        function getBriefingSteps() {
+            return [
+                {
+                    tab: 'dashboard',
+                    targetId: 'hero-gauge-card',
+                    title: tx('Canlı Tüketim Kadranı', 'Live Consumption Gauge', 'Live-Verbrauchsanzeige', 'Wskaźnik spalania'),
+                    desc: tx(
+                        'Üstteki gösterge arabanın normal mi yoksa fazla mı yaktığını renkle söyler: yeşil ekonomik, sarı normal, kırmızı yüksek. Altında km başına maliyetini anında görürsün.',
+                        'The gauge shows at a glance how efficiently you drive: green is economical, amber is normal, red is high. Right below it, you see your exact cost per distance.',
+                        'Die Anzeige zeigt farblich, wie sparsam du fährst: Grün ist sparsam, Gelb normal, Rot hoch. Direkt darunter siehst du deine Kosten pro Strecke.',
+                        'Wskaźnik pokazuje kolorami styl jazdy: zielony to oszczędnie, żółty w normie, czerwony za dużo. Poniżej od razu widzisz koszt przejazdu.'
+                    )
+                },
+                {
+                    tab: 'dashboard',
+                    targetId: 'btn-trip-calc-label',
+                    useParentBtn: true,
+                    title: tx('Yola Çıkmadan Maliyet Hesapla', 'Trip Cost Calculator', 'Fahrtkosten-Rechner', 'Kalkulator trasy'),
+                    desc: tx(
+                        'Yol Hesapla’ya dokunup gideceğin mesafeyi yaz; arabanın gerçek tüketimine göre yolun tahmini kaç lira tutacağını saniyeler içinde gör.',
+                        'Tap Trip Calc and enter your distance to see the estimated fuel cost for your trip in seconds.',
+                        'Tippe auf Fahrtkosten und gib deine Strecke ein – sofort siehst du die geschätzten Spritkosten.',
+                        'Kliknij Oblicz trasę i wpisz dystans, aby w sekundę poznać szacunkowy koszt paliwa.'
+                    )
+                },
+                {
+                    tab: 'add',
+                    targetId: 'ai-receipt-btn',
+                    title: tx('Fiş Tara veya Yol Bilgisayarından Gir', 'Scan Receipt or Use Trip Computer', 'Beleg scannen oder Bordcomputer', 'Skanuj paragon lub z komputera'),
+                    desc: tx(
+                        'Yakıt aldıktan sonra fişin fotoğrafını çekip otomatik okutabilir, ya da hiç fişle uğraşmadan arabanın ekranındaki ortalamayı yazıp maliyeti anında çıkarabilirsin.',
+                        'Snap a fuel receipt photo for automatic AI fill, or simply enter your dashboard average in Trip Computer mode.',
+                        'Fotografiere den Tankbeleg für automatisches Ausfüllen oder gib einfach den Bordcomputer-Wert ein.',
+                        'Zrób zdjęcie paragonu do automatycznego odczytu AI lub wpisz średnią z ekranu auta w trybie komputera.'
+                    )
+                },
+                {
+                    tab: 'details',
+                    detailsSubTab: 'ai',
+                    targetId: 'details-subtab-bar',
+                    title: tx('Grafikler, LPG & AI Yorumu', 'Charts, LPG & AI Insights', 'Grafiken, LPG & KI-Analyse', 'Wykresy, LPG i Analiza AI'),
+                    desc: tx(
+                        'Detaylar sekmesinde tüketim grafiklerini ve LPG tasarrufunu izlersin. AI Yorumu ise mevsim ve yakıt fiyatlarını hesaba katarak sana sade bir özet çıkarır.',
+                        'Track consumption charts and LPG savings in Details. AI Insights combines your data with seasonal and fuel-price conditions for practical advice.',
+                        'Unter Details siehst du Verbrauchsverläufe und LPG-Ersparnisse. Die KI-Analyse berücksichtigt Saison und Kraftstoffpreise für klare Tipps.',
+                        'W Szczegółach śledzisz wykresy i oszczędności LPG, a Analiza AI uwzględnia porę roku i ceny paliw, dając proste wskazówki.'
+                    )
+                },
+                {
+                    tab: 'garage',
+                    targetId: 'garage-reminders-card',
+                    title: tx('Topluluk, Muayene & Yedekleme', 'Community, Reminders & Backup', 'Community, Termine & Backup', 'Społeczność, terminy i kopia'),
+                    desc: tx(
+                        'Topluluk’ta aynı araca sahip sürücülerle kıyaslama yapabilir, Garajım’da muayene hatırlatıcısı kurup ücretsiz bulut yedekleme ile verilerini koruyabilirsin.',
+                        'Compare with drivers of the same car in Community, set inspection reminders in Garage, and keep your data safe with free cloud backup.',
+                        'Vergleiche dich in der Community mit gleichen Modellen, richte TÜV-Erinnerungen ein und sichere deine Daten kostenlos in der Cloud.',
+                        'Porównuj wyniki w Społeczności, ustaw przypomnienia o przeglądzie w Garażu i chroń dane darmową kopią w chmurze.'
+                    )
+                }
+            ];
+        }
+
+        function clearBriefingSpotlight() {
+            if (briefingCurrentTargetEl) {
+                briefingCurrentTargetEl.classList.remove('briefing-spotlight-target');
+                briefingCurrentTargetEl = null;
+            }
+        }
+
+        function openBriefingInviteIfNeeded() {
+            if (state.briefingSeen || state.isDemoPreview || !state.onboarded) return;
+            const modal = document.getElementById('briefing-invite-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function startAppBriefing(isReplay = false) {
+            const invite = document.getElementById('briefing-invite-modal');
+            if (invite) {
+                invite.classList.add('hidden');
+                invite.classList.remove('flex');
+            }
+            briefingActive = true;
+            briefingStepIdx = 0;
+            renderBriefingStep();
+        }
+
+        function skipAppBriefing() {
+            const invite = document.getElementById('briefing-invite-modal');
+            if (invite) {
+                invite.classList.add('hidden');
+                invite.classList.remove('flex');
+            }
+            clearBriefingSpotlight();
+            briefingActive = false;
+            const bd = document.getElementById('briefing-tour-backdrop');
+            const card = document.getElementById('briefing-tour-card');
+            if (bd) bd.classList.add('hidden');
+            if (card) card.classList.add('hidden');
+            if (!state.briefingSeen) {
+                state.briefingSeen = true;
+                saveState();
+            }
+        }
+
+        function renderBriefingStep() {
+            if (!briefingActive) return;
+            const steps = getBriefingSteps();
+            const step = steps[briefingStepIdx];
+            if (!step) {
+                finishAppBriefing();
+                return;
+            }
+
+            clearBriefingSpotlight();
+            if (step.detailsSubTab) detailsSubTab = step.detailsSubTab;
+            switchTab(step.tab);
+
+            const bd = document.getElementById('briefing-tour-backdrop');
+            const card = document.getElementById('briefing-tour-card');
+            if (bd) bd.classList.remove('hidden');
+            if (card) card.classList.remove('hidden');
+
+            document.getElementById('briefing-step-badge').textContent = `${briefingStepIdx + 1} / ${steps.length}`;
+            document.getElementById('briefing-step-title').textContent = step.title;
+            document.getElementById('briefing-step-desc').textContent = step.desc;
+            document.getElementById('briefing-skip-inline').textContent = tx('Atla', 'Skip', 'Überspringen', 'Pomiń');
+            const prevBtn = document.getElementById('briefing-prev-btn');
+            const nextBtn = document.getElementById('briefing-next-btn');
+            if (prevBtn) {
+                prevBtn.textContent = tx('Geri', 'Back', 'Zurück', 'Wstecz');
+                prevBtn.classList.toggle('hidden', briefingStepIdx === 0);
+            }
+            if (nextBtn) {
+                const isLast = briefingStepIdx === steps.length - 1;
+                nextBtn.textContent = isLast
+                    ? tx('Başla', 'Finish', 'Fertig', 'Gotowe')
+                    : tx('İleri', 'Next', 'Weiter', 'Dalej');
+            }
+
+            const dotsEl = document.getElementById('briefing-dots');
+            if (dotsEl) {
+                dotsEl.innerHTML = steps.map((_, idx) =>
+                    `<span class="h-1.5 rounded-full transition-all ${idx === briefingStepIdx ? 'w-5 bg-emerald-500' : 'w-1.5 bg-slate-300 dark:bg-white/20'}"></span>`
+                ).join('');
+            }
+
+            setTimeout(() => {
+                let target = document.getElementById(step.targetId);
+                if (target && step.useParentBtn) target = target.closest('button') || target;
+                if (target) {
+                    briefingCurrentTargetEl = target;
+                    target.classList.add('briefing-spotlight-target');
+                    try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+                }
+            }, 90);
+        }
+
+        function nextBriefingStep() {
+            const steps = getBriefingSteps();
+            if (briefingStepIdx >= steps.length - 1) {
+                finishAppBriefing();
+                return;
+            }
+            briefingStepIdx += 1;
+            renderBriefingStep();
+        }
+
+        function prevBriefingStep() {
+            if (briefingStepIdx <= 0) return;
+            briefingStepIdx -= 1;
+            renderBriefingStep();
+        }
+
+        function finishAppBriefing() {
+            clearBriefingSpotlight();
+            briefingActive = false;
+            const bd = document.getElementById('briefing-tour-backdrop');
+            const card = document.getElementById('briefing-tour-card');
+            if (bd) bd.classList.add('hidden');
+            if (card) card.classList.add('hidden');
+            state.briefingSeen = true;
+            saveState();
+            detailsSubTab = 'overview';
+            switchTab('dashboard');
+            showToast(tx('Hazırsın! İlk yakıt kaydınla hemen başlayabilirsin.', 'You’re all set! Start with your first fuel log.', 'Alles bereit! Starte jetzt mit deiner ersten Tankfüllung.', 'Gotowe! Możesz zacząć od pierwszego tankowania.'));
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             initAppIcons();
             const dateInput = document.getElementById('entry-date');
@@ -8994,6 +9674,8 @@
                 const onb = document.getElementById('onboarding-modal');
                 onb.classList.remove('hidden');
                 onb.classList.add('flex');
+            } else if (!state.briefingSeen && !state.isDemoPreview) {
+                setTimeout(() => openBriefingInviteIfNeeded(), 650);
             }
             lucide.createIcons();
             checkAndFireReminderNotifications();

@@ -529,6 +529,10 @@ async function scanReceiptAI({ imageBase64, mimeType = 'image/jpeg', country = '
     return await callDepoAiFunction({ action: 'scan_receipt', imageBase64, mimeType, country }, 30000);
 }
 
+async function fetchAiInsights({ lang = 'tr', context = {} }) {
+    return await callDepoAiFunction({ action: 'ai_insights', lang, context }, 22000);
+}
+
 window.DepoMetreCloud = {
     init,
     signUp,
@@ -552,6 +556,7 @@ window.DepoMetreCloud = {
     fetchCarSpecsAI,
     fetchLiveFuelPricesAI,
     scanReceiptAI,
+    fetchAiInsights,
     getUser: () => currentUser,
     getLastSyncedAt: () => lastSyncedAt,
     getSyncStatus: () => syncStatus
