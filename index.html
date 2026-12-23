@@ -290,7 +290,7 @@
                                 <path id="gauge-arc-progress" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;"/>
                             </svg>
                             <div class="absolute bottom-1.5 text-center flex flex-col items-center pointer-events-none">
-                                <!-- Gerçekçi 2D Araç Modeli veya Kullanıcının Kendi Araç Fotoğrafı -->
+                                <!-- Gerçekçi Metalik 2D Araç Modeli -->
                                 <div id="hero-car-silhouette" class="w-[118px] h-[44px] mb-0.5 flex items-center justify-center transition-all duration-300"></div>
                                 <div class="flex items-baseline justify-center gap-1">
                                     <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-none">--</span>
@@ -3928,13 +3928,7 @@
             </svg>`;
         }
 
-        function renderCarVisualHtml(car, variant = 'hero') {
-            if (car && car.photo) {
-                const cls = variant === 'hero'
-                    ? 'w-[106px] h-[42px] object-cover rounded-xl border border-white/25 shadow-md'
-                    : 'w-16 h-11 object-cover rounded-xl border border-slate-200 dark:border-white/10 shadow-sm';
-                return `<img src="${car.photo}" alt="${escapeCommunityHtml(car.brand || '')}" class="${cls}">`;
-            }
+        function renderCarVisualHtml(car) {
             return getCarSilhouetteSVG(car?.bodyType || 'sedan', car?.color || 'silver');
         }
 
@@ -7845,7 +7839,6 @@
                 highway: Number((petrolBase.highway * 1.2).toFixed(1))
             };
 
-            window._editCarDraftPhoto = car.photo || null;
             window._editCarDraftColor = car.color || 'silver';
             window._editCarDraftBody = car.bodyType || 'sedan';
 
@@ -7859,18 +7852,9 @@
 
             fields.innerHTML = `
                 <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">${tx('Araç Görünümü & Fotoğraf', 'Vehicle Visual & Photo', 'Fahrzeugoptik & Foto', 'Wygląd i zdjęcie auta')}</span>
-                        <div class="flex items-center gap-1.5">
-                            <label class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold cursor-pointer">
-                                ${tx(car.photo ? 'Fotoğraf Değiştir' : 'Fotoğraf Ekle', car.photo ? 'Change Photo' : 'Add Photo', car.photo ? 'Foto ändern' : 'Foto wählen', car.photo ? 'Zmień zdjęcie' : 'Dodaj zdjęcie')}
-                                <input type="file" accept="image/*" onchange="handleEditCarPhotoChange(event)" class="hidden">
-                            </label>
-                            <button type="button" id="edit-car-photo-remove-btn" onclick="removeEditCarPhoto()" class="${car.photo ? '' : 'hidden'} px-2 py-1 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-bold">${tx('Kaldır', 'Remove', 'Entfernen', 'Usuń')}</button>
-                        </div>
-                    </div>
+                    <span class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">${tx('Araç Görünümü (Renk & Kasa Tipi)', 'Vehicle Style (Color & Body)', 'Fahrzeugoptik (Farbe & Typ)', 'Wygląd auta (Kolor i nadwozie)')}</span>
                     <div id="edit-car-visual-preview" class="h-16 rounded-2xl bg-white dark:bg-cockpit-950 border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-center p-2">
-                        <div class="w-[126px] h-[46px] flex items-center justify-center">${renderCarVisualHtml(car, 'hero')}</div>
+                        <div class="w-[126px] h-[46px] flex items-center justify-center">${renderCarVisualHtml(car)}</div>
                     </div>
                     <div class="flex items-center justify-between gap-1.5">
                         ${CAR_PAINT_PRESETS.map(c => `
@@ -7968,10 +7952,8 @@
         function refreshEditCarVisualPreview() {
             const box = document.getElementById('edit-car-visual-preview');
             if (!box) return;
-            const fakeCar = { photo: window._editCarDraftPhoto, color: window._editCarDraftColor, bodyType: window._editCarDraftBody, brand: '' };
-            box.innerHTML = `<div class="w-[126px] h-[46px] flex items-center justify-center">${renderCarVisualHtml(fakeCar, 'hero')}</div>`;
-            const rmBtn = document.getElementById('edit-car-photo-remove-btn');
-            if (rmBtn) rmBtn.classList.toggle('hidden', !window._editCarDraftPhoto);
+            const fakeCar = { color: window._editCarDraftColor, bodyType: window._editCarDraftBody };
+            box.innerHTML = `<div class="w-[126px] h-[46px] flex items-center justify-center">${renderCarVisualHtml(fakeCar)}</div>`;
         }
 
         function selectEditCarColor(colorId) {
@@ -7994,40 +7976,10 @@
             refreshEditCarVisualPreview();
         }
 
-        function removeEditCarPhoto() {
-            window._editCarDraftPhoto = null;
-            refreshEditCarVisualPreview();
-        }
-
-        function handleEditCarPhotoChange(event) {
-            const file = event?.target?.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    const maxW = 420;
-                    const scale = Math.min(1, maxW / Math.max(img.width, 1));
-                    const w = Math.max(1, Math.round(img.width * scale));
-                    const h = Math.max(1, Math.round(img.height * scale));
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx2d = canvas.getContext('2d');
-                    ctx2d.drawImage(img, 0, 0, w, h);
-                    window._editCarDraftPhoto = canvas.toDataURL('image/jpeg', 0.78);
-                    refreshEditCarVisualPreview();
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
         function handleSaveEditedSpecs(e) {
             e.preventDefault();
             const car = state.cars.find(c => c.id === editingCarId);
             if (!car) return;
-            car.photo = window._editCarDraftPhoto || null;
             car.color = window._editCarDraftColor || 'silver';
             car.bodyType = window._editCarDraftBody || car.bodyType || 'sedan';
             const nickInput = document.getElementById('edit-car-nickname');
