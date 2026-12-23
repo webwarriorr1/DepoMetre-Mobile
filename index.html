@@ -4731,12 +4731,9 @@
                 const heroStatusEl = document.getElementById('hero-status-text');
                 const isDark = state.theme === 'dark';
 
-                // Kadran rengi ve kart etrafı parlaması: tüketim ortalamasına göre sürekli geçişli dinamik renk
-                const refLt = refInfo.refLt;
-                const rawRel = refLt > 0 ? ((m.avgLt - refLt) / refLt) : 0;
-                const calibratedRel = rawRel > 0 ? Math.max(0, rawRel - refInfo.tolerance) : rawRel;
-                let gaugeRel = calibratedRel;
-                let praisePct = rawRel < 0 ? Math.abs(rawRel) * 100 : 0;
+                // Kadran rengi ve durum metni: 1. kayıtta yargılamasız canlı başlangıç, 2+ kayıtta kendi ortalamana göre
+                let gaugeRel = -0.09;
+                let praisePct = 0;
 
                 if (entries.length === 1) {
                     const benchKey = getVehicleBenchmarkKey(car, state.activeFuel);

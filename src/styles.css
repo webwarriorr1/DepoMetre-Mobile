@@ -301,28 +301,30 @@ button:active, .pressable:active {
 
 /* ==================== GÖRÜNÜMLE EKO ÖVGÜ (COCKPIT ECO GLOW) ==================== */
 .eco-card-tier-1 {
-    border-color: rgba(16, 185, 129, 0.28) !important;
+    border-color: rgba(16, 185, 129, 0.36) !important;
+    box-shadow: 0 8px 26px -10px rgba(16, 185, 129, 0.22), 0 0 0 1px rgba(16, 185, 129, 0.08) inset !important;
 }
 .dark .eco-card-tier-1 {
-    border-color: rgba(52, 211, 153, 0.24) !important;
+    border-color: rgba(52, 211, 153, 0.32) !important;
+    box-shadow: 0 10px 30px -10px rgba(44, 255, 155, 0.18), 0 0 0 1px rgba(44, 255, 155, 0.10) inset !important;
 }
 
 .eco-card-tier-2 {
-    border-color: rgba(16, 185, 129, 0.42) !important;
-    box-shadow: 0 8px 26px -10px rgba(16, 185, 129, 0.22), 0 4px 14px -4px rgba(15, 23, 42, 0.06) !important;
+    border-color: rgba(16, 185, 129, 0.48) !important;
+    box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.28), 0 0 0 1px rgba(16, 185, 129, 0.12) inset !important;
 }
 .dark .eco-card-tier-2 {
-    border-color: rgba(52, 217, 150, 0.36) !important;
-    box-shadow: 0 10px 30px -10px rgba(44, 255, 155, 0.16), 0 4px 16px -6px rgba(0, 0, 0, 0.5) !important;
+    border-color: rgba(52, 217, 150, 0.42) !important;
+    box-shadow: 0 12px 34px -10px rgba(44, 255, 155, 0.24), 0 0 0 1px rgba(44, 255, 155, 0.14) inset !important;
 }
 
 .eco-card-tier-3 {
-    border-color: rgba(5, 150, 105, 0.52) !important;
-    box-shadow: 0 12px 32px -10px rgba(16, 185, 129, 0.3), 0 0 0 1px rgba(16, 185, 129, 0.12) inset !important;
+    border-color: rgba(5, 150, 105, 0.56) !important;
+    box-shadow: 0 14px 36px -10px rgba(16, 185, 129, 0.34), 0 0 0 1px rgba(16, 185, 129, 0.15) inset !important;
 }
 .dark .eco-card-tier-3 {
-    border-color: rgba(44, 255, 155, 0.46) !important;
-    box-shadow: 0 14px 36px -10px rgba(44, 255, 155, 0.24), 0 0 0 1px rgba(44, 255, 155, 0.14) inset !important;
+    border-color: rgba(44, 255, 155, 0.52) !important;
+    box-shadow: 0 16px 40px -10px rgba(44, 255, 155, 0.30), 0 0 0 1px rgba(44, 255, 155, 0.18) inset !important;
 }
 
 .eco-top-gleam {
@@ -340,67 +342,80 @@ button:active, .pressable:active {
 .dark .eco-top-gleam {
     background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.75), rgba(44, 255, 155, 0.95), rgba(52, 211, 153, 0.75), transparent);
 }
-.eco-card-tier-1 .eco-top-gleam { opacity: 0.45; }
-.eco-card-tier-2 .eco-top-gleam { opacity: 0.78; left: 10%; right: 10%; }
+.eco-card-tier-1 .eco-top-gleam { opacity: 0.75; left: 12%; right: 12%; }
+.eco-card-tier-2 .eco-top-gleam { opacity: 0.92; left: 8%; right: 8%; height: 2.5px; }
 .eco-card-tier-3 .eco-top-gleam { opacity: 1; left: 6%; right: 6%; height: 2.5px; }
 
 .eco-ambient-aura {
     position: absolute;
     top: -12px;
     left: 50%;
-    width: 240px;
-    height: 150px;
+    width: 260px;
+    height: 165px;
     transform: translateX(-50%);
     border-radius: 999px;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.55s ease;
-    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.16) 0%, rgba(52, 211, 153, 0.06) 48%, transparent 74%);
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.20) 0%, rgba(52, 211, 153, 0.08) 48%, transparent 74%);
 }
 .dark .eco-ambient-aura {
-    background: radial-gradient(ellipse at center, rgba(44, 255, 155, 0.18) 0%, rgba(16, 185, 129, 0.07) 48%, transparent 74%);
+    background: radial-gradient(ellipse at center, rgba(44, 255, 155, 0.24) 0%, rgba(16, 185, 129, 0.09) 48%, transparent 74%);
 }
-.eco-card-tier-1 .eco-ambient-aura { opacity: 0.45; }
-.eco-card-tier-2 .eco-ambient-aura { opacity: 0.82; }
+.eco-card-tier-1 .eco-ambient-aura {
+    opacity: 0.75;
+    animation: ecoAuraBreath 3.8s ease-in-out infinite;
+}
+.eco-card-tier-2 .eco-ambient-aura {
+    opacity: 0.92;
+    animation: ecoAuraBreath 3.8s ease-in-out infinite;
+}
 .eco-card-tier-3 .eco-ambient-aura {
     opacity: 1;
     animation: ecoAuraBreath 3.8s ease-in-out infinite;
 }
 
-/* Fabrika civarı (sarı/kehribar) ve yüksek tüketim (kırmızı) kokpit tonları */
+/* Dengeli (sarı/kehribar) ve yüksek tüketim (kırmızı) kokpit parlama tonları */
 .gauge-zone-amber {
-    border-color: rgba(245, 158, 11, 0.30) !important;
+    border-color: rgba(245, 158, 11, 0.42) !important;
+    box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.24), 0 0 0 1px rgba(245, 158, 11, 0.12) inset !important;
 }
 .dark .gauge-zone-amber {
-    border-color: rgba(251, 191, 36, 0.26) !important;
+    border-color: rgba(251, 191, 36, 0.38) !important;
+    box-shadow: 0 12px 34px -10px rgba(251, 191, 36, 0.22), 0 0 0 1px rgba(251, 191, 36, 0.14) inset !important;
 }
 .gauge-zone-amber .eco-top-gleam {
-    opacity: 0.65;
-    left: 14%;
-    right: 14%;
-    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.8), rgba(252, 211, 77, 0.92), rgba(245, 158, 11, 0.8), transparent);
+    opacity: 0.88;
+    left: 10%;
+    right: 10%;
+    height: 2.5px;
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.85), rgba(252, 211, 77, 0.96), rgba(245, 158, 11, 0.85), transparent);
 }
 .gauge-zone-amber .eco-ambient-aura {
-    opacity: 0.52;
-    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.14) 0%, rgba(251, 191, 36, 0.05) 48%, transparent 74%);
+    opacity: 0.88;
+    animation: ecoAuraBreath 3.8s ease-in-out infinite;
+    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.20) 0%, rgba(251, 191, 36, 0.08) 48%, transparent 74%);
 }
 
 .gauge-zone-red {
-    border-color: rgba(239, 68, 68, 0.36) !important;
+    border-color: rgba(239, 68, 68, 0.46) !important;
+    box-shadow: 0 10px 30px -10px rgba(239, 68, 68, 0.26), 0 0 0 1px rgba(239, 68, 68, 0.12) inset !important;
 }
 .dark .gauge-zone-red {
-    border-color: rgba(248, 113, 113, 0.34) !important;
-    box-shadow: 0 10px 28px -12px rgba(239, 68, 68, 0.22), 0 4px 16px -6px rgba(0, 0, 0, 0.5) !important;
+    border-color: rgba(248, 113, 113, 0.44) !important;
+    box-shadow: 0 12px 34px -10px rgba(239, 68, 68, 0.28), 0 0 0 1px rgba(248, 113, 113, 0.16) inset !important;
 }
 .gauge-zone-red .eco-top-gleam {
-    opacity: 0.82;
-    left: 10%;
-    right: 10%;
-    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.85), rgba(251, 113, 133, 0.95), rgba(239, 68, 68, 0.85), transparent);
+    opacity: 0.92;
+    left: 8%;
+    right: 8%;
+    height: 2.5px;
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.88), rgba(251, 113, 133, 0.98), rgba(239, 68, 68, 0.88), transparent);
 }
 .gauge-zone-red .eco-ambient-aura {
-    opacity: 0.72;
-    background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.17) 0%, rgba(248, 113, 113, 0.06) 48%, transparent 74%);
+    opacity: 0.92;
+    animation: ecoAuraBreath 3.8s ease-in-out infinite;
+    background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.22) 0%, rgba(248, 113, 113, 0.09) 48%, transparent 74%);
 }
 
 @keyframes ecoAuraBreath {
