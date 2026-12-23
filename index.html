@@ -293,14 +293,14 @@
                                 <!-- Kasa Tipine Göre Şık Araç Silüeti -->
                                 <div id="hero-car-silhouette" class="w-[100px] h-8 mb-0.5 text-slate-600 dark:text-slate-300 transition-colors duration-300"></div>
                                 <div class="flex items-baseline justify-center gap-1">
-                                    <span id="hero-avg-lt" class="text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-none">--</span>
-                                    <span id="hero-avg-unit" class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
+                                    <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-none">--</span>
+                                    <span id="hero-avg-unit" class="text-xs font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
                                 </div>
                             </div>
                         </div>
                         <div class="w-full flex items-center justify-center gap-1.5 flex-wrap mt-2 mb-1 px-2 text-center">
                             <span id="hero-eco-pill" class="hidden items-center gap-0.5 text-xs font-black px-2 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
-                            <p id="hero-status-text" class="text-sm font-bold text-slate-500 dark:text-slate-400 leading-snug">İlk yakıt kaydı bekleniyor</p>
+                            <p id="hero-status-text" class="text-xs font-bold text-slate-500 dark:text-slate-400 leading-snug">İlk yakıt kaydı bekleniyor</p>
                         </div>
                     </div>
 
@@ -308,15 +308,15 @@
                     <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 min-w-0">
                             <p id="lbl-cost-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">KM Maliyeti</p>
-                            <p id="hero-cost-km" class="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-1 whitespace-nowrap">-- ₺</p>
+                            <p id="hero-cost-km" class="text-base font-black text-emerald-600 dark:text-emerald-400 mt-0.5 whitespace-nowrap">-- ₺</p>
                         </div>
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 min-w-0">
                             <p id="lbl-total-lt" class="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Toplam Harcama</p>
-                            <p id="hero-total-lt" class="text-lg font-black text-slate-900 dark:text-white mt-1 whitespace-nowrap">0 ₺</p>
+                            <p id="hero-total-lt" class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">0 ₺</p>
                         </div>
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 min-w-0">
                             <p id="lbl-total-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Toplam Yol</p>
-                            <p id="hero-total-km" class="text-lg font-black text-slate-900 dark:text-white mt-1 whitespace-nowrap">0 km</p>
+                            <p id="hero-total-km" class="text-base font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">0 km</p>
                         </div>
                     </div>
                 </div>
@@ -4816,23 +4816,23 @@
                     <div class="premium-card ${lastIsEcoWin ? 'eco-mini-praise' : ''} rounded-3xl p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-base font-extrabold text-slate-900 dark:text-white">${tx('Son Dolum', 'Last Refuel', 'Letzte Tankfüllung', 'Ostatnie tankowanie')}</span>
+                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Son Dolum', 'Last Refuel', 'Letzte Tankfüllung', 'Ostatnie tankowanie')}</span>
                                 ${lastIsEcoWin ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full eco-pill-glow" style="${getPositiveGreenStyle(lastBetterPct)}">${buildEcoLeafSvg(11)}</span>` : ''}
                             </div>
                             <span class="text-xs font-bold text-slate-400">${last.date}</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="${lastIsEcoWin ? 'eco-tile-praise' : 'bg-slate-100 dark:bg-white/[0.03]'} rounded-2xl p-3">
+                            <div class="${lastIsEcoWin ? 'eco-tile-praise' : 'bg-slate-100 dark:bg-white/[0.03]'} rounded-2xl p-2.5">
                                 <p class="text-xs font-semibold text-slate-500">${tx('Tüketim', 'Consumption', 'Verbrauch', 'Spalanie')}</p>
-                                <p class="text-lg font-black text-emerald-500 mt-0.5" ${lastIsEcoWin ? `style="${getPositiveGreenStyle(lastBetterPct)}"` : ''}>${fmtCons(lLt100, true)}</p>
+                                <p class="text-base font-black text-emerald-500 mt-0.5" ${lastIsEcoWin ? `style="${getPositiveGreenStyle(lastBetterPct)}"` : ''}>${fmtCons(lLt100, true)}</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs font-semibold text-slate-500">${tx('Mesafe', 'Distance', 'Strecke', 'Dystans')}</p>
-                                <p class="text-lg font-black text-slate-900 dark:text-white mt-0.5">${fmtDist(last.distanceKm)}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtDist(last.distanceKm)}</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs font-semibold text-slate-500">${tx('Tutar', 'Amount', 'Betrag', 'Kwota')}</p>
-                                <p class="text-lg font-black text-slate-900 dark:text-white mt-0.5">${fmtMoney(last.totalTl, 0)}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtMoney(last.totalTl, 0)}</p>
                             </div>
                         </div>
                         ${prevCompareBadge}
@@ -4851,17 +4851,17 @@
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-base font-extrabold text-slate-900 dark:text-white">${tx('Tam Depo & Menzil', 'Full Tank & Range', 'Volltank & Reichweite', 'Pełny bak i zasięg')}</span>
+                            <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Tam Depo & Menzil', 'Full Tank & Range', 'Volltank & Reichweite', 'Pełny bak i zasięg')}</span>
                             <span class="text-xs font-bold text-slate-400">${fmtVol(tankLt, 0)}</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5 text-center">
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs font-semibold text-slate-500">${tx('1 Tam Depo', '1 Full Tank', '1 Volltank', '1 Pełny bak')}</p>
-                                <p class="text-lg font-black text-slate-900 dark:text-white mt-0.5">~${fmtMoney(fullTankCost, 0)}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">~${fmtMoney(fullTankCost, 0)}</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs font-semibold text-slate-500">${tx('Tahmini Menzil', 'Est. Range', 'Reichweite', 'Zasięg')}</p>
-                                <p class="text-lg font-black text-emerald-500 mt-0.5">~${fmtDist(fullTankRangeKm)}</p>
+                                <p class="text-base font-black text-emerald-500 mt-0.5">~${fmtDist(fullTankRangeKm)}</p>
                             </div>
                         </div>
                     </div>
@@ -4877,10 +4877,10 @@
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
                         <div>
-                            <p class="text-base font-extrabold text-slate-900 dark:text-white">${tx('Bu Ayki Harcama', 'This Month’s Spend', 'Ausgaben diesen Monat', 'Wydatki w tym miesiącu')}</p>
+                            <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Bu Ayki Harcama', 'This Month’s Spend', 'Ausgaben diesen Monat', 'Wydatki w tym miesiącu')}</p>
                             <p class="text-xs font-semibold text-slate-500">${ym}</p>
                         </div>
-                        <p class="text-xl font-black text-emerald-500">${fmtMoney(monthTotal, 0)}</p>
+                        <p class="text-lg font-black text-emerald-500">${fmtMoney(monthTotal, 0)}</p>
                     </div>
                 `);
             }
