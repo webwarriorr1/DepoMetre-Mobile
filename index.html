@@ -1571,7 +1571,7 @@
 
         const WIDGET_DEFINITIONS = [
             { id: 'last_fill', title: 'Son Dolum Özeti', titleEn: 'Last Refuel Summary', titleDe: 'Letzte Tankfüllung', titlePl: 'Ostatnie tankowanie', desc: 'En son girdiğin dolumun tüketim, mesafe ve tutarı', descEn: 'Consumption, distance and cost of your latest fill', descDe: 'Verbrauch, Strecke und Betrag deiner letzten Füllung', descPl: 'Spalanie, dystans i kwota ostatniego tankowania' },
-            { id: 'full_tank', title: 'Tam Depo & Menzil', titleEn: 'Full Tank & Range', titleDe: 'Volltank & Reichweite', titlePl: 'Pełny bak i zasięg', desc: '1 tam depo tahmini maliyeti ve menzili', descEn: 'Estimated cost and range of 1 full tank', descDe: 'Geschätzte Kosten und Reichweite für 1 Volltank', descPl: 'Szacowany koszt i zasięg na pełnym baku' },
+            { id: 'cons_summary', title: 'Tüketim Özeti', titleEn: 'Consumption Summary', titleDe: 'Verbrauchsübersicht', titlePl: 'Podsumowanie spalania', desc: 'En ekonomik, en yüksek tüketim ve ortalama yakıt fiyatı', descEn: 'Best, highest consumption and average fuel price', descDe: 'Sparsamster, höchster Verbrauch und Ø Preis', descPl: 'Najniższe, najwyższe spalanie i średnia cena' },
             { id: 'monthly_budget', title: 'Bu Ayki Harcama', titleEn: 'This Month’s Spend', titleDe: 'Ausgaben diesen Monat', titlePl: 'Wydatki w tym miesiącu', desc: 'Bu ay yakıta harcadığın toplam tutar', descEn: 'Total fuel spending in the current month', descDe: 'Kraftstoffausgaben im aktuellen Monat', descPl: 'Łączne wydatki na paliwo w tym miesiącu' }
         ];
 
@@ -2818,8 +2818,8 @@
         function loadState() {
             const defaultWidgets = {
                 last_fill: true,
-                full_tank: false,
-                monthly_budget: false
+                cons_summary: true,
+                monthly_budget: true
             };
             const allKeys = [STORAGE_KEY, ...LEGACY_KEYS];
             for (const key of allKeys) {
@@ -2841,8 +2841,8 @@
                             anonymousShare: parsed.anonymousShare !== undefined ? !!parsed.anonymousShare : false,
                             cars: parsed.cars,
                             entries: Array.isArray(parsed.entries) ? parsed.entries : [],
-                            visibleWidgets: parsed.dashboardCleanV2 ? { ...defaultWidgets, ...(parsed.visibleWidgets || {}) } : { ...defaultWidgets },
-                            dashboardCleanV2: true,
+                            visibleWidgets: parsed.dashboardCleanV3 ? { ...defaultWidgets, ...(parsed.visibleWidgets || {}) } : { ...defaultWidgets },
+                            dashboardCleanV3: true,
                             communityPosts: Array.isArray(parsed.communityPosts) ? parsed.communityPosts : [],
                             communityLikes: parsed.communityLikes && typeof parsed.communityLikes === 'object' ? parsed.communityLikes : {},
                             communityPollVote: parsed.communityPollVote || null,
@@ -2873,7 +2873,7 @@
                 cars: [JSON.parse(JSON.stringify(DEFAULT_BASE_CAR))],
                 entries: [],
                 visibleWidgets: defaultWidgets,
-                dashboardCleanV2: true,
+                dashboardCleanV3: true,
                 communityPosts: [],
                 communityLikes: {},
                 communityPollVote: null,
@@ -2899,7 +2899,7 @@
                 cars: state.cars,
                 entries: state.entries,
                 visibleWidgets: state.visibleWidgets,
-                dashboardCleanV2: true,
+                dashboardCleanV3: true,
                 communityPosts: state.communityPosts || [],
                 communityLikes: state.communityLikes || {},
                 communityPollVote: state.communityPollVote || null,
@@ -4840,28 +4840,28 @@
                 `);
             }
 
-            if (state.visibleWidgets.full_tank && spec) {
-                const tankLt = getCarTankCapacity(car, state.activeFuel);
-                const estConsLt = m.avgLt || spec.combined || 7.0;
-                const latestPrice = entries.length > 0 && Number(entries[0].unitPrice) > 0
-                    ? Number(entries[0].unitPrice)
-                    : getDefaultFuelPrice(state.activeFuel);
-                const fullTankCost = tankLt * latestPrice;
-                const fullTankRangeKm = estConsLt > 0 ? Math.round((tankLt / estConsLt) * 100) : 0;
+            if (state.visibleWidgets.cons_summary && entries.length > 0) {
+                const consumptions = entries.map(e => (e.liters / e.distanceKm) * 100);
+                const bestLt = Math.min(...consumptions);
+                const worstLt = Math.max(...consumptions);
+                const avgUnitPrice = entries.reduce((s, e) => s + Number(e.unitPrice || 0), 0) / entries.length;
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Tam Depo & Menzil', 'Full Tank & Range', 'Volltank & Reichweite', 'Pełny bak i zasięg')}</span>
-                            <span class="text-xs font-bold text-slate-400">${fmtVol(tankLt, 0)}</span>
+                            <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Tüketim Özeti', 'Consumption Summary', 'Verbrauchsübersicht', 'Podsumowanie spalania')}</span>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5 text-center">
+                        <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs font-semibold text-slate-500">${tx('1 Tam Depo', '1 Full Tank', '1 Volltank', '1 Pełny bak')}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">~${fmtMoney(fullTankCost, 0)}</p>
+                                <p class="text-xs font-semibold text-slate-500">${tx('En Ekonomik', 'Best', 'Sparsamster', 'Najlepszy')}</p>
+                                <p class="text-base font-black text-emerald-500 mt-0.5">${fmtCons(bestLt, true)}</p>
                             </div>
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs font-semibold text-slate-500">${tx('Tahmini Menzil', 'Est. Range', 'Reichweite', 'Zasięg')}</p>
-                                <p class="text-base font-black text-emerald-500 mt-0.5">~${fmtDist(fullTankRangeKm)}</p>
+                                <p class="text-xs font-semibold text-slate-500">${r.consHigherBetter ? tx('En Düşük', 'Lowest', 'Niedrigster', 'Najniższy') : tx('En Yüksek', 'Highest', 'Höchster', 'Najwyższy')}</p>
+                                <p class="text-base font-black text-rose-500 mt-0.5">${fmtCons(worstLt, true)}</p>
+                            </div>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-xs font-semibold text-slate-500">${tx('Ort. Fiyat', 'Avg Price', 'Ø Preis', 'Śr. cena')}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${fmtPricePerVol(avgUnitPrice)}</p>
                             </div>
                         </div>
                     </div>
@@ -8235,8 +8235,8 @@
                     state.activeCarId = cloudData.activeCarId || cloudData.cars[0].id;
                     state.activeFuel = cloudData.activeFuel || cloudData.cars[0].fuels[0];
                     state.onboarded = true;
-                    if (cloudData.visibleWidgets && cloudData.dashboardCleanV2) {
-                        state.visibleWidgets = { last_fill: true, full_tank: false, monthly_budget: false, ...cloudData.visibleWidgets };
+                    if (cloudData.visibleWidgets && cloudData.dashboardCleanV3) {
+                        state.visibleWidgets = { last_fill: true, cons_summary: true, monthly_budget: true, ...cloudData.visibleWidgets };
                     }
                     if (Array.isArray(cloudData.communityPosts)) state.communityPosts = cloudData.communityPosts;
                     if (cloudData.communityLikes) state.communityLikes = cloudData.communityLikes;
