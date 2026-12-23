@@ -2579,7 +2579,6 @@
             const highway = Number(safeSpec.highway) || combined;
             const year = Number(car?.year) || 2020;
             const isOldNedc = year < 2019;
-            const tolerance = isOldNedc ? 0.12 : 0.06;
 
             let refLt = combined;
             let refType = 'combined';
@@ -2605,6 +2604,11 @@
                     refLabel = tx('Fabrika (Şehir İçi)', 'Factory (City)', 'Werk (Stadt)', 'Katalog (Miasto)');
                 }
             }
+
+            // Eski NEDC şehir dışı testi ~65 km/s hızda yapıldığından gerçek otoyolda +%15-25 fark normaldir
+            const tolerance = isOldNedc
+                ? (refType === 'highway' ? 0.22 : 0.12)
+                : (refType === 'highway' ? 0.10 : 0.06);
 
             return {
                 refLt,
@@ -4657,15 +4661,11 @@
                 const refLt = refInfo.refLt;
                 const diffLt = m.avgLt - refLt;
                 const rawRelDiff = refLt > 0 ? (diffLt / refLt) : 0;
-                // Gerçek yol toleransı (eski NEDC araçlarda +%12, yeni WLTP'de +%6) kadran rengini gerçekçi kılar
+                // Gerçek yol toleransı (eski NEDC şehir dışı +%22, karma +%12; yeni WLTP +%10/+%6)
                 const effectiveRel = rawRelDiff > 0 ? Math.max(0, rawRelDiff - refInfo.tolerance) : rawRelDiff;
                 const heroStatusEl = document.getElementById('hero-status-text');
-                const isBetterFactory = diffLt <= 0;
-                const isWithinRealTolerance = !isBetterFactory && effectiveRel <= 0.04;
-                const betterPct = isBetterFactory && refLt > 0 ? (Math.abs(diffLt) / refLt) * 100 : 0;
-                const dispDiffVal = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(refLt));
 
-                // Sürekli renk geçişli kokpit kadranı: Düşük = Yeşil, Fabrika/Gerçek Yol Civarı = Sarı/Kehribar, Yüksek = Kırmızı
+                // Sürekli renk geçişli kokpit kadranı: Düşük = Yeşil, Dengeli = Sarı/Kehribar, Yüksek = Kırmızı
                 const isDark = state.theme === 'dark';
                 const gPal = sampleHeroGaugePalette(effectiveRel, isDark);
                 const st0 = document.getElementById('gauge-stop-0');
@@ -4678,7 +4678,8 @@
                 if (sil) sil.style.color = gPal.text;
 
                 if (effectiveRel <= -0.03) {
-                    const tier = getEcoPraiseTier(betterPct);
+                    const ecoPct = refLt > 0 ? (Math.abs(diffLt) / refLt) * 100 : 5;
+                    const tier = getEcoPraiseTier(ecoPct);
                     if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
                 } else if (effectiveRel < 0.09) {
                     if (heroCard) heroCard.classList.add('gauge-zone-amber');
@@ -4686,27 +4687,83 @@
                     if (heroCard) heroCard.classList.add('gauge-zone-red');
                 }
 
-                if (isBetterFactory) {
-                    heroStatusEl.textContent = r.consHigherBetter
-                        ? tx(`${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} yüksek`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} above`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} über`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} powyżej`)
-                        : tx(`${refInfo.refLabel} verisinden ${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `${dispDiffVal.toFixed(1)} ${r.consShort} below ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} unter ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} poniżej (${refInfo.refLabel})`);
-                    heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
-
-                    if (ecoPill && betterPct >= 2) {
-                        ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(betterPct)}%</span>`;
-                        ecoPill.style.cssText = getPositiveGreenStyle(betterPct);
-                        ecoPill.classList.remove('hidden');
-                        ecoPill.classList.add('inline-flex');
+                // Özet ekranı durumu: 1. kayıtta Topluluk kıyaslaması, 2+ kayıtta kendi önceki ortalamana göre gidişat
+                if (entries.length === 1) {
+                    const benchKey = getVehicleBenchmarkKey(car, state.activeFuel);
+                    const liveBench = (typeof liveCommunity !== 'undefined' && liveCommunity.key === benchKey) ? liveCommunity.benchmark : null;
+                    const hasLiveBench = !!(liveBench && liveBench.driverCount > 0 && liveBench.avgLt > 0);
+                    let commRefLt = null;
+                    if (hasLiveBench) {
+                        if (refInfo.refType === 'highway' && liveBench.highwayLt > 0) commRefLt = Number(liveBench.highwayLt);
+                        else if (refInfo.refType === 'city' && liveBench.cityLt > 0) commRefLt = Number(liveBench.cityLt);
+                        else commRefLt = Number(liveBench.avgLt);
+                    } else {
+                        const commFactor = refInfo.isOldNedc
+                            ? (refInfo.refType === 'highway' ? 1.18 : 1.08)
+                            : (refInfo.refType === 'highway' ? 1.07 : 1.04);
+                        commRefLt = Number((refLt * commFactor).toFixed(1));
                     }
-                } else if (isWithinRealTolerance) {
-                    heroStatusEl.textContent = r.consHigherBetter
-                        ? tx(`${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Gerçek yolda normal`, `${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Normal on real roads`, `${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Im Alltag normal`, `${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Norma w trasie`)
-                        : tx(`${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Gerçek yolda dengeli`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Balanced on real roads`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Im Alltag ausgewogen`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Norma w realnej jeździe`);
+                    const commDiffLt = m.avgLt - commRefLt;
+                    const commRel = commRefLt > 0 ? (commDiffLt / commRefLt) : 0;
+                    const dispCommDiff = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(commRefLt));
+                    const dispCommRef = fmtCons(commRefLt, true);
+
+                    if (commDiffLt <= -0.1) {
+                        const commBetterPct = Math.abs(commRel) * 100;
+                        heroStatusEl.textContent = r.consHigherBetter
+                            ? tx(`Topluluk (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} yüksek`, `Community (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} above`, `Community (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} über`, `Społeczność (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} wyżej`)
+                            : tx(`Topluluk (${dispCommRef}) ortalamasından ${dispCommDiff.toFixed(1)} ${r.consShort} düşük`, `${dispCommDiff.toFixed(1)} ${r.consShort} below community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} unter Community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} poniżej społeczności (${dispCommRef})`);
+                        if (ecoPill && commBetterPct >= 2) {
+                            ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(commBetterPct)}%</span>`;
+                            ecoPill.style.cssText = getPositiveGreenStyle(commBetterPct);
+                            ecoPill.classList.remove('hidden');
+                            ecoPill.classList.add('inline-flex');
+                        }
+                    } else if (commRel <= 0.09) {
+                        heroStatusEl.textContent = tx(
+                            `Topluluk (${dispCommRef}) civarında • Dengeli`,
+                            `Near community (${dispCommRef}) • Balanced`,
+                            `Nahe Community (${dispCommRef}) • Ausgewogen`,
+                            `Blisko społeczności (${dispCommRef}) • Stabilnie`
+                        );
+                    } else {
+                        heroStatusEl.textContent = r.consHigherBetter
+                            ? tx(`Topluluk (${dispCommRef}) -${dispCommDiff.toFixed(1)} ${r.consShort} düşük`, `${dispCommDiff.toFixed(1)} ${r.consShort} below community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} unter Community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} poniżej społeczności (${dispCommRef})`)
+                            : tx(`Topluluk (${dispCommRef}) ortalamasından +${dispCommDiff.toFixed(1)} ${r.consShort} fazla`, `+${dispCommDiff.toFixed(1)} ${r.consShort} above community (${dispCommRef})`, `+${dispCommDiff.toFixed(1)} ${r.consShort} über Community (${dispCommRef})`, `+${dispCommDiff.toFixed(1)} ${r.consShort} powyżej społeczności (${dispCommRef})`);
+                    }
                     heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
                 } else {
-                    heroStatusEl.textContent = r.consHigherBetter
-                        ? tx(`${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `${dispDiffVal.toFixed(1)} ${r.consShort} below ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} unter ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} poniżej (${refInfo.refLabel})`)
-                        : tx(`${refInfo.refLabel} verisinden +${dispDiffVal.toFixed(1)} ${r.consShort} fazla`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above ${refInfo.refLabel}`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über ${refInfo.refLabel}`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej (${refInfo.refLabel})`);
+                    const latest = entries[0];
+                    const latestLt = (latest.liters / latest.distanceKm) * 100;
+                    const prevM = computeMetrics(entries.slice(1));
+                    const prevAvgLt = prevM.avgLt || latestLt;
+                    const ownDiffLt = latestLt - prevAvgLt;
+                    const ownRel = prevAvgLt > 0 ? (ownDiffLt / prevAvgLt) : 0;
+                    const dispOwnDiff = Math.abs(toDisplayCons(latestLt) - toDisplayCons(prevAvgLt));
+
+                    if (ownDiffLt <= -0.1) {
+                        const ownBetterPct = Math.abs(ownRel) * 100;
+                        heroStatusEl.textContent = r.consHigherBetter
+                            ? tx(`Son dolum kendi ortalamandan +${dispOwnDiff.toFixed(1)} ${r.consShort} iyi`, `Latest fill +${dispOwnDiff.toFixed(1)} ${r.consShort} better than your avg`, `Letzte Füllung +${dispOwnDiff.toFixed(1)} ${r.consShort} besser als dein Ø`, `Ostatnie tankowanie +${dispOwnDiff.toFixed(1)} ${r.consShort} lepiej od śr.`)
+                            : tx(`Son dolum kendi ortalamandan ${dispOwnDiff.toFixed(1)} ${r.consShort} düşük`, `Latest fill ${dispOwnDiff.toFixed(1)} ${r.consShort} below your avg`, `Letzte Füllung ${dispOwnDiff.toFixed(1)} ${r.consShort} unter deinem Ø`, `Ostatnie tankowanie ${dispOwnDiff.toFixed(1)} ${r.consShort} poniżej Twojej śr.`);
+                        if (ecoPill && ownBetterPct >= 2) {
+                            ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(ownBetterPct)}%</span>`;
+                            ecoPill.style.cssText = getPositiveGreenStyle(ownBetterPct);
+                            ecoPill.classList.remove('hidden');
+                            ecoPill.classList.add('inline-flex');
+                        }
+                    } else if (Math.abs(ownRel) <= 0.04) {
+                        heroStatusEl.textContent = tx(
+                            'Son dolum kendi ortalamanla dengeli',
+                            'Latest fill is steady with your average',
+                            'Letzte Füllung stabil im eigenen Schnitt',
+                            'Ostatnie tankowanie zgodne z Twoją średnią'
+                        );
+                    } else {
+                        heroStatusEl.textContent = r.consHigherBetter
+                            ? tx(`Son dolum kendi ortalamandan -${dispOwnDiff.toFixed(1)} ${r.consShort} düşük`, `Latest fill -${dispOwnDiff.toFixed(1)} ${r.consShort} below your avg`, `Letzte Füllung -${dispOwnDiff.toFixed(1)} ${r.consShort} unter deinem Ø`, `Ostatnie tankowanie -${dispOwnDiff.toFixed(1)} ${r.consShort} poniżej śr.`)
+                            : tx(`Son dolum kendi ortalamandan +${dispOwnDiff.toFixed(1)} ${r.consShort} yüksek`, `Latest fill +${dispOwnDiff.toFixed(1)} ${r.consShort} above your avg`, `Letzte Füllung +${dispOwnDiff.toFixed(1)} ${r.consShort} über deinem Ø`, `Ostatnie tankowanie +${dispOwnDiff.toFixed(1)} ${r.consShort} powyżej Twojej śr.`);
+                    }
                     heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
                 }
 
@@ -5132,7 +5189,9 @@
                 realWorldTolerancePct: refInfo.tolerancePct,
                 effectiveVsFactoryPct,
                 labRealityNote: refInfo.isOldNedc
-                    ? 'Pre-2019 NEDC factory specs are optimistic lab tests; +10-15% above catalog on real roads is normal and healthy.'
+                    ? (refInfo.refType === 'highway'
+                        ? `Pre-2019 (${refInfo.year}) NEDC highway specs were tested around 62-70 km/h in a lab; +15-25% above catalog at real 110-130 km/h highway speeds is completely normal and healthy. Do NOT criticize the driver for this gap.`
+                        : `Pre-2019 (${refInfo.year}) NEDC factory specs are optimistic lab tests; +10-15% above catalog on real roads is normal and healthy.`)
                     : 'WLTP factory specs are lab tests; +5-10% above catalog on real roads is normal.',
                 commLt,
                 userAvgDisplay: userAvgLt !== null ? Number(toDisplayCons(userAvgLt).toFixed(1)) : null,
@@ -5155,7 +5214,7 @@
             const effVf = ctx.effectiveVsFactoryPct ?? vf;
             const vc = ctx.vsCommunityPct ?? 0;
             const tone = effVf <= -3 ? 'eco' : (effVf < 9 ? 'normal' : 'high');
-            const withinLabTolerance = vf > 0 && effVf <= 4;
+            const withinLabTolerance = vf > 0 && effVf <= 6;
 
             const headline = tone === 'eco'
                 ? tx(`${ctx.season} şartlarına rağmen çok ekonomiksin!`, `Very economical despite ${ctx.season} conditions!`, `Sehr sparsam trotz ${ctx.season}-Bedingungen!`, `Bardzo oszczędnie mimo warunków (${ctx.season})!`)
@@ -5165,9 +5224,11 @@
 
             const refName = ctx.factoryRefLabel || tx('Fabrika', 'Factory', 'Werk', 'Katalog');
             const labContextPhrase = withinLabTolerance
-                ? (ctx.isOldNedc
-                    ? tx(` (${ctx.carYear} model eski NEDC laboratuvar verisine göre bu fark gerçek yolda gayet normal)`, ` (for a ${ctx.carYear} NEDC lab spec, this gap is completely normal on real roads)`, ` (bei älteren ${ctx.carYear}er NEFZ-Laborwerten ist dieser Abstand im Alltag völlig normal)`, ` (przy starszych danych katalogowych NEDC z ${ctx.carYear} r. ta różnica jest w pełni normalna)`)
-                    : tx(' (laboratuvar verisi ile gerçek yol arasında bu seviye fark oldukça normal)', ' (this small gap between lab specs and real roads is quite normal)', ' (dieser kleine Abstand zwischen Laborwert und Alltag ist völlig normal)', ' (taka różnica między katalogiem a realną jazdą jest w pełni normalna)'))
+                ? (ctx.isOldNedc && ctx.factoryRefType === 'highway'
+                    ? tx(` (${ctx.carYear} NEDC şehir dışı verisi düşük hız laboratuvar ölçümü olduğundan gerçek otoyol hızında bu değer gayet normal)`, ` (since ${ctx.carYear} NEDC highway specs were measured at low lab speeds, this is completely normal at real highway speeds)`, ` (da ${ctx.carYear}er NEFZ-Autobahnwerte bei niedrigem Labortempo gemessen wurden, ist dieser Wert im Alltag völlig normal)`, ` (ponieważ katalogowe dane NEDC z ${ctx.carYear} r. mierzono przy niskich prędkościach, ten wynik na trasie jest w pełni normalny)`)
+                    : (ctx.isOldNedc
+                        ? tx(` (${ctx.carYear} model eski NEDC laboratuvar verisine göre bu fark gerçek yolda gayet normal)`, ` (for a ${ctx.carYear} NEDC lab spec, this gap is completely normal on real roads)`, ` (bei älteren ${ctx.carYear}er NEFZ-Laborwerten ist dieser Abstand im Alltag völlig normal)`, ` (przy starszych danych katalogowych NEDC z ${ctx.carYear} r. ta różnica jest w pełni normalna)`)
+                        : tx(' (laboratuvar verisi ile gerçek yol arasında bu seviye fark oldukça normal)', ' (this small gap between lab specs and real roads is quite normal)', ' (dieser kleine Abstand zwischen Laborwert und Alltag ist völlig normal)', ' (taka różnica między katalogiem a realną jazdą jest w pełni normalna)')))
                 : '';
 
             const summary = tx(
@@ -5363,7 +5424,7 @@
             }
 
             const ctx = buildAiInsightsContext(car, entries, fuelKey);
-            const cacheKey = `${car.id}|${detailsFuelFilter}|${ctx.factoryRefType}|${entries.length}|${entries[0]?.id}|${state.lang}|${state.region}|${ctx.monthLabel}`;
+            const cacheKey = `v66|${car.id}|${detailsFuelFilter}|${ctx.factoryRefType}|${entries.length}|${entries[0]?.id}|${state.lang}|${state.region}|${ctx.monthLabel}`;
 
             if (!forceRefresh && _aiInsightsMemCache[cacheKey]) {
                 renderAiInsightsCard(panel, _aiInsightsMemCache[cacheKey], ctx);
@@ -5734,7 +5795,8 @@
                     const latest = entries[0];
                     const latestLt = (latest.liters / latest.distanceKm) * 100;
                     const userAvg = m.avgLt || latestLt;
-                    const factoryDiff = userAvg - spec.combined;
+                    const detailsRefInfo = getSmartFactoryReference(car, entries, spec);
+                    const factoryDiff = userAvg - detailsRefInfo.refLt;
 
                     // Bir Önceki Depo Dolumu ile Kıyaslama
                     let prevBoxHtml = '';
@@ -5789,10 +5851,15 @@
                         `;
                     }).filter(Boolean).join('');
 
-                    const factoryBetterPct = factoryDiff <= 0 && spec.combined > 0 ? (Math.abs(factoryDiff) / spec.combined) * 100 : 0;
+                    const factoryBetterPct = factoryDiff <= 0 && detailsRefInfo.refLt > 0 ? (Math.abs(factoryDiff) / detailsRefInfo.refLt) * 100 : 0;
+                    const detailsLabHint = detailsRefInfo.isOldNedc && detailsRefInfo.refType === 'highway'
+                        ? tx(`${detailsRefInfo.year} NEDC şehir dışı verisi ~65 km/s laboratuvar ölçümüdür; gerçek otoyol hızında +%15–25 fark normaldir.`, `${detailsRefInfo.year} NEDC highway specs were tested at ~65 km/h; +15–25% at real highway speeds is normal.`, `${detailsRefInfo.year}er NEFZ-Autobahnwerte wurden bei ~65 km/h gemessen; +15–25 % im Alltag sind normal.`, `Dane NEDC z ${detailsRefInfo.year} r. mierzono przy ~65 km/h; +15–25% na prawdziwej trasie to norma.`)
+                        : (detailsRefInfo.isOldNedc
+                            ? tx(`${detailsRefInfo.year} katalog verisi eski NEDC laboratuvar ölçümüdür; gerçek yolda +%10–15 fark normaldir.`, `${detailsRefInfo.year} catalog figures use older NEDC lab tests; +10–15% on real roads is normal.`, `${detailsRefInfo.year}er Werksangaben sind ältere NEFZ-Tests; +10–15 % im Alltag sind normal.`, `Dane z ${detailsRefInfo.year} r. to starsze testy NEDC; +10–15% w realnej jeździe to norma.`)
+                            : tx('Katalog verileri laboratuvar (WLTP) ölçümüdür; gerçek yolda +%5–10 fark normaldir.', 'Catalog figures are lab (WLTP) tests; +5–10% on real roads is normal.', 'Werksangaben sind WLTP-Labortests; +5–10 % im Alltag sind normal.', 'Dane katalogowe to testy WLTP; +5–10% w realnej jeździe to norma.'));
 
                     analyticsBox.innerHTML = `
-                        <!-- Kart 1: İki Net Kıyaslama (Önceki Dolum + Fabrika Verisi) -->
+                        <!-- Kart 1: İki Net Kıyaslama (Önceki Dolum + Koşula Göre Ham Fabrika Verisi) -->
                         <div class="premium-card rounded-3xl p-4 space-y-3">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-1.5">
@@ -5805,15 +5872,16 @@
                             <div class="grid grid-cols-2 gap-2.5">
                                 ${prevBoxHtml}
                                 <div class="${factoryDiff <= 0 ? 'eco-tile-praise' : 'bg-slate-100/90 dark:bg-white/[0.03]'} rounded-2xl p-3.5 text-center">
-                                    <p class="text-xs font-semibold text-slate-500">${tx('Fabrika Verisine Göre', 'vs Factory Spec', 'Zur Werksangabe', 'Do katalogu')}</p>
+                                    <p class="text-xs font-semibold text-slate-500">${detailsRefInfo.refLabel}</p>
                                     <p class="text-lg font-black ${factoryDiff <= 0 ? '' : 'text-amber-500'} mt-1 inline-flex items-center justify-center gap-1" ${factoryDiff <= 0 ? `style="${getPositiveGreenStyle(factoryBetterPct)}"` : ''}>
-                                        ${factoryDiff <= 0 ? buildEcoLeafSvg(14) : ''}<span>${fmtConsDelta(userAvg, spec.combined)}</span>
+                                        ${factoryDiff <= 0 ? buildEcoLeafSvg(14) : ''}<span>${fmtConsDelta(userAvg, detailsRefInfo.refLt)}</span>
                                     </p>
                                     <p class="text-xs font-bold text-slate-400 mt-0.5">
-                                        ${tx(`Fabrika: ${fmtCons(spec.combined, true)}`, `Factory: ${fmtCons(spec.combined, true)}`, `Werk: ${fmtCons(spec.combined, true)}`, `Katalog: ${fmtCons(spec.combined, true)}`)}
+                                        ${tx(`Katalog: ${fmtCons(detailsRefInfo.refLt, true)}`, `Catalog: ${fmtCons(detailsRefInfo.refLt, true)}`, `Katalog: ${fmtCons(detailsRefInfo.refLt, true)}`, `Katalog: ${fmtCons(detailsRefInfo.refLt, true)}`)}
                                     </p>
                                 </div>
                             </div>
+                            <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-snug">${detailsLabHint}</p>
                         </div>
 
                         <!-- Kart 2: Özet Rekorlar (3 Temiz Kutu) -->
