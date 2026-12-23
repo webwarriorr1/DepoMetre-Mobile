@@ -4696,18 +4696,18 @@
                             );
                         } else {
                             heroStatusEl.textContent = tx(
-                                `İlk referansın kaydedildi • Topluluk: ${dispCommRef}`,
-                                `Baseline saved • Community: ${dispCommRef}`,
-                                `Basiswert gespeichert • Community: ${dispCommRef}`,
-                                `Zapisano bazę • Społeczność: ${dispCommRef}`
+                                `İlk kaydın alındı • Topluluk: ${dispCommRef}`,
+                                `First fill saved • Community: ${dispCommRef}`,
+                                `Erste Tankung gespeichert • Community: ${dispCommRef}`,
+                                `Pierwszy wpis zapisany • Społeczność: ${dispCommRef}`
                             );
                         }
                     } else {
                         heroStatusEl.textContent = tx(
-                            'İlk referansın kaydedildi • 2. dolumda kıyas başlar',
-                            'Baseline recorded • Comparison starts on fill #2',
-                            'Basiswert gespeichert • Vergleich ab 2. Tankung',
-                            'Zapisano bazę • Porównanie od 2. tankowania'
+                            'İlk kaydın alındı • 2. dolumda değişimi göreceksin',
+                            'First fill saved • See changes on your next fill',
+                            'Erster Eintrag gespeichert • Verlauf ab nächster Tankung',
+                            'Pierwszy wpis zapisany • Zmiany od kolejnego tankowania'
                         );
                     }
                 } else {
@@ -5224,7 +5224,7 @@
             const withinLabTolerance = vf > 0 && effVf <= 8;
 
             const headline = isFirstBaseline
-                ? tx('İlk referansın kaydedildi — takibe hazır', 'First baseline recorded — ready to track', 'Erster Basiswert gespeichert — bereit', 'Zapisano pierwszy punkt odniesienia')
+                ? tx('İlk kaydın alındı — genel bakışın hazır', 'First fill logged — your overview is ready', 'Erste Tankfüllung erfasst — Überblick bereit', 'Pierwsze tankowanie zapisane — podsumowanie gotowe')
                 : (tone === 'eco'
                     ? tx(`${ctx.season} şartlarına rağmen çok ekonomiksin!`, `Very economical despite ${ctx.season} conditions!`, `Sehr sparsam trotz ${ctx.season}-Bedingungen!`, `Bardzo oszczędnie mimo warunków (${ctx.season})!`)
                     : tone === 'normal'
