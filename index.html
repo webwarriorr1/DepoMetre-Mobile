@@ -278,35 +278,25 @@
 
                     <div class="relative z-[3] flex flex-col items-center justify-center pt-1 pb-1">
                         <div class="relative w-full flex flex-col items-center justify-center">
-                            <svg viewBox="0 0 240 132" class="w-full max-w-[288px] overflow-visible">
+                            <svg viewBox="0 0 240 132" class="w-full max-w-[284px] overflow-visible">
                                 <defs>
                                     <linearGradient id="gaugeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                                        <stop id="gauge-stop-0" offset="0%" stop-color="#10E892"/>
-                                        <stop id="gauge-stop-1" offset="52%" stop-color="#22D3EE"/>
+                                        <stop id="gauge-stop-0" offset="0%" stop-color="#10B981"/>
+                                        <stop id="gauge-stop-1" offset="55%" stop-color="#1FE0A8"/>
                                         <stop id="gauge-stop-2" offset="100%" stop-color="#38BDF8"/>
                                     </linearGradient>
-                                    <linearGradient id="gaugeFrameGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                                        <stop id="gauge-frame-stop-0" offset="0%" stop-color="#10E892" stop-opacity="0.55"/>
-                                        <stop id="gauge-frame-stop-1" offset="50%" stop-color="#94A3B8" stop-opacity="0.32"/>
-                                        <stop id="gauge-frame-stop-2" offset="100%" stop-color="#38BDF8" stop-opacity="0.45"/>
-                                    </linearGradient>
                                     <filter id="gaugeArcGlowWide" filterUnits="userSpaceOnUse" x="-30" y="-30" width="300" height="195">
-                                        <feGaussianBlur stdDeviation="9.5"/>
-                                    </filter>
-                                    <filter id="gaugeArcCoreBlur" filterUnits="userSpaceOnUse" x="-10" y="-10" width="260" height="160">
-                                        <feGaussianBlur stdDeviation="1.3"/>
+                                        <feGaussianBlur stdDeviation="8"/>
                                     </filter>
                                 </defs>
-                                <!-- 1. Yayın kendi etrafındaki tek parça kapsül çerçeve (dış + iç + yuvarlak uçlar) -->
-                                <path id="gauge-arc-frame" d="M 12.5 112 A 107.5 107.5 0 0 1 227.5 112 A 11.5 11.5 0 0 1 204.5 112 A 84.5 84.5 0 0 0 35.5 112 A 11.5 11.5 0 0 1 12.5 112 Z" fill="currentColor" fill-opacity="0.06" stroke="url(#gaugeFrameGrad)" stroke-width="1.45" class="text-slate-900 dark:text-black"/>
-                                <!-- 2. Boş yay kanalı -->
-                                <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round" class="text-slate-200/90 dark:text-white/[0.07]"/>
-                                <!-- 3. Yayın etrafında aktif renge göre parlayan geniş aura (iOS Safari uyumlu native SVG blur) -->
-                                <path id="gauge-arc-halo" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="24" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" filter="url(#gaugeArcGlowWide)" class="gauge-halo-breathe" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);"/>
-                                <!-- 4. Ana canlı gradyan tüketim yayı -->
-                                <path id="gauge-arc-progress" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="14.5" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);"/>
-                                <!-- 5. Yayın içindeki ince parlak cam/LED ışık çekirdeği -->
-                                <path id="gauge-arc-core" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" filter="url(#gaugeArcCoreBlur)" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);"/>
+                                <!-- İnce mat cam gömülü yuva -->
+                                <path id="gauge-arc-frame" d="M 14 112 A 106 106 0 0 1 226 112 A 10 10 0 0 1 206 112 A 86 86 0 0 0 34 112 A 10 10 0 0 1 14 112 Z" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.10" stroke-width="1" class="text-slate-900 dark:text-white"/>
+                                <!-- Boş yay kanalı -->
+                                <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.07]"/>
+                                <!-- Yayın etrafında doğal, renge oranlı parlama -->
+                                <path id="gauge-arc-halo" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="20" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" filter="url(#gaugeArcGlowWide)" class="gauge-halo-breathe" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);"/>
+                                <!-- Ana doygun gradyan tüketim yayı -->
+                                <path id="gauge-arc-progress" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);"/>
                             </svg>
                             <div class="absolute bottom-1.5 text-center flex flex-col items-center pointer-events-none">
                                 <!-- Gerçekçi Metalik 2D Araç Modeli -->
@@ -2641,17 +2631,17 @@
             // Gerçek sürüş koşullarına kalibre edilmiş sürekli renk geçişi:
             // -12% ve altı = En Parlak Yeşil, -4% = Yeşil, +2% = Fabrika Civarı Sarı, +13% = Turuncu, +23% = Tam Kırmızı
             const stops = isDark ? [
-                { p: -0.12, s0: '#059669', s1: '#10E892', s2: '#22D3EE', text: '#2CFF9B', glow: 'rgba(34, 211, 238, 0.58)', glowPx: 13 },
-                { p: -0.04, s0: '#10B981', s1: '#2CE5A7', s2: '#38BDF8', text: '#34D996', glow: 'rgba(52, 211, 153, 0.46)', glowPx: 10 },
-                { p:  0.02, s0: '#D97706', s1: '#F59E0B', s2: '#FDE047', text: '#FBBF24', glow: 'rgba(245, 158, 11, 0.42)', glowPx: 9 },
-                { p:  0.13, s0: '#EA580C', s1: '#F97316', s2: '#FB7185', text: '#FB923C', glow: 'rgba(249, 115, 22, 0.48)', glowPx: 10 },
-                { p:  0.23, s0: '#DC2626', s1: '#EF4444', s2: '#FF5C77', text: '#F87171', glow: 'rgba(239, 68, 68, 0.58)', glowPx: 12 }
+                { p: -0.12, s0: '#10B981', s1: '#1FE0A8', s2: '#38BDF8', text: '#2CE5A7', glow: 'rgba(31, 224, 168, 0.45)', glowPx: 11 },
+                { p: -0.04, s0: '#059669', s1: '#10B981', s2: '#22D3EE', text: '#34D996', glow: 'rgba(16, 185, 129, 0.40)', glowPx: 9 },
+                { p:  0.02, s0: '#D97706', s1: '#F59E0B', s2: '#FCD34D', text: '#FBBF24', glow: 'rgba(245, 158, 11, 0.38)', glowPx: 8 },
+                { p:  0.13, s0: '#EA580C', s1: '#F97316', s2: '#FB7185', text: '#FB923C', glow: 'rgba(249, 115, 22, 0.42)', glowPx: 9 },
+                { p:  0.23, s0: '#DC2626', s1: '#F43F5E', s2: '#FB7185', text: '#F87171', glow: 'rgba(244, 63, 94, 0.48)', glowPx: 11 }
             ] : [
-                { p: -0.12, s0: '#047857', s1: '#10B981', s2: '#06B6D4', text: '#047857', glow: 'rgba(6, 182, 212, 0.45)', glowPx: 10 },
-                { p: -0.04, s0: '#059669', s1: '#10B981', s2: '#22D3EE', text: '#059669', glow: 'rgba(16, 185, 129, 0.36)', glowPx: 8 },
-                { p:  0.02, s0: '#B45309', s1: '#D97706', s2: '#F59E0B', text: '#B45309', glow: 'rgba(217, 119, 6, 0.30)', glowPx: 7 },
-                { p:  0.13, s0: '#C2410C', s1: '#EA580C', s2: '#F97316', text: '#C2410C', glow: 'rgba(234, 88, 12, 0.36)', glowPx: 8 },
-                { p:  0.23, s0: '#991B1B', s1: '#DC2626', s2: '#EF4444', text: '#DC2626', glow: 'rgba(220, 38, 38, 0.45)', glowPx: 10 }
+                { p: -0.12, s0: '#059669', s1: '#10B981', s2: '#0EA5E9', text: '#047857', glow: 'rgba(16, 185, 129, 0.36)', glowPx: 9 },
+                { p: -0.04, s0: '#059669', s1: '#10B981', s2: '#06B6D4', text: '#059669', glow: 'rgba(16, 185, 129, 0.30)', glowPx: 7 },
+                { p:  0.02, s0: '#B45309', s1: '#D97706', s2: '#F59E0B', text: '#B45309', glow: 'rgba(217, 119, 6, 0.28)', glowPx: 6 },
+                { p:  0.13, s0: '#C2410C', s1: '#EA580C', s2: '#F97316', text: '#C2410C', glow: 'rgba(234, 88, 12, 0.32)', glowPx: 7 },
+                { p:  0.23, s0: '#991B1B', s1: '#DC2626', s2: '#F43F5E', text: '#DC2626', glow: 'rgba(220, 38, 38, 0.38)', glowPx: 9 }
             ];
             if (rel <= stops[0].p) return stops[0];
             if (rel >= stops[stops.length - 1].p) return stops[stops.length - 1];
@@ -4710,7 +4700,6 @@
             const ecoPill = document.getElementById('hero-eco-pill');
             const arc = document.getElementById('gauge-arc-progress');
             const arcHalo = document.getElementById('gauge-arc-halo');
-            const arcCore = document.getElementById('gauge-arc-core');
             const emptyBox = document.getElementById('empty-dashboard-state');
 
             if (heroCard) heroCard.classList.remove('eco-card-tier-1', 'eco-card-tier-2', 'eco-card-tier-3', 'gauge-zone-amber', 'gauge-zone-red');
@@ -4735,7 +4724,6 @@
                 document.getElementById('hero-total-lt').textContent = fmtMoney(0, 0);
                 if (arc) arc.style.strokeDashoffset = '301.6';
                 if (arcHalo) arcHalo.style.strokeDashoffset = '301.6';
-                if (arcCore) arcCore.style.strokeDashoffset = '301.6';
                 if (emptyBox) emptyBox.classList.remove('hidden');
             } else {
                 if (emptyBox) emptyBox.classList.add('hidden');
@@ -4836,16 +4824,12 @@
                 const st0 = document.getElementById('gauge-stop-0');
                 const st1 = document.getElementById('gauge-stop-1');
                 const st2 = document.getElementById('gauge-stop-2');
-                const fst0 = document.getElementById('gauge-frame-stop-0');
-                const fst2 = document.getElementById('gauge-frame-stop-2');
                 if (st0) st0.setAttribute('stop-color', gPal.s0);
                 if (st1) st1.setAttribute('stop-color', gPal.s1);
                 if (st2) st2.setAttribute('stop-color', gPal.s2);
-                if (fst0) fst0.setAttribute('stop-color', gPal.s1);
-                if (fst2) fst2.setAttribute('stop-color', gPal.s2);
                 if (sil) {
                     sil.style.color = gPal.text;
-                    sil.style.filter = `drop-shadow(0 2px 9px ${gPal.glow})`;
+                    sil.style.filter = `drop-shadow(0 2px 8px ${gPal.glow})`;
                 }
                 heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
 
@@ -4884,7 +4868,6 @@
                 const dashOffsetVal = (301.6 * (1 - ratio)).toFixed(1);
                 if (arc) arc.style.strokeDashoffset = dashOffsetVal;
                 if (arcHalo) arcHalo.style.strokeDashoffset = dashOffsetVal;
-                if (arcCore) arcCore.style.strokeDashoffset = dashOffsetVal;
             }
 
             const container = document.getElementById('dashboard-widgets-container');

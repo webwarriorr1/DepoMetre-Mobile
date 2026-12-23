@@ -301,14 +301,14 @@ button:active, .pressable:active {
 
 /* ==================== GÖRÜNÜMLE EKO ÖVGÜ (YAY ODAKLI PARLAMA) ==================== */
 @keyframes gaugeHaloPulse {
-    0%, 100% { opacity: 0.44; }
-    50% { opacity: 0.68; }
+    0%, 100% { opacity: 0.34; }
+    50% { opacity: 0.50; }
 }
 .gauge-halo-breathe {
-    animation: gaugeHaloPulse 3.4s ease-in-out infinite;
+    animation: gaugeHaloPulse 4.2s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-    .gauge-halo-breathe { animation: none !important; opacity: 0.52; }
+    .gauge-halo-breathe { animation: none !important; opacity: 0.40; }
 }
 
 .eco-card-tier-1, .dark .eco-card-tier-1,
