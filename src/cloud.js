@@ -483,17 +483,42 @@ async function castCommunityPollVote(optionId) {
     }
 }
 
+function getOrCreateAnonClientId() {
+    try {
+        const key = 'depometre_client_id';
+        let id = localStorage.getItem(key);
+        if (!id || id.length < 8) {
+            id = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+                ? `dm_${crypto.randomUUID()}`
+                : `dm_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+            localStorage.setItem(key, id);
+        }
+        return id;
+    } catch (_) {
+        return 'dm_ephemeral';
+    }
+}
+
 async function callDepoAiFunction(payload, timeoutMs = 28000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
+        const headers = {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+        };
+        try {
+            const { data: sessData } = await supabase.auth.getSession();
+            const token = sessData?.session?.access_token;
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+        } catch (_) {}
+
         const res = await fetch(`${SUPABASE_URL}/functions/v1/depometre-ai`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'apikey': SUPABASE_PUBLISHABLE_KEY
-            },
-            body: JSON.stringify(payload),
+            headers,
+            body: JSON.stringify({ ...payload, clientId: getOrCreateAnonClientId() }),
             signal: controller.signal
         });
         const data = await res.json().catch(() => ({}));
@@ -501,7 +526,10 @@ async function callDepoAiFunction(payload, timeoutMs = 28000) {
             return {
                 ok: false,
                 code: data?.code || `HTTP_${res.status}`,
-                error: data?.error || `HTTP ${res.status}`
+                error: data?.error || `HTTP ${res.status}`,
+                limit: data?.limit,
+                used: data?.used,
+                remaining: data?.remaining
             };
         }
         return { ok: true, data: data.data };
@@ -533,6 +561,36 @@ async function fetchAiInsights({ lang = 'tr', context = {} }) {
     return await callDepoAiFunction({ action: 'ai_insights', lang, context }, 22000);
 }
 
+async function submitUserFeedback({ category = 'bug', message = '', contact = '', appVersion = 'v83', lang = 'tr' } = {}) {
+    try {
+        const allowed = ['bug', 'suggestion', 'other'];
+        const safeCategory = allowed.includes(category) ? category : 'other';
+        const cleanMessage = String(message || '').trim().slice(0, 1000);
+        if (cleanMessage.length < 5) {
+            return { ok: false, code: 'TOO_SHORT', error: 'Message too short' };
+        }
+        const cleanContact = String(contact || '').trim().slice(0, 120) || null;
+        const deviceInfo = (typeof navigator !== 'undefined' && navigator.userAgent)
+            ? navigator.userAgent.slice(0, 180)
+            : null;
+        const { error } = await supabase
+            .from('user_feedback')
+            .insert({
+                user_id: currentUser?.id || null,
+                category: safeCategory,
+                message: cleanMessage,
+                contact: cleanContact,
+                app_version: String(appVersion || 'v83').slice(0, 32),
+                lang: String(lang || 'tr').slice(0, 8),
+                device_info: deviceInfo
+            });
+        if (error) throw error;
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, code: 'SUBMIT_FAILED', error: err?.message || 'submit_failed' };
+    }
+}
+
 window.DepoMetreCloud = {
     init,
     signUp,
@@ -557,6 +615,7 @@ window.DepoMetreCloud = {
     fetchLiveFuelPricesAI,
     scanReceiptAI,
     fetchAiInsights,
+    submitUserFeedback,
     getUser: () => currentUser,
     getLastSyncedAt: () => lastSyncedAt,
     getSyncStatus: () => syncStatus
