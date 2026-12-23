@@ -276,48 +276,47 @@
                         </div>
                     </div>
 
-                    <div class="relative z-[3] flex flex-col items-center justify-center pt-1 pb-2">
-                        <svg viewBox="0 0 240 135" class="w-full max-w-[275px] overflow-visible">
-                            <defs>
-                                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop id="gauge-stop-0" offset="0%" stop-color="#10b981"/>
-                                    <stop id="gauge-stop-1" offset="52%" stop-color="#34d399"/>
-                                    <stop id="gauge-stop-2" offset="100%" stop-color="#f59e0b"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M 24 115 A 96 96 0 0 1 216 115" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.07]"/>
-                            <path id="gauge-arc-progress" d="M 24 115 A 96 96 0 0 1 216 115" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;"/>
-                        </svg>
-                        <div class="absolute bottom-2 text-center flex flex-col items-center">
-                            <!-- Kasa Tipine Göre Şık Araç Silüeti -->
-                            <div id="hero-car-silhouette" class="w-[104px] h-9 mb-0.5 text-slate-600 dark:text-slate-300 transition-colors duration-300"></div>
-                            <div class="flex items-baseline justify-center gap-1">
-                                <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">--</span>
-                                <span id="hero-avg-unit" class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
+                    <div class="relative z-[3] flex flex-col items-center justify-center pt-1 pb-1">
+                        <div class="relative w-full flex flex-col items-center justify-center">
+                            <svg viewBox="0 0 240 132" class="w-full max-w-[280px] overflow-visible">
+                                <defs>
+                                    <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop id="gauge-stop-0" offset="0%" stop-color="#10b981"/>
+                                        <stop id="gauge-stop-1" offset="52%" stop-color="#34d399"/>
+                                        <stop id="gauge-stop-2" offset="100%" stop-color="#f59e0b"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.07]"/>
+                                <path id="gauge-arc-progress" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;"/>
+                            </svg>
+                            <div class="absolute bottom-2 text-center flex flex-col items-center pointer-events-none">
+                                <!-- Kasa Tipine Göre Şık Araç Silüeti -->
+                                <div id="hero-car-silhouette" class="w-[100px] h-8 mb-0.5 text-slate-600 dark:text-slate-300 transition-colors duration-300"></div>
+                                <div class="flex items-baseline justify-center gap-1">
+                                    <span id="hero-avg-lt" class="text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-none">--</span>
+                                    <span id="hero-avg-unit" class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
+                                </div>
                             </div>
-                            <div class="flex items-center justify-center gap-1.5 flex-wrap mt-0.5">
-                                <span id="hero-eco-pill" class="hidden items-center gap-0.5 text-[11px] font-black px-1.5 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
-                                <p id="hero-status-text" class="text-xs font-semibold text-slate-500 dark:text-slate-400">İlk yakıt kaydı bekleniyor</p>
-                            </div>
+                        </div>
+                        <div class="w-full flex items-center justify-center gap-1.5 flex-wrap mt-2 mb-1 px-2 text-center">
+                            <span id="hero-eco-pill" class="hidden items-center gap-0.5 text-xs font-black px-2 py-0.5 rounded-full eco-pill-glow shrink-0"></span>
+                            <p id="hero-status-text" class="text-sm font-bold text-slate-500 dark:text-slate-400 leading-snug">İlk yakıt kaydı bekleniyor</p>
                         </div>
                     </div>
 
-                    <!-- 3 Alt Metrik -->
+                    <!-- 3 Temel Metrik -->
                     <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
-                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative min-w-0">
-                            <button type="button" onclick="openMetricInfo('cost_per_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-cost-km" class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 pr-5 truncate">KM Maliyeti</p>
-                            <p id="hero-cost-km" class="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5">-- ₺</p>
+                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 min-w-0">
+                            <p id="lbl-cost-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">KM Maliyeti</p>
+                            <p id="hero-cost-km" class="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-1 whitespace-nowrap">-- ₺</p>
                         </div>
-                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative min-w-0">
-                            <button type="button" onclick="openMetricInfo('total_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-total-km" class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 pr-5 truncate">Toplam Yol</p>
-                            <p id="hero-total-km" class="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">0 km</p>
+                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 min-w-0">
+                            <p id="lbl-total-lt" class="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Toplam Harcama</p>
+                            <p id="hero-total-lt" class="text-lg font-black text-slate-900 dark:text-white mt-1 whitespace-nowrap">0 ₺</p>
                         </div>
-                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative min-w-0">
-                            <button type="button" onclick="openMetricInfo('total_lt')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-total-lt" class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 pr-5 truncate">Toplam Yakıt</p>
-                            <p id="hero-total-lt" class="text-lg font-black text-slate-900 dark:text-white mt-0.5">0 Lt</p>
+                        <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 min-w-0">
+                            <p id="lbl-total-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Toplam Yol</p>
+                            <p id="hero-total-km" class="text-lg font-black text-slate-900 dark:text-white mt-1 whitespace-nowrap">0 km</p>
                         </div>
                     </div>
                 </div>
@@ -1571,12 +1570,9 @@
         };
 
         const WIDGET_DEFINITIONS = [
-            { id: 'last_fill', title: 'Son Dolum Özeti', titleEn: 'Last Refuel Summary', titleDe: 'Letzte Tankfüllung', titlePl: 'Ostatnie tankowanie', desc: 'En son yakıt alımının detayları', descEn: 'Details of your latest fuel purchase', descDe: 'Details zur letzten Tankfüllung', descPl: 'Szczegóły ostatniego tankowania' },
-            { id: 'lpg_savings', title: 'LPG Amortisman & Tasarruf', titleEn: 'LPG Payback & Savings', titleDe: 'LPG-Amortisation & Ersparnis', titlePl: 'Zwrot LPG i oszczędności', desc: 'LPG araçlarda amortisman ve tasarruf kısayolu', descEn: 'Quick payback & savings strip for LPG cars', descDe: 'Amortisations- & Spar-Überblick für LPG', descPl: 'Skrót zwrotu instalacji i oszczędności LPG' },
-            { id: 'general_stats', title: 'Genel İstatistikler', titleEn: 'General Statistics', titleDe: 'Gesamtstatistik', titlePl: 'Statystyki ogólne', desc: 'Toplam harcama ve dolum sayısı', descEn: 'Total spending and refuel count', descDe: 'Gesamtausgaben und Tankungen', descPl: 'Łączne wydatki i liczba tankowań' },
-            { id: 'factory_ref', title: 'Fabrika Referansı', titleEn: 'Factory Reference', titleDe: 'Werksangabe', titlePl: 'Dane katalogowe', desc: 'Şehir içi, karma ve şehir dışı fabrika verisi', descEn: 'City, combined and highway factory specs', descDe: 'Stadt-, Kombiniert- und Autobahnwerte', descPl: 'Spalanie w mieście, mieszane i w trasie' },
-            { id: 'community_card', title: 'Topluluk Özeti', titleEn: 'Community Summary', titleDe: 'Community-Vergleich', titlePl: 'Porównanie społeczności', desc: 'Aynı araca sahip kullanıcılarla kıyaslama', descEn: 'Comparison with drivers of the same car', descDe: 'Vergleich mit Fahrern desselben Modells', descPl: 'Porównanie z kierowcami tego samego auta' },
-            { id: 'monthly_budget', title: 'Aylık Bütçe', titleEn: 'Monthly Budget', titleDe: 'Monatsbudget', titlePl: 'Miesięczny budżet', desc: 'Bu ayki toplam yakıt gideri', descEn: 'Total fuel spending this month', descDe: 'Kraftstoffausgaben in diesem Monat', descPl: 'Łączne wydatki na paliwo w tym miesiącu' }
+            { id: 'last_fill', title: 'Son Dolum Özeti', titleEn: 'Last Refuel Summary', titleDe: 'Letzte Tankfüllung', titlePl: 'Ostatnie tankowanie', desc: 'En son girdiğin dolumun tüketim, mesafe ve tutarı', descEn: 'Consumption, distance and cost of your latest fill', descDe: 'Verbrauch, Strecke und Betrag deiner letzten Füllung', descPl: 'Spalanie, dystans i kwota ostatniego tankowania' },
+            { id: 'full_tank', title: 'Tam Depo & Menzil', titleEn: 'Full Tank & Range', titleDe: 'Volltank & Reichweite', titlePl: 'Pełny bak i zasięg', desc: '1 tam depo tahmini maliyeti ve menzili', descEn: 'Estimated cost and range of 1 full tank', descDe: 'Geschätzte Kosten und Reichweite für 1 Volltank', descPl: 'Szacowany koszt i zasięg na pełnym baku' },
+            { id: 'monthly_budget', title: 'Bu Ayki Harcama', titleEn: 'This Month’s Spend', titleDe: 'Ausgaben diesen Monat', titlePl: 'Wydatki w tym miesiącu', desc: 'Bu ay yakıta harcadığın toplam tutar', descEn: 'Total fuel spending in the current month', descDe: 'Kraftstoffausgaben im aktuellen Monat', descPl: 'Łączne wydatki na paliwo w tym miesiącu' }
         ];
 
         const SMART_VEHICLE_DB = {
@@ -2168,7 +2164,7 @@
             'Cost / KM': 'Kosten / km',
             'Cost / Mi': 'Kosten / mi',
             'Total Dist.': 'Strecke',
-            'Total Fuel': 'Kraftstoff',
+            'Total Spend': 'Ausgaben',
             'No Fuel Records Yet': 'Noch keine Tankdaten',
             '+ Add First Fuel Receipt': '+ Erste Tankfüllung erfassen',
             'Preview with Sample Data': 'Mit Beispieldaten testen',
@@ -2328,7 +2324,7 @@
             'Cost / KM': 'Koszt / km',
             'Cost / Mi': 'Koszt / mi',
             'Total Dist.': 'Łączny dystans',
-            'Total Fuel': 'Łączne paliwo',
+            'Total Spend': 'Wydatki',
             'No Fuel Records Yet': 'Brak wpisów tankowania',
             '+ Add First Fuel Receipt': '+ Dodaj pierwsze tankowanie',
             'Preview with Sample Data': 'Zobacz przykładowe dane',
@@ -2821,11 +2817,8 @@
 
         function loadState() {
             const defaultWidgets = {
-                lpg_savings: true,
                 last_fill: true,
-                general_stats: true,
-                factory_ref: true,
-                community_card: true,
+                full_tank: false,
                 monthly_budget: false
             };
             const allKeys = [STORAGE_KEY, ...LEGACY_KEYS];
@@ -2848,7 +2841,8 @@
                             anonymousShare: parsed.anonymousShare !== undefined ? !!parsed.anonymousShare : false,
                             cars: parsed.cars,
                             entries: Array.isArray(parsed.entries) ? parsed.entries : [],
-                            visibleWidgets: { ...defaultWidgets, ...(parsed.visibleWidgets || {}) },
+                            visibleWidgets: parsed.dashboardCleanV2 ? { ...defaultWidgets, ...(parsed.visibleWidgets || {}) } : { ...defaultWidgets },
+                            dashboardCleanV2: true,
                             communityPosts: Array.isArray(parsed.communityPosts) ? parsed.communityPosts : [],
                             communityLikes: parsed.communityLikes && typeof parsed.communityLikes === 'object' ? parsed.communityLikes : {},
                             communityPollVote: parsed.communityPollVote || null,
@@ -2879,6 +2873,7 @@
                 cars: [JSON.parse(JSON.stringify(DEFAULT_BASE_CAR))],
                 entries: [],
                 visibleWidgets: defaultWidgets,
+                dashboardCleanV2: true,
                 communityPosts: [],
                 communityLikes: {},
                 communityPollVote: null,
@@ -2904,6 +2899,7 @@
                 cars: state.cars,
                 entries: state.entries,
                 visibleWidgets: state.visibleWidgets,
+                dashboardCleanV2: true,
                 communityPosts: state.communityPosts || [],
                 communityLikes: state.communityLikes || {},
                 communityPollVote: state.communityPollVote || null,
@@ -3573,7 +3569,7 @@
             setTxt('anon-consent-confirm-btn', 'Onayla ve Katıl', 'Confirm & Join');
             setTxt('lbl-cost-km', r.distUnit === 'mi' ? 'Mil Maliyeti' : 'KM Maliyeti', r.distUnit === 'mi' ? 'Cost / Mi' : 'Cost / KM');
             setTxt('lbl-total-km', 'Toplam Yol', 'Total Dist.');
-            setTxt('lbl-total-lt', 'Toplam Yakıt', 'Total Fuel');
+            setTxt('lbl-total-lt', 'Toplam Harcama', 'Total Spend');
             setTxt('empty-title', 'Henüz Yakıt Kaydı Yok', 'No Fuel Records Yet');
             setTxtDirect('empty-desc', tx(
                 `Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve ${r.distUnit} başına maliyetini anında görebilirsin.`,
@@ -4641,7 +4637,7 @@
                 heroStatusEl.style.cssText = '';
                 document.getElementById('hero-cost-km').textContent = r.currencyPos === 'before' ? `${r.currency}--` : `-- ${r.currency}`;
                 document.getElementById('hero-total-km').textContent = `0 ${r.distUnit}`;
-                document.getElementById('hero-total-lt').textContent = `0 ${r.volUnit}`;
+                document.getElementById('hero-total-lt').textContent = fmtMoney(0, 0);
                 if (arc) arc.style.strokeDashoffset = '301.6';
                 if (emptyBox) emptyBox.classList.remove('hidden');
             } else {
@@ -4655,7 +4651,7 @@
                     animateValue(document.getElementById('hero-cost-km'), dispCost, 2, ` ${r.currency}`);
                 }
                 document.getElementById('hero-total-km').textContent = fmtDist(m.totalKm);
-                document.getElementById('hero-total-lt').textContent = fmtVol(m.totalLt, 1);
+                document.getElementById('hero-total-lt').textContent = fmtMoney(m.totalTl, 0);
 
                 const refInfo = getSmartFactoryReference(car, entries, spec);
                 const heroStatusEl = document.getElementById('hero-status-text');
@@ -4817,27 +4813,26 @@
                     lastBetterPct = spec.combined > 0 ? ((spec.combined - lLt100) / spec.combined) * 100 : 5;
                 }
                 cards.push(`
-                    <div class="premium-card ${lastIsEcoWin ? 'eco-mini-praise' : ''} rounded-3xl p-4 space-y-2.5">
+                    <div class="premium-card ${lastIsEcoWin ? 'eco-mini-praise' : ''} rounded-3xl p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Son Dolum Özeti', 'Last Refuel Summary', 'Letzte Tankfüllung', 'Ostatnie tankowanie')}</span>
+                                <span class="text-base font-extrabold text-slate-900 dark:text-white">${tx('Son Dolum', 'Last Refuel', 'Letzte Tankfüllung', 'Ostatnie tankowanie')}</span>
                                 ${lastIsEcoWin ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full eco-pill-glow" style="${getPositiveGreenStyle(lastBetterPct)}">${buildEcoLeafSvg(11)}</span>` : ''}
-                                <button type="button" onclick="openMetricInfo('last_fill')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <span class="text-xs font-bold text-slate-400">${last.date}</span>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center pt-0.5">
-                            <div class="${lastIsEcoWin ? 'eco-tile-praise' : 'bg-slate-100 dark:bg-white/[0.03]'} rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${tx('Tüketim', 'Consumption', 'Verbrauch', 'Spalanie')}</p>
-                                <p class="text-base font-black text-emerald-500" ${lastIsEcoWin ? `style="${getPositiveGreenStyle(lastBetterPct)}"` : ''}>${fmtCons(lLt100, true)}</p>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="${lastIsEcoWin ? 'eco-tile-praise' : 'bg-slate-100 dark:bg-white/[0.03]'} rounded-2xl p-3">
+                                <p class="text-xs font-semibold text-slate-500">${tx('Tüketim', 'Consumption', 'Verbrauch', 'Spalanie')}</p>
+                                <p class="text-lg font-black text-emerald-500 mt-0.5" ${lastIsEcoWin ? `style="${getPositiveGreenStyle(lastBetterPct)}"` : ''}>${fmtCons(lLt100, true)}</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${tx('Mesafe', 'Distance', 'Strecke', 'Dystans')}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white">${fmtDist(last.distanceKm)}</p>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                                <p class="text-xs font-semibold text-slate-500">${tx('Mesafe', 'Distance', 'Strecke', 'Dystans')}</p>
+                                <p class="text-lg font-black text-slate-900 dark:text-white mt-0.5">${fmtDist(last.distanceKm)}</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${tx('Tutar', 'Amount', 'Betrag', 'Kwota')}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white">${fmtMoney(last.totalTl, 0)}</p>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                                <p class="text-xs font-semibold text-slate-500">${tx('Tutar', 'Amount', 'Betrag', 'Kwota')}</p>
+                                <p class="text-lg font-black text-slate-900 dark:text-white mt-0.5">${fmtMoney(last.totalTl, 0)}</p>
                             </div>
                         </div>
                         ${prevCompareBadge}
@@ -4845,154 +4840,30 @@
                 `);
             }
 
-            if (state.visibleWidgets.lpg_savings && car.fuels.includes('LPG') && car.fuels.includes('Benzin')) {
-                const lpgEntries = getCarEntries(car.id, 'LPG');
-                const petrolEntries = getCarEntries(car.id, 'Benzin');
-                const petrolSpec = car.specs['Benzin'] || Object.values(car.specs)[0];
-                const lpgSpec = car.specs['LPG'] || petrolSpec;
-                const petrolLt100 = petrolEntries.length > 0 ? computeMetrics(petrolEntries).avgLt : (petrolSpec ? petrolSpec.combined : 7.0);
-                const kitCost = Number(car.lpgKitCost) > 0 ? Number(car.lpgKitCost) : 0;
-                const monthlyKm = Number(car.lpgMonthlyKm) || 1000;
-
-                let savedTl = 0;
-                let savedPer100 = 0;
-                if (lpgEntries.length > 0) {
-                    const lpgM = computeMetrics(lpgEntries);
-                    const latestLpgP = Number(lpgEntries[0].unitPrice) || getDefaultFuelPrice('LPG');
-                    const pPrice = getReferencePetrolPrice(car, latestLpgP).price;
-                    const pEquiv = (lpgM.totalKm / 100) * petrolLt100 * pPrice;
-                    savedTl = pEquiv - lpgM.totalTl;
-                    savedPer100 = lpgM.totalKm > 0 ? (savedTl / lpgM.totalKm) * 100 : 0;
-                } else {
-                    const estLpgP = getReferenceLpgPrice(car).price;
-                    const estPetP = getReferencePetrolPrice(car, estLpgP).price;
-                    savedPer100 = (petrolLt100 * estPetP) - ((lpgSpec ? lpgSpec.combined : 8.5) * estLpgP);
-                }
-
-                if (kitCost > 0) {
-                    const paidBack = Math.max(0, savedTl);
-                    const pct = Math.min(100, (paidBack / kitCost) * 100);
-                    const isPaidOff = paidBack >= kitCost;
-                    const remTl = Math.max(0, kitCost - paidBack);
-                    const monthsLeft = savedPer100 > 0.1 ? ((remTl / savedPer100) * 100) / monthlyKm : null;
-                    const subMeta = isPaidOff
-                        ? tx(`+${fmtMoney(paidBack - kitCost, 0)} net kâr`, `+${fmtMoney(paidBack - kitCost, 0)} net profit`, `+${fmtMoney(paidBack - kitCost, 0)} Reingewinn`, `+${fmtMoney(paidBack - kitCost, 0)} zysku netto`)
-                        : `${fmtMoney(paidBack, 0)} / ${fmtMoney(kitCost, 0)}${monthsLeft ? ` • ${formatPaybackDuration(monthsLeft)}` : ''}`;
-                    cards.push(`
-                        <div onclick="jumpToLpgPayback(false)" class="premium-card ${isPaidOff ? 'eco-mini-praise' : ''} rounded-3xl p-3.5 space-y-2 cursor-pointer pressable">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2 min-w-0">
-                                    <div class="w-11 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                                        ${buildLpgCylinderSvg(32)}
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortismanı', 'LPG Kit Payback', 'LPG-Amortisation', 'Zwrot instalacji LPG')}</p>
-                                        <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${subMeta}</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs font-black px-2 py-0.5 rounded-full ${isPaidOff ? 'eco-pill-glow' : 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'} shrink-0" ${isPaidOff ? `style="${getPositiveGreenStyle(20)}"` : ''}>
-                                    ${isPaidOff ? tx('Amorti Oldu', 'Paid Off', 'Amortisiert', 'Zwrócone') : fmtPct(pct)}
-                                </span>
-                            </div>
-                            <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
-                                <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${Math.max(paidBack > 0 ? 5 : 2, pct).toFixed(1)}%;"></div>
-                            </div>
-                        </div>
-                    `);
-                } else {
-                    const subText = lpgEntries.length > 0 && savedTl > 0
-                        ? tx(`${fmtMoney(savedTl, 0, true)} tasarruf • Amortisman süreni gör`, `${fmtMoney(savedTl, 0, true)} saved • Check payback time`, `${fmtMoney(savedTl, 0, true)} gespart • Amortisation prüfen`, `${fmtMoney(savedTl, 0, true)} oszczędności • Sprawdź zwrot`)
-                        : tx('LPG kitinin kendini ne zaman ödeyeceğini gör', 'See when your LPG kit pays for itself', 'Berechne, wann sich deine LPG-Anlage lohnt', 'Sprawdź, kiedy zwróci się instalacja LPG');
-                    cards.push(`
-                        <div onclick="jumpToLpgPayback(true)" class="premium-card rounded-3xl px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer pressable">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-11 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                                    ${buildLpgCylinderSvg(34)}
-                                </div>
-                                <div class="min-w-0">
-                                    <p class="text-xs font-black text-slate-900 dark:text-white truncate">${tx('LPG Amortisman & Tasarruf', 'LPG Payback & Savings', 'LPG-Amortisation & Sparzähler', 'Zwrot LPG i oszczędności')}</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${subText}</p>
-                                </div>
-                            </div>
-                            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 whitespace-nowrap shrink-0">${tx('Hesapla →', 'Calculate →', 'Rechnen →', 'Oblicz →')}</span>
-                        </div>
-                    `);
-                }
-            }
-
-            if (state.visibleWidgets.factory_ref && spec) {
-                const isOldNedcCar = (Number(car.year) || 2020) < 2019;
-                const labNote = isOldNedcCar
-                    ? tx('Katalog verileri eski laboratuvar (NEDC) ölçümüdür; gerçek yolda +%10–15 fark normaldir.', 'Catalog figures use older lab (NEDC) tests; +10–15% higher on real roads is normal.', 'Werksangaben stammen aus älteren NEFZ-Labortests; +10–15 % im Alltag sind normal.', 'Dane katalogowe pochodzą ze starszych testów (NEDC); +10–15% w realnej jeździe to norma.')
-                    : tx('Katalog verileri laboratuvar (WLTP) ölçümüdür; gerçek yolda +%5–10 fark normaldir.', 'Catalog figures are lab (WLTP) tests; +5–10% higher on real roads is normal.', 'Werksangaben sind WLTP-Labortests; +5–10 % im Alltag sind normal.', 'Dane katalogowe to testy laboratoryjne (WLTP); +5–10% w realnej jeździe to norma.');
+            if (state.visibleWidgets.full_tank && spec) {
+                const tankLt = getCarTankCapacity(car, state.activeFuel);
+                const estConsLt = m.avgLt || spec.combined || 7.0;
+                const latestPrice = entries.length > 0 && Number(entries[0].unitPrice) > 0
+                    ? Number(entries[0].unitPrice)
+                    : getDefaultFuelPrice(state.activeFuel);
+                const fullTankCost = tankLt * latestPrice;
+                const fullTankRangeKm = estConsLt > 0 ? Math.round((tankLt / estConsLt) * 100) : 0;
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${tx(`Fabrika Verisi (${fName})`, `Factory Reference (${fName})`, `Werksangabe (${fName})`, `Dane katalogowe (${fName})`)}</span>
-                                <button type="button" onclick="openMetricInfo('factory_ref')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            </div>
-                            <button onclick="openEditSpecsModal('${car.id}')" class="text-xs font-bold text-emerald-500 hover:underline">${tx('Düzenle', 'Edit', 'Bearbeiten', 'Edytuj')}</button>
+                            <span class="text-base font-extrabold text-slate-900 dark:text-white">${tx('Tam Depo & Menzil', 'Full Tank & Range', 'Volltank & Reichweite', 'Pełny bak i zasięg')}</span>
+                            <span class="text-xs font-bold text-slate-400">${fmtVol(tankLt, 0)}</span>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${tx('Şehir İçi', 'City', 'Stadt', 'Miasto')}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white">${fmtCons(spec.city, true)}</p>
+                        <div class="grid grid-cols-2 gap-2.5 text-center">
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                                <p class="text-xs font-semibold text-slate-500">${tx('1 Tam Depo', '1 Full Tank', '1 Volltank', '1 Pełny bak')}</p>
+                                <p class="text-lg font-black text-slate-900 dark:text-white mt-0.5">~${fmtMoney(fullTankCost, 0)}</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${tx('Karma', 'Combined', 'Kombiniert', 'Mieszany')}</p>
-                                <p class="text-base font-black text-amber-500">${fmtCons(spec.combined, true)}</p>
-                            </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                <p class="text-xs text-slate-500">${tx('Şehir Dışı', 'Highway', 'Autobahn', 'Trasa')}</p>
-                                <p class="text-base font-black text-emerald-500">${fmtCons(spec.highway, true)}</p>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                                <p class="text-xs font-semibold text-slate-500">${tx('Tahmini Menzil', 'Est. Range', 'Reichweite', 'Zasięg')}</p>
+                                <p class="text-lg font-black text-emerald-500 mt-0.5">~${fmtDist(fullTankRangeKm)}</p>
                             </div>
                         </div>
-                        <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-snug pt-0.5">${labNote}</p>
-                    </div>
-                `);
-            }
-
-            if (state.visibleWidgets.general_stats && entries.length > 0) {
-                let prevTankText = '';
-                if (entries.length >= 2) {
-                    const lastLt = (entries[0].liters / entries[0].distanceKm) * 100;
-                    const prevLt = (entries[1].liters / entries[1].distanceKm) * 100;
-                    const dStr = fmtConsDelta(lastLt, prevLt);
-                    prevTankText = tx(` • Önceki Doluma Göre: ${dStr}`, ` • vs Last Tank: ${dStr}`, ` • Letzte Füllung: ${dStr}`, ` • Poprz. tankowanie: ${dStr}`);
-                }
-                cards.push(`
-                    <div class="premium-card rounded-3xl p-4 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Genel İstatistikler', 'General Statistics', 'Gesamtstatistik', 'Statystyki ogólne')}</p>
-                                <button type="button" onclick="openMetricInfo('general_stats')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            </div>
-                            <p class="text-xs text-slate-500 truncate">${tx(`${m.count} dolum`, `${m.count} refuels`, `${m.count} Tankungen`, `${m.count} tankowań`)}${prevTankText}</p>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <p class="text-base font-black text-slate-900 dark:text-white">${fmtMoney(m.totalTl, 0)}</p>
-                            <p class="text-xs text-slate-500">${tx('Toplam Tutar', 'Total Spent', 'Gesamtausgaben', 'Łącznie wydano')}</p>
-                        </div>
-                    </div>
-                `);
-            }
-
-            if (state.visibleWidgets.community_card && spec) {
-                const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
-                const subCommText = state.anonymousShare
-                    ? tx(`Topluluk Ort: ${fmtCons(crowdAvg)}`, `Crowd Avg: ${fmtCons(crowdAvg)}`, `Community-Schnitt: ${fmtCons(crowdAvg)}`, `Śr. społeczności: ${fmtCons(crowdAvg)}`)
-                    : tx('Kıyaslamak için anonim katkıyı açın', 'Enable anonymous contribution to compare', 'Anonyme Daten aktivieren zum Vergleichen', 'Włącz anonimowy udział, aby porównać');
-                cards.push(`
-                    <div onclick="switchTab('community')" class="premium-card rounded-3xl p-4 flex items-center justify-between cursor-pointer pressable">
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Topluluk Kıyaslaması', 'Community Benchmark', 'Community-Vergleich', 'Porównanie społeczności')}</p>
-                                <button type="button" onclick="event.stopPropagation(); openMetricInfo('community_benchmark');" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            </div>
-                            <p class="text-xs text-slate-500">${subCommText}</p>
-                        </div>
-                        <span class="text-xs font-extrabold text-sky-500">${tx('Detay →', 'Details →', 'Details →', 'Szczegóły →')}</span>
                     </div>
                 `);
             }
@@ -5006,13 +4877,10 @@
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
                         <div>
-                            <div class="flex items-center gap-1.5">
-                                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${tx('Bu Ayki Yakıt Gideri', 'Monthly Fuel Budget', 'Monatliche Ausgaben', 'Miesięczne wydatki')}</p>
-                                <button type="button" onclick="openMetricInfo('monthly_budget')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            </div>
-                            <p class="text-xs text-slate-500">${ym}</p>
+                            <p class="text-base font-extrabold text-slate-900 dark:text-white">${tx('Bu Ayki Harcama', 'This Month’s Spend', 'Ausgaben diesen Monat', 'Wydatki w tym miesiącu')}</p>
+                            <p class="text-xs font-semibold text-slate-500">${ym}</p>
                         </div>
-                        <p class="text-base font-black text-emerald-500">${fmtMoney(monthTotal, 0)}</p>
+                        <p class="text-xl font-black text-emerald-500">${fmtMoney(monthTotal, 0)}</p>
                     </div>
                 `);
             }
@@ -8367,7 +8235,9 @@
                     state.activeCarId = cloudData.activeCarId || cloudData.cars[0].id;
                     state.activeFuel = cloudData.activeFuel || cloudData.cars[0].fuels[0];
                     state.onboarded = true;
-                    if (cloudData.visibleWidgets) state.visibleWidgets = { ...state.visibleWidgets, ...cloudData.visibleWidgets };
+                    if (cloudData.visibleWidgets && cloudData.dashboardCleanV2) {
+                        state.visibleWidgets = { last_fill: true, full_tank: false, monthly_budget: false, ...cloudData.visibleWidgets };
+                    }
                     if (Array.isArray(cloudData.communityPosts)) state.communityPosts = cloudData.communityPosts;
                     if (cloudData.communityLikes) state.communityLikes = cloudData.communityLikes;
                     if (cloudData.communityPollVote) state.communityPollVote = cloudData.communityPollVote;
