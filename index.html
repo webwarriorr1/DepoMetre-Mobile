@@ -289,9 +289,9 @@
                                 <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.07]"/>
                                 <path id="gauge-arc-progress" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;"/>
                             </svg>
-                            <div class="absolute bottom-2 text-center flex flex-col items-center pointer-events-none">
-                                <!-- Kasa Tipine Göre Şık Araç Silüeti -->
-                                <div id="hero-car-silhouette" class="w-[100px] h-8 mb-0.5 text-slate-600 dark:text-slate-300 transition-colors duration-300"></div>
+                            <div class="absolute bottom-1.5 text-center flex flex-col items-center pointer-events-none">
+                                <!-- Gerçekçi 2D Araç Modeli veya Kullanıcının Kendi Araç Fotoğrafı -->
+                                <div id="hero-car-silhouette" class="w-[118px] h-[44px] mb-0.5 flex items-center justify-center transition-all duration-300"></div>
                                 <div class="flex items-baseline justify-center gap-1">
                                     <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-none">--</span>
                                     <span id="hero-avg-unit" class="text-xs font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
@@ -949,7 +949,7 @@
 
         <!-- ==================== MODAL 4: ARAÇ VERİSİNİ DÜZELT / KALİBRE ET ==================== -->
         <div id="edit-specs-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-3.5 shadow-2xl modal-panel-anim">
+            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] max-h-[90vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl modal-panel-anim">
                 <div class="flex items-center justify-between">
                     <h3 id="modal-edit-title" class="text-base font-black text-slate-900 dark:text-white">Araç Verisini Düzelt</h3>
                     <button onclick="closeEditSpecsModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500">
@@ -3810,52 +3810,132 @@
             }
         }
 
-        function getCarSilhouetteSVG(bodyType) {
+        const CAR_PAINT_PRESETS = [
+            { id: 'silver', label: 'Gümüş', labelEn: 'Silver', labelDe: 'Silber', labelPl: 'Srebrny', top: '#F1F5F9', mid: '#94A3B8', bot: '#475569', stroke: '#CBD5E1', swatch: '#94A3B8' },
+            { id: 'white', label: 'Beyaz', labelEn: 'White', labelDe: 'Weiß', labelPl: 'Biały', top: '#FFFFFF', mid: '#E2E8F0', bot: '#94A3B8', stroke: '#CBD5E1', swatch: '#F8FAFC' },
+            { id: 'black', label: 'Siyah', labelEn: 'Black', labelDe: 'Schwarz', labelPl: 'Czarny', top: '#64748B', mid: '#1E293B', bot: '#020617', stroke: '#475569', swatch: '#0F172A' },
+            { id: 'gray', label: 'Antrasit', labelEn: 'Graphite', labelDe: 'Graphit', labelPl: 'Grafitowy', top: '#94A3B8', mid: '#475569', bot: '#1E293B', stroke: '#64748B', swatch: '#475569' },
+            { id: 'blue', label: 'Lacivert', labelEn: 'Blue', labelDe: 'Blau', labelPl: 'Niebieski', top: '#60A5FA', mid: '#1D4ED8', bot: '#172554', stroke: '#93C5FD', swatch: '#2563EB' },
+            { id: 'red', label: 'Kırmızı', labelEn: 'Red', labelDe: 'Rot', labelPl: 'Czerwony', top: '#FCA5A5', mid: '#DC2626', bot: '#7F1D1D', stroke: '#FCA5A5', swatch: '#DC2626' },
+            { id: 'green', label: 'Yeşil', labelEn: 'Green', labelDe: 'Grün', labelPl: 'Zielony', top: '#6EE7B7', mid: '#059669', bot: '#064E3B', stroke: '#6EE7B7', swatch: '#059669' }
+        ];
+
+        let _carSvgUid = 0;
+
+        function getCarSilhouetteSVG(bodyType, paintId = 'silver') {
+            const p = CAR_PAINT_PRESETS.find(x => x.id === paintId) || CAR_PAINT_PRESETS[0];
+            const uid = (++_carSvgUid);
+            const gBody = `cb_${uid}`;
+            const gGlass = `cg_${uid}`;
+            const gRim = `cr_${uid}`;
+
+            const wheel = (cx, cy, r) => `
+                <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0B0F19" stroke="#334155" stroke-width="1"/>
+                <circle cx="${cx}" cy="${cy}" r="${(r * 0.64).toFixed(1)}" fill="url(#${gRim})" stroke="#E2E8F0" stroke-width="0.9"/>
+                <path d="M${cx - r * 0.45} ${cy} L${cx + r * 0.45} ${cy} M${cx} ${cy - r * 0.45} L${cx} ${cy + r * 0.45} M${cx - r * 0.32} ${cy - r * 0.32} L${cx + r * 0.32} ${cy + r * 0.32} M${cx + r * 0.32} ${cy - r * 0.32} L${cx - r * 0.32} ${cy + r * 0.32}" stroke="#475569" stroke-width="0.9" stroke-linecap="round"/>
+                <circle cx="${cx}" cy="${cy}" r="${(r * 0.2).toFixed(1)}" fill="#1E293B"/>
+            `;
+
+            const defs = `
+                <defs>
+                    <linearGradient id="${gBody}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="${p.top}"/>
+                        <stop offset="48%" stop-color="${p.mid}"/>
+                        <stop offset="100%" stop-color="${p.bot}"/>
+                    </linearGradient>
+                    <linearGradient id="${gGlass}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#334155"/>
+                        <stop offset="50%" stop-color="#0F172A"/>
+                        <stop offset="100%" stop-color="#1E293B"/>
+                    </linearGradient>
+                    <radialGradient id="${gRim}" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#F8FAFC"/>
+                        <stop offset="65%" stop-color="#94A3B8"/>
+                        <stop offset="100%" stop-color="#475569"/>
+                    </radialGradient>
+                </defs>
+                <ellipse cx="90" cy="54.5" rx="72" ry="3.6" fill="#000000" fill-opacity="0.28"/>
+            `;
+
             if (bodyType === 'suv') {
-                return `<svg viewBox="0 0 120 42" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
-                    <path d="M26 5.5 L68 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/>
-                    <path d="M14 27 L16 13 Q18 8 25 7.5 L69 7.5 Q76 7.5 85 15 L101 16.5 Q107 18 108 23 L108 28 Q108 30 104 30 L98 30 A11 11 0 0 0 76 30 L44 30 A11 11 0 0 0 22 30 L17 30 Q14 30 14 27 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M22 15.5 L26 10.5 L68 10.5 L79 15.5 Z" fill="currentColor" fill-opacity="0.18"/>
-                    <circle cx="33" cy="30.5" r="7.2" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                    <circle cx="33" cy="30.5" r="2.4" fill="currentColor"/>
-                    <circle cx="87" cy="30.5" r="7.2" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                    <circle cx="87" cy="30.5" r="2.4" fill="currentColor"/>
+                return `<svg viewBox="0 0 180 62" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+                    ${defs}
+                    <path d="M38 11 L104 11" stroke="${p.stroke}" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M16 40 L19 20 Q21 13 31 12.5 L103 12.5 Q113 12.5 127 23 L154 25.5 Q163 27.5 165 35 L165 43 Q165 46 159 46 L149 46 A16 16 0 0 0 117 46 L65 46 A16 16 0 0 0 33 46 L21 46 Q16 46 16 40 Z" fill="url(#${gBody})" stroke="${p.stroke}" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M30 24.5 L35 16 L101 16 L118 24.5 Z" fill="url(#${gGlass})"/>
+                    <path d="M68 16 L66 24.5 M98 16 L99 24.5" stroke="${p.bot}" stroke-width="1.8"/>
+                    <path d="M22 33 Q88 30 158 32" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M156 29 L164 31 L162 34 L154 33 Z" fill="#E0F2FE"/>
+                    <path d="M17 27 L23 27.5 L22 32 L16.5 31.5 Z" fill="#F43F5E"/>
+                    ${wheel(49, 45.5, 11)}
+                    ${wheel(133, 45.5, 11)}
+                </svg>`;
+            }
+
+            if (bodyType === 'van') {
+                return `<svg viewBox="0 0 180 62" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+                    ${defs}
+                    <path d="M20 42 L22 14 Q23 10 31 10 L108 10 Q117 10 129 22 L154 26 Q163 28 164 36 L164 44 Q164 46 159 46 L149 46 A15 15 0 0 0 119 46 L63 46 A15 15 0 0 0 33 46 L24 46 Q20 46 20 42 Z" fill="url(#${gBody})" stroke="${p.stroke}" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M32 24 L34 14 L106 14 L121 24 Z" fill="url(#${gGlass})"/>
+                    <path d="M74 14 L74 24 M102 14 L104 24" stroke="${p.bot}" stroke-width="1.8"/>
+                    <path d="M26 34 L156 34" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.1"/>
+                    <path d="M156 30 L163 32 L162 35 L154 34 Z" fill="#E0F2FE"/>
+                    <path d="M20.5 26 L25 26.5 L24.5 34 L20 33.5 Z" fill="#F43F5E"/>
+                    ${wheel(48, 46, 10)}
+                    ${wheel(134, 46, 10)}
                 </svg>`;
             }
 
             if (bodyType === 'hatchback') {
-                return `<svg viewBox="0 0 120 42" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
-                    <path d="M29 8 L23 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M20 29 L22 18 Q24 10 32 8 L64 7 Q72 7 84 15 Q99 16 105 21 L107 29 Q107 31 103 31 L95 31 A10 10 0 0 0 75 31 L43 31 A10 10 0 0 0 23 31 L22 31 Q20 31 20 29 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M29 16 L34 10.5 L63 10.5 L76 16 Z" fill="currentColor" fill-opacity="0.18"/>
-                    <circle cx="33" cy="31" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                    <circle cx="33" cy="31" r="2.2" fill="currentColor"/>
-                    <circle cx="85" cy="31" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                    <circle cx="85" cy="31" r="2.2" fill="currentColor"/>
+                return `<svg viewBox="0 0 180 62" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+                    ${defs}
+                    <path d="M24 42 L28 24 Q33 14 47 13 L98 12.5 Q110 12.5 127 23.5 L153 26.5 Q162 28.5 164 36 L164 43 Q164 46 158 46 L148 46 A15 15 0 0 0 118 46 L66 46 A15 15 0 0 0 36 46 L28 46 Q24 46 24 42 Z" fill="url(#${gBody})" stroke="${p.stroke}" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M40 25 L48 16.5 L97 16.5 L118 25 Z" fill="url(#${gGlass})"/>
+                    <path d="M82 16.5 L80 25" stroke="${p.bot}" stroke-width="1.8"/>
+                    <path d="M32 34 Q92 31 156 33" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M154 30 L163 32 L161 35 L152 33.5 Z" fill="#E0F2FE"/>
+                    <path d="M25 28 L33 28.5 L31 32.5 L24.5 32 Z" fill="#F43F5E"/>
+                    ${wheel(51, 46, 10.2)}
+                    ${wheel(133, 46, 10.2)}
                 </svg>`;
             }
 
-            if (bodyType === 'classic') {
-                return `<svg viewBox="0 0 120 42" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
-                    <path d="M12 29 L13 20 Q13.5 18 17 18 L34 17.5 L42 9 Q43 8 46 8 L72 8 Q75 8 77 10 L84 17.5 L104 18.5 Q108 19 108 22 L108 29 Q108 31 105 31 L97 31 A10 10 0 0 0 77 31 L43 31 A10 10 0 0 0 23 31 L15 31 Q12 31 12 29 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M39 17 L45 10.5 L72 10.5 L79 17 Z" fill="currentColor" fill-opacity="0.18"/>
-                    <path d="M10.5 26.5 L15 26.5 M105 26.5 L109.5 26.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-                    <circle cx="33" cy="31" r="6.3" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                    <circle cx="33" cy="31" r="2.1" fill="currentColor"/>
-                    <circle cx="87" cy="31" r="6.3" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                    <circle cx="87" cy="31" r="2.1" fill="currentColor"/>
+            if (bodyType === 'coupe') {
+                return `<svg viewBox="0 0 180 62" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+                    ${defs}
+                    <path d="M14 42 L18 30 Q22 25 36 23 L62 14.5 Q78 12 104 14 L131 24 L158 27 Q166 29.5 168 37 L168 43 Q168 46 162 46 L151 46 A15 15 0 0 0 121 46 L62 46 A15 15 0 0 0 32 46 L19 46 Q14 46 14 42 Z" fill="url(#${gBody})" stroke="${p.stroke}" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M48 25 L66 17.5 L103 17.5 L123 25 Z" fill="url(#${gGlass})"/>
+                    <path d="M89 17.5 L86 25" stroke="${p.bot}" stroke-width="1.6"/>
+                    <path d="M24 34 Q94 31 160 33.5" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M158 31 L167 32.5 L165 35 L156 34 Z" fill="#E0F2FE"/>
+                    <path d="M16 31 L25 31.5 L23 34.5 L15.5 34 Z" fill="#F43F5E"/>
+                    ${wheel(47, 46, 10.2)}
+                    ${wheel(136, 46, 10.2)}
                 </svg>`;
             }
 
-            // Default: Modern Kompakt Sedan
-            return `<svg viewBox="0 0 120 42" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
-                <path d="M12 29 L15 21 Q18 17 28 16 L43 9 Q53 6 69 7 L86 15 Q102 16 108 21 L110 29 Q110 31 106 31 L98 31 A10 10 0 0 0 78 31 L42 31 A10 10 0 0 0 22 31 L14 31 Q12 31 12 29 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M36 16 L46 10 L68 10 L80 16 Z" fill="currentColor" fill-opacity="0.18"/>
-                <circle cx="32" cy="31" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                <circle cx="32" cy="31" r="2.2" fill="currentColor"/>
-                <circle cx="88" cy="31" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
-                <circle cx="88" cy="31" r="2.2" fill="currentColor"/>
+            // Default: Executive Sedan (Audi A6 / BMW 5 / Egea oranları)
+            return `<svg viewBox="0 0 180 62" class="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+                ${defs}
+                <path d="M13 42 L16 30 Q19 25 32 24 L56 14.5 Q70 11.5 101 12.5 L128 23.5 L156 26 Q165 28 167 36 L167 43 Q167 46 161 46 L150 46 A15 15 0 0 0 120 46 L63 46 A15 15 0 0 0 33 46 L18 46 Q13 46 13 42 Z" fill="url(#${gBody})" stroke="${p.stroke}" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M46 24.5 L60 16 L100 16 L120 24.5 Z" fill="url(#${gGlass})"/>
+                <path d="M85 16 L83 24.5" stroke="${p.bot}" stroke-width="1.8"/>
+                <path d="M22 33.5 Q90 30.5 159 33" stroke="#FFFFFF" stroke-opacity="0.36" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M157 30 L166 32 L164 35 L155 33.5 Z" fill="#E0F2FE"/>
+                <path d="M15 29.5 L24 30 L22.5 33.5 L14.5 33 Z" fill="#F43F5E"/>
+                ${wheel(48, 46, 10.2)}
+                ${wheel(135, 46, 10.2)}
             </svg>`;
+        }
+
+        function renderCarVisualHtml(car, variant = 'hero') {
+            if (car && car.photo) {
+                const cls = variant === 'hero'
+                    ? 'w-[106px] h-[42px] object-cover rounded-xl border border-white/25 shadow-md'
+                    : 'w-16 h-11 object-cover rounded-xl border border-slate-200 dark:border-white/10 shadow-sm';
+                return `<img src="${car.photo}" alt="${escapeCommunityHtml(car.brand || '')}" class="${cls}">`;
+            }
+            return getCarSilhouetteSVG(car?.bodyType || 'sedan', car?.color || 'silver');
         }
 
         function getActiveCar() {
@@ -4583,7 +4663,7 @@
             const r = getRegion();
             document.getElementById('header-car-name').textContent = formatCarShortLabel(car);
             const sil = document.getElementById('hero-car-silhouette');
-            if (sil) sil.innerHTML = getCarSilhouetteSVG(car.bodyType || 'sedan');
+            if (sil) sil.innerHTML = renderCarVisualHtml(car, 'hero');
 
             if (!car.fuels.includes(state.activeFuel)) {
                 state.activeFuel = car.fuels[0];
@@ -4660,7 +4740,7 @@
                 // Kadran rengi ve durum metni:
                 // 1. kayıtta yargılama/karne yok (sakin başlangıç tonu + sadece gerçek canlı topluluk varsa bilgi).
                 // 2+ kayıtta tamamen kullanıcının KENDİ önceki ortalamasına göre kıyaslama.
-                let gaugeRel = -0.02; // 1. kayıt için sakin, nötr-pozitif başlangıç tonu
+                let gaugeRel = -0.06; // 1. kayıt için canlı zümrüt-camgöbeği başlangıç parlaması
                 let praisePct = 0;
 
                 if (entries.length === 1) {
@@ -4753,7 +4833,9 @@
                     ecoPill.classList.add('inline-flex');
                 }
 
-                if (entries.length >= 2) {
+                if (entries.length === 1) {
+                    if (heroCard) heroCard.classList.add('eco-card-tier-1');
+                } else if (entries.length >= 2) {
                     if (gaugeRel <= -0.03) {
                         const tier = getEcoPraiseTier(praisePct);
                         if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
@@ -6837,7 +6919,7 @@
                         <div class="premium-card rounded-3xl p-4 space-y-3 ${isActive ? 'border-emerald-500/60 ring-1 ring-emerald-500/30' : ''}">
                             <div class="flex items-center justify-between gap-2">
                                 <div onclick="selectActiveCar('${car.id}')" class="flex items-center gap-3 min-w-0 cursor-pointer flex-1">
-                                    <div class="w-16 h-9 shrink-0 text-slate-700 dark:text-slate-200">${getCarSilhouetteSVG(car.bodyType || 'sedan')}</div>
+                                    <div class="w-16 h-11 shrink-0 flex items-center justify-center">${renderCarVisualHtml(car, 'garage')}</div>
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-1.5">
                                             <h3 class="text-base font-black text-slate-900 dark:text-white truncate">${escapeCommunityHtml(car.nickname ? car.nickname : `${car.brand} ${car.model}`)}</h3>
@@ -7763,7 +7845,44 @@
                 highway: Number((petrolBase.highway * 1.2).toFixed(1))
             };
 
+            window._editCarDraftPhoto = car.photo || null;
+            window._editCarDraftColor = car.color || 'silver';
+            window._editCarDraftBody = car.bodyType || 'sedan';
+
+            const bodyOptions = [
+                { id: 'sedan', tr: 'Sedan', en: 'Sedan', de: 'Limousine', pl: 'Sedan' },
+                { id: 'hatchback', tr: 'Hatchback', en: 'Hatchback', de: 'Kompakt', pl: 'Hatchback' },
+                { id: 'suv', tr: 'SUV', en: 'SUV', de: 'SUV', pl: 'SUV' },
+                { id: 'van', tr: 'Ticari', en: 'Van', de: 'Kasten', pl: 'Van' },
+                { id: 'coupe', tr: 'Coupe', en: 'Coupe', de: 'Coupé', pl: 'Coupe' }
+            ];
+
             fields.innerHTML = `
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">${tx('Araç Görünümü & Fotoğraf', 'Vehicle Visual & Photo', 'Fahrzeugoptik & Foto', 'Wygląd i zdjęcie auta')}</span>
+                        <div class="flex items-center gap-1.5">
+                            <label class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold cursor-pointer">
+                                ${tx(car.photo ? 'Fotoğraf Değiştir' : 'Fotoğraf Ekle', car.photo ? 'Change Photo' : 'Add Photo', car.photo ? 'Foto ändern' : 'Foto wählen', car.photo ? 'Zmień zdjęcie' : 'Dodaj zdjęcie')}
+                                <input type="file" accept="image/*" onchange="handleEditCarPhotoChange(event)" class="hidden">
+                            </label>
+                            <button type="button" id="edit-car-photo-remove-btn" onclick="removeEditCarPhoto()" class="${car.photo ? '' : 'hidden'} px-2 py-1 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-bold">${tx('Kaldır', 'Remove', 'Entfernen', 'Usuń')}</button>
+                        </div>
+                    </div>
+                    <div id="edit-car-visual-preview" class="h-16 rounded-2xl bg-white dark:bg-cockpit-950 border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-center p-2">
+                        <div class="w-[126px] h-[46px] flex items-center justify-center">${renderCarVisualHtml(car, 'hero')}</div>
+                    </div>
+                    <div class="flex items-center justify-between gap-1.5">
+                        ${CAR_PAINT_PRESETS.map(c => `
+                            <button type="button" onclick="selectEditCarColor('${c.id}')" data-car-color="${c.id}" title="${tx(c.label, c.labelEn, c.labelDe, c.labelPl)}" class="edit-car-color-btn w-7 h-7 rounded-full border-2 transition ${window._editCarDraftColor === c.id ? 'border-emerald-500 scale-110' : 'border-slate-300 dark:border-white/20'}" style="background:${c.swatch};"></button>
+                        `).join('')}
+                    </div>
+                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                        ${bodyOptions.map(b => `
+                            <button type="button" onclick="selectEditCarBody('${b.id}')" data-car-body="${b.id}" class="edit-car-body-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 transition ${window._editCarDraftBody === b.id ? 'bg-emerald-500 text-slate-950' : 'bg-white dark:bg-cockpit-950 text-slate-500'}">${tx(b.tr, b.en, b.de, b.pl)}</button>
+                        `).join('')}
+                    </div>
+                </div>
                 <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-1.5">
                     <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">${isEn ? 'Custom Vehicle Name (Optional)' : 'Araca Özel İsim (Opsiyonel)'}</label>
                     <input type="text" id="edit-car-nickname" maxlength="30" value="${escapeCommunityHtml(car.nickname || '')}" placeholder="${isEn ? 'e.g. Company Car, Daily Driver...' : 'Örn: Şirket Aracı, Kırmızı Egea...'}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-3 py-2 text-sm font-bold">
@@ -7846,10 +7965,71 @@
             m.classList.add('hidden'); m.classList.remove('flex');
         }
 
+        function refreshEditCarVisualPreview() {
+            const box = document.getElementById('edit-car-visual-preview');
+            if (!box) return;
+            const fakeCar = { photo: window._editCarDraftPhoto, color: window._editCarDraftColor, bodyType: window._editCarDraftBody, brand: '' };
+            box.innerHTML = `<div class="w-[126px] h-[46px] flex items-center justify-center">${renderCarVisualHtml(fakeCar, 'hero')}</div>`;
+            const rmBtn = document.getElementById('edit-car-photo-remove-btn');
+            if (rmBtn) rmBtn.classList.toggle('hidden', !window._editCarDraftPhoto);
+        }
+
+        function selectEditCarColor(colorId) {
+            window._editCarDraftColor = colorId;
+            document.querySelectorAll('.edit-car-color-btn').forEach(btn => {
+                const active = btn.getAttribute('data-car-color') === colorId;
+                btn.classList.toggle('border-emerald-500', active);
+                btn.classList.toggle('scale-110', active);
+                btn.classList.toggle('border-slate-300', !active);
+            });
+            refreshEditCarVisualPreview();
+        }
+
+        function selectEditCarBody(bodyId) {
+            window._editCarDraftBody = bodyId;
+            document.querySelectorAll('.edit-car-body-btn').forEach(btn => {
+                const active = btn.getAttribute('data-car-body') === bodyId;
+                btn.className = `edit-car-body-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 transition ${active ? 'bg-emerald-500 text-slate-950' : 'bg-white dark:bg-cockpit-950 text-slate-500'}`;
+            });
+            refreshEditCarVisualPreview();
+        }
+
+        function removeEditCarPhoto() {
+            window._editCarDraftPhoto = null;
+            refreshEditCarVisualPreview();
+        }
+
+        function handleEditCarPhotoChange(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxW = 420;
+                    const scale = Math.min(1, maxW / Math.max(img.width, 1));
+                    const w = Math.max(1, Math.round(img.width * scale));
+                    const h = Math.max(1, Math.round(img.height * scale));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx2d = canvas.getContext('2d');
+                    ctx2d.drawImage(img, 0, 0, w, h);
+                    window._editCarDraftPhoto = canvas.toDataURL('image/jpeg', 0.78);
+                    refreshEditCarVisualPreview();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
         function handleSaveEditedSpecs(e) {
             e.preventDefault();
             const car = state.cars.find(c => c.id === editingCarId);
             if (!car) return;
+            car.photo = window._editCarDraftPhoto || null;
+            car.color = window._editCarDraftColor || 'silver';
+            car.bodyType = window._editCarDraftBody || car.bodyType || 'sedan';
             const nickInput = document.getElementById('edit-car-nickname');
             if (nickInput) car.nickname = nickInput.value.trim();
 
