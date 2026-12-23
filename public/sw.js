@@ -1,4 +1,4 @@
-const CACHE_NAME = 'depometre-cache-v66';
+const CACHE_NAME = 'depometre-cache-v67';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

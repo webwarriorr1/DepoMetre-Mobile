@@ -4658,80 +4658,58 @@
                 document.getElementById('hero-total-lt').textContent = fmtVol(m.totalLt, 1);
 
                 const refInfo = getSmartFactoryReference(car, entries, spec);
-                const refLt = refInfo.refLt;
-                const diffLt = m.avgLt - refLt;
-                const rawRelDiff = refLt > 0 ? (diffLt / refLt) : 0;
-                // Gerçek yol toleransı (eski NEDC şehir dışı +%22, karma +%12; yeni WLTP +%10/+%6)
-                const effectiveRel = rawRelDiff > 0 ? Math.max(0, rawRelDiff - refInfo.tolerance) : rawRelDiff;
                 const heroStatusEl = document.getElementById('hero-status-text');
-
-                // Sürekli renk geçişli kokpit kadranı: Düşük = Yeşil, Dengeli = Sarı/Kehribar, Yüksek = Kırmızı
                 const isDark = state.theme === 'dark';
-                const gPal = sampleHeroGaugePalette(effectiveRel, isDark);
-                const st0 = document.getElementById('gauge-stop-0');
-                const st1 = document.getElementById('gauge-stop-1');
-                const st2 = document.getElementById('gauge-stop-2');
-                if (st0) st0.setAttribute('stop-color', gPal.s0);
-                if (st1) st1.setAttribute('stop-color', gPal.s1);
-                if (st2) st2.setAttribute('stop-color', gPal.s2);
-                if (arc) arc.style.filter = `drop-shadow(0 0 ${gPal.glowPx}px ${gPal.glow})`;
-                if (sil) sil.style.color = gPal.text;
 
-                if (effectiveRel <= -0.03) {
-                    const ecoPct = refLt > 0 ? (Math.abs(diffLt) / refLt) * 100 : 5;
-                    const tier = getEcoPraiseTier(ecoPct);
-                    if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
-                } else if (effectiveRel < 0.09) {
-                    if (heroCard) heroCard.classList.add('gauge-zone-amber');
-                } else {
-                    if (heroCard) heroCard.classList.add('gauge-zone-red');
-                }
+                // Kadran rengi ve durum metni:
+                // 1. kayıtta yargılama/karne yok (sakin başlangıç tonu + sadece gerçek canlı topluluk varsa bilgi).
+                // 2+ kayıtta tamamen kullanıcının KENDİ önceki ortalamasına göre kıyaslama.
+                let gaugeRel = -0.02; // 1. kayıt için sakin, nötr-pozitif başlangıç tonu
+                let praisePct = 0;
 
-                // Özet ekranı durumu: 1. kayıtta Topluluk kıyaslaması, 2+ kayıtta kendi önceki ortalamana göre gidişat
                 if (entries.length === 1) {
                     const benchKey = getVehicleBenchmarkKey(car, state.activeFuel);
                     const liveBench = (typeof liveCommunity !== 'undefined' && liveCommunity.key === benchKey) ? liveCommunity.benchmark : null;
                     const hasLiveBench = !!(liveBench && liveBench.driverCount > 0 && liveBench.avgLt > 0);
-                    let commRefLt = null;
-                    if (hasLiveBench) {
-                        if (refInfo.refType === 'highway' && liveBench.highwayLt > 0) commRefLt = Number(liveBench.highwayLt);
-                        else if (refInfo.refType === 'city' && liveBench.cityLt > 0) commRefLt = Number(liveBench.cityLt);
-                        else commRefLt = Number(liveBench.avgLt);
-                    } else {
-                        const commFactor = refInfo.isOldNedc
-                            ? (refInfo.refType === 'highway' ? 1.18 : 1.08)
-                            : (refInfo.refType === 'highway' ? 1.07 : 1.04);
-                        commRefLt = Number((refLt * commFactor).toFixed(1));
-                    }
-                    const commDiffLt = m.avgLt - commRefLt;
-                    const commRel = commRefLt > 0 ? (commDiffLt / commRefLt) : 0;
-                    const dispCommDiff = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(commRefLt));
-                    const dispCommRef = fmtCons(commRefLt, true);
 
-                    if (commDiffLt <= -0.1) {
-                        const commBetterPct = Math.abs(commRel) * 100;
-                        heroStatusEl.textContent = r.consHigherBetter
-                            ? tx(`Topluluk (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} yüksek`, `Community (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} above`, `Community (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} über`, `Społeczność (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} wyżej`)
-                            : tx(`Topluluk (${dispCommRef}) ortalamasından ${dispCommDiff.toFixed(1)} ${r.consShort} düşük`, `${dispCommDiff.toFixed(1)} ${r.consShort} below community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} unter Community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} poniżej społeczności (${dispCommRef})`);
-                        if (ecoPill && commBetterPct >= 2) {
-                            ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(commBetterPct)}%</span>`;
-                            ecoPill.style.cssText = getPositiveGreenStyle(commBetterPct);
-                            ecoPill.classList.remove('hidden');
-                            ecoPill.classList.add('inline-flex');
+                    if (hasLiveBench) {
+                        const commRefLt = refInfo.refType === 'highway' && liveBench.highwayLt > 0
+                            ? Number(liveBench.highwayLt)
+                            : (refInfo.refType === 'city' && liveBench.cityLt > 0 ? Number(liveBench.cityLt) : Number(liveBench.avgLt));
+                        const dispCommRef = fmtCons(commRefLt, true);
+                        const commDiffLt = m.avgLt - commRefLt;
+                        const commRel = commRefLt > 0 ? (commDiffLt / commRefLt) : 0;
+                        const dispCommDiff = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(commRefLt));
+                        gaugeRel = Math.max(-0.12, Math.min(0.18, commRel));
+
+                        if (commDiffLt <= -0.1) {
+                            praisePct = Math.abs(commRel) * 100;
+                            heroStatusEl.textContent = r.consHigherBetter
+                                ? tx(`Topluluk (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} yüksek`, `Community (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} above`, `Community (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} über`, `Społeczność (${dispCommRef}) +${dispCommDiff.toFixed(1)} ${r.consShort} wyżej`)
+                                : tx(`Topluluk (${dispCommRef}) ortalamasından ${dispCommDiff.toFixed(1)} ${r.consShort} düşük`, `${dispCommDiff.toFixed(1)} ${r.consShort} below community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} unter Community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} poniżej społeczności (${dispCommRef})`);
+                        } else if (Math.abs(commRel) <= 0.08) {
+                            heroStatusEl.textContent = tx(
+                                `Topluluk (${dispCommRef}) ortalamasıyla dengeli`,
+                                `Balanced with community (${dispCommRef})`,
+                                `Ausgewogen mit Community (${dispCommRef})`,
+                                `Zgodnie ze społecznością (${dispCommRef})`
+                            );
+                        } else {
+                            heroStatusEl.textContent = tx(
+                                `İlk referansın kaydedildi • Topluluk: ${dispCommRef}`,
+                                `Baseline saved • Community: ${dispCommRef}`,
+                                `Basiswert gespeichert • Community: ${dispCommRef}`,
+                                `Zapisano bazę • Społeczność: ${dispCommRef}`
+                            );
                         }
-                    } else if (commRel <= 0.09) {
-                        heroStatusEl.textContent = tx(
-                            `Topluluk (${dispCommRef}) civarında • Dengeli`,
-                            `Near community (${dispCommRef}) • Balanced`,
-                            `Nahe Community (${dispCommRef}) • Ausgewogen`,
-                            `Blisko społeczności (${dispCommRef}) • Stabilnie`
-                        );
                     } else {
-                        heroStatusEl.textContent = r.consHigherBetter
-                            ? tx(`Topluluk (${dispCommRef}) -${dispCommDiff.toFixed(1)} ${r.consShort} düşük`, `${dispCommDiff.toFixed(1)} ${r.consShort} below community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} unter Community (${dispCommRef})`, `${dispCommDiff.toFixed(1)} ${r.consShort} poniżej społeczności (${dispCommRef})`)
-                            : tx(`Topluluk (${dispCommRef}) ortalamasından +${dispCommDiff.toFixed(1)} ${r.consShort} fazla`, `+${dispCommDiff.toFixed(1)} ${r.consShort} above community (${dispCommRef})`, `+${dispCommDiff.toFixed(1)} ${r.consShort} über Community (${dispCommRef})`, `+${dispCommDiff.toFixed(1)} ${r.consShort} powyżej społeczności (${dispCommRef})`);
+                        heroStatusEl.textContent = tx(
+                            'İlk referansın kaydedildi • 2. dolumda kıyas başlar',
+                            'Baseline recorded • Comparison starts on fill #2',
+                            'Basiswert gespeichert • Vergleich ab 2. Tankung',
+                            'Zapisano bazę • Porównanie od 2. tankowania'
+                        );
                     }
-                    heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
                 } else {
                     const latest = entries[0];
                     const latestLt = (latest.liters / latest.distanceKm) * 100;
@@ -4740,18 +4718,13 @@
                     const ownDiffLt = latestLt - prevAvgLt;
                     const ownRel = prevAvgLt > 0 ? (ownDiffLt / prevAvgLt) : 0;
                     const dispOwnDiff = Math.abs(toDisplayCons(latestLt) - toDisplayCons(prevAvgLt));
+                    gaugeRel = ownRel;
 
                     if (ownDiffLt <= -0.1) {
-                        const ownBetterPct = Math.abs(ownRel) * 100;
+                        praisePct = Math.abs(ownRel) * 100;
                         heroStatusEl.textContent = r.consHigherBetter
                             ? tx(`Son dolum kendi ortalamandan +${dispOwnDiff.toFixed(1)} ${r.consShort} iyi`, `Latest fill +${dispOwnDiff.toFixed(1)} ${r.consShort} better than your avg`, `Letzte Füllung +${dispOwnDiff.toFixed(1)} ${r.consShort} besser als dein Ø`, `Ostatnie tankowanie +${dispOwnDiff.toFixed(1)} ${r.consShort} lepiej od śr.`)
                             : tx(`Son dolum kendi ortalamandan ${dispOwnDiff.toFixed(1)} ${r.consShort} düşük`, `Latest fill ${dispOwnDiff.toFixed(1)} ${r.consShort} below your avg`, `Letzte Füllung ${dispOwnDiff.toFixed(1)} ${r.consShort} unter deinem Ø`, `Ostatnie tankowanie ${dispOwnDiff.toFixed(1)} ${r.consShort} poniżej Twojej śr.`);
-                        if (ecoPill && ownBetterPct >= 2) {
-                            ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(ownBetterPct)}%</span>`;
-                            ecoPill.style.cssText = getPositiveGreenStyle(ownBetterPct);
-                            ecoPill.classList.remove('hidden');
-                            ecoPill.classList.add('inline-flex');
-                        }
                     } else if (Math.abs(ownRel) <= 0.04) {
                         heroStatusEl.textContent = tx(
                             'Son dolum kendi ortalamanla dengeli',
@@ -4764,7 +4737,35 @@
                             ? tx(`Son dolum kendi ortalamandan -${dispOwnDiff.toFixed(1)} ${r.consShort} düşük`, `Latest fill -${dispOwnDiff.toFixed(1)} ${r.consShort} below your avg`, `Letzte Füllung -${dispOwnDiff.toFixed(1)} ${r.consShort} unter deinem Ø`, `Ostatnie tankowanie -${dispOwnDiff.toFixed(1)} ${r.consShort} poniżej śr.`)
                             : tx(`Son dolum kendi ortalamandan +${dispOwnDiff.toFixed(1)} ${r.consShort} yüksek`, `Latest fill +${dispOwnDiff.toFixed(1)} ${r.consShort} above your avg`, `Letzte Füllung +${dispOwnDiff.toFixed(1)} ${r.consShort} über deinem Ø`, `Ostatnie tankowanie +${dispOwnDiff.toFixed(1)} ${r.consShort} powyżej Twojej śr.`);
                     }
-                    heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
+                }
+
+                const gPal = sampleHeroGaugePalette(gaugeRel, isDark);
+                const st0 = document.getElementById('gauge-stop-0');
+                const st1 = document.getElementById('gauge-stop-1');
+                const st2 = document.getElementById('gauge-stop-2');
+                if (st0) st0.setAttribute('stop-color', gPal.s0);
+                if (st1) st1.setAttribute('stop-color', gPal.s1);
+                if (st2) st2.setAttribute('stop-color', gPal.s2);
+                if (arc) arc.style.filter = `drop-shadow(0 0 ${gPal.glowPx}px ${gPal.glow})`;
+                if (sil) sil.style.color = gPal.text;
+                heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
+
+                if (praisePct >= 2 && ecoPill) {
+                    ecoPill.innerHTML = `${buildEcoLeafSvg(12)}<span>-${Math.round(praisePct)}%</span>`;
+                    ecoPill.style.cssText = getPositiveGreenStyle(praisePct);
+                    ecoPill.classList.remove('hidden');
+                    ecoPill.classList.add('inline-flex');
+                }
+
+                if (entries.length >= 2) {
+                    if (gaugeRel <= -0.03) {
+                        const tier = getEcoPraiseTier(praisePct);
+                        if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
+                    } else if (gaugeRel < 0.09) {
+                        if (heroCard) heroCard.classList.add('gauge-zone-amber');
+                    } else {
+                        if (heroCard) heroCard.classList.add('gauge-zone-red');
+                    }
                 }
 
                 // Kayıt sonrası 1 kerelik zarif kokpit ışık dalgası
@@ -5139,9 +5140,9 @@
             const benchKey = getVehicleBenchmarkKey(car, fuelKey);
             const liveBench = (typeof liveCommunity !== 'undefined' && liveCommunity.key === benchKey) ? liveCommunity.benchmark : null;
             const hasLiveBench = !!(liveBench && liveBench.driverCount > 0 && liveBench.avgLt > 0);
-            const commLt = hasLiveBench ? Number(liveBench.avgLt) : Number((factoryLt * 1.04).toFixed(1));
+            const commLt = hasLiveBench ? Number(liveBench.avgLt) : null;
             const vsFactoryPct = userAvgLt !== null && factoryLt > 0 ? Number((((userAvgLt - factoryLt) / factoryLt) * 100).toFixed(1)) : null;
-            const vsCommunityPct = userAvgLt !== null && commLt > 0 ? Number((((userAvgLt - commLt) / commLt) * 100).toFixed(1)) : null;
+            const vsCommunityPct = userAvgLt !== null && commLt !== null && commLt > 0 ? Number((((userAvgLt - commLt) / commLt) * 100).toFixed(1)) : null;
             const effectiveVsFactoryPct = vsFactoryPct !== null
                 ? (vsFactoryPct > 0 ? Number(Math.max(0, vsFactoryPct - refInfo.tolerancePct).toFixed(1)) : vsFactoryPct)
                 : null;
@@ -5188,15 +5189,16 @@
                 isOldNedc: refInfo.isOldNedc,
                 realWorldTolerancePct: refInfo.tolerancePct,
                 effectiveVsFactoryPct,
-                labRealityNote: refInfo.isOldNedc
-                    ? (refInfo.refType === 'highway'
-                        ? `Pre-2019 (${refInfo.year}) NEDC highway specs were tested around 62-70 km/h in a lab; +15-25% above catalog at real 110-130 km/h highway speeds is completely normal and healthy. Do NOT criticize the driver for this gap.`
-                        : `Pre-2019 (${refInfo.year}) NEDC factory specs are optimistic lab tests; +10-15% above catalog on real roads is normal and healthy.`)
-                    : 'WLTP factory specs are lab tests; +5-10% above catalog on real roads is normal.',
+                labRealityNote: entries.length === 1
+                    ? `IMPORTANT: This is the driver's VERY FIRST baseline record (${refInfo.year} car). Do NOT judge or criticize it as high/bad against lab catalog numbers (${refInfo.isOldNedc ? 'old NEDC lab test' : 'WLTP lab test'}) — the app does not know their elevation, load, winter tires, or traffic. Give a calm, realistic observation of their consumption, cost, and seasonal context, and note that personal trend tracking starts after 2-3 fills.`
+                    : (refInfo.isOldNedc
+                        ? `Pre-2019 (${refInfo.year}) NEDC factory specs are optimistic lab tests (highway tested at ~65 km/h); focus primarily on the driver's own trend and real-world conditions, never scold them for normal real-road gaps.`
+                        : 'Treat WLTP factory specs as a neutral lab reference and focus primarily on the driver’s own trend and seasonal/price conditions.'),
+                hasRealCommunity: hasLiveBench,
                 commLt,
                 userAvgDisplay: userAvgLt !== null ? Number(toDisplayCons(userAvgLt).toFixed(1)) : null,
                 factoryCombinedDisplay: Number(toDisplayCons(factoryLt).toFixed(1)),
-                communityAvgDisplay: Number(toDisplayCons(commLt).toFixed(1)),
+                communityAvgDisplay: commLt !== null ? Number(toDisplayCons(commLt).toFixed(1)) : null,
                 vsFactoryPct,
                 vsCommunityPct,
                 costPerDistDisplay: m.costPerKm !== null ? Number(toDisplayCostPerDist(m.costPerKm).toFixed(2)) : null,
@@ -5212,31 +5214,37 @@
         function buildLocalSmartInsights(ctx) {
             const vf = ctx.vsFactoryPct ?? 0;
             const effVf = ctx.effectiveVsFactoryPct ?? vf;
-            const vc = ctx.vsCommunityPct ?? 0;
-            const tone = effVf <= -3 ? 'eco' : (effVf < 9 ? 'normal' : 'high');
-            const withinLabTolerance = vf > 0 && effVf <= 6;
+            const vc = ctx.vsCommunityPct;
+            const isFirstBaseline = ctx.entryCount === 1;
+            const tone = isFirstBaseline
+                ? (vf <= 0 ? 'eco' : 'normal')
+                : (ctx.recentConsDeltaPct !== null && ctx.recentConsDeltaPct <= -4
+                    ? 'eco'
+                    : (effVf <= -3 ? 'eco' : (effVf < 12 ? 'normal' : 'high')));
+            const withinLabTolerance = vf > 0 && effVf <= 8;
 
-            const headline = tone === 'eco'
-                ? tx(`${ctx.season} şartlarına rağmen çok ekonomiksin!`, `Very economical despite ${ctx.season} conditions!`, `Sehr sparsam trotz ${ctx.season}-Bedingungen!`, `Bardzo oszczędnie mimo warunków (${ctx.season})!`)
-                : tone === 'normal'
-                    ? tx(`${ctx.season} ve gerçek yol şartlarında tüketimin dengeli`, `Your consumption is balanced for real roads this ${ctx.season}`, `Dein Verbrauch ist im ${ctx.season} im Alltag ausgewogen`, `Twoje spalanie jest dobre w realnych warunkach (${ctx.season})`)
-                    : tx(`${ctx.season} koşullarında tüketimin ortalamanın üstünde`, `Consumption is above average this ${ctx.season}`, `Verbrauch liegt im ${ctx.season} über dem Schnitt`, `Spalanie jest powyżej średniej (${ctx.season})`);
+            const headline = isFirstBaseline
+                ? tx('İlk referansın kaydedildi — takibe hazır', 'First baseline recorded — ready to track', 'Erster Basiswert gespeichert — bereit', 'Zapisano pierwszy punkt odniesienia')
+                : (tone === 'eco'
+                    ? tx(`${ctx.season} şartlarına rağmen çok ekonomiksin!`, `Very economical despite ${ctx.season} conditions!`, `Sehr sparsam trotz ${ctx.season}-Bedingungen!`, `Bardzo oszczędnie mimo warunków (${ctx.season})!`)
+                    : tone === 'normal'
+                        ? tx(`${ctx.season} ve gerçek yol şartlarında tüketimin dengeli`, `Your consumption is balanced for real roads this ${ctx.season}`, `Dein Verbrauch ist im ${ctx.season} im Alltag ausgewogen`, `Twoje spalanie jest stabilne w realnych warunkach (${ctx.season})`)
+                        : tx(`${ctx.season} döneminde tüketimin son kayıtların üstünde`, `Consumption is slightly elevated this ${ctx.season}`, `Verbrauch liegt im ${ctx.season} etwas höher`, `Spalanie jest nieco wyższe w tym okresie (${ctx.season})`));
 
             const refName = ctx.factoryRefLabel || tx('Fabrika', 'Factory', 'Werk', 'Katalog');
-            const labContextPhrase = withinLabTolerance
-                ? (ctx.isOldNedc && ctx.factoryRefType === 'highway'
-                    ? tx(` (${ctx.carYear} NEDC şehir dışı verisi düşük hız laboratuvar ölçümü olduğundan gerçek otoyol hızında bu değer gayet normal)`, ` (since ${ctx.carYear} NEDC highway specs were measured at low lab speeds, this is completely normal at real highway speeds)`, ` (da ${ctx.carYear}er NEFZ-Autobahnwerte bei niedrigem Labortempo gemessen wurden, ist dieser Wert im Alltag völlig normal)`, ` (ponieważ katalogowe dane NEDC z ${ctx.carYear} r. mierzono przy niskich prędkościach, ten wynik na trasie jest w pełni normalny)`)
-                    : (ctx.isOldNedc
-                        ? tx(` (${ctx.carYear} model eski NEDC laboratuvar verisine göre bu fark gerçek yolda gayet normal)`, ` (for a ${ctx.carYear} NEDC lab spec, this gap is completely normal on real roads)`, ` (bei älteren ${ctx.carYear}er NEFZ-Laborwerten ist dieser Abstand im Alltag völlig normal)`, ` (przy starszych danych katalogowych NEDC z ${ctx.carYear} r. ta różnica jest w pełni normalna)`)
-                        : tx(' (laboratuvar verisi ile gerçek yol arasında bu seviye fark oldukça normal)', ' (this small gap between lab specs and real roads is quite normal)', ' (dieser kleine Abstand zwischen Laborwert und Alltag ist völlig normal)', ' (taka różnica między katalogiem a realną jazdą jest w pełni normalna)')))
-                : '';
-
-            const summary = tx(
-                `${ctx.vehicle} (${ctx.fuel}) ortalaman ${ctx.userAvgDisplay} ${ctx.consUnit}. ${refName} verisi (${ctx.factoryCombinedDisplay}) ile kıyaslandığında ${vf <= 0 ? `%${Math.abs(vf).toFixed(0)} daha ekonomik` : `+%${vf.toFixed(0)} seviyesinde`}${labContextPhrase}. ${ctx.monthLabel} (${ctx.season}) koşulları ve ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} maliyeti birlikte değerlendirildiğinde sürüşün ${tone === 'high' ? 'iyileştirmeye açık' : 'gayet sağlıklı'}.`,
-                `Your ${ctx.vehicle} (${ctx.fuel}) averages ${ctx.userAvgDisplay} ${ctx.consUnit}. Against ${refName} (${ctx.factoryCombinedDisplay}), you are ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% more efficient` : `+${vf.toFixed(0)}%`}${labContextPhrase}. Factoring in ${ctx.monthLabel} (${ctx.season}) conditions and ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, your driving looks ${tone === 'high' ? 'ready for a quick tune-up' : 'solid and healthy'}.`,
-                `Dein ${ctx.vehicle} (${ctx.fuel}) liegt im Schnitt bei ${ctx.userAvgDisplay} ${ctx.consUnit}. Gegenüber ${refName} (${ctx.factoryCombinedDisplay}) bist du ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% sparsamer` : `bei +${vf.toFixed(0)}%`}${labContextPhrase}. Mit Blick auf ${ctx.monthLabel} (${ctx.season}) und ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} ist dein Ergebnis ${tone === 'high' ? 'ausbaufähig' : 'sehr ordentlich'}.`,
-                `Twój ${ctx.vehicle} (${ctx.fuel}) spala średnio ${ctx.userAvgDisplay} ${ctx.consUnit}. W porównaniu z ${refName} (${ctx.factoryCombinedDisplay}) wynik jest ${vf <= 0 ? `o ${Math.abs(vf).toFixed(0)}% niższy` : `o +${vf.toFixed(0)}%`}${labContextPhrase}. Uwzględniając warunki (${ctx.monthLabel}, ${ctx.season}) oraz koszt ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, wynik jest ${tone === 'high' ? 'do poprawy' : 'bardzo dobry'}.`
-            );
+            const summary = isFirstBaseline
+                ? tx(
+                    `${ctx.vehicle} (${ctx.fuel}) için ilk referansın ${ctx.userAvgDisplay} ${ctx.consUnit} (${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}) olarak kaydedildi. Yol eğimi, yük, lastik ve ${ctx.monthLabel} (${ctx.season}) hava koşulları gerçek tüketimi doğrudan etkiler; 2–3 dolumdan sonra kendi ortalaman üzerinden çok daha net trendler göreceksin.`,
+                    `Your first baseline for ${ctx.vehicle} (${ctx.fuel}) is logged at ${ctx.userAvgDisplay} ${ctx.consUnit} (${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}). Elevation, load, tires, and ${ctx.monthLabel} (${ctx.season}) weather directly shape real-world fuel use — after 2–3 fills, your own personal trend will take shape.`,
+                    `Dein erster Basiswert für ${ctx.vehicle} (${ctx.fuel}) liegt bei ${ctx.userAvgDisplay} ${ctx.consUnit} (${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}). Steigung, Beladung, Reifen und ${ctx.monthLabel}-Wetter beeinflussen den realen Verbrauch direkt – ab 2–3 Tankfüllungen zeigt sich dein persönlicher Trend.`,
+                    `Twój pierwszy punkt odniesienia dla ${ctx.vehicle} (${ctx.fuel}) to ${ctx.userAvgDisplay} ${ctx.consUnit} (${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}). Rzeźba terenu, obciążenie, opony i pogoda (${ctx.monthLabel}) wpływają na wynik — po 2–3 tankowaniach zobaczysz własny trend.`
+                )
+                : tx(
+                    `${ctx.vehicle} (${ctx.fuel}) ortalaman ${ctx.userAvgDisplay} ${ctx.consUnit} ve maliyetin ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}. ${refName} katalog referansı ${ctx.factoryCombinedDisplay} ${ctx.consUnit} seviyesinde${withinLabTolerance ? ' (gerçek yol şartları ve araç yaşı düşünüldüğünde değerin gayet makul)' : ''}. ${ctx.monthLabel} (${ctx.season}) koşullarıyla birlikte gidişatın ${tone === 'high' ? 'takibe değer' : 'dengeli görünüyor'}.`,
+                    `Your ${ctx.vehicle} (${ctx.fuel}) averages ${ctx.userAvgDisplay} ${ctx.consUnit} at ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}. ${refName} lab reference is ${ctx.factoryCombinedDisplay} ${ctx.consUnit}${withinLabTolerance ? ' (completely reasonable under real-road conditions)' : ''}. Overall, your ${ctx.monthLabel} (${ctx.season}) trend looks ${tone === 'high' ? 'worth watching' : 'steady and healthy'}.`,
+                    `Dein ${ctx.vehicle} (${ctx.fuel}) liegt bei ${ctx.userAvgDisplay} ${ctx.consUnit} (${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}). Der Laborwert (${refName}) liegt bei ${ctx.factoryCombinedDisplay} ${ctx.consUnit}${withinLabTolerance ? ' (im realen Alltag völlig normal)' : ''}. Insgesamt wirkt dein Trend im ${ctx.monthLabel} ${tone === 'high' ? 'beobachtenswert' : 'ausgewogen'}.`,
+                    `Twój ${ctx.vehicle} (${ctx.fuel}) spala średnio ${ctx.userAvgDisplay} ${ctx.consUnit} (${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}). Katalog (${refName}) podaje ${ctx.factoryCombinedDisplay} ${ctx.consUnit}${withinLabTolerance ? ' (w realnych warunkach to w pełni normalny wynik)' : ''}. Ogólnie wynik w miesiącu ${ctx.monthLabel} wygląda ${tone === 'high' ? 'na warty obserwacji' : 'stabilnie'}.`
+                );
 
             const seasonDetail = ctx.seasonCode === 'winter'
                 ? tx(`${ctx.monthLabel} ayında soğuk motor, kalorifer ve kış lastiği tüketimi doğal olarak %6–12 artırır. Bu döneme göre değerin makul.`, `Cold starts, cabin heating, and winter tires in ${ctx.monthLabel} naturally add 6–12% to fuel use.`, `Kaltstarts, Heizung und Winterreifen im ${ctx.monthLabel} erhöhen den Verbrauch typischerweise um 6–12%.`, `Zimny silnik, ogrzewanie i opony zimowe w miesiącu ${ctx.monthLabel} naturalnie podnoszą spalanie o 6–12%.`)
@@ -5252,12 +5260,19 @@
                         ? tx(`Kayıtların arasında yakıt birim fiyatı %${Math.abs(ctx.priceChangePct)} geriledi; ${ctx.distUnit} maliyetin (${ctx.costPerDistDisplay} ${ctx.currency}) bütçeni rahatlattı.`, `Fuel unit price dropped by ${Math.abs(ctx.priceChangePct)}% across your fills, easing your cost per ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`, `Der Kraftstoffpreis sank um ${Math.abs(ctx.priceChangePct)}% und entlastet deine Kosten pro ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`, `Cena paliwa spadła o ${Math.abs(ctx.priceChangePct)}%, obniżając koszt za ${ctx.distUnit} (${ctx.costPerDistDisplay} ${ctx.currency}).`)
                         : tx(`Kayıtların boyunca yakıt birim fiyatı (${ctx.latestUnitPriceDisplay} ${ctx.currency}) oldukça stabil seyretti.`, `Fuel prices (${ctx.latestUnitPriceDisplay} ${ctx.currency}) stayed steady across your logged refuels.`, `Die Kraftstoffpreise (${ctx.latestUnitPriceDisplay} ${ctx.currency}) blieben über deine Einträge stabil.`, `Ceny paliwa (${ctx.latestUnitPriceDisplay} ${ctx.currency}) utrzymywały się na stabilnym poziomie.`);
 
-            const benchDetail = tx(
-                `${refName} verisine göre ${vf <= 0 ? `%${Math.abs(vf).toFixed(1)} daha düşük` : `+%${vf.toFixed(1)}`}${withinLabTolerance ? ' (gerçek yol toleransı içinde)' : ''}, aynı araçtaki topluluk sürücülerine göre ${vc <= 0 ? `%${Math.abs(vc).toFixed(1)} daha ekonomik` : `+%${vc.toFixed(1)} yüksek`}.`,
-                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% below` : `+${vf.toFixed(1)}% vs`} ${refName}${withinLabTolerance ? ' (within real-road tolerance)' : ''}, and ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% more efficient than` : `+${vc.toFixed(1)}% above`} community drivers.`,
-                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% unter` : `+${vf.toFixed(1)}% zu`} ${refName}${withinLabTolerance ? ' (im normalen Alltagsbereich)' : ''} und ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% sparsamer als` : `+${vc.toFixed(1)}% über`} der Community.`,
-                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% poniżej` : `+${vf.toFixed(1)}% względem`} ${refName}${withinLabTolerance ? ' (w realnej normie)' : ''} oraz ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% oszczędniej niż` : `+${vc.toFixed(1)}% powyżej`} społeczności.`
-            );
+            const benchDetail = ctx.hasRealCommunity && vc !== null
+                ? tx(
+                    `${refName} katalog referansı ${ctx.factoryCombinedDisplay} ${ctx.consUnit}; aynı araçtaki gerçek topluluk sürücülerine göre ${vc <= 0 ? `%${Math.abs(vc).toFixed(1)} daha ekonomik` : `+%${vc.toFixed(1)}`} seviyesindesin.`,
+                    `${refName} lab reference is ${ctx.factoryCombinedDisplay} ${ctx.consUnit}; vs real community drivers of this car you are ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% lower` : `+${vc.toFixed(1)}%`}.`,
+                    `${refName}-Laborwert: ${ctx.factoryCombinedDisplay} ${ctx.consUnit}; gegenüber echten Community-Fahrern liegst du bei ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% weniger` : `+${vc.toFixed(1)}%`}.`,
+                    `Katalog (${refName}): ${ctx.factoryCombinedDisplay} ${ctx.consUnit}; wobec realnych kierowców ze społeczności wynik to ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% mniej` : `+${vc.toFixed(1)}%`}.`
+                )
+                : tx(
+                    `${refName} katalog referansı ${ctx.factoryCombinedDisplay} ${ctx.consUnit} (laboratuvar ölçümüdür). Bu araç için gerçek topluluk verisi biriktikçe burada canlı kıyaslama da açılacak.`,
+                    `${refName} lab reference is ${ctx.factoryCombinedDisplay} ${ctx.consUnit}. Live community comparison will appear here as more real owners log this model.`,
+                    `${refName}-Laborwert: ${ctx.factoryCombinedDisplay} ${ctx.consUnit}. Sobald mehr echte Fahrer dieses Modell eintragen, erscheint hier auch der Live-Community-Vergleich.`,
+                    `Katalog (${refName}): ${ctx.factoryCombinedDisplay} ${ctx.consUnit}. Porównanie społeczności pojawi się tu, gdy więcej realnych kierowców doda ten model.`
+                );
 
             const tips = [
                 ctx.seasonCode === 'winter'
@@ -5339,7 +5354,7 @@
                             </div>
                             <div class="rounded-2xl bg-slate-100/90 dark:bg-white/[0.03] p-2">
                                 <p class="text-[10px] font-bold text-slate-500">${tx('Topluluk', 'Community', 'Community', 'Społeczność')}</p>
-                                <p class="text-sm font-black text-sky-500 mt-0.5">${ctx.communityAvgDisplay}</p>
+                                <p class="text-sm font-black ${ctx.hasRealCommunity ? 'text-sky-500' : 'text-slate-400'} mt-0.5">${ctx.hasRealCommunity && ctx.communityAvgDisplay !== null ? ctx.communityAvgDisplay : '--'}</p>
                             </div>
                         </div>
 
@@ -5424,7 +5439,7 @@
             }
 
             const ctx = buildAiInsightsContext(car, entries, fuelKey);
-            const cacheKey = `v66|${car.id}|${detailsFuelFilter}|${ctx.factoryRefType}|${entries.length}|${entries[0]?.id}|${state.lang}|${state.region}|${ctx.monthLabel}`;
+            const cacheKey = `v67|${car.id}|${detailsFuelFilter}|${ctx.factoryRefType}|${entries.length}|${entries[0]?.id}|${state.lang}|${state.region}|${ctx.monthLabel}`;
 
             if (!forceRefresh && _aiInsightsMemCache[cacheKey]) {
                 renderAiInsightsCard(panel, _aiInsightsMemCache[cacheKey], ctx);
