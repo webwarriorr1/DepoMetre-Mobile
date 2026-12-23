@@ -278,26 +278,16 @@
 
                     <div class="relative z-[3] flex flex-col items-center justify-center pt-1 pb-1">
                         <div class="relative w-full flex flex-col items-center justify-center">
-                            <svg viewBox="0 0 240 132" class="w-full max-w-[286px] overflow-visible">
+                            <svg viewBox="0 0 240 132" class="w-full max-w-[280px] overflow-visible">
                                 <defs>
                                     <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                         <stop id="gauge-stop-0" offset="0%" stop-color="#10b981"/>
                                         <stop id="gauge-stop-1" offset="52%" stop-color="#34d399"/>
                                         <stop id="gauge-stop-2" offset="100%" stop-color="#f59e0b"/>
                                     </linearGradient>
-                                    <linearGradient id="gaugeBezelRim" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.45"/>
-                                        <stop offset="60%" stop-color="currentColor" stop-opacity="0.16"/>
-                                        <stop offset="100%" stop-color="currentColor" stop-opacity="0.05"/>
-                                    </linearGradient>
                                 </defs>
-                                <!-- Sade şık dış çerçeve -->
-                                <path d="M 12 112 A 108 108 0 0 1 228 112" fill="none" stroke="url(#gaugeBezelRim)" stroke-width="1.5" stroke-linecap="round" class="text-slate-400 dark:text-white/60"/>
-                                <!-- Alt oluk -->
-                                <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round" class="text-slate-200/75 dark:text-black/40"/>
-                                <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="currentColor" stroke-width="15.5" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.08]"/>
-                                <!-- Canlı parlayan tüketim yayı -->
-                                <path id="gauge-arc-progress" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="15.5" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;"/>
+                                <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" class="text-slate-200 dark:text-white/[0.07]"/>
+                                <path id="gauge-arc-progress" d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;"/>
                             </svg>
                             <div class="absolute bottom-1.5 text-center flex flex-col items-center pointer-events-none">
                                 <!-- Gerçekçi Metalik 2D Araç Modeli -->
@@ -4741,11 +4731,12 @@
                 const heroStatusEl = document.getElementById('hero-status-text');
                 const isDark = state.theme === 'dark';
 
-                // Kadran rengi ve durum metni:
-                // 1. kayıtta yargılama/karne yok (sakin başlangıç tonu + sadece gerçek canlı topluluk varsa bilgi).
-                // 2+ kayıtta tamamen kullanıcının KENDİ önceki ortalamasına göre kıyaslama.
-                let gaugeRel = -0.10; // 1. kayıt için parlak, canlı zümrüt başlangıç parlaması
-                let praisePct = 0;
+                // Kadran rengi ve kart etrafı parlaması: tüketim ortalamasına göre sürekli geçişli dinamik renk
+                const refLt = refInfo.refLt;
+                const rawRel = refLt > 0 ? ((m.avgLt - refLt) / refLt) : 0;
+                const calibratedRel = rawRel > 0 ? Math.max(0, rawRel - refInfo.tolerance) : rawRel;
+                let gaugeRel = calibratedRel;
+                let praisePct = rawRel < 0 ? Math.abs(rawRel) * 100 : 0;
 
                 if (entries.length === 1) {
                     const benchKey = getVehicleBenchmarkKey(car, state.activeFuel);
@@ -4837,17 +4828,14 @@
                     ecoPill.classList.add('inline-flex');
                 }
 
-                if (entries.length === 1) {
-                    if (heroCard) heroCard.classList.add('eco-card-tier-2');
-                } else if (entries.length >= 2) {
-                    if (gaugeRel <= -0.03) {
-                        const tier = getEcoPraiseTier(praisePct);
-                        if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
-                    } else if (gaugeRel < 0.09) {
-                        if (heroCard) heroCard.classList.add('gauge-zone-amber');
-                    } else {
-                        if (heroCard) heroCard.classList.add('gauge-zone-red');
-                    }
+                if (gaugeRel <= -0.03) {
+                    const ecoBasePct = praisePct > 0 ? praisePct : Math.abs(gaugeRel) * 100;
+                    const tier = getEcoPraiseTier(ecoBasePct);
+                    if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
+                } else if (gaugeRel < 0.09) {
+                    if (heroCard) heroCard.classList.add('gauge-zone-amber');
+                } else {
+                    if (heroCard) heroCard.classList.add('gauge-zone-red');
                 }
 
                 // Kayıt sonrası 1 kerelik zarif kokpit ışık dalgası
