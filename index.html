@@ -2572,6 +2572,51 @@
             return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
         }
 
+        function getSmartFactoryReference(car, entries, spec) {
+            const safeSpec = spec || { city: 8.5, combined: 7.0, highway: 5.8 };
+            const combined = Number(safeSpec.combined) || 7.0;
+            const city = Number(safeSpec.city) || combined;
+            const highway = Number(safeSpec.highway) || combined;
+            const year = Number(car?.year) || 2020;
+            const isOldNedc = year < 2019;
+            const tolerance = isOldNedc ? 0.12 : 0.06;
+
+            let refLt = combined;
+            let refType = 'combined';
+            let refLabel = tx('Fabrika (Karma)', 'Factory (Combined)', 'Werk (Kombiniert)', 'Katalog (Mieszany)');
+
+            if (Array.isArray(entries) && entries.length > 0 && entries.length <= 5) {
+                let totalKm = 0;
+                let hwyKm = 0;
+                let cityKm = 0;
+                entries.forEach(e => {
+                    const km = Math.max(Number(e.distanceKm) || 1, 1);
+                    totalKm += km;
+                    if (e.condition === 'highway') hwyKm += km;
+                    else if (e.condition === 'city') cityKm += km;
+                });
+                if (totalKm > 0 && (hwyKm / totalKm) >= 0.8 && highway > 0) {
+                    refLt = highway;
+                    refType = 'highway';
+                    refLabel = tx('Fabrika (Şehir Dışı)', 'Factory (Highway)', 'Werk (Autobahn)', 'Katalog (Trasa)');
+                } else if (totalKm > 0 && (cityKm / totalKm) >= 0.8 && city > 0) {
+                    refLt = city;
+                    refType = 'city';
+                    refLabel = tx('Fabrika (Şehir İçi)', 'Factory (City)', 'Werk (Stadt)', 'Katalog (Miasto)');
+                }
+            }
+
+            return {
+                refLt,
+                refType,
+                refLabel,
+                year,
+                isOldNedc,
+                tolerance,
+                tolerancePct: Math.round(tolerance * 100)
+            };
+        }
+
         function sampleHeroGaugePalette(rel, isDark) {
             // rel = (avgLt - factoryCombined) / factoryCombined
             // Gerçek sürüş koşullarına kalibre edilmiş sürekli renk geçişi:
@@ -4608,16 +4653,21 @@
                 document.getElementById('hero-total-km').textContent = fmtDist(m.totalKm);
                 document.getElementById('hero-total-lt').textContent = fmtVol(m.totalLt, 1);
 
-                const diffLt = m.avgLt - spec.combined;
-                const relDiff = spec.combined > 0 ? (diffLt / spec.combined) : 0;
+                const refInfo = getSmartFactoryReference(car, entries, spec);
+                const refLt = refInfo.refLt;
+                const diffLt = m.avgLt - refLt;
+                const rawRelDiff = refLt > 0 ? (diffLt / refLt) : 0;
+                // Gerçek yol toleransı (eski NEDC araçlarda +%12, yeni WLTP'de +%6) kadran rengini gerçekçi kılar
+                const effectiveRel = rawRelDiff > 0 ? Math.max(0, rawRelDiff - refInfo.tolerance) : rawRelDiff;
                 const heroStatusEl = document.getElementById('hero-status-text');
                 const isBetterFactory = diffLt <= 0;
-                const betterPct = isBetterFactory && spec.combined > 0 ? (Math.abs(diffLt) / spec.combined) * 100 : 0;
-                const dispDiffVal = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(spec.combined));
+                const isWithinRealTolerance = !isBetterFactory && effectiveRel <= 0.04;
+                const betterPct = isBetterFactory && refLt > 0 ? (Math.abs(diffLt) / refLt) * 100 : 0;
+                const dispDiffVal = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(refLt));
 
-                // Sürekli renk geçişli kokpit kadranı: Düşük = Yeşil, Fabrika Civarı = Sarı/Kehribar, Yüksek = Kırmızı
+                // Sürekli renk geçişli kokpit kadranı: Düşük = Yeşil, Fabrika/Gerçek Yol Civarı = Sarı/Kehribar, Yüksek = Kırmızı
                 const isDark = state.theme === 'dark';
-                const gPal = sampleHeroGaugePalette(relDiff, isDark);
+                const gPal = sampleHeroGaugePalette(effectiveRel, isDark);
                 const st0 = document.getElementById('gauge-stop-0');
                 const st1 = document.getElementById('gauge-stop-1');
                 const st2 = document.getElementById('gauge-stop-2');
@@ -4627,10 +4677,10 @@
                 if (arc) arc.style.filter = `drop-shadow(0 0 ${gPal.glowPx}px ${gPal.glow})`;
                 if (sil) sil.style.color = gPal.text;
 
-                if (relDiff <= -0.03) {
+                if (effectiveRel <= -0.03) {
                     const tier = getEcoPraiseTier(betterPct);
                     if (heroCard && tier > 0) heroCard.classList.add(`eco-card-tier-${tier}`);
-                } else if (relDiff < 0.09) {
+                } else if (effectiveRel < 0.09) {
                     if (heroCard) heroCard.classList.add('gauge-zone-amber');
                 } else {
                     if (heroCard) heroCard.classList.add('gauge-zone-red');
@@ -4638,8 +4688,8 @@
 
                 if (isBetterFactory) {
                     heroStatusEl.textContent = r.consHigherBetter
-                        ? tx(`Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} yüksek`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über Werk`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej katalogu`)
-                        : tx(`Fabrika ortalamasından ${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg`, `${dispDiffVal.toFixed(1)} ${r.consShort} unter Werksangabe`, `${dispDiffVal.toFixed(1)} ${r.consShort} poniżej katalogu`);
+                        ? tx(`${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} yüksek`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} above`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} über`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} powyżej`)
+                        : tx(`${refInfo.refLabel} verisinden ${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `${dispDiffVal.toFixed(1)} ${r.consShort} below ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} unter ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} poniżej (${refInfo.refLabel})`);
                     heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
 
                     if (ecoPill && betterPct >= 2) {
@@ -4648,10 +4698,15 @@
                         ecoPill.classList.remove('hidden');
                         ecoPill.classList.add('inline-flex');
                     }
+                } else if (isWithinRealTolerance) {
+                    heroStatusEl.textContent = r.consHigherBetter
+                        ? tx(`${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Gerçek yolda normal`, `${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Normal on real roads`, `${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Im Alltag normal`, `${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} • Norma w trasie`)
+                        : tx(`${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Gerçek yolda dengeli`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Balanced on real roads`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Im Alltag ausgewogen`, `${refInfo.refLabel} +${dispDiffVal.toFixed(1)} ${r.consShort} • Norma w realnej jeździe`);
+                    heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
                 } else {
                     heroStatusEl.textContent = r.consHigherBetter
-                        ? tx(`Fabrika ortalamasından -${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `-${dispDiffVal.toFixed(1)} ${r.consShort} below factory avg`, `-${dispDiffVal.toFixed(1)} ${r.consShort} unter Werk`, `-${dispDiffVal.toFixed(1)} ${r.consShort} poniżej katalogu`)
-                        : tx(`Fabrika ortalamasından +${dispDiffVal.toFixed(1)} ${r.consShort} fazla`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above factory avg`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über Werksangabe`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej katalogu`);
+                        ? tx(`${refInfo.refLabel} -${dispDiffVal.toFixed(1)} ${r.consShort} düşük`, `${dispDiffVal.toFixed(1)} ${r.consShort} below ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} unter ${refInfo.refLabel}`, `${dispDiffVal.toFixed(1)} ${r.consShort} poniżej (${refInfo.refLabel})`)
+                        : tx(`${refInfo.refLabel} verisinden +${dispDiffVal.toFixed(1)} ${r.consShort} fazla`, `+${dispDiffVal.toFixed(1)} ${r.consShort} above ${refInfo.refLabel}`, `+${dispDiffVal.toFixed(1)} ${r.consShort} über ${refInfo.refLabel}`, `+${dispDiffVal.toFixed(1)} ${r.consShort} powyżej (${refInfo.refLabel})`);
                     heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
                 }
 
@@ -4808,6 +4863,10 @@
             }
 
             if (state.visibleWidgets.factory_ref && spec) {
+                const isOldNedcCar = (Number(car.year) || 2020) < 2019;
+                const labNote = isOldNedcCar
+                    ? tx('Katalog verileri eski laboratuvar (NEDC) ölçümüdür; gerçek yolda +%10–15 fark normaldir.', 'Catalog figures use older lab (NEDC) tests; +10–15% higher on real roads is normal.', 'Werksangaben stammen aus älteren NEFZ-Labortests; +10–15 % im Alltag sind normal.', 'Dane katalogowe pochodzą ze starszych testów (NEDC); +10–15% w realnej jeździe to norma.')
+                    : tx('Katalog verileri laboratuvar (WLTP) ölçümüdür; gerçek yolda +%5–10 fark normaldir.', 'Catalog figures are lab (WLTP) tests; +5–10% higher on real roads is normal.', 'Werksangaben sind WLTP-Labortests; +5–10 % im Alltag sind normal.', 'Dane katalogowe to testy laboratoryjne (WLTP); +5–10% w realnej jeździe to norma.');
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
@@ -4831,6 +4890,7 @@
                                 <p class="text-base font-black text-emerald-500">${fmtCons(spec.highway, true)}</p>
                             </div>
                         </div>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-snug pt-0.5">${labNote}</p>
                     </div>
                 `);
             }
@@ -5017,13 +5077,17 @@
             const seasonMeta = getCurrentSeasonMeta();
 
             const userAvgLt = m.avgLt;
-            const factoryLt = Number(spec.combined) || 7.0;
+            const refInfo = getSmartFactoryReference(car, entries, spec);
+            const factoryLt = refInfo.refLt;
             const benchKey = getVehicleBenchmarkKey(car, fuelKey);
             const liveBench = (typeof liveCommunity !== 'undefined' && liveCommunity.key === benchKey) ? liveCommunity.benchmark : null;
             const hasLiveBench = !!(liveBench && liveBench.driverCount > 0 && liveBench.avgLt > 0);
             const commLt = hasLiveBench ? Number(liveBench.avgLt) : Number((factoryLt * 1.04).toFixed(1));
             const vsFactoryPct = userAvgLt !== null && factoryLt > 0 ? Number((((userAvgLt - factoryLt) / factoryLt) * 100).toFixed(1)) : null;
             const vsCommunityPct = userAvgLt !== null && commLt > 0 ? Number((((userAvgLt - commLt) / commLt) * 100).toFixed(1)) : null;
+            const effectiveVsFactoryPct = vsFactoryPct !== null
+                ? (vsFactoryPct > 0 ? Number(Math.max(0, vsFactoryPct - refInfo.tolerancePct).toFixed(1)) : vsFactoryPct)
+                : null;
 
             const priced = entries.filter(e => Number(e.unitPrice) > 0);
             let priceChangePct = null;
@@ -5061,6 +5125,15 @@
                 monthLabel: seasonMeta.monthLabel,
                 userAvgLt,
                 factoryLt,
+                factoryRefType: refInfo.refType,
+                factoryRefLabel: refInfo.refLabel,
+                carYear: refInfo.year,
+                isOldNedc: refInfo.isOldNedc,
+                realWorldTolerancePct: refInfo.tolerancePct,
+                effectiveVsFactoryPct,
+                labRealityNote: refInfo.isOldNedc
+                    ? 'Pre-2019 NEDC factory specs are optimistic lab tests; +10-15% above catalog on real roads is normal and healthy.'
+                    : 'WLTP factory specs are lab tests; +5-10% above catalog on real roads is normal.',
                 commLt,
                 userAvgDisplay: userAvgLt !== null ? Number(toDisplayCons(userAvgLt).toFixed(1)) : null,
                 factoryCombinedDisplay: Number(toDisplayCons(factoryLt).toFixed(1)),
@@ -5079,20 +5152,29 @@
 
         function buildLocalSmartInsights(ctx) {
             const vf = ctx.vsFactoryPct ?? 0;
+            const effVf = ctx.effectiveVsFactoryPct ?? vf;
             const vc = ctx.vsCommunityPct ?? 0;
-            const tone = vf <= -3 ? 'eco' : (vf < 9 ? 'normal' : 'high');
+            const tone = effVf <= -3 ? 'eco' : (effVf < 9 ? 'normal' : 'high');
+            const withinLabTolerance = vf > 0 && effVf <= 4;
 
             const headline = tone === 'eco'
                 ? tx(`${ctx.season} şartlarına rağmen çok ekonomiksin!`, `Very economical despite ${ctx.season} conditions!`, `Sehr sparsam trotz ${ctx.season}-Bedingungen!`, `Bardzo oszczędnie mimo warunków (${ctx.season})!`)
                 : tone === 'normal'
-                    ? tx(`${ctx.season} döneminde tüketimin dengeli seyrediyor`, `Your consumption is balanced for ${ctx.season}`, `Dein Verbrauch ist im ${ctx.season} ausgewogen`, `Twoje spalanie jest stabilne jak na ${ctx.season}`)
+                    ? tx(`${ctx.season} ve gerçek yol şartlarında tüketimin dengeli`, `Your consumption is balanced for real roads this ${ctx.season}`, `Dein Verbrauch ist im ${ctx.season} im Alltag ausgewogen`, `Twoje spalanie jest dobre w realnych warunkach (${ctx.season})`)
                     : tx(`${ctx.season} koşullarında tüketimin ortalamanın üstünde`, `Consumption is above average this ${ctx.season}`, `Verbrauch liegt im ${ctx.season} über dem Schnitt`, `Spalanie jest powyżej średniej (${ctx.season})`);
 
+            const refName = ctx.factoryRefLabel || tx('Fabrika', 'Factory', 'Werk', 'Katalog');
+            const labContextPhrase = withinLabTolerance
+                ? (ctx.isOldNedc
+                    ? tx(` (${ctx.carYear} model eski NEDC laboratuvar verisine göre bu fark gerçek yolda gayet normal)`, ` (for a ${ctx.carYear} NEDC lab spec, this gap is completely normal on real roads)`, ` (bei älteren ${ctx.carYear}er NEFZ-Laborwerten ist dieser Abstand im Alltag völlig normal)`, ` (przy starszych danych katalogowych NEDC z ${ctx.carYear} r. ta różnica jest w pełni normalna)`)
+                    : tx(' (laboratuvar verisi ile gerçek yol arasında bu seviye fark oldukça normal)', ' (this small gap between lab specs and real roads is quite normal)', ' (dieser kleine Abstand zwischen Laborwert und Alltag ist völlig normal)', ' (taka różnica między katalogiem a realną jazdą jest w pełni normalna)'))
+                : '';
+
             const summary = tx(
-                `${ctx.vehicle} (${ctx.fuel}) ortalaman ${ctx.userAvgDisplay} ${ctx.consUnit}. Fabrika verisi (${ctx.factoryCombinedDisplay}) ve topluluk ortalaması (${ctx.communityAvgDisplay}) ile kıyaslandığında ${vf <= 0 ? `%${Math.abs(vf).toFixed(0)} daha ekonomik` : `%${vf.toFixed(0)} daha yüksek`} bir tablo görünüyor. ${ctx.monthLabel} (${ctx.season}) koşulları ve ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} maliyeti birlikte değerlendirildiğinde sürüşün ${tone === 'high' ? 'iyileştirmeye açık' : 'gayet sağlıklı'}.`,
-                `Your ${ctx.vehicle} (${ctx.fuel}) averages ${ctx.userAvgDisplay} ${ctx.consUnit}. Compared to factory (${ctx.factoryCombinedDisplay}) and community (${ctx.communityAvgDisplay}), you are ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% more efficient` : `${vf.toFixed(0)}% higher`}. Factoring in ${ctx.monthLabel} (${ctx.season}) conditions and ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, your efficiency looks ${tone === 'high' ? 'ready for a quick tune-up' : 'solid'}.`,
-                `Dein ${ctx.vehicle} (${ctx.fuel}) liegt im Schnitt bei ${ctx.userAvgDisplay} ${ctx.consUnit}. Gegenüber Werk (${ctx.factoryCombinedDisplay}) und Community (${ctx.communityAvgDisplay}) bist du ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% sparsamer` : `${vf.toFixed(0)}% höher`}. Mit Blick auf ${ctx.monthLabel} (${ctx.season}) und ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} ist dein Ergebnis ${tone === 'high' ? 'ausbaufähig' : 'sehr ordentlich'}.`,
-                `Twój ${ctx.vehicle} (${ctx.fuel}) spala średnio ${ctx.userAvgDisplay} ${ctx.consUnit}. W porównaniu z katalogiem (${ctx.factoryCombinedDisplay}) i społecznością (${ctx.communityAvgDisplay}) wynik jest ${vf <= 0 ? `o ${Math.abs(vf).toFixed(0)}% niższy` : `o ${vf.toFixed(0)}% wyższy`}. Uwzględniając warunki (${ctx.monthLabel}, ${ctx.season}) oraz koszt ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, wynik jest ${tone === 'high' ? 'do poprawy' : 'bardzo dobry'}.`
+                `${ctx.vehicle} (${ctx.fuel}) ortalaman ${ctx.userAvgDisplay} ${ctx.consUnit}. ${refName} verisi (${ctx.factoryCombinedDisplay}) ile kıyaslandığında ${vf <= 0 ? `%${Math.abs(vf).toFixed(0)} daha ekonomik` : `+%${vf.toFixed(0)} seviyesinde`}${labContextPhrase}. ${ctx.monthLabel} (${ctx.season}) koşulları ve ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} maliyeti birlikte değerlendirildiğinde sürüşün ${tone === 'high' ? 'iyileştirmeye açık' : 'gayet sağlıklı'}.`,
+                `Your ${ctx.vehicle} (${ctx.fuel}) averages ${ctx.userAvgDisplay} ${ctx.consUnit}. Against ${refName} (${ctx.factoryCombinedDisplay}), you are ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% more efficient` : `+${vf.toFixed(0)}%`}${labContextPhrase}. Factoring in ${ctx.monthLabel} (${ctx.season}) conditions and ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, your driving looks ${tone === 'high' ? 'ready for a quick tune-up' : 'solid and healthy'}.`,
+                `Dein ${ctx.vehicle} (${ctx.fuel}) liegt im Schnitt bei ${ctx.userAvgDisplay} ${ctx.consUnit}. Gegenüber ${refName} (${ctx.factoryCombinedDisplay}) bist du ${vf <= 0 ? `${Math.abs(vf).toFixed(0)}% sparsamer` : `bei +${vf.toFixed(0)}%`}${labContextPhrase}. Mit Blick auf ${ctx.monthLabel} (${ctx.season}) und ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit} ist dein Ergebnis ${tone === 'high' ? 'ausbaufähig' : 'sehr ordentlich'}.`,
+                `Twój ${ctx.vehicle} (${ctx.fuel}) spala średnio ${ctx.userAvgDisplay} ${ctx.consUnit}. W porównaniu z ${refName} (${ctx.factoryCombinedDisplay}) wynik jest ${vf <= 0 ? `o ${Math.abs(vf).toFixed(0)}% niższy` : `o +${vf.toFixed(0)}%`}${labContextPhrase}. Uwzględniając warunki (${ctx.monthLabel}, ${ctx.season}) oraz koszt ${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}, wynik jest ${tone === 'high' ? 'do poprawy' : 'bardzo dobry'}.`
             );
 
             const seasonDetail = ctx.seasonCode === 'winter'
@@ -5110,10 +5192,10 @@
                         : tx(`Kayıtların boyunca yakıt birim fiyatı (${ctx.latestUnitPriceDisplay} ${ctx.currency}) oldukça stabil seyretti.`, `Fuel prices (${ctx.latestUnitPriceDisplay} ${ctx.currency}) stayed steady across your logged refuels.`, `Die Kraftstoffpreise (${ctx.latestUnitPriceDisplay} ${ctx.currency}) blieben über deine Einträge stabil.`, `Ceny paliwa (${ctx.latestUnitPriceDisplay} ${ctx.currency}) utrzymywały się na stabilnym poziomie.`);
 
             const benchDetail = tx(
-                `Fabrika karma verisine göre ${vf <= 0 ? `%${Math.abs(vf).toFixed(1)} daha düşük` : `+%${vf.toFixed(1)} fazla`}, aynı araçtaki topluluk sürücülerine göre ${vc <= 0 ? `%${Math.abs(vc).toFixed(1)} daha ekonomik` : `+%${vc.toFixed(1)} yüksek`}.`,
-                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% below` : `+${vf.toFixed(1)}% above`} factory spec, and ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% more efficient than` : `+${vc.toFixed(1)}% above`} community drivers.`,
-                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% unter` : `+${vf.toFixed(1)}% über`} Werksangabe und ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% sparsamer als` : `+${vc.toFixed(1)}% über`} der Community.`,
-                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% poniżej` : `+${vf.toFixed(1)}% powyżej`} katalogu oraz ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% oszczędniej niż` : `+${vc.toFixed(1)}% powyżej`} społeczności.`
+                `${refName} verisine göre ${vf <= 0 ? `%${Math.abs(vf).toFixed(1)} daha düşük` : `+%${vf.toFixed(1)}`}${withinLabTolerance ? ' (gerçek yol toleransı içinde)' : ''}, aynı araçtaki topluluk sürücülerine göre ${vc <= 0 ? `%${Math.abs(vc).toFixed(1)} daha ekonomik` : `+%${vc.toFixed(1)} yüksek`}.`,
+                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% below` : `+${vf.toFixed(1)}% vs`} ${refName}${withinLabTolerance ? ' (within real-road tolerance)' : ''}, and ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% more efficient than` : `+${vc.toFixed(1)}% above`} community drivers.`,
+                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% unter` : `+${vf.toFixed(1)}% zu`} ${refName}${withinLabTolerance ? ' (im normalen Alltagsbereich)' : ''} und ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% sparsamer als` : `+${vc.toFixed(1)}% über`} der Community.`,
+                `${vf <= 0 ? `${Math.abs(vf).toFixed(1)}% poniżej` : `+${vf.toFixed(1)}% względem`} ${refName}${withinLabTolerance ? ' (w realnej normie)' : ''} oraz ${vc <= 0 ? `${Math.abs(vc).toFixed(1)}% oszczędniej niż` : `+${vc.toFixed(1)}% powyżej`} społeczności.`
             );
 
             const tips = [
@@ -5281,7 +5363,7 @@
             }
 
             const ctx = buildAiInsightsContext(car, entries, fuelKey);
-            const cacheKey = `${car.id}|${detailsFuelFilter}|${entries.length}|${entries[0]?.id}|${state.lang}|${state.region}|${ctx.monthLabel}`;
+            const cacheKey = `${car.id}|${detailsFuelFilter}|${ctx.factoryRefType}|${entries.length}|${entries[0]?.id}|${state.lang}|${state.region}|${ctx.monthLabel}`;
 
             if (!forceRefresh && _aiInsightsMemCache[cacheKey]) {
                 renderAiInsightsCard(panel, _aiInsightsMemCache[cacheKey], ctx);
