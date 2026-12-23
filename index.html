@@ -280,7 +280,7 @@
                         <div class="relative w-full flex flex-col items-center justify-center">
                             <svg viewBox="0 0 240 132" class="w-full max-w-[280px] overflow-visible">
                                 <defs>
-                                    <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <linearGradient id="gaugeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                                         <stop id="gauge-stop-0" offset="0%" stop-color="#10b981"/>
                                         <stop id="gauge-stop-1" offset="52%" stop-color="#34d399"/>
                                         <stop id="gauge-stop-2" offset="100%" stop-color="#f59e0b"/>
@@ -4704,7 +4704,7 @@
             }
 
             if (m.avgLt === null) {
-                if (sil) sil.style.color = '';
+                if (sil) { sil.style.color = ''; sil.style.filter = ''; }
                 document.getElementById('hero-avg-lt').textContent = '--';
                 const heroStatusEl = document.getElementById('hero-status-text');
                 heroStatusEl.textContent = tx('İlk yakıt kaydı bekleniyor', 'Awaiting first fuel record', 'Warte auf erste Tankfüllung', 'Oczekiwanie na pierwsze tankowanie');
@@ -4731,9 +4731,10 @@
                 const heroStatusEl = document.getElementById('hero-status-text');
                 const isDark = state.theme === 'dark';
 
-                // Kadran rengi ve durum metni: 1. kayıtta yargılamasız canlı başlangıç, 2+ kayıtta kendi ortalamana göre
-                let gaugeRel = -0.09;
-                let praisePct = 0;
+                // v50 kalibreli sürekli renk ve parlama matematiği (tüketim ortalamasına göre yeşil ↔ sarı ↔ turuncu ↔ kırmızı)
+                const specCombined = (spec && Number(spec.combined) > 0) ? Number(spec.combined) : 7.0;
+                const gaugeRel = (m.avgLt - specCombined) / specCombined;
+                let praisePct = gaugeRel < 0 ? Math.abs(gaugeRel) * 100 : 0;
 
                 if (entries.length === 1) {
                     const benchKey = getVehicleBenchmarkKey(car, state.activeFuel);
@@ -4748,7 +4749,6 @@
                         const commDiffLt = m.avgLt - commRefLt;
                         const commRel = commRefLt > 0 ? (commDiffLt / commRefLt) : 0;
                         const dispCommDiff = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(commRefLt));
-                        gaugeRel = Math.max(-0.12, Math.min(0.18, commRel));
 
                         if (commDiffLt <= -0.1) {
                             praisePct = Math.abs(commRel) * 100;
@@ -4786,7 +4786,6 @@
                     const ownDiffLt = latestLt - prevAvgLt;
                     const ownRel = prevAvgLt > 0 ? (ownDiffLt / prevAvgLt) : 0;
                     const dispOwnDiff = Math.abs(toDisplayCons(latestLt) - toDisplayCons(prevAvgLt));
-                    gaugeRel = ownRel;
 
                     if (ownDiffLt <= -0.1) {
                         praisePct = Math.abs(ownRel) * 100;
@@ -4815,7 +4814,10 @@
                 if (st1) st1.setAttribute('stop-color', gPal.s1);
                 if (st2) st2.setAttribute('stop-color', gPal.s2);
                 if (arc) arc.style.filter = `drop-shadow(0 0 ${gPal.glowPx}px ${gPal.glow})`;
-                if (sil) sil.style.color = gPal.text;
+                if (sil) {
+                    sil.style.color = gPal.text;
+                    sil.style.filter = `drop-shadow(0 2px 9px ${gPal.glow})`;
+                }
                 heroStatusEl.style.cssText = `color:${gPal.text}; font-weight:800;`;
 
                 if (praisePct >= 2 && ecoPill) {
