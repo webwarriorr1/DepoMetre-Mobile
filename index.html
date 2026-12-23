@@ -4731,10 +4731,11 @@
                 const heroStatusEl = document.getElementById('hero-status-text');
                 const isDark = state.theme === 'dark';
 
-                // v50 kalibreli sürekli renk ve parlama matematiği (tüketim ortalamasına göre yeşil ↔ sarı ↔ turuncu ↔ kırmızı)
-                const specCombined = (spec && Number(spec.combined) > 0) ? Number(spec.combined) : 7.0;
-                const gaugeRel = (m.avgLt - specCombined) / specCombined;
-                let praisePct = gaugeRel < 0 ? Math.abs(gaugeRel) * 100 : 0;
+                // Kadran rengi ve parlama matematiği:
+                // 1. kayıtta fabrika verisiyle yargılamadan canlı zümrüt başlangıç tonu (canlı topluluk varsa topluluğa göre).
+                // 2+ kayıtta tamamen kullanıcının KENDİ önceki ortalamasına göre sürekli renk geçişi.
+                let gaugeRel = -0.08;
+                let praisePct = 0;
 
                 if (entries.length === 1) {
                     const benchKey = getVehicleBenchmarkKey(car, state.activeFuel);
@@ -4749,6 +4750,7 @@
                         const commDiffLt = m.avgLt - commRefLt;
                         const commRel = commRefLt > 0 ? (commDiffLt / commRefLt) : 0;
                         const dispCommDiff = Math.abs(toDisplayCons(m.avgLt) - toDisplayCons(commRefLt));
+                        gaugeRel = Math.max(-0.12, Math.min(0.18, commRel));
 
                         if (commDiffLt <= -0.1) {
                             praisePct = Math.abs(commRel) * 100;
@@ -4786,6 +4788,7 @@
                     const ownDiffLt = latestLt - prevAvgLt;
                     const ownRel = prevAvgLt > 0 ? (ownDiffLt / prevAvgLt) : 0;
                     const dispOwnDiff = Math.abs(toDisplayCons(latestLt) - toDisplayCons(prevAvgLt));
+                    gaugeRel = ownRel;
 
                     if (ownDiffLt <= -0.1) {
                         praisePct = Math.abs(ownRel) * 100;
