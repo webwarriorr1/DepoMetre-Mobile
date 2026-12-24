@@ -527,12 +527,13 @@ async function callDepoAiFunction(payload, timeoutMs = 28000) {
                 ok: false,
                 code: data?.code || `HTTP_${res.status}`,
                 error: data?.error || `HTTP ${res.status}`,
+                period: data?.period,
                 limit: data?.limit,
                 used: data?.used,
                 remaining: data?.remaining
             };
         }
-        return { ok: true, data: data.data };
+        return { ok: true, data: data.data, quota: data?.quota || null };
     } catch (err) {
         const isTimeout = err?.name === 'AbortError';
         return {
@@ -559,6 +560,10 @@ async function scanReceiptAI({ imageBase64, mimeType = 'image/jpeg', country = '
 
 async function fetchAiInsights({ lang = 'tr', context = {} }) {
     return await callDepoAiFunction({ action: 'ai_insights', lang, context }, 22000);
+}
+
+async function fetchAiQuotaStatus() {
+    return await callDepoAiFunction({ action: 'quota_status' }, 10000);
 }
 
 async function submitUserFeedback({ category = 'bug', message = '', contact = '', appVersion = 'v83', lang = 'tr' } = {}) {
@@ -615,6 +620,7 @@ window.DepoMetreCloud = {
     fetchLiveFuelPricesAI,
     scanReceiptAI,
     fetchAiInsights,
+    fetchAiQuotaStatus,
     submitUserFeedback,
     getUser: () => currentUser,
     getLastSyncedAt: () => lastSyncedAt,

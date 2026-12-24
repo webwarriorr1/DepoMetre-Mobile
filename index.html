@@ -437,7 +437,10 @@
                                 <i data-lucide="camera" class="w-5 h-5"></i>
                             </div>
                             <div class="min-w-0">
-                                <p id="ai-card-title" class="text-sm font-black text-slate-900 dark:text-white truncate">AI Fiş Tarayıcı</p>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <p id="ai-card-title" class="text-sm font-black text-slate-900 dark:text-white truncate">AI Fiş Tarayıcı</p>
+                                    <span id="ai-receipt-quota-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 tabular-nums whitespace-nowrap">Bu ay: 5/5</span>
+                                </div>
                                 <p id="ai-card-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Fiş fotoğrafını çek veya seç; yakıt, litre ve fiyatı otomatik doldur</p>
                             </div>
                         </div>
@@ -472,10 +475,17 @@
                             <input type="date" id="entry-date" required class="w-full min-w-0 max-w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-2 text-center text-sm font-bold text-slate-900 dark:text-white">
                         </div>
                         <div class="min-w-0">
-                            <label id="lbl-form-unit-price" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Litre Fiyatı (₺)</label>
+                            <div class="flex items-center justify-between gap-1 mb-1.5">
+                                <label id="lbl-form-unit-price" for="entry-unit-price" class="block text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Litre Fiyatı (₺)</label>
+                                <button type="button" id="btn-add-fetch-price" onclick="fetchLivePumpPriceForAddForm('manual')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-[10px] font-extrabold text-sky-600 dark:text-sky-400 whitespace-nowrap shrink-0 transition">
+                                    <i data-lucide="globe" class="w-3 h-3"></i>
+                                    <span id="lbl-add-fetch-price">Güncel Fiyat</span>
+                                </button>
+                            </div>
                             <input type="number" step="0.01" id="entry-unit-price" oninput="recalcFromUnitOrLiters()" placeholder="46.60" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-bold text-slate-900 dark:text-white">
                         </div>
                     </div>
+                    <p id="add-fetch-price-note" class="hidden text-[11px] font-bold leading-snug -mt-1.5"></p>
 
                     <div class="grid grid-cols-2 gap-2.5 items-end">
                         <div class="min-w-0">
@@ -540,10 +550,17 @@
                             <input type="number" step="0.1" min="0.5" max="150" id="dash-entry-lt100" oninput="recalcCarDisplayPreview()" placeholder="6.4" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
                         </div>
                         <div class="min-w-0">
-                            <label id="lbl-dash-price" for="dash-entry-price" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Litre Fiyatı (₺)</label>
+                            <div class="flex items-center justify-between gap-1 mb-1.5">
+                                <label id="lbl-dash-price" for="dash-entry-price" class="block text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Litre Fiyatı (₺)</label>
+                                <button type="button" id="btn-dash-fetch-price" onclick="fetchLivePumpPriceForAddForm('dash')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-[10px] font-extrabold text-sky-600 dark:text-sky-400 whitespace-nowrap shrink-0 transition">
+                                    <i data-lucide="globe" class="w-3 h-3"></i>
+                                    <span id="lbl-dash-fetch-price">Güncel Fiyat</span>
+                                </button>
+                            </div>
                             <input type="number" step="0.01" min="0.1" id="dash-entry-price" oninput="recalcCarDisplayPreview()" placeholder="76.85" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-black text-slate-900 dark:text-white">
                         </div>
                     </div>
+                    <p id="dash-fetch-price-note" class="hidden text-[11px] font-bold leading-snug -mt-1.5"></p>
 
                     <!-- Anında Canlı KM Maliyeti Önizleme Kutusu -->
                     <div id="dash-cost-preview-box" class="rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] p-3.5 space-y-2.5"></div>
@@ -2351,7 +2368,8 @@
             'Other': 'Sonstiges',
             'Description': 'Beschreibung',
             'Contact (Optional)': 'Kontakt (Optional)',
-            'Send Feedback': 'Absenden'
+            'Send Feedback': 'Absenden',
+            'Live Price': 'Akt. Preis'
         };
 
         const I18N_PL = {
@@ -2519,7 +2537,8 @@
             'Other': 'Inne',
             'Description': 'Opis',
             'Contact (Optional)': 'Kontakt (Opcjonalnie)',
-            'Send Feedback': 'Wyślij'
+            'Send Feedback': 'Wyślij',
+            'Live Price': 'Akt. cena'
         };
 
         function translateUiText(tr, en) {
@@ -3688,6 +3707,9 @@
             setTxt('add-subtitle', 'Fişin fotoğrafını çek veya değerleri hızlıca gir', 'Snap a photo of your receipt or enter values manually');
             setTxt('ai-card-title', 'AI Fiş Tarayıcı', 'AI Receipt Scanner');
             setTxt('ai-card-desc', 'Fiş fotoğrafını çek veya seç; yakıt, litre ve fiyatı otomatik doldur', 'Snap or upload a receipt photo to auto-fill fuel, volume & price');
+            setTxt('lbl-add-fetch-price', 'Güncel Fiyat', 'Live Price');
+            setTxt('lbl-dash-fetch-price', 'Güncel Fiyat', 'Live Price');
+            renderReceiptQuotaBadge();
             if (!window._aiReceiptScanning) {
                 setTxt('ai-scan-badge', 'Tara', 'Scan');
             }
@@ -4320,6 +4342,8 @@
                 prefillCarDisplayDefaults();
                 recalcCarDisplayPreview();
             }
+            renderReceiptQuotaBadge();
+            syncAiQuotaStatusFromServer();
         }
 
         function selectFormFuel(fuel) {
@@ -4477,16 +4501,18 @@
 
             try {
                 if (!window.DepoMetreCloud?.fetchLiveFuelPricesAI) throw new Error('unavailable');
-                const res = await window.DepoMetreCloud.fetchLiveFuelPricesAI({ country: r.id || 'TR' });
+                const apiCountry = r.code === 'EU' ? 'DE' : (r.code || 'TR');
+                const res = await window.DepoMetreCloud.fetchLiveFuelPricesAI({ country: apiCountry });
                 if (!res.ok || !res.data) throw new Error(res.code || res.error || 'failed');
 
                 const d = res.data;
                 let lpgDisp = Number(d.lpg) || 0;
                 let petrolDisp = Number(d.petrol) || 0;
-                if (d.unit === 'L' && r.volIsGallon) {
+                const isGal = r.volUnit === 'gal';
+                if (d.unit === 'L' && isGal) {
                     lpgDisp *= L_PER_US_GAL;
                     petrolDisp *= L_PER_US_GAL;
-                } else if (d.unit === 'gal' && !r.volIsGallon) {
+                } else if (d.unit === 'gal' && !isGal) {
                     lpgDisp /= L_PER_US_GAL;
                     petrolDisp /= L_PER_US_GAL;
                 }
@@ -4498,20 +4524,21 @@
                 flashAiFilledFields(['lpg-payback-lpg-price', 'lpg-payback-petrol-price']);
 
                 if (statusEl) {
+                    const countryLbl = regionName(r);
                     statusEl.classList.remove('text-sky-500');
                     statusEl.classList.add('text-emerald-600', 'dark:text-emerald-400');
                     statusEl.textContent = d.grounded
                         ? tx(
-                            `Güncel ${r.id} pompa ortalaması dolduruldu (dilersen düzenleyebilirsin)`,
-                            `Live ${r.id} pump averages filled (editable)`,
-                            `Aktuelle ${r.id}-Durchschnittspreise geladen (anpassbar)`,
-                            `Pobrano aktualne średnie ceny ${r.id} (możesz edytować)`
+                            `${countryLbl} ortalamasına göre güncel pompa fiyatları dolduruldu (kendi istasyonuna göre düzenleyebilirsin).`,
+                            `Live ${countryLbl} average pump prices filled (editable to match your station).`,
+                            `Aktuelle Durchschnittspreise (${countryLbl}) geladen (anpassbar).`,
+                            `Pobrano aktualne średnie ceny (${countryLbl}) – możesz edytować.`
                         )
                         : tx(
-                            `Tahmini ${r.id} ortalaması dolduruldu — kendi pompa fiyatını girebilirsin`,
-                            `Estimated ${r.id} average filled — feel free to adjust`,
-                            `Geschätzter ${r.id}-Durchschnitt geladen – gerne anpassen`,
-                            `Uzupełniono szacowaną średnią ${r.id} – możesz poprawić`
+                            `${countryLbl} ortalamasına göre tahmini fiyatlar dolduruldu (kendi pompa fiyatını girebilirsin).`,
+                            `Estimated ${countryLbl} average filled — feel free to adjust.`,
+                            `Geschätzter ${countryLbl}-Durchschnitt geladen – gerne anpassen.`,
+                            `Uzupełniono szacowaną średnią (${countryLbl}) – możesz poprawić.`
                         );
                 }
             } catch (err) {
@@ -5533,10 +5560,10 @@
                 result = buildLocalSmartInsights(ctx);
                 if (forceRefresh && hitRateLimit) {
                     showToast(tx(
-                        'Günlük AI analiz limitine ulaştın; yerel akıllı özet gösteriliyor (yarın yenilenir).',
-                        'Daily AI analysis limit reached; showing local smart summary (resets tomorrow).',
-                        'Tageslimit für KI-Analyse erreicht – lokale Auswertung wird angezeigt (morgen neu).',
-                        'Osiągnięto dzienny limit analiz AI – pokazano lokalne podsumowanie (odnowi się jutro).'
+                        'Aylık AI analiz hakkın (5/ay) doldu; yerel akıllı özet gösteriliyor (gelecek ay yenilenir).',
+                        'Monthly AI analysis limit (5/month) reached; showing local smart summary (resets next month).',
+                        'Monatslimit für KI-Analyse (5/Monat) erreicht – lokale Auswertung wird angezeigt.',
+                        'Osiągnięto miesięczny limit analiz AI (5/mies.) – pokazano lokalne podsumowanie.'
                     ));
                 }
             }
@@ -7354,6 +7381,175 @@
             el.textContent = msg;
         }
 
+        const AI_QUOTA_STORAGE_KEY = 'depometre_ai_quota_cache_v1';
+        window._liveFuelPricesCache = {};
+
+        function getCurrentUtcMonthKey() {
+            const now = new Date();
+            return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function readReceiptQuotaLocal() {
+            try {
+                const raw = localStorage.getItem(AI_QUOTA_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.month === getCurrentUtcMonthKey() && parsed.scan_receipt) {
+                        return parsed.scan_receipt;
+                    }
+                }
+            } catch (_) {}
+            return { used: 0, limit: 5, remaining: 5, period: 'month' };
+        }
+
+        function saveReceiptQuotaLocal(quotaObj) {
+            if (!quotaObj || typeof quotaObj.limit !== 'number') return;
+            try {
+                const payload = {
+                    month: getCurrentUtcMonthKey(),
+                    scan_receipt: {
+                        used: Number(quotaObj.used) || 0,
+                        limit: Number(quotaObj.limit) || 5,
+                        remaining: Math.max(0, Number(quotaObj.remaining ?? (quotaObj.limit - (quotaObj.used || 0)))),
+                        period: quotaObj.period || 'month'
+                    }
+                };
+                localStorage.setItem(AI_QUOTA_STORAGE_KEY, JSON.stringify(payload));
+            } catch (_) {}
+            renderReceiptQuotaBadge();
+        }
+
+        function renderReceiptQuotaBadge() {
+            const pill = document.getElementById('ai-receipt-quota-pill');
+            if (!pill) return;
+            const q = readReceiptQuotaLocal();
+            const rem = Math.max(0, Number(q.remaining));
+            const lim = Math.max(1, Number(q.limit) || 5);
+            pill.textContent = tx(
+                `Bu ay: ${rem}/${lim}`,
+                `This month: ${rem}/${lim}`,
+                `Monat: ${rem}/${lim}`,
+                `Miesiąc: ${rem}/${lim}`
+            );
+            if (rem <= 0) {
+                pill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/12 text-rose-600 dark:text-rose-400 border border-rose-500/25 tabular-nums whitespace-nowrap';
+            } else if (rem === 1) {
+                pill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/12 text-amber-600 dark:text-amber-400 border border-amber-500/25 tabular-nums whitespace-nowrap';
+            } else {
+                pill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 tabular-nums whitespace-nowrap';
+            }
+        }
+
+        let _quotaSyncInFlight = false;
+        async function syncAiQuotaStatusFromServer() {
+            if (_quotaSyncInFlight || navigator.onLine === false || !window.DepoMetreCloud?.fetchAiQuotaStatus) return;
+            _quotaSyncInFlight = true;
+            try {
+                const res = await window.DepoMetreCloud.fetchAiQuotaStatus();
+                if (res.ok && res.data?.scan_receipt) {
+                    saveReceiptQuotaLocal(res.data.scan_receipt);
+                }
+            } catch (_) {
+            } finally {
+                _quotaSyncInFlight = false;
+            }
+        }
+
+        async function fetchLivePumpPriceForAddForm(mode) {
+            const isDash = mode === 'dash';
+            const btn = document.getElementById(isDash ? 'btn-dash-fetch-price' : 'btn-add-fetch-price');
+            const noteEl = document.getElementById(isDash ? 'dash-fetch-price-note' : 'add-fetch-price-note');
+            const inputEl = document.getElementById(isDash ? 'dash-entry-price' : 'entry-unit-price');
+            const icon = btn?.querySelector('svg, i');
+            const r = getRegion();
+            const car = getActiveCar();
+            const fuel = window._selectedFormFuel || car.fuels[0] || 'Benzin';
+            const apiCountry = r.code === 'EU' ? 'DE' : (r.code || 'TR');
+
+            if (btn) btn.disabled = true;
+            if (icon) icon.classList.add('ai-icon-spin');
+            if (noteEl) {
+                noteEl.className = 'text-[11px] font-bold leading-snug -mt-1.5 text-sky-500';
+                noteEl.textContent = tx(
+                    'Güncel pompa fiyatı getiriliyor...',
+                    'Fetching current pump price...',
+                    'Aktueller Kraftstoffpreis wird geladen...',
+                    'Pobieranie aktualnej ceny paliwa...'
+                );
+            }
+
+            try {
+                let d = null;
+                const cached = window._liveFuelPricesCache[apiCountry];
+                if (cached && (Date.now() - cached.ts) < 10 * 60 * 1000) {
+                    d = cached.data;
+                } else {
+                    if (!window.DepoMetreCloud?.fetchLiveFuelPricesAI) throw new Error('unavailable');
+                    const res = await window.DepoMetreCloud.fetchLiveFuelPricesAI({ country: apiCountry });
+                    if (!res.ok || !res.data) throw new Error(res.code || res.error || 'failed');
+                    d = res.data;
+                    window._liveFuelPricesCache[apiCountry] = { ts: Date.now(), data: d };
+                }
+
+                let priceVal = fuel === 'LPG'
+                    ? Number(d.lpg)
+                    : (fuel === 'Motorin' ? Number(d.diesel) : Number(d.petrol));
+
+                const isGal = r.volUnit === 'gal';
+                if (d.unit === 'L' && isGal) {
+                    priceVal *= L_PER_US_GAL;
+                } else if (d.unit === 'gal' && !isGal) {
+                    priceVal /= L_PER_US_GAL;
+                }
+
+                if (!Number.isFinite(priceVal) || priceVal <= 0) {
+                    throw new Error('invalid_price');
+                }
+
+                if (inputEl) {
+                    inputEl.value = priceVal.toFixed(2);
+                    flashAiFilledFields([inputEl.id]);
+                }
+                if (isDash) {
+                    recalcCarDisplayPreview();
+                } else {
+                    recalcFromUnitOrLiters();
+                }
+
+                if (noteEl) {
+                    const countryLbl = regionName(r);
+                    noteEl.className = 'text-[11px] font-bold leading-snug -mt-1.5 text-slate-500 dark:text-slate-400';
+                    noteEl.textContent = tx(
+                        `Not: ${countryLbl} ortalamasına göre güncel ${fuelDisplayName(fuel)} fiyatıdır; kendi istasyonuna göre düzenleyebilirsin.`,
+                        `Note: Current ${countryLbl} average ${fuelDisplayName(fuel)} price; feel free to adjust for your station.`,
+                        `Hinweis: Aktueller ${countryLbl}-Durchschnittspreis (${fuelDisplayName(fuel)}) – gerne an deine Tankstelle anpassen.`,
+                        `Uwaga: Aktualna średnia cena (${countryLbl}, ${fuelDisplayName(fuel)}) – możesz dopasować do swojej stacji.`
+                    );
+                }
+            } catch (err) {
+                if (noteEl) {
+                    const errCode = String(err?.message || '');
+                    noteEl.className = 'text-[11px] font-bold leading-snug -mt-1.5 text-rose-500';
+                    noteEl.textContent = errCode === 'RATE_LIMIT'
+                        ? tx(
+                            'Günlük fiyat getirme limitine ulaştın (yarın yenilenir). Fiyatı elle girebilirsin.',
+                            'Daily price lookup limit reached (resets tomorrow). You can enter the price manually.',
+                            'Tageslimit für Preisabfragen erreicht (morgen neu). Bitte Preis manuell eingeben.',
+                            'Osiągnięto dzienny limit pobrań cen (odnowi się jutro). Wpisz cenę ręcznie.'
+                        )
+                        : tx(
+                            'Güncel fiyat alınamadı, kutuya kendi pompa fiyatını yazabilirsin.',
+                            'Could not fetch live price — please enter your station price manually.',
+                            'Preis konnte nicht geladen werden – bitte manuell eingeben.',
+                            'Nie udało się pobrać ceny – wpisz cenę ręcznie.'
+                        );
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+                if (icon) icon.classList.remove('ai-icon-spin');
+            }
+        }
+
         async function handleReceiptFileSelected(e) {
             const file = e?.target?.files?.[0];
             if (!file) return;
@@ -7382,10 +7578,17 @@
                 const res = await window.DepoMetreCloud.scanReceiptAI({
                     imageBase64,
                     mimeType,
-                    country: r.id || 'TR'
+                    country: r.code === 'EU' ? 'DE' : (r.code || 'TR')
                 });
 
+                if (res.quota) {
+                    saveReceiptQuotaLocal(res.quota);
+                }
+
                 if (!res.ok) {
+                    if (res.code === 'RATE_LIMIT') {
+                        saveReceiptQuotaLocal({ used: res.used || 5, limit: res.limit || 5, remaining: 0, period: 'month' });
+                    }
                     throw new Error(res.code || res.error || 'scan_failed');
                 }
 
@@ -7468,10 +7671,10 @@
                 const errCode = String(err?.message || '');
                 const errMsg = errCode === 'RATE_LIMIT'
                     ? tx(
-                        'Günlük fiş tarama limitine (10/gün) ulaştın. Limit yarın yenilenir; şimdilik değerleri aşağıdan elle girebilirsin.',
-                        'Daily receipt scan limit (10/day) reached. It resets tomorrow; you can enter values manually below.',
-                        'Tageslimit für Beleg-Scans (10/Tag) erreicht. Morgen wieder verfügbar – bitte Werte unten manuell eingeben.',
-                        'Osiągnięto dzienny limit skanowania (10/dzień). Odnowi się jutro – możesz wpisać dane ręcznie poniżej.'
+                        'Aylık fiş tarama hakkın (5/ay) doldu. Hakların gelecek ay yenilenir; şimdilik değerleri aşağıdan elle girebilirsin.',
+                        'Monthly receipt scan limit (5/month) reached. It resets next month; you can enter values manually below.',
+                        'Monatslimit für Beleg-Scans (5/Monat) erreicht. Nächsten Monat wieder verfügbar – bitte Werte unten manuell eingeben.',
+                        'Osiągnięto miesięczny limit skanowania (5/mies.). Odnowi się w przyszłym miesiącu – wpisz dane ręcznie poniżej.'
                     )
                     : errCode === 'MISSING_SECRET'
                         ? tx('AI servisi anahtarı henüz aktif edilmedi.', 'AI service key is not configured yet.', 'KI-Schlüssel noch nicht eingerichtet.', 'Klucz AI nie jest jeszcze skonfigurowany.')
