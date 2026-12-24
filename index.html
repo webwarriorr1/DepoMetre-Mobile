@@ -4548,10 +4548,10 @@
                     const errCode = String(err?.message || '');
                     statusEl.textContent = errCode === 'RATE_LIMIT'
                         ? tx(
-                            'Günlük otomatik fiyat sorgu limitine ulaştın (yarın yenilenir). Pompa fiyatını elle girebilirsin.',
-                            'Daily live price lookup limit reached (resets tomorrow). You can enter pump prices manually.',
-                            'Tageslimit für Preisabfragen erreicht (morgen wieder verfügbar). Bitte Preise manuell eingeben.',
-                            'Osiągnięto dzienny limit pobrań cen (odnowi się jutro). Wpisz ceny ręcznie.'
+                            'Aylık güncel fiyat getirme hakkın (5/ay) doldu (gelecek ay yenilenir). Pompa fiyatını elle girebilirsin.',
+                            'Monthly live price lookup limit (5/month) reached (resets next month). You can enter pump prices manually.',
+                            'Monatslimit für Preisabfragen (5/Monat) erreicht. Bitte Preise manuell eingeben.',
+                            'Osiągnięto miesięczny limit pobrań cen (5/mies.). Wpisz ceny ręcznie.'
                         )
                         : tx(
                             'Güncel fiyatlar alınamadı, kutulara kendi pompa fiyatını yazabilirsin.',
@@ -7532,10 +7532,10 @@
                     noteEl.className = 'text-[11px] font-bold leading-snug -mt-1.5 text-rose-500';
                     noteEl.textContent = errCode === 'RATE_LIMIT'
                         ? tx(
-                            'Günlük fiyat getirme limitine ulaştın (yarın yenilenir). Fiyatı elle girebilirsin.',
-                            'Daily price lookup limit reached (resets tomorrow). You can enter the price manually.',
-                            'Tageslimit für Preisabfragen erreicht (morgen neu). Bitte Preis manuell eingeben.',
-                            'Osiągnięto dzienny limit pobrań cen (odnowi się jutro). Wpisz cenę ręcznie.'
+                            'Aylık fiyat getirme hakkın (5/ay) doldu (gelecek ay yenilenir). Fiyatı elle girebilirsin.',
+                            'Monthly price lookup limit (5/month) reached (resets next month). You can enter the price manually.',
+                            'Monatslimit für Preisabfragen (5/Monat) erreicht. Bitte Preis manuell eingeben.',
+                            'Osiągnięto miesięczny limit pobrań cen (5/mies.). Wpisz cenę ręcznie.'
                         )
                         : tx(
                             'Güncel fiyat alınamadı, kutuya kendi pompa fiyatını yazabilirsin.',
@@ -7859,10 +7859,10 @@
                 const code = String(e?.message || '');
                 statusEl.textContent = code === 'RATE_LIMIT'
                     ? tx(
-                        'Günlük otomatik veri arama limitine (10/gün) ulaştın. Limit yarın yenilenir; değerleri elle girebilirsin.',
-                        'Daily online spec search limit (10/day) reached. Resets tomorrow; please enter values manually.',
-                        'Tageslimit für Online-Suche (10/Tag) erreicht. Morgen wieder verfügbar – bitte manuell eingeben.',
-                        'Osiągnięto dzienny limit wyszukiwań (10/dzień). Odnowi się jutro – wpisz dane ręcznie.'
+                        'Aylık otomatik veri arama hakkın (3/ay) doldu (gelecek ay yenilenir). Değerleri elle girebilirsin.',
+                        'Monthly online spec search limit (3/month) reached (resets next month). Please enter values manually.',
+                        'Monatslimit für Online-Suche (3/Monat) erreicht. Bitte Werte manuell eingeben.',
+                        'Osiągnięto miesięczny limit wyszukiwań (3/mies.). Wpisz dane ręcznie.'
                     )
                     : code === 'MISSING_SECRET'
                         ? tx('AI servisi anahtarı henüz aktif değil.', 'AI service key is not configured yet.', 'KI-Schlüssel noch nicht eingerichtet.', 'Klucz AI nie jest jeszcze skonfigurowany.')
