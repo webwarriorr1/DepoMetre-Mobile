@@ -7859,10 +7859,10 @@
                 const code = String(e?.message || '');
                 statusEl.textContent = code === 'RATE_LIMIT'
                     ? tx(
-                        'Aylık otomatik veri arama hakkın (3/ay) doldu (gelecek ay yenilenir). Değerleri elle girebilirsin.',
-                        'Monthly online spec search limit (3/month) reached (resets next month). Please enter values manually.',
-                        'Monatslimit für Online-Suche (3/Monat) erreicht. Bitte Werte manuell eingeben.',
-                        'Osiągnięto miesięczny limit wyszukiwań (3/mies.). Wpisz dane ręcznie.'
+                        'Günlük otomatik veri arama limitine (10/gün) ulaştın (yarın yenilenir). Değerleri elle girebilirsin.',
+                        'Daily online spec search limit (10/day) reached (resets tomorrow). Please enter values manually.',
+                        'Tageslimit für Online-Suche (10/Tag) erreicht (morgen neu). Bitte Werte manuell eingeben.',
+                        'Osiągnięto dzienny limit wyszukiwań (10/dzień). Wpisz dane ręcznie.'
                     )
                     : code === 'MISSING_SECRET'
                         ? tx('AI servisi anahtarı henüz aktif değil.', 'AI service key is not configured yet.', 'KI-Schlüssel noch nicht eingerichtet.', 'Klucz AI nie jest jeszcze skonfigurowany.')
