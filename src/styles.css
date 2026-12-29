@@ -357,6 +357,62 @@ body {
     background-color: var(--accent-hover);
 }
 
+/* Clear, high-affordance TIDE secondary button */
+.tide-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+    background-color: #EDF2F7;
+    color: #181C22;
+    border: 1px solid rgba(24, 38, 56, 0.14);
+}
+.tide-btn-secondary:hover {
+    background-color: #E2EAF2;
+}
+.dark .tide-btn-secondary {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #F0F3F8;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+.dark .tide-btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Compact banner & inline pill actions with guaranteed contrast */
+.tide-pill-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-weight: 600;
+    background-color: #1E2E40;
+    color: #FFFFFF;
+    border: 1px solid rgba(30, 46, 64, 0.15);
+}
+.dark .tide-pill-action {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #F6F8FB;
+    border-color: rgba(255, 255, 255, 0.24);
+}
+.tide-pill-action-warm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-weight: 600;
+    background-color: rgba(240, 184, 127, 0.26);
+    color: #7A4512;
+    border: 1px solid rgba(222, 152, 84, 0.48);
+}
+.dark .tide-pill-action-warm {
+    background-color: rgba(240, 184, 127, 0.18);
+    color: #F7D4AE;
+    border-color: rgba(240, 184, 127, 0.42);
+}
+
 /* Brand accent consistency across legacy utility classes */
 .dark .text-emerald-500,
 .dark .text-emerald-400 {

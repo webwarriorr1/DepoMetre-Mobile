@@ -253,7 +253,7 @@
                         <span class="w-2 h-2 rounded-full bg-[var(--tide-peach)] shrink-0"></span>
                         <span id="demo-banner-text" class="text-[12.5px] font-medium text-[var(--text-primary)] whitespace-nowrap">Örnek veri modu</span>
                     </div>
-                    <button id="demo-exit-btn" onclick="exitDemoMode()" class="px-3 py-1 rounded-full bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[12px] font-semibold whitespace-nowrap shrink-0">
+                    <button id="demo-exit-btn" onclick="exitDemoMode()" class="px-3.5 py-1.5 tide-pill-action-warm text-[12px] whitespace-nowrap shrink-0 pressable">
                         Verilerime Dön
                     </button>
                 </div>
@@ -266,10 +266,10 @@
                 <span class="w-2 h-2 rounded-full bg-[var(--status-error)] shrink-0"></span>
                 <span id="reminder-banner-text" class="text-[12px] font-medium text-[var(--text-primary)] truncate"></span>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-                <button type="button" id="reminder-banner-view-btn" onclick="goToGarageReminders()" class="px-2.5 py-1 rounded-full bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[11.5px] font-medium">Gör</button>
-                <button type="button" onclick="dismissReminderBanner()" aria-label="Kapat" class="w-6 h-6 rounded-full text-[var(--text-secondary)] flex items-center justify-center">
-                    <i data-lucide="x" class="w-3.5 h-3.5 stroke-[1.75]"></i>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="reminder-banner-view-btn" onclick="goToGarageReminders()" class="px-3 py-1 tide-pill-action text-[11.5px] whitespace-nowrap pressable">Gör</button>
+                <button type="button" onclick="dismissReminderBanner()" aria-label="Kapat" class="w-7 h-7 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center pressable">
+                    <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2]"></i>
                 </button>
             </div>
         </div>
@@ -395,10 +395,10 @@
                         <p id="empty-desc" class="text-[14px] text-[var(--text-secondary)] leading-relaxed">Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve km başına maliyetini anında görebilirsin.</p>
                     </div>
                     <div class="space-y-2.5 pt-1">
-                        <button id="empty-add-btn" onclick="switchTab('add')" class="w-full dm-btn-primary text-[15px]">
+                        <button id="empty-add-btn" onclick="switchTab('add')" class="w-full dm-btn-primary rounded-full text-[15px] pressable">
                             İlk Yakıt Fişini Ekle
                         </button>
-                        <button id="empty-demo-btn" onclick="loadDemoDataForPreview()" class="w-full min-h-[44px] rounded-full text-[13.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                        <button id="empty-demo-btn" onclick="loadDemoDataForPreview()" class="w-full min-h-[44px] px-4 tide-btn-secondary text-[13.5px] pressable">
                             Örnek Verilerle İncele
                         </button>
                     </div>
@@ -515,7 +515,7 @@
                                     <p id="ai-card-desc" class="text-[12px] text-[var(--text-secondary)] leading-snug mt-0.5">Yakıt türü, miktar ve tutarı fişten otomatik okur</p>
                                 </div>
                             </div>
-                            <span id="ai-scan-badge" class="px-3.5 py-1.5 rounded-full bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[12.5px] font-semibold whitespace-nowrap shrink-0">Tara</span>
+                            <span id="ai-scan-badge" class="px-3.5 py-1.5 tide-pill-action text-[12.5px] whitespace-nowrap shrink-0">Tara</span>
                         </button>
                     </div>
                     <p id="ai-scan-status" class="hidden text-[13px] font-medium px-3.5 py-2.5 rounded-2xl leading-snug"></p>
@@ -612,11 +612,11 @@
                         </div>
                     </div>
 
-                    <div class="space-y-2">
+                    <div class="space-y-2.5">
                         <button id="btn-form-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[15px]">
                             Kaydet ve Hesapla
                         </button>
-                        <button id="btn-form-submit-next" type="button" onclick="submitEntryAndStay()" class="w-full min-h-[42px] rounded-full text-[13.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                        <button id="btn-form-submit-next" type="button" onclick="submitEntryAndStay()" class="w-full min-h-[44px] px-4 tide-btn-secondary text-[13.5px] pressable">
                             Kaydet ve Yeni Fiş Ekle
                         </button>
                     </div>
@@ -1249,11 +1249,11 @@
                 </form>
 
                 <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2.5 text-center">
-                    <button type="button" onclick="openAuthModal('login')" class="w-full py-2.5 px-4 rounded-full bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[13px] font-medium inline-flex items-center justify-center gap-2 pressable">
+                    <button type="button" onclick="openAuthModal('login')" class="w-full min-h-[44px] px-4 tide-btn-secondary text-[13.5px] pressable">
                         <i data-lucide="log-in" class="w-4 h-4 text-[var(--tide-ice)] stroke-[2]"></i>
                         <span id="btn-onb-login-text">Zaten hesabın var mı? Giriş Yap</span>
                     </button>
-                    <button id="btn-onb-demo-link" type="button" onclick="loadDemoDataForPreview()" class="text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition py-0.5">
+                    <button id="btn-onb-demo-link" type="button" onclick="loadDemoDataForPreview()" class="w-full min-h-[40px] px-4 rounded-full text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
                         Veya örnek verilerle uygulamayı incele →
                     </button>
                 </div>
@@ -5865,7 +5865,7 @@
                                 ${tx('Yakıt Ekle', 'Add Refuel', 'Tankung erfassen', 'Dodaj tankowanie')}
                             </button>
                             ${!state.isDemoPreview ? `
-                            <button type="button" onclick="loadDemoDataForPreview()" class="px-3 h-10 rounded-xl text-[var(--text-secondary)] font-medium text-[13px]">
+                            <button type="button" onclick="loadDemoDataForPreview()" class="px-3.5 h-10 tide-btn-secondary text-[13px] pressable">
                                 ${tx('Örnek Veriler', 'Sample Data', 'Beispieldaten', 'Przykładowe dane')}
                             </button>` : ''}
                         </div>
