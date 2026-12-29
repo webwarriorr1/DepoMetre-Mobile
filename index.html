@@ -1164,7 +1164,7 @@
                         <input type="text" id="onb-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Kırmızı Egea..." class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
                     </div>
 
-                    <button id="btn-onb-cat-submit" type="submit" class="w-full dm-btn-primary text-[15px]">
+                    <button id="btn-onb-cat-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[15px]">
                         Aracımı Kaydet ve Başla
                     </button>
                 </form>
@@ -1243,13 +1243,17 @@
                         <input type="text" id="onb-man-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Aile Arabası..." class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
                     </div>
 
-                    <button id="btn-onb-man-submit" type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-emerald-500/25">
+                    <button id="btn-onb-man-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[15px]">
                         Aracımı Kaydet ve Başla
                     </button>
                 </form>
 
-                <div class="pt-1 border-t border-slate-200/80 dark:border-white/[0.07] text-center">
-                    <button id="btn-onb-demo-link" type="button" onclick="loadDemoDataForPreview()" class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition py-1">
+                <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2.5 text-center">
+                    <button type="button" onclick="openAuthModal('login')" class="w-full py-2.5 px-4 rounded-full bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[13px] font-medium inline-flex items-center justify-center gap-2 pressable">
+                        <i data-lucide="log-in" class="w-4 h-4 text-[var(--tide-ice)] stroke-[2]"></i>
+                        <span id="btn-onb-login-text">Zaten hesabın var mı? Giriş Yap</span>
+                    </button>
+                    <button id="btn-onb-demo-link" type="button" onclick="loadDemoDataForPreview()" class="text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition py-0.5">
                         Veya örnek verilerle uygulamayı incele →
                     </button>
                 </div>
@@ -4232,6 +4236,8 @@
             setPh('onb-man-nickname', 'Örn: Şirket Aracı, Aile Arabası...', 'e.g. Company Car, Family Car...');
             setTxt('btn-onb-man-submit', 'Aracımı Kaydet ve Başla', 'Save Vehicle & Start');
             setTxt('btn-onb-demo-link', 'Veya örnek verilerle uygulamayı incele →', 'Or explore the app with sample data →');
+            const onbLoginEl = document.getElementById('btn-onb-login-text');
+            if (onbLoginEl) onbLoginEl.textContent = tx('Zaten hesabın var mı? Giriş Yap', 'Already have an account? Sign In', 'Schon ein Konto? Anmelden', 'Masz już konto? Zaloguj się');
             const demoBannerTextEl = document.getElementById('demo-banner-text');
             if (demoBannerTextEl) demoBannerTextEl.textContent = tx('Örnek veri modu', 'Sample Data Mode', 'Beispieldaten', 'Dane testowe');
             const demoExitBtnEl = document.getElementById('demo-exit-btn');
