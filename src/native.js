@@ -31,7 +31,7 @@ async function syncStatusBar(theme) {
         await StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
         if (platform === 'android') {
             await StatusBar.setOverlaysWebView({ overlay: false });
-            await StatusBar.setBackgroundColor({ color: isDark ? '#121417' : '#F4F6F8' });
+            await StatusBar.setBackgroundColor({ color: isDark ? '#222C37' : '#D8E3EC' });
         }
     } catch (_) {
         // Ignore on platforms where status bar styling is unavailable
@@ -76,6 +76,10 @@ function initBackButtonHandler() {
 
     const modalClosers = [
         ['metric-info-modal', 'closeMetricInfoModal'],
+        ['garage-car-menu-modal', 'closeGarageCarMenu'],
+        ['garage-car-detail-modal', 'closeGarageCarDetail'],
+        ['settings-modal', 'closeSettingsModal'],
+        ['feedback-modal', 'closeFeedbackModal'],
         ['delete-account-modal', 'closeDeleteAccountModal'],
         ['anonymous-consent-modal', 'closeAnonymousConsentModal'],
         ['delete-car-modal', 'closeDeleteCarModal'],

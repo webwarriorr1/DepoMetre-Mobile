@@ -11,7 +11,7 @@
     "cap:sync": "vite build && npx cap sync",
     "cap:android": "vite build && npx cap sync android && npx cap open android",
     "cap:ios": "vite build && npx cap sync ios && npx cap open ios",
-    "assets:generate": "npx capacitor-assets generate --android --ios --iconBackgroundColor \"#070b14\" --iconBackgroundColorDark \"#070b14\" --splashBackgroundColor \"#070b14\" --splashBackgroundColorDark \"#070b14\""
+    "assets:generate": "npx capacitor-assets generate --android --ios --iconBackgroundColor \"#1E2E40\" --iconBackgroundColorDark \"#1E2E40\" --splashBackgroundColor \"#DAE4EE\" --splashBackgroundColorDark \"#171D25\""
   },
   "dependencies": {
     "@capacitor/app": "^7.0.0",
