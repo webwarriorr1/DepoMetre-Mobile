@@ -510,7 +510,7 @@
                                 <div class="min-w-0">
                                     <div class="flex items-baseline gap-2 flex-wrap">
                                         <p id="ai-card-title" class="text-[14.5px] font-semibold text-[var(--text-primary)]">Fiş Fotoğrafından Doldur</p>
-                                        <span id="ai-receipt-quota-pill" class="text-[11px] font-medium text-[var(--text-secondary)] tnum whitespace-nowrap">Bu ay: 5/5</span>
+                                        <span id="ai-receipt-quota-pill" class="text-[11px] font-medium text-[var(--text-secondary)] tnum whitespace-nowrap">Bu ay: 3/3</span>
                                     </div>
                                     <p id="ai-card-desc" class="text-[12px] text-[var(--text-secondary)] leading-snug mt-0.5">Yakıt türü, miktar ve tutarı fişten otomatik okur</p>
                                 </div>
@@ -1368,58 +1368,98 @@
             </div>
         </div>
 
-        <!-- ==================== MODAL 9: HESAP GİRİŞ / KAYIT (BULUT YEDEKLEME) ==================== -->
-        <div id="auth-modal" onclick="closeAuthModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[62] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl modal-panel-anim">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                            <i data-lucide="cloud" class="w-5 h-5"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <h3 id="auth-modal-title" class="text-base font-black text-slate-900 dark:text-white">Bulut Hesabı</h3>
-                            <p id="auth-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Verilerini güvenle yedekle ve her cihazdan eriş</p>
-                        </div>
+        <!-- ==================== MODAL 9: HESAP GİRİŞ / KAYIT (TIDE GÜVENLİ BULUT HESABI) ==================== -->
+        <div id="auth-modal" onclick="closeAuthModal()" class="fixed inset-0 bg-[#101824]/50 backdrop-blur-sm z-[62] hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="relative bg-white dark:bg-[#1C2028] rounded-t-[30px] sm:rounded-[30px] w-full max-w-[420px] p-6 pb-8 sm:pb-6 space-y-5 shadow-2xl modal-panel-anim max-h-[92dvh] overflow-y-auto">
+                <div class="sheet-handle sm:hidden"></div>
+
+                <button type="button" onclick="closeAuthModal()" aria-label="Kapat" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center pressable">
+                    <i data-lucide="x" class="w-4 h-4 stroke-[2]"></i>
+                </button>
+
+                <!-- Marka Başlığı -->
+                <div class="text-center space-y-2.5 pt-1">
+                    <div class="w-14 h-14 rounded-[18px] flex items-center justify-center shadow-md mx-auto" style="background: linear-gradient(145deg, #2C4258 0%, #1C2B3C 58%, #141F2C 100%); border: 1px solid rgba(240, 184, 127, 0.24);">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <path d="M8.5 29.5V9.5C8.5 7.84315 9.84315 6.5 11.5 6.5H18.5C20.1569 6.5 21.5 7.84315 21.5 9.5V29.5" fill="#F0B87F" fill-opacity="0.15" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="6" y1="29.5" x2="24" y2="29.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round"/>
+                            <rect x="11.5" y="10" width="7" height="4.8" rx="1.4" fill="#9DB8D4" fill-opacity="0.94"/>
+                            <path d="M21.5 16.5H23.5C24.88 16.5 26 17.62 26 19V24.5C26 25.88 27.12 27 28.5 27C29.88 27 31 25.88 31 24.5V14.2C31 13.3 30.65 12.45 30 11.8L26.5 8.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                     </div>
-                    <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
+                    <div class="space-y-1 px-4">
+                        <h3 id="auth-modal-title" class="text-[20px] font-semibold tracking-[-0.025em] text-[var(--text-primary)]">DepoMetre Hesabın</h3>
+                        <p id="auth-modal-sub" class="text-[13px] text-[var(--text-secondary)] leading-snug">Verilerin şifreli bulut hesabında güvenle saklanır</p>
+                    </div>
                 </div>
 
-                <!-- Giriş / Kayıt Sekmeleri -->
-                <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-cockpit-950 p-1 rounded-2xl border border-slate-200/80 dark:border-white/[0.06]">
-                    <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-extrabold transition">Giriş Yap</button>
-                    <button type="button" id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2 rounded-xl text-xs font-extrabold transition">Kayıt Ol</button>
+                <!-- Giriş / Kayıt Hap Seçici -->
+                <div class="dm-segmented grid grid-cols-2 gap-1">
+                    <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-full text-[13px] dm-seg-active">Giriş Yap</button>
+                    <button type="button" id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2 rounded-full text-[13px] dm-seg-idle">Kayıt Ol</button>
                 </div>
 
-                <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
-                    <div>
-                        <label id="auth-lbl-email" for="auth-email" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">E-posta</label>
-                        <input type="email" id="auth-email" required autocomplete="email" placeholder="ornek@mail.com" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+                <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+                    <div class="space-y-1.5">
+                        <label id="auth-lbl-email" for="auth-email" class="block text-[12.5px] font-medium text-[var(--text-secondary)]">E-posta</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none">
+                                <i data-lucide="mail" class="w-4 h-4 stroke-[1.9]"></i>
+                            </span>
+                            <input type="email" id="auth-email" required autocomplete="email" placeholder="ornek@mail.com" class="w-full h-12 tide-input pl-10 pr-3.5 text-[14.5px] font-medium text-[var(--text-primary)]">
+                        </div>
                     </div>
-                    <div>
-                        <label id="auth-lbl-pass" for="auth-password" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Şifre (en az 6 karakter)</label>
-                        <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="••••••" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label id="auth-lbl-pass" for="auth-password" class="block text-[12.5px] font-medium text-[var(--text-secondary)]">Şifre</label>
+                            <span id="auth-pass-hint" class="hidden text-[11.5px] font-medium text-[var(--text-muted)] tnum">En az 6 karakter</span>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none">
+                                <i data-lucide="lock" class="w-4 h-4 stroke-[1.9]"></i>
+                            </span>
+                            <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" oninput="updateAuthPassHint()" placeholder="••••••••" class="w-full h-12 tide-input pl-10 pr-11 text-[14.5px] font-medium text-[var(--text-primary)]">
+                            <button type="button" id="auth-pass-toggle" onclick="toggleAuthPasswordVisibility()" aria-label="Şifreyi göster" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center">
+                                <i data-lucide="eye" class="w-4 h-4 stroke-[1.9]"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Kayıt Olurken Zorunlu Gizlilik Politikası Onayı -->
-                    <label id="auth-privacy-consent-box" class="hidden items-start gap-2.5 p-3 rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] cursor-pointer select-none">
-                        <input type="checkbox" id="auth-privacy-checkbox" onchange="updateAuthSubmitState()" class="w-4 h-4 mt-0.5 accent-emerald-500 rounded shrink-0">
-                        <span id="auth-privacy-consent-text" class="text-xs text-slate-600 dark:text-slate-300 leading-snug">
-                            <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-extrabold text-emerald-600 dark:text-emerald-400 underline">Gizlilik Politikası ve Kullanım Koşulları</button>’nı okudum ve onaylıyorum.
+                    <label id="auth-privacy-consent-box" class="hidden items-start gap-2.5 p-3.5 rounded-2xl bg-[var(--bg-elevated)]/75 cursor-pointer select-none">
+                        <input type="checkbox" id="auth-privacy-checkbox" onchange="updateAuthSubmitState()" class="w-4 h-4 mt-0.5 accent-[var(--accent)] rounded shrink-0">
+                        <span id="auth-privacy-consent-text" class="text-[12.5px] text-[var(--text-secondary)] leading-snug">
+                            <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-semibold text-[var(--text-primary)] underline underline-offset-2">Gizlilik Politikası ve Kullanım Koşulları</button>’nı okudum ve onaylıyorum.
                         </span>
                     </label>
 
-                    <div id="auth-status-msg" class="hidden rounded-2xl px-3 py-2.5 text-xs font-bold leading-relaxed"></div>
+                    <div id="auth-status-msg" class="hidden rounded-2xl px-3.5 py-2.5 text-[12.5px] font-medium leading-relaxed"></div>
 
-                    <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow transition">
-                        Giriş Yap
+                    <button type="submit" id="auth-submit-btn" class="w-full dm-btn-primary rounded-full text-[15px]">
+                        Giriş Yap ve Eşitle
                     </button>
                 </form>
 
-                <div class="flex items-center justify-between pt-1 text-xs">
-                    <button type="button" id="auth-forgot-btn" onclick="handleForgotPassword()" class="font-bold text-slate-500 hover:text-emerald-500">Şifremi unuttum</button>
-                    <button type="button" id="auth-privacy-btn" onclick="openPrivacyModal()" class="text-[11px] font-bold text-slate-400 hover:text-emerald-500 underline">Gizlilik Politikası</button>
+                <!-- Güven & Gizlilik Güvence Şeridi -->
+                <div id="auth-trust-strip" class="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--border-subtle)] text-center">
+                    <div class="flex flex-col items-center gap-1">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[var(--tide-ice)] stroke-[1.9]"></i>
+                        <span id="auth-trust-1" class="text-[11px] font-medium text-[var(--text-secondary)] leading-tight">Şifreli saklama</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <i data-lucide="cloud" class="w-4 h-4 text-[var(--tide-ice)] stroke-[1.9]"></i>
+                        <span id="auth-trust-2" class="text-[11px] font-medium text-[var(--text-secondary)] leading-tight">Otomatik yedek</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <i data-lucide="trash-2" class="w-4 h-4 text-[var(--tide-ice)] stroke-[1.9]"></i>
+                        <span id="auth-trust-3" class="text-[11px] font-medium text-[var(--text-secondary)] leading-tight">İstediğin an sil</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-0.5 text-[12.5px]">
+                    <button type="button" id="auth-forgot-btn" onclick="handleForgotPassword()" class="font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Şifremi unuttum</button>
+                    <button type="button" id="auth-privacy-btn" onclick="openPrivacyModal()" class="text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-2 ml-auto">Gizlilik Politikası</button>
                 </div>
             </div>
         </div>
@@ -4833,10 +4873,10 @@
                     const errCode = String(err?.message || '');
                     statusEl.textContent = errCode === 'RATE_LIMIT'
                         ? tx(
-                            'Aylık güncel fiyat getirme hakkın (5/ay) doldu (gelecek ay yenilenir). Pompa fiyatını elle girebilirsin.',
-                            'Monthly live price lookup limit (5/month) reached (resets next month). You can enter pump prices manually.',
-                            'Monatslimit für Preisabfragen (5/Monat) erreicht. Bitte Preise manuell eingeben.',
-                            'Osiągnięto miesięczny limit pobrań cen (5/mies.). Wpisz ceny ręcznie.'
+                            'Aylık güncel fiyat getirme hakkın (3/ay) doldu (gelecek ay yenilenir). Pompa fiyatını elle girebilirsin.',
+                            'Monthly live price lookup limit (3/month) reached (resets next month). You can enter pump prices manually.',
+                            'Monatslimit für Preisabfragen (3/Monat) erreicht. Bitte Preise manuell eingeben.',
+                            'Osiągnięto miesięczny limit pobrań cen (3/mies.). Wpisz ceny ręcznie.'
                         )
                         : tx(
                             'Güncel fiyatlar alınamadı, kutulara kendi pompa fiyatını yazabilirsin.',
@@ -5871,10 +5911,10 @@
                 result = buildLocalSmartInsights(ctx);
                 if (forceRefresh && hitRateLimit) {
                     showToast(tx(
-                        'Aylık AI analiz hakkın (5/ay) doldu; yerel akıllı özet gösteriliyor (gelecek ay yenilenir).',
-                        'Monthly AI analysis limit (5/month) reached; showing local smart summary (resets next month).',
-                        'Monatslimit für KI-Analyse (5/Monat) erreicht – lokale Auswertung wird angezeigt.',
-                        'Osiągnięto miesięczny limit analiz AI (5/mies.) – pokazano lokalne podsumowanie.'
+                        'Aylık AI analiz hakkın (3/ay) doldu; yerel akıllı özet gösteriliyor (gelecek ay yenilenir).',
+                        'Monthly AI analysis limit (3/month) reached; showing local smart summary (resets next month).',
+                        'Monatslimit für KI-Analyse (3/Monat) erreicht – lokale Auswertung wird angezeigt.',
+                        'Osiągnięto miesięczny limit analiz AI (3/mies.) – pokazano lokalne podsumowanie.'
                     ));
                 }
             }
@@ -7811,7 +7851,7 @@
                     }
                 }
             } catch (_) {}
-            return { used: 0, limit: 5, remaining: 5, period: 'month' };
+            return { used: 0, limit: 3, remaining: 3, period: 'month' };
         }
 
         function saveReceiptQuotaLocal(quotaObj) {
@@ -7821,7 +7861,7 @@
                     month: getCurrentUtcMonthKey(),
                     scan_receipt: {
                         used: Number(quotaObj.used) || 0,
-                        limit: Number(quotaObj.limit) || 5,
+                        limit: Number(quotaObj.limit) || 3,
                         remaining: Math.max(0, Number(quotaObj.remaining ?? (quotaObj.limit - (quotaObj.used || 0)))),
                         period: quotaObj.period || 'month'
                     }
@@ -7836,7 +7876,7 @@
             if (!pill) return;
             const q = readReceiptQuotaLocal();
             const rem = Math.max(0, Number(q.remaining));
-            const lim = Math.max(1, Number(q.limit) || 5);
+            const lim = Math.max(1, Number(q.limit) || 3);
             pill.textContent = tx(
                 `Bu ay: ${rem}/${lim}`,
                 `This month: ${rem}/${lim}`,
@@ -7944,10 +7984,10 @@
                     noteEl.className = 'text-[11px] font-bold leading-snug -mt-1.5 text-rose-500';
                     noteEl.textContent = errCode === 'RATE_LIMIT'
                         ? tx(
-                            'Aylık fiyat getirme hakkın (5/ay) doldu (gelecek ay yenilenir). Fiyatı elle girebilirsin.',
-                            'Monthly price lookup limit (5/month) reached (resets next month). You can enter the price manually.',
-                            'Monatslimit für Preisabfragen (5/Monat) erreicht. Bitte Preis manuell eingeben.',
-                            'Osiągnięto miesięczny limit pobrań cen (5/mies.). Wpisz cenę ręcznie.'
+                            'Aylık fiyat getirme hakkın (3/ay) doldu (gelecek ay yenilenir). Fiyatı elle girebilirsin.',
+                            'Monthly price lookup limit (3/month) reached (resets next month). You can enter the price manually.',
+                            'Monatslimit für Preisabfragen (3/Monat) erreicht. Bitte Preis manuell eingeben.',
+                            'Osiągnięto miesięczny limit pobrań cen (3/mies.). Wpisz cenę ręcznie.'
                         )
                         : tx(
                             'Güncel fiyat alınamadı, kutuya kendi pompa fiyatını yazabilirsin.',
@@ -7999,7 +8039,7 @@
 
                 if (!res.ok) {
                     if (res.code === 'RATE_LIMIT') {
-                        saveReceiptQuotaLocal({ used: res.used || 5, limit: res.limit || 5, remaining: 0, period: 'month' });
+                        saveReceiptQuotaLocal({ used: res.used || 3, limit: res.limit || 3, remaining: 0, period: 'month' });
                     }
                     throw new Error(res.code || res.error || 'scan_failed');
                 }
@@ -8084,10 +8124,10 @@
                 const errCode = String(err?.message || '');
                 const errMsg = errCode === 'RATE_LIMIT'
                     ? tx(
-                        'Aylık fiş tarama hakkın (5/ay) doldu. Hakların gelecek ay yenilenir; şimdilik değerleri aşağıdan elle girebilirsin.',
-                        'Monthly receipt scan limit (5/month) reached. It resets next month; you can enter values manually below.',
-                        'Monatslimit für Beleg-Scans (5/Monat) erreicht. Nächsten Monat wieder verfügbar – bitte Werte unten manuell eingeben.',
-                        'Osiągnięto miesięczny limit skanowania (5/mies.). Odnowi się w przyszłym miesiącu – wpisz dane ręcznie poniżej.'
+                        'Aylık fiş tarama hakkın (3/ay) doldu. Hakların gelecek ay yenilenir; şimdilik değerleri aşağıdan elle girebilirsin.',
+                        'Monthly receipt scan limit (3/month) reached. It resets next month; you can enter values manually below.',
+                        'Monatslimit für Beleg-Scans (3/Monat) erreicht. Nächsten Monat wieder verfügbar – bitte Werte unten manuell eingeben.',
+                        'Osiągnięto miesięczny limit skanowania (3/mies.). Odnowi się w przyszłym miesiącu – wpisz dane ręcznie poniżej.'
                     )
                     : errCode === 'MISSING_SECRET'
                         ? tx('AI servisi anahtarı henüz aktif edilmedi.', 'AI service key is not configured yet.', 'KI-Schlüssel noch nicht eingerichtet.', 'Klucz AI nie jest jeszcze skonfigurowany.')
@@ -8911,6 +8951,10 @@
         function openAuthModal(mode = 'login') {
             const consentChk = document.getElementById('auth-privacy-checkbox');
             if (consentChk) consentChk.checked = false;
+            const passInput = document.getElementById('auth-password');
+            if (passInput) passInput.type = 'password';
+            const toggleBtn = document.getElementById('auth-pass-toggle');
+            if (toggleBtn) toggleBtn.innerHTML = '<i data-lucide="eye" class="w-4 h-4 stroke-[1.9]"></i>';
             switchAuthMode(mode);
             const msgEl = document.getElementById('auth-status-msg');
             if (msgEl) { msgEl.classList.add('hidden'); msgEl.textContent = ''; }
@@ -8922,6 +8966,34 @@
         function closeAuthModal() {
             const m = document.getElementById('auth-modal');
             if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function toggleAuthPasswordVisibility() {
+            const inp = document.getElementById('auth-password');
+            const btn = document.getElementById('auth-pass-toggle');
+            if (!inp || !btn) return;
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            btn.innerHTML = `<i data-lucide="${show ? 'eye-off' : 'eye'}" class="w-4 h-4 stroke-[1.9]"></i>`;
+            lucide.createIcons();
+        }
+
+        function updateAuthPassHint() {
+            const hint = document.getElementById('auth-pass-hint');
+            const inp = document.getElementById('auth-password');
+            if (!hint || !inp) return;
+            if (authModalMode !== 'signup') {
+                hint.classList.add('hidden');
+                return;
+            }
+            hint.classList.remove('hidden');
+            const ok = (inp.value || '').length >= 6;
+            hint.textContent = ok
+                ? tx('✓ Uygun', '✓ Good', '✓ Passt', '✓ OK')
+                : tx('En az 6 karakter', 'Min. 6 chars', 'Min. 6 Zeichen', 'Min. 6 znaków');
+            hint.className = ok
+                ? 'text-[11.5px] font-medium text-[var(--status-success)] tnum'
+                : 'text-[11.5px] font-medium text-[var(--text-muted)] tnum';
         }
 
         function updateAuthSubmitState() {
@@ -8936,7 +9008,8 @@
 
         function switchAuthMode(mode) {
             authModalMode = mode === 'signup' ? 'signup' : 'login';
-            const isEn = state.lang !== 'tr';
+            const titleEl = document.getElementById('auth-modal-title');
+            const subEl = document.getElementById('auth-modal-sub');
             const loginTab = document.getElementById('auth-tab-login');
             const signupTab = document.getElementById('auth-tab-signup');
             const submitBtn = document.getElementById('auth-submit-btn');
@@ -8944,26 +9017,39 @@
             const passInput = document.getElementById('auth-password');
             const consentBox = document.getElementById('auth-privacy-consent-box');
             const consentText = document.getElementById('auth-privacy-consent-text');
+            const t1 = document.getElementById('auth-trust-1');
+            const t2 = document.getElementById('auth-trust-2');
+            const t3 = document.getElementById('auth-trust-3');
 
+            if (titleEl) {
+                titleEl.textContent = authModalMode === 'login'
+                    ? tx('Tekrar Hoş Geldin', 'Welcome Back', 'Willkommen zurück', 'Witaj ponownie')
+                    : tx('DepoMetre Hesabı Oluştur', 'Create DepoMetre Account', 'DepoMetre-Konto erstellen', 'Utwórz konto DepoMetre');
+            }
+            if (subEl) {
+                subEl.textContent = authModalMode === 'login'
+                    ? tx('Araçlarına ve yakıt geçmişine her cihazdan güvenle eriş.', 'Access your cars and fuel history safely from any device.', 'Greife von jedem Gerät sicher auf deine Fahrzeuge und Daten zu.', 'Bezpieczny dostęp do aut i historii tankowań z każdego urządzenia.')
+                    : tx('Ücretsiz bulut hesabıyla kayıtlarını şifreli olarak yedekle.', 'Back up your records with encrypted cloud sync for free.', 'Sichere deine Daten kostenlos verschlüsselt in der Cloud.', 'Zabezpiecz swoje dane darmową kopią zapasową w chmurze.');
+            }
             if (loginTab) {
-                loginTab.textContent = isEn ? 'Sign In' : 'Giriş Yap';
+                loginTab.textContent = tx('Giriş Yap', 'Sign In', 'Anmelden', 'Zaloguj się');
                 loginTab.className = authModalMode === 'login'
-                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow'
-                    : 'py-2 rounded-xl text-xs font-bold text-slate-500';
+                    ? 'py-2 rounded-full text-[13px] dm-seg-active'
+                    : 'py-2 rounded-full text-[13px] dm-seg-idle';
             }
             if (signupTab) {
-                signupTab.textContent = isEn ? 'Create Account' : 'Kayıt Ol';
+                signupTab.textContent = tx('Kayıt Ol', 'Create Account', 'Registrieren', 'Załóż konto');
                 signupTab.className = authModalMode === 'signup'
-                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow'
-                    : 'py-2 rounded-xl text-xs font-bold text-slate-500';
+                    ? 'py-2 rounded-full text-[13px] dm-seg-active'
+                    : 'py-2 rounded-full text-[13px] dm-seg-idle';
             }
             if (submitBtn) {
                 submitBtn.textContent = authModalMode === 'login'
-                    ? (isEn ? 'Sign In & Sync' : 'Giriş Yap ve Eşitle')
-                    : (isEn ? 'Create Free Account' : 'Ücretsiz Hesap Oluştur');
+                    ? tx('Giriş Yap ve Eşitle', 'Sign In & Sync', 'Anmelden & Synchronisieren', 'Zaloguj i synchronizuj')
+                    : tx('Ücretsiz Hesap Oluştur', 'Create Free Account', 'Kostenloses Konto erstellen', 'Utwórz darmowe konto');
             }
             if (forgotBtn) {
-                forgotBtn.textContent = isEn ? 'Forgot password?' : 'Şifremi unuttum';
+                forgotBtn.textContent = tx('Şifremi unuttum', 'Forgot password?', 'Passwort vergessen?', 'Nie pamiętam hasła');
                 forgotBtn.classList.toggle('hidden', authModalMode !== 'login');
             }
             if (passInput) {
@@ -8979,10 +9065,17 @@
                 }
             }
             if (consentText) {
-                consentText.innerHTML = isEn
-                    ? `I have read and accept the <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-extrabold text-emerald-600 dark:text-emerald-400 underline">Privacy Policy &amp; Terms</button>.`
-                    : `<button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-extrabold text-emerald-600 dark:text-emerald-400 underline">Gizlilik Politikası ve Kullanım Koşulları</button>’nı okudum ve onaylıyorum.`;
+                consentText.innerHTML = tx(
+                    `<button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-semibold text-[var(--text-primary)] underline underline-offset-2">Gizlilik Politikası ve Kullanım Koşulları</button>’nı okudum ve onaylıyorum.`,
+                    `I have read and accept the <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-semibold text-[var(--text-primary)] underline underline-offset-2">Privacy Policy &amp; Terms</button>.`,
+                    `Ich habe die <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-semibold text-[var(--text-primary)] underline underline-offset-2">Datenschutz- &amp; Nutzungsbedingungen</button> gelesen und akzeptiert.`,
+                    `Akceptuję <button type="button" onclick="event.preventDefault(); openPrivacyModal();" class="font-semibold text-[var(--text-primary)] underline underline-offset-2">Politykę prywatności i Regulamin</button>.`
+                );
             }
+            if (t1) t1.textContent = tx('Şifreli saklama', 'Encrypted sync', 'Verschlüsselt', 'Szyfrowanie');
+            if (t2) t2.textContent = tx('Otomatik yedek', 'Auto backup', 'Auto-Backup', 'Auto-kopia');
+            if (t3) t3.textContent = tx('İstediğin an sil', 'Delete anytime', 'Jederzeit löschbar', 'Usuń kiedy chcesz');
+            updateAuthPassHint();
             updateAuthSubmitState();
         }
 
@@ -8990,10 +9083,17 @@
             const el = document.getElementById('auth-status-msg');
             if (!el) return;
             el.textContent = text;
-            el.classList.remove('hidden', 'bg-rose-500/15', 'text-rose-500', 'bg-emerald-500/15', 'text-emerald-600', 'dark:text-emerald-400', 'bg-sky-500/15', 'text-sky-500');
-            if (type === 'error') el.classList.add('bg-rose-500/15', 'text-rose-500');
-            else if (type === 'success') el.classList.add('bg-emerald-500/15', 'text-emerald-600', 'dark:text-emerald-400');
-            else el.classList.add('bg-sky-500/15', 'text-sky-500');
+            el.className = 'rounded-2xl px-3.5 py-2.5 text-[12.5px] font-medium leading-relaxed';
+            if (type === 'error') {
+                el.style.backgroundColor = 'rgba(217, 108, 108, 0.14)';
+                el.style.color = 'var(--status-error)';
+            } else if (type === 'success') {
+                el.style.backgroundColor = 'rgba(79, 169, 134, 0.14)';
+                el.style.color = 'var(--status-success)';
+            } else {
+                el.style.backgroundColor = 'var(--tide-ice-soft)';
+                el.style.color = 'var(--text-primary)';
+            }
         }
 
         async function handleAuthSubmit(event) {
