@@ -15,14 +15,14 @@ await Promise.all([
   fs.mkdir(rootIconsDir, { recursive: true })
 ]);
 
-// Reusable signature DepoMetre TIDE fuel-pump mark (36x36 coordinate space)
+// Reusable signature DepoMetre TIDE fuel-pump mark (36x36 coordinate space, optically centered at 18.5, 18)
 const pumpMarkInner = (gradId = 'dmBrandGold') => `
   <path d="M8.5 29.5V9.5C8.5 7.84315 9.84315 6.5 11.5 6.5H18.5C20.1569 6.5 21.5 7.84315 21.5 9.5V29.5"
-        fill="#F0B87F" fill-opacity="0.14" stroke="url(#${gradId})" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="6" y1="29.5" x2="24" y2="29.5" stroke="url(#${gradId})" stroke-width="2.1" stroke-linecap="round"/>
+        fill="#F0B87F" fill-opacity="0.15" stroke="url(#${gradId})" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="6" y1="29.5" x2="24" y2="29.5" stroke="url(#${gradId})" stroke-width="2.25" stroke-linecap="round"/>
   <rect x="11.5" y="10" width="7" height="4.8" rx="1.4" fill="#9DB8D4" fill-opacity="0.94"/>
   <path d="M21.5 16.5H23.5C24.88 16.5 26 17.62 26 19V24.5C26 25.88 27.12 27 28.5 27C29.88 27 31 25.88 31 24.5V14.2C31 13.3 30.65 12.45 30 11.8L26.5 8.5"
-        stroke="url(#${gradId})" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        stroke="url(#${gradId})" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 `;
 
 // Full-bleed square app icon (for iOS / Android / PWA manifest — OS applies squircle mask)
@@ -49,7 +49,7 @@ function buildFullBleedIconSvg(size = 1024, roundedRadius = 0) {
   </defs>
   ${groupOpen}
     <rect width="512" height="512" fill="url(#bg)"/>
-    <g transform="translate(256 256) scale(8.1) translate(-18 -18)">
+    <g transform="translate(256 256) scale(11.6) translate(-18.5 -18)">
       ${pumpMarkInner('dmBrandGold')}
     </g>
     ${border}
@@ -65,7 +65,7 @@ const iconForegroundSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" 
       <stop offset="100%" stop-color="#DEA063"/>
     </linearGradient>
   </defs>
-  <g transform="translate(256 256) scale(5.9) translate(-18 -18)">
+  <g transform="translate(256 256) scale(7.6) translate(-18.5 -18)">
     ${pumpMarkInner('dmBrandGold')}
   </g>
 </svg>`;
@@ -91,7 +91,7 @@ function buildSplashSvg(width, height, dark = false) {
   const cy = Math.round(height * 0.48);
   const bx = Math.round(cx - badgeSize / 2);
   const by = Math.round(cy - badgeSize / 2);
-  const markScale = (badgeSize * 0.50) / 36;
+  const markScale = (badgeSize * 0.62) / 36;
   const bgStops = dark
     ? `<stop offset="0%" stop-color="#1E2732"/><stop offset="48%" stop-color="#171D25"/><stop offset="100%" stop-color="#12151A"/>`
     : `<stop offset="0%" stop-color="#C7D5E2"/><stop offset="48%" stop-color="#DAE4EE"/><stop offset="100%" stop-color="#EAEEF4"/>`;
@@ -126,7 +126,7 @@ function buildSplashSvg(width, height, dark = false) {
     <rect x="${bx}" y="${by}" width="${badgeSize}" height="${badgeSize}" fill="url(#ebg)"/>
   </g>
   <rect x="${bx}" y="${by}" width="${badgeSize}" height="${badgeSize}" rx="${badgeRx}" fill="none" stroke="#F0B87F" stroke-opacity="0.26" stroke-width="${Math.max(2, Math.round(badgeSize * 0.015))}"/>
-  <g transform="translate(${cx} ${cy}) scale(${markScale.toFixed(4)}) translate(-18 -18)">
+  <g transform="translate(${cx} ${cy}) scale(${markScale.toFixed(4)}) translate(-18.5 -18)">
     ${pumpMarkInner('dmBrandGold')}
   </g>
 </svg>`;
