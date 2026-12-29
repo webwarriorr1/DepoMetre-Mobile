@@ -8958,15 +8958,20 @@
             const vv = window.visualViewport;
             if (vv) {
                 const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-                m.style.height = `${vv.height}px`;
-                m.style.top = `${vv.offsetTop}px`;
-                m.style.bottom = 'auto';
-                m.style.paddingBottom = kb > 80 ? '16px' : '';
+                m.style.paddingBottom = kb > 60 ? `${Math.round(kb + 24)}px` : '';
             }
         }
 
         function openAuthModal(mode = 'login') {
             closeSettingsModal();
+            const onb = document.getElementById('onboarding-modal');
+            if (onb && !onb.classList.contains('hidden')) {
+                window._reopenOnboardingOnAuthClose = true;
+                onb.classList.add('hidden');
+                onb.classList.remove('flex');
+            } else {
+                window._reopenOnboardingOnAuthClose = false;
+            }
             const consentChk = document.getElementById('auth-privacy-checkbox');
             if (consentChk) consentChk.checked = false;
             const passInput = document.getElementById('auth-password');
@@ -8991,15 +8996,19 @@
             lucide.createIcons();
         }
 
-        function closeAuthModal() {
+        function closeAuthModal(skipReopenOnboarding = false) {
             const m = document.getElementById('auth-modal');
             if (m) {
                 m.classList.add('hidden');
                 m.classList.remove('flex');
-                m.style.height = '';
-                m.style.top = '';
-                m.style.bottom = '';
                 m.style.paddingBottom = '';
+            }
+            if (!skipReopenOnboarding && window._reopenOnboardingOnAuthClose && !state.onboarded) {
+                window._reopenOnboardingOnAuthClose = false;
+                const onb = document.getElementById('onboarding-modal');
+                if (onb) { onb.classList.remove('hidden'); onb.classList.add('flex'); }
+            } else {
+                window._reopenOnboardingOnAuthClose = false;
             }
         }
 
@@ -9181,8 +9190,13 @@
                 return;
             }
 
-            closeAuthModal();
+            const hadOnboardingOpen = Boolean(window._reopenOnboardingOnAuthClose);
+            closeAuthModal(true);
             await syncWithCloudOnSignIn(true);
+            if (hadOnboardingOpen && !state.onboarded) {
+                const onb = document.getElementById('onboarding-modal');
+                if (onb) { onb.classList.remove('hidden'); onb.classList.add('flex'); }
+            }
         }
 
         async function handleForgotPassword() {
