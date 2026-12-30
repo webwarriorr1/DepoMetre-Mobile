@@ -970,77 +970,77 @@
 
         <!-- ==================== MODAL 3: GARAJA YENİ ARAÇ EKLE ==================== -->
         <div id="add-car-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[430px] p-5 space-y-3.5 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between">
-                    <h3 id="modal-addcar-title" class="text-base font-black text-slate-900 dark:text-white">Garaja Yeni Araç Ekle</h3>
-                    <button onclick="closeAddCarModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500">
+            <div class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[430px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 id="modal-addcar-title" class="text-[18px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">Garaja Yeni Araç Ekle</h3>
+                    <button onclick="closeAddCarModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- Katalog / Manuel Sekme Geçişi -->
-                <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-cockpit-950 p-1 rounded-2xl border border-slate-200/80 dark:border-white/[0.06]">
-                    <button type="button" id="smart-mode-catalog-btn" onclick="switchCarModalMode('smart', 'catalog')" class="py-2 rounded-xl text-xs font-extrabold transition">Akıllı Katalog</button>
-                    <button type="button" id="smart-mode-manual-btn" onclick="switchCarModalMode('smart', 'manual')" class="py-2 rounded-xl text-xs font-extrabold transition">Manuel Ekle</button>
+                <div class="dm-segmented grid grid-cols-2 gap-1">
+                    <button type="button" id="smart-mode-catalog-btn" onclick="switchCarModalMode('smart', 'catalog')" class="py-2 rounded-full text-[13px] dm-seg-active transition">Akıllı Katalog</button>
+                    <button type="button" id="smart-mode-manual-btn" onclick="switchCarModalMode('smart', 'manual')" class="py-2 rounded-full text-[13px] dm-seg-idle transition">Manuel Ekle</button>
                 </div>
 
                 <!-- 1. KATALOG FORMU -->
-                <form id="smart-catalog-form" onsubmit="handleAddSmartCar(event)" class="space-y-3">
+                <form id="smart-catalog-form" onsubmit="handleAddSmartCar(event)" class="space-y-3.5">
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-smart-brand" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">1. Marka</label>
-                            <select id="smart-brand" onchange="onSmartBrandChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold"></select>
+                            <label id="lbl-smart-brand" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">1. Marka</label>
+                            <select id="smart-brand" onchange="onSmartBrandChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                         <div>
-                            <label id="lbl-smart-model" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">2. Model</label>
-                            <select id="smart-model" onchange="onSmartModelChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold"></select>
+                            <label id="lbl-smart-model" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">2. Model</label>
+                            <select id="smart-model" onchange="onSmartModelChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-smart-year" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">3. Üretim Yılı</label>
-                            <select id="smart-year" onchange="onSmartYearChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold"></select>
+                            <label id="lbl-smart-year" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">3. Üretim Yılı</label>
+                            <select id="smart-year" onchange="onSmartYearChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                         <div>
-                            <label id="lbl-smart-engine" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">4. Motor & Yakıt</label>
-                            <select id="smart-engine" onchange="onSmartEngineChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold"></select>
+                            <label id="lbl-smart-engine" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">4. Motor & Yakıt</label>
+                            <select id="smart-engine" onchange="onSmartEngineChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                     </div>
-                    <div id="smart-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 space-y-2.5"></div>
-                    <label id="smart-lpg-toggle-box" class="hidden items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 cursor-pointer">
+                    <div id="smart-specs-preview" class="rounded-2xl bg-[var(--bg-elevated)]/80 p-3.5 space-y-2.5"></div>
+                    <label id="smart-lpg-toggle-box" class="hidden items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-[var(--tide-peach-soft)] cursor-pointer">
                         <div class="min-w-0">
-                            <p id="lbl-smart-has-lpg" class="text-sm font-extrabold text-amber-600 dark:text-amber-400">Aracımda LPG var</p>
-                            <p id="desc-smart-has-lpg" class="text-xs text-slate-500 dark:text-slate-400">İşaretlerseniz Benzin + LPG birlikte takip edilir</p>
+                            <p id="lbl-smart-has-lpg" class="text-[13.5px] font-semibold text-[var(--text-primary)]">Aracımda LPG var</p>
+                            <p id="desc-smart-has-lpg" class="text-[12px] text-[var(--text-secondary)] mt-0.5">İşaretlerseniz Benzin + LPG birlikte takip edilir</p>
                         </div>
-                        <input type="checkbox" id="smart-has-lpg" onchange="onSmartEngineChanged('smart')" class="w-5 h-5 accent-emerald-500 shrink-0">
+                        <input type="checkbox" id="smart-has-lpg" onchange="onSmartEngineChanged('smart')" class="w-5 h-5 accent-[var(--accent)] shrink-0">
                     </label>
                     <div>
-                        <label id="lbl-smart-nickname" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Araca Özel İsim (Opsiyonel)</label>
-                        <input type="text" id="smart-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Kırmızı Egea..." class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                        <label id="lbl-smart-nickname" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Araca Özel İsim (Opsiyonel)</label>
+                        <input type="text" id="smart-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Kırmızı Egea..." class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                     </div>
-                    <button id="btn-smart-catalog-submit" type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">Katalogdan Garaja Ekle</button>
+                    <button id="btn-smart-catalog-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[14.5px]">Katalogdan Garaja Ekle</button>
                 </form>
 
                 <!-- 2. MANUEL EKLEME FORMU (İNTERNETTEN FABRİKA VERİSİ ÇEKME) -->
-                <form id="smart-manual-form" onsubmit="handleAddManualCar(event, 'smart')" class="hidden space-y-3">
+                <form id="smart-manual-form" onsubmit="handleAddManualCar(event, 'smart')" class="hidden space-y-3.5">
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-smart-man-brand" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Marka</label>
-                            <input type="text" id="smart-man-brand" placeholder="Örn: Fiat, Audi, Opel" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-smart-man-brand" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Marka</label>
+                            <input type="text" id="smart-man-brand" placeholder="Örn: Fiat, Audi, Opel" required class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                         </div>
                         <div>
-                            <label id="lbl-smart-man-model" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Model & Motor</label>
-                            <input type="text" id="smart-man-model" placeholder="Örn: Egea 1.6 E-Torq" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-smart-man-model" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Model & Motor</label>
+                            <input type="text" id="smart-man-model" placeholder="Örn: Egea 1.6 E-Torq" required class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-smart-man-year" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Model Yılı</label>
-                            <input type="number" id="smart-man-year" value="2020" min="1970" max="2026" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-smart-man-year" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Model Yılı</label>
+                            <input type="number" id="smart-man-year" value="2020" min="1970" max="2026" required class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                         </div>
                         <div>
-                            <label id="lbl-smart-man-fuel" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Yakıt Sistemi</label>
-                            <select id="smart-man-fuel" onchange="onManualFuelSystemChange('smart')" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-smart-man-fuel" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Yakıt Sistemi</label>
+                            <select id="smart-man-fuel" onchange="onManualFuelSystemChange('smart')" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]">
                                 <option id="opt-smart-fuel-dual" value="dual_lpg">Benzin + LPG (Çift Yakıt)</option>
                                 <option id="opt-smart-fuel-petrol" value="Benzin">Sadece Benzin</option>
                                 <option id="opt-smart-fuel-diesel" value="Motorin">Sadece Motorin (Dizel)</option>
@@ -1050,75 +1050,75 @@
                     </div>
 
                     <!-- İnternetten Fabrika Verisi Getir Butonu -->
-                    <button type="button" onclick="fetchFactorySpecsFromWeb('smart')" class="w-full py-2.5 px-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-600 dark:text-sky-400 font-extrabold text-xs flex items-center justify-center gap-1.5">
-                        <i data-lucide="globe" class="w-4 h-4"></i>
+                    <button type="button" onclick="fetchFactorySpecsFromWeb('smart')" class="w-full min-h-[42px] px-4 tide-fetch-pill justify-center pressable">
+                        <i data-lucide="globe" class="w-4 h-4 stroke-[2]"></i>
                         <span id="btn-smart-fetch-web">İnternetten Fabrika Verilerini Otomatik Getir</span>
                     </button>
-                    <p id="smart-man-fetch-status" class="hidden text-xs font-bold text-sky-500 text-center"></p>
+                    <p id="smart-man-fetch-status" class="hidden text-[12px] font-medium text-[var(--tide-ice)] text-center"></p>
 
                     <!-- Ana Yakıt Tüketim Değerleri -->
-                    <div class="bg-slate-100 dark:bg-cockpit-950 p-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] space-y-2">
-                        <p id="smart-man-primary-label" class="text-xs font-extrabold text-emerald-500">Benzin Fabrika Tüketimi (Lt/100km)</p>
+                    <div class="rounded-2xl bg-[var(--bg-elevated)]/75 p-3.5 space-y-2.5">
+                        <p id="smart-man-primary-label" class="text-[12.5px] font-semibold text-[var(--text-primary)]">Benzin Fabrika Tüketimi (Lt/100km)</p>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label id="lbl-smart-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
-                                <input type="number" step="0.1" id="smart-man-city" placeholder="8.5" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-smart-city" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="smart-man-city" placeholder="8.5" required class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-smart-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
-                                <input type="number" step="0.1" id="smart-man-combined" placeholder="6.8" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-smart-combined" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Karma</label>
+                                <input type="number" step="0.1" id="smart-man-combined" placeholder="6.8" required class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-smart-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
-                                <input type="number" step="0.1" id="smart-man-highway" placeholder="5.6" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-smart-highway" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="smart-man-highway" placeholder="5.6" required class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                         </div>
                     </div>
 
                     <!-- LPG Tüketim Değerleri (Çift Yakıtta Açılır) -->
-                    <div id="smart-man-lpg-box" class="bg-slate-100 dark:bg-cockpit-950 p-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] space-y-2">
-                        <p id="lbl-smart-lpg-header" class="text-xs font-extrabold text-amber-500">LPG Ortalama Tüketimi (Lt/100km)</p>
+                    <div id="smart-man-lpg-box" class="rounded-2xl bg-[var(--bg-elevated)]/75 p-3.5 space-y-2.5">
+                        <p id="lbl-smart-lpg-header" class="text-[12.5px] font-semibold text-[var(--text-primary)]">LPG Ortalama Tüketimi (Lt/100km)</p>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label id="lbl-smart-lpg-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
-                                <input type="number" step="0.1" id="smart-man-lpg-city" placeholder="10.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-smart-lpg-city" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="smart-man-lpg-city" placeholder="10.2" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-smart-lpg-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
-                                <input type="number" step="0.1" id="smart-man-lpg-combined" placeholder="8.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-smart-lpg-combined" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Karma</label>
+                                <input type="number" step="0.1" id="smart-man-lpg-combined" placeholder="8.2" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-smart-lpg-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
-                                <input type="number" step="0.1" id="smart-man-lpg-highway" placeholder="6.7" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-smart-lpg-highway" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="smart-man-lpg-highway" placeholder="6.7" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                         </div>
                     </div>
 
                     <div>
-                        <label id="lbl-smart-man-nickname" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Araca Özel İsim (Opsiyonel)</label>
-                        <input type="text" id="smart-man-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Aile Arabası..." class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                        <label id="lbl-smart-man-nickname" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Araca Özel İsim (Opsiyonel)</label>
+                        <input type="text" id="smart-man-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Aile Arabası..." class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                     </div>
 
-                    <button id="btn-smart-manual-submit" type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">Manuel Aracı Garaja Ekle</button>
+                    <button id="btn-smart-manual-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[14.5px]">Manuel Aracı Garaja Ekle</button>
                 </form>
             </div>
         </div>
 
         <!-- ==================== MODAL 4: ARAÇ VERİSİNİ DÜZELT / KALİBRE ET ==================== -->
         <div id="edit-specs-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] max-h-[90vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl modal-panel-anim">
-                <div class="flex items-center justify-between">
-                    <h3 id="modal-edit-title" class="text-base font-black text-slate-900 dark:text-white">Araç Verisini Düzelt</h3>
-                    <button onclick="closeEditSpecsModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500">
+            <div class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[420px] max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl modal-panel-anim">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 id="modal-edit-title" class="text-[18px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">Araç Verisini Düzelt</h3>
+                    <button onclick="closeEditSpecsModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <form id="edit-specs-form" onsubmit="handleSaveEditedSpecs(event)" class="space-y-3">
+                <form id="edit-specs-form" onsubmit="handleSaveEditedSpecs(event)" class="space-y-3.5">
                     <div id="edit-specs-fields" class="space-y-3"></div>
-                    <div id="modal-edit-cal-note" class="bg-sky-500/10 border border-sky-500/25 rounded-2xl p-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <div id="modal-edit-cal-note" class="rounded-2xl bg-[var(--bg-elevated)]/75 px-3.5 py-3 text-[12px] text-[var(--text-secondary)] leading-relaxed">
                         <strong>Topluluk Kalibrasyonu:</strong> Yaptığın bu düzeltme hem senin aracına uygulanır hem de aynı araca sahip diğer sürücülerin ortalama referansını iyileştirir.
                     </div>
-                    <button id="btn-edit-submit" type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-2xl transition">
+                    <button id="btn-edit-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[14.5px]">
                         Değişiklikleri Kaydet & Uygula
                     </button>
                 </form>
@@ -1148,42 +1148,42 @@
                 </div>
 
                 <!-- 1. KATALOG FORMU -->
-                <form id="onb-catalog-form" onsubmit="handleOnboardingSubmit(event)" class="space-y-3">
+                <form id="onb-catalog-form" onsubmit="handleOnboardingSubmit(event)" class="space-y-3.5">
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-onb-brand" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Marka</label>
-                            <select id="onb-brand" onchange="onOnbBrandChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"></select>
+                            <label id="lbl-onb-brand" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Marka</label>
+                            <select id="onb-brand" onchange="onOnbBrandChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                         <div>
-                            <label id="lbl-onb-model" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Model</label>
-                            <select id="onb-model" onchange="onOnbModelChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"></select>
+                            <label id="lbl-onb-model" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Model</label>
+                            <select id="onb-model" onchange="onOnbModelChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-onb-year" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Üretim Yılı</label>
-                            <select id="onb-year" onchange="onOnbYearChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"></select>
+                            <label id="lbl-onb-year" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Üretim Yılı</label>
+                            <select id="onb-year" onchange="onOnbYearChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                         <div>
-                            <label id="lbl-onb-engine" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Motor & Yakıt</label>
-                            <select id="onb-engine" onchange="onOnbEngineChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"></select>
+                            <label id="lbl-onb-engine" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Motor & Yakıt</label>
+                            <select id="onb-engine" onchange="onOnbEngineChange()" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]"></select>
                         </div>
                     </div>
 
-                    <div id="onb-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 space-y-2.5"></div>
+                    <div id="onb-specs-preview" class="rounded-2xl bg-[var(--bg-elevated)]/80 p-3.5 space-y-2.5"></div>
 
-                    <label id="onb-lpg-toggle-box" class="hidden items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 cursor-pointer">
+                    <label id="onb-lpg-toggle-box" class="hidden items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-[var(--tide-peach-soft)] cursor-pointer">
                         <div class="min-w-0">
-                            <p id="lbl-onb-has-lpg" class="text-sm font-extrabold text-amber-600 dark:text-amber-400">Aracımda LPG var</p>
-                            <p id="desc-onb-has-lpg" class="text-xs text-slate-500 dark:text-slate-400">İşaretlerseniz Benzin + LPG birlikte takip edilir</p>
+                            <p id="lbl-onb-has-lpg" class="text-[13.5px] font-semibold text-[var(--text-primary)]">Aracımda LPG var</p>
+                            <p id="desc-onb-has-lpg" class="text-[12px] text-[var(--text-secondary)] mt-0.5">İşaretlerseniz Benzin + LPG birlikte takip edilir</p>
                         </div>
-                        <input type="checkbox" id="onb-has-lpg" onchange="onSmartEngineChanged('onb')" class="w-5 h-5 accent-emerald-500 shrink-0">
+                        <input type="checkbox" id="onb-has-lpg" onchange="onSmartEngineChanged('onb')" class="w-5 h-5 accent-[var(--accent)] shrink-0">
                     </label>
 
                     <div>
-                        <label id="lbl-onb-nickname" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Araca Özel İsim (Opsiyonel)</label>
-                        <input type="text" id="onb-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Kırmızı Egea..." class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
+                        <label id="lbl-onb-nickname" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Araca Özel İsim (Opsiyonel)</label>
+                        <input type="text" id="onb-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Kırmızı Egea..." class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                     </div>
 
                     <button id="btn-onb-cat-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[15px]">
@@ -1192,25 +1192,25 @@
                 </form>
 
                 <!-- 2. MANUEL EKLEME FORMU -->
-                <form id="onb-manual-form" onsubmit="handleAddManualCar(event, 'onb')" class="hidden space-y-3">
+                <form id="onb-manual-form" onsubmit="handleAddManualCar(event, 'onb')" class="hidden space-y-3.5">
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-onb-man-brand" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Marka</label>
-                            <input type="text" id="onb-man-brand" placeholder="Örn: Fiat, Audi, Opel" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-onb-man-brand" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Marka</label>
+                            <input type="text" id="onb-man-brand" placeholder="Örn: Fiat, Audi, Opel" required class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                         </div>
                         <div>
-                            <label id="lbl-onb-man-model" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Model & Motor</label>
-                            <input type="text" id="onb-man-model" placeholder="Örn: Egea 1.6 E-Torq" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-onb-man-model" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Model & Motor</label>
+                            <input type="text" id="onb-man-model" placeholder="Örn: Egea 1.6 E-Torq" required class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label id="lbl-onb-man-year" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Model Yılı</label>
-                            <input type="number" id="onb-man-year" value="2020" min="1970" max="2026" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-onb-man-year" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Model Yılı</label>
+                            <input type="number" id="onb-man-year" value="2020" min="1970" max="2026" required class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                         </div>
                         <div>
-                            <label id="lbl-onb-man-fuel" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Yakıt Sistemi</label>
-                            <select id="onb-man-fuel" onchange="onManualFuelSystemChange('onb')" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold">
+                            <label id="lbl-onb-man-fuel" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Yakıt Sistemi</label>
+                            <select id="onb-man-fuel" onchange="onManualFuelSystemChange('onb')" class="w-full h-11 tide-input px-3 text-[14px] font-medium text-[var(--text-primary)]">
                                 <option id="opt-onb-fuel-dual" value="dual_lpg">Benzin + LPG (Çift Yakıt)</option>
                                 <option id="opt-onb-fuel-petrol" value="Benzin">Sadece Benzin</option>
                                 <option id="opt-onb-fuel-diesel" value="Motorin">Sadece Motorin (Dizel)</option>
@@ -1219,51 +1219,51 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="fetchFactorySpecsFromWeb('onb')" class="w-full py-2.5 px-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-600 dark:text-sky-400 font-extrabold text-xs flex items-center justify-center gap-1.5">
-                        <i data-lucide="globe" class="w-4 h-4"></i>
+                    <button type="button" onclick="fetchFactorySpecsFromWeb('onb')" class="w-full min-h-[42px] px-4 tide-fetch-pill justify-center pressable">
+                        <i data-lucide="globe" class="w-4 h-4 stroke-[2]"></i>
                         <span id="btn-onb-fetch-web">İnternetten Fabrika Verilerini Otomatik Getir</span>
                     </button>
-                    <p id="onb-man-fetch-status" class="hidden text-xs font-bold text-sky-500 text-center"></p>
+                    <p id="onb-man-fetch-status" class="hidden text-[12px] font-medium text-[var(--tide-ice)] text-center"></p>
 
-                    <div class="bg-slate-100 dark:bg-cockpit-950 p-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] space-y-2">
-                        <p id="onb-man-primary-label" class="text-xs font-extrabold text-emerald-500">Benzin Fabrika Tüketimi (Lt/100km)</p>
+                    <div class="rounded-2xl bg-[var(--bg-elevated)]/75 p-3.5 space-y-2.5">
+                        <p id="onb-man-primary-label" class="text-[12.5px] font-semibold text-[var(--text-primary)]">Benzin Fabrika Tüketimi (Lt/100km)</p>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label id="lbl-onb-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
-                                <input type="number" step="0.1" id="onb-man-city" placeholder="8.5" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-onb-city" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="onb-man-city" placeholder="8.5" required class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-onb-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
-                                <input type="number" step="0.1" id="onb-man-combined" placeholder="6.8" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-onb-combined" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Karma</label>
+                                <input type="number" step="0.1" id="onb-man-combined" placeholder="6.8" required class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-onb-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
-                                <input type="number" step="0.1" id="onb-man-highway" placeholder="5.6" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-onb-highway" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="onb-man-highway" placeholder="5.6" required class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                         </div>
                     </div>
 
-                    <div id="onb-man-lpg-box" class="bg-slate-100 dark:bg-cockpit-950 p-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] space-y-2">
-                        <p id="lbl-onb-lpg-header" class="text-xs font-extrabold text-amber-500">LPG Ortalama Tüketimi (Lt/100km)</p>
+                    <div id="onb-man-lpg-box" class="rounded-2xl bg-[var(--bg-elevated)]/75 p-3.5 space-y-2.5">
+                        <p id="lbl-onb-lpg-header" class="text-[12.5px] font-semibold text-[var(--text-primary)]">LPG Ortalama Tüketimi (Lt/100km)</p>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label id="lbl-onb-lpg-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
-                                <input type="number" step="0.1" id="onb-man-lpg-city" placeholder="10.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-onb-lpg-city" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="onb-man-lpg-city" placeholder="10.2" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-onb-lpg-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
-                                <input type="number" step="0.1" id="onb-man-lpg-combined" placeholder="8.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-onb-lpg-combined" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Karma</label>
+                                <input type="number" step="0.1" id="onb-man-lpg-combined" placeholder="8.2" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                             <div>
-                                <label id="lbl-onb-lpg-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
-                                <input type="number" step="0.1" id="onb-man-lpg-highway" placeholder="6.7" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                                <label id="lbl-onb-lpg-highway" class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="onb-man-lpg-highway" placeholder="6.7" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                             </div>
                         </div>
                     </div>
 
                     <div>
-                        <label id="lbl-onb-man-nickname" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Araca Özel İsim (Opsiyonel)</label>
-                        <input type="text" id="onb-man-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Aile Arabası..." class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                        <label id="lbl-onb-man-nickname" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Araca Özel İsim (Opsiyonel)</label>
+                        <input type="text" id="onb-man-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Aile Arabası..." class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                     </div>
 
                     <button id="btn-onb-man-submit" type="submit" class="w-full dm-btn-primary rounded-full text-[15px]">
@@ -1285,42 +1285,44 @@
 
         <!-- ==================== MODAL 6: VERİ BİLGİ AÇIKLAMA PENCERESİ (i BUTONU) ==================== -->
         <div id="metric-info-modal" onclick="closeMetricInfoModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[65] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-3.5 shadow-2xl modal-panel-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 font-black text-base">i</div>
-                        <h3 id="metric-info-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Veri Açıklaması</h3>
+                        <div class="w-9 h-9 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
+                            <i data-lucide="info" class="w-4 h-4 stroke-[2]"></i>
+                        </div>
+                        <h3 id="metric-info-title" class="text-[17px] font-semibold text-[var(--text-primary)] leading-snug">Veri Açıklaması</h3>
                     </div>
-                    <button onclick="closeMetricInfoModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button onclick="closeMetricInfoModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <p id="metric-info-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-                <div id="metric-info-formula-box" class="bg-slate-100 dark:bg-cockpit-950 border border-slate-200/80 dark:border-white/[0.06] rounded-2xl p-3 text-xs font-bold text-emerald-600 dark:text-emerald-400"></div>
-                <button id="metric-info-ok-btn" onclick="closeMetricInfoModal()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">Anladım</button>
+                <p id="metric-info-body" class="text-[13.5px] text-[var(--text-secondary)] leading-relaxed"></p>
+                <div id="metric-info-formula-box" class="rounded-2xl bg-[var(--bg-elevated)]/80 px-3.5 py-3 text-[12.5px] font-medium text-[var(--text-primary)]"></div>
+                <button id="metric-info-ok-btn" onclick="closeMetricInfoModal()" class="w-full dm-btn-primary rounded-full text-[14px]">Anladım</button>
             </div>
         </div>
 
         <!-- ==================== MODAL 7: ARAÇ SİLME ONAY PENCERESİ ==================== -->
         <div id="delete-car-modal" onclick="closeDeleteCarModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[70] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[380px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
-                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto">
-                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[380px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
+                <div class="w-12 h-12 rounded-full bg-rose-500/15 text-[var(--status-error)] flex items-center justify-center mx-auto">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 stroke-[2]"></i>
                 </div>
                 <div class="space-y-1.5">
-                    <h3 id="delete-car-modal-title" class="text-base font-black text-slate-900 dark:text-white">Aracı Silmek İstediğinize Emin misiniz?</h3>
-                    <p id="delete-car-modal-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+                    <h3 id="delete-car-modal-title" class="text-[17px] font-semibold text-[var(--text-primary)]">Aracı Silmek İstediğinize Emin misiniz?</h3>
+                    <p id="delete-car-modal-desc" class="text-[13px] text-[var(--text-secondary)] leading-relaxed"></p>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button type="button" id="delete-car-cancel-btn" onclick="closeDeleteCarModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Vazgeç</button>
-                    <button type="button" id="delete-car-confirm-btn" onclick="confirmDeleteCar()" class="py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs shadow-lg shadow-rose-500/25">Evet, Sil</button>
+                    <button type="button" id="delete-car-cancel-btn" onclick="closeDeleteCarModal()" class="min-h-[44px] px-4 tide-btn-secondary text-[13.5px] pressable">Vazgeç</button>
+                    <button type="button" id="delete-car-confirm-btn" onclick="confirmDeleteCar()" class="min-h-[44px] px-4 rounded-full bg-[#D65D5D] hover:bg-[#C64E4E] text-white font-semibold text-[13.5px] pressable">Evet, Sil</button>
                 </div>
             </div>
         </div>
 
         <!-- ==================== MODAL 8: YOLCULUK MALİYET HESAPLAYICI ==================== -->
         <div id="trip-calc-modal" onclick="closeTripCalcModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
@@ -1344,54 +1346,54 @@
                 <!-- Mesafe & Hızlı Seçim -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                        <label id="trip-lbl-distance" for="trip-distance-input" class="text-xs font-bold text-slate-600 dark:text-slate-300">Mesafe (km)</label>
-                        <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
-                            <input type="checkbox" id="trip-roundtrip-chk" onchange="updateTripCalc()" class="w-4 h-4 accent-emerald-500 rounded">
+                        <label id="trip-lbl-distance" for="trip-distance-input" class="text-[12.5px] font-medium text-[var(--text-secondary)]">Mesafe (km)</label>
+                        <label class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] cursor-pointer select-none">
+                            <input type="checkbox" id="trip-roundtrip-chk" onchange="updateTripCalc()" class="w-4 h-4 accent-[var(--accent)] rounded">
                             <span id="trip-lbl-roundtrip">Gidiş-Dönüş (×2)</span>
                         </label>
                     </div>
-                    <input type="number" id="trip-distance-input" min="1" step="1" value="300" oninput="updateTripCalc()" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-base font-black text-slate-900 dark:text-white">
+                    <input type="number" id="trip-distance-input" min="1" step="1" value="300" oninput="updateTripCalc()" class="w-full h-12 tide-input px-3.5 text-[16px] font-semibold text-[var(--text-primary)] tnum">
                     <div id="trip-preset-row" class="grid grid-cols-4 gap-1.5">
-                        <button type="button" id="trip-preset-1" onclick="setTripPresetKm(100)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">100 km</button>
-                        <button type="button" id="trip-preset-2" onclick="setTripPresetKm(300)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">300 km</button>
-                        <button type="button" id="trip-preset-3" onclick="setTripPresetKm(500)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">500 km</button>
-                        <button type="button" id="trip-preset-4" onclick="setTripPresetKm(750)" class="py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-xs font-extrabold text-slate-700 dark:text-slate-300">750 km</button>
+                        <button type="button" id="trip-preset-1" onclick="setTripPresetKm(100)" class="py-1.5 rounded-full bg-[var(--bg-elevated)] text-[12px] font-medium text-[var(--text-primary)] tnum pressable">100 km</button>
+                        <button type="button" id="trip-preset-2" onclick="setTripPresetKm(300)" class="py-1.5 rounded-full bg-[var(--bg-elevated)] text-[12px] font-medium text-[var(--text-primary)] tnum pressable">300 km</button>
+                        <button type="button" id="trip-preset-3" onclick="setTripPresetKm(500)" class="py-1.5 rounded-full bg-[var(--bg-elevated)] text-[12px] font-medium text-[var(--text-primary)] tnum pressable">500 km</button>
+                        <button type="button" id="trip-preset-4" onclick="setTripPresetKm(750)" class="py-1.5 rounded-full bg-[var(--bg-elevated)] text-[12px] font-medium text-[var(--text-primary)] tnum pressable">750 km</button>
                     </div>
                 </div>
 
                 <!-- Sürüş Koşulu -->
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
-                        <span id="trip-lbl-cond" class="text-xs font-bold text-slate-600 dark:text-slate-300">Yol Koşulu</span>
-                        <span id="trip-rate-source" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">--</span>
+                        <span id="trip-lbl-cond" class="text-[12.5px] font-medium text-[var(--text-secondary)]">Yol Koşulu</span>
+                        <span id="trip-rate-source" class="text-[11.5px] font-medium text-[var(--text-secondary)] tnum">--</span>
                     </div>
-                    <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-cockpit-950 p-1 rounded-2xl border border-slate-200/80 dark:border-white/[0.06]">
-                        <button type="button" id="trip-cond-highway" onclick="setTripCond('highway')" class="py-2 rounded-xl text-xs font-extrabold transition">Uzun Yol</button>
-                        <button type="button" id="trip-cond-combined" onclick="setTripCond('combined')" class="py-2 rounded-xl text-xs font-extrabold transition">Karma</button>
-                        <button type="button" id="trip-cond-city" onclick="setTripCond('city')" class="py-2 rounded-xl text-xs font-extrabold transition">Şehir İçi</button>
+                    <div class="dm-segmented grid grid-cols-3 gap-1">
+                        <button type="button" id="trip-cond-highway" onclick="setTripCond('highway')" class="py-2 rounded-full text-[12.5px] transition">Uzun Yol</button>
+                        <button type="button" id="trip-cond-combined" onclick="setTripCond('combined')" class="py-2 rounded-full text-[12.5px] transition">Karma</button>
+                        <button type="button" id="trip-cond-city" onclick="setTripCond('city')" class="py-2 rounded-full text-[12.5px] transition">Şehir İçi</button>
                     </div>
                 </div>
 
                 <!-- Yakıt Fiyatı & Kişi Sayısı -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label id="trip-lbl-price" for="trip-price-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Litre Fiyatı (₺)</label>
-                        <input type="number" id="trip-price-input" step="0.01" min="0.1" oninput="updateTripCalc()" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 text-sm font-black text-slate-900 dark:text-white">
+                        <label id="trip-lbl-price" for="trip-price-input" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Litre Fiyatı (₺)</label>
+                        <input type="number" id="trip-price-input" step="0.01" min="0.1" oninput="updateTripCalc()" class="w-full h-11 tide-input px-3 text-[15px] font-semibold text-[var(--text-primary)] tnum">
                     </div>
                     <div>
-                        <label id="trip-lbl-people" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Kişi Sayısı</label>
-                        <div class="grid grid-cols-5 gap-1 h-11 items-center bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl p-1">
-                            <button type="button" id="trip-ppl-1" onclick="setTripPeople(1)" class="h-full rounded-xl text-xs font-black">1</button>
-                            <button type="button" id="trip-ppl-2" onclick="setTripPeople(2)" class="h-full rounded-xl text-xs font-black">2</button>
-                            <button type="button" id="trip-ppl-3" onclick="setTripPeople(3)" class="h-full rounded-xl text-xs font-black">3</button>
-                            <button type="button" id="trip-ppl-4" onclick="setTripPeople(4)" class="h-full rounded-xl text-xs font-black">4</button>
-                            <button type="button" id="trip-ppl-5" onclick="setTripPeople(5)" class="h-full rounded-xl text-xs font-black">5</button>
+                        <label id="trip-lbl-people" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Kişi Sayısı</label>
+                        <div class="dm-segmented grid grid-cols-5 gap-0.5 h-11 items-center p-1">
+                            <button type="button" id="trip-ppl-1" onclick="setTripPeople(1)" class="h-full rounded-full text-[12.5px] tnum">1</button>
+                            <button type="button" id="trip-ppl-2" onclick="setTripPeople(2)" class="h-full rounded-full text-[12.5px] tnum">2</button>
+                            <button type="button" id="trip-ppl-3" onclick="setTripPeople(3)" class="h-full rounded-full text-[12.5px] tnum">3</button>
+                            <button type="button" id="trip-ppl-4" onclick="setTripPeople(4)" class="h-full rounded-full text-[12.5px] tnum">4</button>
+                            <button type="button" id="trip-ppl-5" onclick="setTripPeople(5)" class="h-full rounded-full text-[12.5px] tnum">5</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Canlı Sonuç Kartı -->
-                <div id="trip-result-box" class="rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] p-4 space-y-3"></div>
+                <div id="trip-result-box" class="rounded-2xl bg-[var(--bg-elevated)]/80 p-4 space-y-3"></div>
             </div>
         </div>
 
@@ -1491,18 +1493,18 @@
 
         <!-- ==================== MODAL 10: MUAYENE & BAKIM HATIRLATICISI EKLE / DÜZENLE ==================== -->
         <div id="reminder-modal" onclick="closeReminderModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[63] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                        <div class="w-9 h-9 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
+                            <i data-lucide="bell-ring" class="w-4 h-4 stroke-[2]"></i>
                         </div>
                         <div class="min-w-0">
-                            <h3 id="rem-modal-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Hatırlatıcı Ekle</h3>
-                            <p id="rem-modal-car-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                            <h3 id="rem-modal-title" class="text-[17px] font-semibold text-[var(--text-primary)] leading-snug">Hatırlatıcı Ekle</h3>
+                            <p id="rem-modal-car-sub" class="text-[12px] text-[var(--text-secondary)] truncate"></p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeReminderModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button type="button" onclick="closeReminderModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -1510,43 +1512,43 @@
                 <form onsubmit="handleSaveReminder(event)" class="space-y-3.5">
                     <!-- Tür Seçimi -->
                     <div>
-                        <label id="rem-lbl-type" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Hatırlatıcı Türü</label>
+                        <label id="rem-lbl-type" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1.5">Hatırlatıcı Türü</label>
                         <div id="rem-type-chips" class="grid grid-cols-3 gap-1.5"></div>
                     </div>
 
                     <!-- Başlık & Tarih -->
                     <div class="grid grid-cols-1 gap-2.5">
                         <div>
-                            <label id="rem-lbl-title" for="rem-title-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Başlık</label>
-                            <input type="text" id="rem-title-input" maxlength="50" required placeholder="Örn: TÜVTÜRK Muayene" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="rem-lbl-title" for="rem-title-input" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Başlık</label>
+                            <input type="text" id="rem-title-input" maxlength="50" required placeholder="Örn: TÜVTÜRK Muayene" class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                         </div>
                         <div>
-                            <label id="rem-lbl-date" for="rem-date-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Son Tarih / Randevu Günü</label>
-                            <input type="date" id="rem-date-input" required class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="rem-lbl-date" for="rem-date-input" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Son Tarih / Randevu Günü</label>
+                            <input type="date" id="rem-date-input" required class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)] tnum">
                         </div>
                     </div>
 
                     <!-- Çoklu Gün Bildirim Seçici -->
-                    <div class="rounded-2xl bg-slate-100/90 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] p-3.5 space-y-2.5">
+                    <div class="rounded-2xl bg-[var(--bg-elevated)]/75 p-3.5 space-y-2.5">
                         <div>
-                            <p id="rem-lbl-days" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Kaç gün önceden bildirim gelsin?</p>
-                            <p id="rem-lbl-days-hint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">1 veya birden fazla gün seçebilir, istersen özel gün ekleyebilirsin.</p>
+                            <p id="rem-lbl-days" class="text-[13px] font-semibold text-[var(--text-primary)]">Kaç gün önceden bildirim gelsin?</p>
+                            <p id="rem-lbl-days-hint" class="text-[11.5px] text-[var(--text-secondary)] mt-0.5">1 veya birden fazla gün seçebilir, istersen özel gün ekleyebilirsin.</p>
                         </div>
                         <div id="rem-days-chips" class="flex flex-wrap gap-1.5"></div>
                         <div class="flex items-center gap-2 pt-1">
-                            <input type="number" id="rem-custom-day-input" min="0" max="365" placeholder="Özel gün (örn: 10)" class="flex-1 h-9 bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-xl px-3 text-xs font-bold text-slate-900 dark:text-white">
-                            <button type="button" id="rem-add-custom-day-btn" onclick="addCustomReminderDay()" class="h-9 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold shrink-0">+ Gün Ekle</button>
+                            <input type="number" id="rem-custom-day-input" min="0" max="365" placeholder="Özel gün (örn: 10)" class="flex-1 h-9 tide-input px-3 text-[13px] font-medium text-[var(--text-primary)] tnum">
+                            <button type="button" id="rem-add-custom-day-btn" onclick="addCustomReminderDay()" class="h-9 px-3.5 tide-pill-action text-[12px] shrink-0 pressable">+ Gün Ekle</button>
                         </div>
-                        <p id="rem-selected-days-summary" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400"></p>
+                        <p id="rem-selected-days-summary" class="text-[11.5px] font-medium text-[var(--text-secondary)]"></p>
                     </div>
 
                     <!-- Not (Opsiyonel) -->
                     <div>
-                        <label id="rem-lbl-note" for="rem-note-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Not (Opsiyonel)</label>
-                        <input type="text" id="rem-note-input" maxlength="90" placeholder="Örn: Egzoz emisyon + ilk yardım çantası kontrolü" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-medium text-slate-900 dark:text-white">
+                        <label id="rem-lbl-note" for="rem-note-input" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Not (Opsiyonel)</label>
+                        <input type="text" id="rem-note-input" maxlength="90" placeholder="Örn: Egzoz emisyon + ilk yardım çantası kontrolü" class="w-full h-11 tide-input px-3.5 text-[14px] font-normal text-[var(--text-primary)]">
                     </div>
 
-                    <button type="submit" id="rem-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow">
+                    <button type="submit" id="rem-submit-btn" class="w-full dm-btn-primary rounded-full text-[14.5px]">
                         Hatırlatıcıyı Kaydet
                     </button>
                 </form>
@@ -1555,21 +1557,23 @@
 
         <!-- ==================== MODAL 11: ARACIMIN YILI (YILLIK ÖZET) ==================== -->
         <div id="year-summary-modal" onclick="closeYearSummaryModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[64] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <div class="w-9 h-9 rounded-full bg-[var(--tide-peach-soft)] text-[#B87A35] dark:text-[#DFBD88] flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-4 h-4 stroke-[2]"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
-                                <h3 id="ys-modal-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Aracımın Yılı</h3>
-                                <button type="button" onclick="openMetricInfo('year_summary')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">i</button>
+                                <h3 id="ys-modal-title" class="text-[17px] font-semibold text-[var(--text-primary)] leading-snug">Aracımın Yılı</h3>
+                                <button type="button" onclick="openMetricInfo('year_summary')" aria-label="Bilgi" class="w-5 h-5 text-[var(--text-muted)] inline-flex items-center justify-center shrink-0">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 stroke-[1.75]"></i>
+                                </button>
                             </div>
-                            <p id="ys-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                            <p id="ys-modal-sub" class="text-[12px] text-[var(--text-secondary)] truncate"></p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeYearSummaryModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button type="button" onclick="closeYearSummaryModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -1581,25 +1585,25 @@
                 <div id="year-summary-body" class="space-y-3"></div>
 
                 <!-- Paylaş / Kapat Butonları -->
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button type="button" id="ys-share-btn" onclick="shareYearSummary()" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs inline-flex items-center justify-center gap-1.5 shadow">
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="ys-share-btn" onclick="shareYearSummary()" class="dm-btn-primary rounded-full text-[13.5px] inline-flex items-center justify-center gap-1.5">
                         <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                         <span id="ys-share-btn-text">Özeti Paylaş</span>
                     </button>
-                    <button type="button" id="ys-close-btn" onclick="closeYearSummaryModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Kapat</button>
+                    <button type="button" id="ys-close-btn" onclick="closeYearSummaryModal()" class="min-h-[44px] px-4 tide-btn-secondary text-[13.5px] pressable">Kapat</button>
                 </div>
             </div>
         </div>
 
         <!-- ==================== MODAL 15: DİL & BİRİM SEÇİCİ (2 SÜTUN) ==================== -->
         <div id="region-modal" onclick="closeRegionModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[66] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[410px] p-4 sm:p-5 space-y-3.5 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[410px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <h3 id="region-modal-title" class="text-base font-black text-slate-900 dark:text-white">Dil & Birim Tercihleri</h3>
-                        <p id="region-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Uygulama dilini ve para, mesafe ile tüketim birimlerini birbirinden bağımsız ayarlayabilirsin. Tüm grafikler ve hesaplamalar anında güncellenir.</p>
+                        <h3 id="region-modal-title" class="text-[17px] font-semibold text-[var(--text-primary)]">Dil & Birim Tercihleri</h3>
+                        <p id="region-modal-sub" class="text-[12.5px] text-[var(--text-secondary)] mt-1 leading-relaxed">Uygulama dilini ve para, mesafe ile tüketim birimlerini birbirinden bağımsız ayarlayabilirsin. Tüm grafikler ve hesaplamalar anında güncellenir.</p>
                     </div>
-                    <button type="button" onclick="closeRegionModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button type="button" onclick="closeRegionModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -1607,89 +1611,89 @@
                 <!-- 2 Sütunlu Seçim: Sol Dil | Sağ Birim -->
                 <div class="grid grid-cols-2 gap-2.5 items-start">
                     <div class="space-y-1.5 min-w-0">
-                        <p id="region-col-lang" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Dil</p>
+                        <p id="region-col-lang" class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] px-1">Dil</p>
                         <div id="region-lang-list" class="space-y-1.5"></div>
                     </div>
                     <div class="space-y-1.5 min-w-0">
-                        <p id="region-col-unit" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Birim</p>
+                        <p id="region-col-unit" class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] px-1">Birim</p>
                         <div id="region-options-list" class="space-y-1.5"></div>
                     </div>
                 </div>
 
-                <button type="button" id="region-modal-done-btn" onclick="closeRegionModal()" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-sm">Tamam</button>
+                <button type="button" id="region-modal-done-btn" onclick="closeRegionModal()" class="w-full dm-btn-primary rounded-full text-[14px]">Tamam</button>
             </div>
         </div>
 
         <!-- ==================== MODAL 12: YENİ ŞİFRE BELİRLE (ŞİFRE SIFIRLAMA) ==================== -->
         <div id="password-recovery-modal" onclick="closePasswordRecoveryModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[72] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        <div class="w-9 h-9 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-4 h-4 stroke-[2]"></i>
                         </div>
                         <div class="min-w-0">
-                            <h3 id="pwd-rec-title" class="text-base font-black text-slate-900 dark:text-white">Yeni Şifre Belirle</h3>
-                            <p id="pwd-rec-sub" class="text-xs text-slate-500 dark:text-slate-400">Hesabın için yeni bir şifre oluştur</p>
+                            <h3 id="pwd-rec-title" class="text-[17px] font-semibold text-[var(--text-primary)]">Yeni Şifre Belirle</h3>
+                            <p id="pwd-rec-sub" class="text-[12px] text-[var(--text-secondary)]">Hesabın için yeni bir şifre oluştur</p>
                         </div>
                     </div>
-                    <button type="button" onclick="closePasswordRecoveryModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button type="button" onclick="closePasswordRecoveryModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
                 <form onsubmit="handleSaveNewPassword(event)" class="space-y-3">
                     <div>
-                        <label id="pwd-rec-lbl-1" for="pwd-rec-new" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Yeni Şifre (en az 6 karakter)</label>
-                        <input type="password" id="pwd-rec-new" required minlength="6" autocomplete="new-password" placeholder="••••••" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+                        <label id="pwd-rec-lbl-1" for="pwd-rec-new" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Yeni Şifre (en az 6 karakter)</label>
+                        <input type="password" id="pwd-rec-new" required minlength="6" autocomplete="new-password" placeholder="••••••" class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                     </div>
                     <div>
-                        <label id="pwd-rec-lbl-2" for="pwd-rec-confirm" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Yeni Şifre (Tekrar)</label>
-                        <input type="password" id="pwd-rec-confirm" required minlength="6" autocomplete="new-password" placeholder="••••••" class="w-full h-11 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 text-sm font-semibold text-slate-900 dark:text-white">
+                        <label id="pwd-rec-lbl-2" for="pwd-rec-confirm" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1">Yeni Şifre (Tekrar)</label>
+                        <input type="password" id="pwd-rec-confirm" required minlength="6" autocomplete="new-password" placeholder="••••••" class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                     </div>
-                    <div id="pwd-rec-status" class="hidden rounded-2xl px-3 py-2.5 text-xs font-bold leading-relaxed"></div>
-                    <button type="submit" id="pwd-rec-submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm shadow">Şifremi Güncelle</button>
+                    <div id="pwd-rec-status" class="hidden rounded-2xl px-3.5 py-2.5 text-[12.5px] font-medium leading-relaxed"></div>
+                    <button type="submit" id="pwd-rec-submit-btn" class="w-full dm-btn-primary rounded-full text-[14.5px]">Şifremi Güncelle</button>
                 </form>
             </div>
         </div>
 
         <!-- ==================== MODAL 13: HESAP SİLME ONAYI ==================== -->
         <div id="delete-account-modal" onclick="closeDeleteAccountModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[72] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
-                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto">
-                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim text-center">
+                <div class="w-12 h-12 rounded-full bg-rose-500/15 text-[var(--status-error)] flex items-center justify-center mx-auto">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 stroke-[2]"></i>
                 </div>
                 <div class="space-y-1.5">
-                    <h3 id="del-acc-title" class="text-base font-black text-slate-900 dark:text-white">Hesabını Kalıcı Olarak Sil</h3>
-                    <p id="del-acc-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <h3 id="del-acc-title" class="text-[17px] font-semibold text-[var(--text-primary)]">Hesabını Kalıcı Olarak Sil</h3>
+                    <p id="del-acc-desc" class="text-[13px] text-[var(--text-secondary)] leading-relaxed">
                         Bulut hesabın, bulut yedeklerin, paylaştığın topluluk notları ve anonim verilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.
                     </p>
                 </div>
-                <div id="del-acc-status" class="hidden rounded-2xl px-3 py-2 text-xs font-bold bg-rose-500/15 text-rose-500"></div>
+                <div id="del-acc-status" class="hidden rounded-2xl px-3.5 py-2 text-[12.5px] font-medium bg-rose-500/15 text-[var(--status-error)]"></div>
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button type="button" id="del-acc-cancel-btn" onclick="closeDeleteAccountModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Vazgeç</button>
-                    <button type="button" id="del-acc-confirm-btn" onclick="confirmDeleteCloudAccount()" class="py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs shadow-lg shadow-rose-500/25">Evet, Hesabı Sil</button>
+                    <button type="button" id="del-acc-cancel-btn" onclick="closeDeleteAccountModal()" class="min-h-[44px] px-4 tide-btn-secondary text-[13.5px] pressable">Vazgeç</button>
+                    <button type="button" id="del-acc-confirm-btn" onclick="confirmDeleteCloudAccount()" class="min-h-[44px] px-4 rounded-full bg-[#D65D5D] hover:bg-[#C64E4E] text-white font-semibold text-[13.5px] pressable">Evet, Hesabı Sil</button>
                 </div>
             </div>
         </div>
 
         <!-- ==================== MODAL 14: GİZLİLİK POLİTİKASI & KULLANIM KOŞULLARI ==================== -->
         <div id="privacy-modal" onclick="closePrivacyModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[73] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[88vh] overflow-y-auto">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[88vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        <div class="w-9 h-9 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-4 h-4 stroke-[2]"></i>
                         </div>
-                        <h3 id="privacy-modal-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Gizlilik Politikası & Koşullar</h3>
+                        <h3 id="privacy-modal-title" class="text-[17px] font-semibold text-[var(--text-primary)] leading-snug">Gizlilik Politikası & Koşullar</h3>
                     </div>
-                    <button type="button" onclick="closePrivacyModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button type="button" onclick="closePrivacyModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div id="privacy-modal-body" class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></div>
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                    <a id="privacy-full-link" href="privacy.html" target="_blank" rel="noopener" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs text-center">Tam Sayfada Aç</a>
-                    <button type="button" id="privacy-close-btn" onclick="closePrivacyModal()" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs">Anladım</button>
+                <div id="privacy-modal-body" class="space-y-3 text-[13px] text-[var(--text-secondary)] leading-relaxed"></div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <a id="privacy-full-link" href="privacy.html" target="_blank" rel="noopener" class="min-h-[44px] px-4 tide-btn-secondary text-[13px] pressable">Tam Sayfada Aç</a>
+                    <button type="button" id="privacy-close-btn" onclick="closePrivacyModal()" class="dm-btn-primary rounded-full text-[13.5px]">Anladım</button>
                 </div>
             </div>
         </div>
@@ -1748,45 +1752,45 @@
 
         <!-- ==================== MODAL 15: HATA BİLDİR / GERİ BİLDİRİM ==================== -->
         <div id="feedback-modal" onclick="closeFeedbackModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[70] hidden items-center justify-center p-4 modal-backdrop-anim">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[88vh] overflow-y-auto">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1E26] rounded-[28px] w-full max-w-[420px] p-5 space-y-4 shadow-2xl modal-panel-anim max-h-[88vh] overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
-                            <i data-lucide="message-square-warning" class="w-5 h-5"></i>
+                        <div class="w-9 h-9 rounded-full bg-[var(--tide-peach-soft)] text-[#B87A35] dark:text-[#DFBD88] flex items-center justify-center shrink-0">
+                            <i data-lucide="message-square-warning" class="w-4 h-4 stroke-[2]"></i>
                         </div>
                         <div class="min-w-0">
-                            <h3 id="feedback-modal-title" class="text-base font-black text-slate-900 dark:text-white leading-snug">Hata Bildir / Geri Bildirim</h3>
-                            <p id="feedback-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Hata, yanlış araç verisi veya önerini paylaşabilirsin.</p>
+                            <h3 id="feedback-modal-title" class="text-[17px] font-semibold text-[var(--text-primary)] leading-snug">Hata Bildir / Geri Bildirim</h3>
+                            <p id="feedback-modal-sub" class="text-[12px] text-[var(--text-secondary)] leading-snug">Hata, yanlış araç verisi veya önerini paylaşabilirsin.</p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeFeedbackModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.06] flex items-center justify-center text-slate-500 shrink-0">
+                    <button type="button" onclick="closeFeedbackModal()" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
                 <form onsubmit="handleSubmitFeedback(event)" class="space-y-3.5">
                     <div>
-                        <label id="feedback-cat-label" class="block text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-1.5">Konu</label>
+                        <label id="feedback-cat-label" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1.5">Konu</label>
                         <div class="grid grid-cols-3 gap-2">
-                            <button type="button" id="fb-cat-bug" onclick="selectFeedbackCategory('bug')" class="py-2 px-2 rounded-xl text-xs font-extrabold border border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-400 transition">Hata</button>
-                            <button type="button" id="fb-cat-suggestion" onclick="selectFeedbackCategory('suggestion')" class="py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-cockpit-950 text-slate-600 dark:text-slate-300 transition">Öneri</button>
-                            <button type="button" id="fb-cat-other" onclick="selectFeedbackCategory('other')" class="py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-cockpit-950 text-slate-600 dark:text-slate-300 transition">Diğer</button>
+                            <button type="button" id="fb-cat-bug" onclick="selectFeedbackCategory('bug')" class="py-2 px-2 rounded-full text-[12.5px] font-semibold bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] transition">Hata</button>
+                            <button type="button" id="fb-cat-suggestion" onclick="selectFeedbackCategory('suggestion')" class="py-2 px-2 rounded-full text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition">Öneri</button>
+                            <button type="button" id="fb-cat-other" onclick="selectFeedbackCategory('other')" class="py-2 px-2 rounded-full text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition">Diğer</button>
                         </div>
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label id="feedback-msg-label" for="feedback-message" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Açıklama</label>
-                            <span id="feedback-char-count" class="text-[11px] font-bold text-slate-400 tabular-nums">0 / 1000</span>
+                            <label id="feedback-msg-label" for="feedback-message" class="text-[12.5px] font-medium text-[var(--text-secondary)]">Açıklama</label>
+                            <span id="feedback-char-count" class="text-[11px] font-medium text-[var(--text-muted)] tnum">0 / 1000</span>
                         </div>
-                        <textarea id="feedback-message" rows="4" minlength="5" maxlength="1000" required oninput="updateFeedbackCharCount()" placeholder="Ne olduğunu veya ne eklenmesini istediğini kısaca yaz..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 resize-none"></textarea>
+                        <textarea id="feedback-message" rows="4" minlength="5" maxlength="1000" required oninput="updateFeedbackCharCount()" placeholder="Ne olduğunu veya ne eklenmesini istediğini kısaca yaz..." class="w-full px-3.5 py-2.5 tide-input text-[14px] text-[var(--text-primary)] resize-none"></textarea>
                     </div>
                     <div>
-                        <label id="feedback-contact-label" for="feedback-contact" class="block text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-1.5">İletişim (İsteğe bağlı)</label>
-                        <input id="feedback-contact" type="text" maxlength="120" placeholder="Geri dönüş istersen e-posta adresin" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
+                        <label id="feedback-contact-label" for="feedback-contact" class="block text-[12.5px] font-medium text-[var(--text-secondary)] mb-1.5">İletişim (İsteğe bağlı)</label>
+                        <input id="feedback-contact" type="text" maxlength="120" placeholder="Geri dönüş istersen e-posta adresin" class="w-full h-11 px-3.5 tide-input text-[14px] text-[var(--text-primary)]">
                     </div>
-                    <p id="feedback-status" class="hidden text-xs font-bold leading-snug"></p>
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button type="button" id="feedback-cancel-btn" onclick="closeFeedbackModal()" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs">Vazgeç</button>
-                        <button type="submit" id="feedback-submit-btn" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-lg shadow-emerald-500/20">Gönder</button>
+                    <p id="feedback-status" class="hidden text-[12.5px] font-medium leading-snug"></p>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" id="feedback-cancel-btn" onclick="closeFeedbackModal()" class="min-h-[44px] px-4 tide-btn-secondary text-[13.5px] pressable">Vazgeç</button>
+                        <button type="submit" id="feedback-submit-btn" class="dm-btn-primary rounded-full text-[13.5px]">Gönder</button>
                     </div>
                 </form>
             </div>
@@ -5313,15 +5317,15 @@
                 const btn = document.getElementById(`trip-cond-${c}`);
                 if (!btn) return;
                 btn.className = tripCalcCond === c
-                    ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-white shadow'
-                    : 'py-2 rounded-xl text-xs font-bold text-slate-500';
+                    ? 'py-2 rounded-full text-[12.5px] dm-seg-active transition'
+                    : 'py-2 rounded-full text-[12.5px] dm-seg-idle transition';
             });
             [1, 2, 3, 4, 5].forEach(n => {
                 const btn = document.getElementById(`trip-ppl-${n}`);
                 if (!btn) return;
                 btn.className = tripCalcPeople === n
-                    ? 'h-full rounded-xl text-xs font-black bg-emerald-500 text-white shadow'
-                    : 'h-full rounded-xl text-xs font-bold text-slate-500';
+                    ? 'h-full rounded-full text-[12.5px] dm-seg-active tnum'
+                    : 'h-full rounded-full text-[12.5px] dm-seg-idle tnum';
             });
 
             const r = getRegion();
@@ -8922,13 +8926,13 @@
             if (mode === 'catalog') {
                 catForm.classList.remove('hidden');
                 manForm.classList.add('hidden');
-                catBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow';
-                manBtn.className = 'py-2 rounded-xl text-xs font-bold text-slate-500';
+                catBtn.className = 'py-2 rounded-full text-[13px] dm-seg-active transition';
+                manBtn.className = 'py-2 rounded-full text-[13px] dm-seg-idle transition';
             } else {
                 catForm.classList.add('hidden');
                 manForm.classList.remove('hidden');
-                manBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow';
-                catBtn.className = 'py-2 rounded-xl text-xs font-bold text-slate-500';
+                manBtn.className = 'py-2 rounded-full text-[13px] dm-seg-active transition';
+                catBtn.className = 'py-2 rounded-full text-[13px] dm-seg-idle transition';
                 onManualFuelSystemChange(prefix);
             }
         }
@@ -9195,32 +9199,32 @@
             preview.innerHTML = Object.entries(resolved.specs).map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
                 const ev = isEvFuel(fuel);
-                const unitFull = ev ? 'kWh/100 km' : 'Lt/100km';
-                const unitShort = ev ? 'kWh' : 'Lt';
+                const unitFull = ev ? 'kWh/100 km' : 'L/100 km';
+                const unitShort = ev ? 'kWh' : 'L';
                 const batBadge = ev && Number(engine.batteryKwh) > 0
-                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 dark:bg-cockpit-950/80 text-slate-700 dark:text-slate-200">${tx(`Batarya: ${engine.batteryKwh} kWh`, `Battery: ${engine.batteryKwh} kWh`, `Akku: ${engine.batteryKwh} kWh`, `Bateria: ${engine.batteryKwh} kWh`)}</span>`
+                    ? `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] tnum">${tx(`Batarya: ${engine.batteryKwh} kWh`, `Battery: ${engine.batteryKwh} kWh`, `Akku: ${engine.batteryKwh} kWh`, `Bateria: ${engine.batteryKwh} kWh`)}</span>`
                     : '';
-                return `<div class="space-y-1.5">
+                return `<div class="space-y-2">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <p class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${isEn ? `${fName} Factory Average (${unitFull})` : `${fName} Fabrika Ortalaması (${unitFull})`}</p>
+                        <p class="text-[12.5px] font-semibold text-[var(--text-primary)]">${isEn ? `${fName} Factory Average (${unitFull})` : `${fName} Fabrika Ortalaması (${unitFull})`}</p>
                         ${batBadge}
                     </div>
-                    <div class="grid grid-cols-3 gap-1.5 text-center">
-                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
-                            <p class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
-                            <p class="text-base font-black text-slate-900 dark:text-white">${sp.city.toFixed(1)} ${unitShort}</p>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-[var(--bg-surface)] rounded-2xl py-2.5 px-2">
+                            <p class="text-[11.5px] text-[var(--text-secondary)]">${isEn ? 'City' : 'Şehir İçi'}</p>
+                            <p class="text-[15px] font-semibold text-[var(--text-primary)] tnum mt-0.5">${fmtNum(sp.city, 1)} ${unitShort}</p>
                         </div>
-                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
-                            <p class="text-xs font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
-                            <p class="text-base font-black text-amber-500">${sp.combined.toFixed(1)} ${unitShort}</p>
+                        <div class="bg-[var(--bg-surface)] rounded-2xl py-2.5 px-2">
+                            <p class="text-[11.5px] text-[var(--text-secondary)]">${isEn ? 'Combined' : 'Karma'}</p>
+                            <p class="text-[15px] font-semibold text-[#C97D38] dark:text-[#F0B87F] tnum mt-0.5">${fmtNum(sp.combined, 1)} ${unitShort}</p>
                         </div>
-                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
-                            <p class="text-xs font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
-                            <p class="text-base font-black text-emerald-500">${sp.highway.toFixed(1)} ${unitShort}</p>
+                        <div class="bg-[var(--bg-surface)] rounded-2xl py-2.5 px-2">
+                            <p class="text-[11.5px] text-[var(--text-secondary)]">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
+                            <p class="text-[15px] font-semibold text-[var(--status-success)] tnum mt-0.5">${fmtNum(sp.highway, 1)} ${unitShort}</p>
                         </div>
                     </div>
                 </div>`;
-            }).join('') + `<p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-1">${isEn ? '* Average values; may vary by temperature, speed, and driving conditions.' : '* Ortalama verilerdir; hava sıcaklığı, hız ve sürüş koşullarına göre değişiklik gösterebilir.'}</p>`;
+            }).join('') + `<p class="text-[11px] leading-relaxed text-[var(--text-muted)] pt-1">${isEn ? '* Average values; may vary by temperature, speed, and driving conditions.' : '* Ortalama verilerdir; hava sıcaklığı, hız ve sürüş koşullarına göre değişiklik gösterebilir.'}</p>`;
         }
 
         function onSmartBrandChange() { const c = document.getElementById('smart-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartBrandChanged('smart'); }
@@ -9391,88 +9395,88 @@
             ];
 
             fields.innerHTML = `
-                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2.5">
-                    <span class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">${tx('Araç Görünümü (Renk & Kasa Tipi)', 'Vehicle Style (Color & Body)', 'Fahrzeugoptik (Farbe & Typ)', 'Wygląd auta (Kolor i nadwozie)')}</span>
-                    <div id="edit-car-visual-preview" class="h-16 rounded-2xl bg-white dark:bg-cockpit-950 border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-center p-2">
+                <div class="p-3.5 rounded-2xl bg-[var(--bg-elevated)]/75 space-y-2.5">
+                    <span class="block text-[12.5px] font-semibold text-[var(--text-primary)]">${tx('Araç Görünümü (Renk & Kasa Tipi)', 'Vehicle Style (Color & Body)', 'Fahrzeugoptik (Farbe & Typ)', 'Wygląd auta (Kolor i nadwozie)')}</span>
+                    <div id="edit-car-visual-preview" class="h-16 rounded-2xl bg-[var(--bg-surface)] flex items-center justify-center p-2">
                         <div class="w-[126px] h-[46px] flex items-center justify-center">${renderCarVisualHtml(car)}</div>
                     </div>
                     <div class="flex items-center justify-between gap-1.5">
                         ${CAR_PAINT_PRESETS.map(c => `
-                            <button type="button" onclick="selectEditCarColor('${c.id}')" data-car-color="${c.id}" title="${tx(c.label, c.labelEn, c.labelDe, c.labelPl)}" class="edit-car-color-btn w-7 h-7 rounded-full border-2 transition ${window._editCarDraftColor === c.id ? 'border-emerald-500 scale-110' : 'border-slate-300 dark:border-white/20'}" style="background:${c.swatch};"></button>
+                            <button type="button" onclick="selectEditCarColor('${c.id}')" data-car-color="${c.id}" title="${tx(c.label, c.labelEn, c.labelDe, c.labelPl)}" class="edit-car-color-btn w-7 h-7 rounded-full border-2 transition ${window._editCarDraftColor === c.id ? 'border-[#F0B87F] scale-110 shadow-sm' : 'border-slate-300 dark:border-white/20'}" style="background:${c.swatch};"></button>
                         `).join('')}
                     </div>
                     <div class="flex flex-wrap gap-1.5 pt-0.5">
                         ${bodyOptions.map(b => `
-                            <button type="button" onclick="selectEditCarBody('${b.id}')" data-car-body="${b.id}" class="edit-car-body-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 transition ${window._editCarDraftBody === b.id ? 'bg-emerald-500 text-slate-950' : 'bg-white dark:bg-cockpit-950 text-slate-500'}">${tx(b.tr, b.en, b.de, b.pl)}</button>
+                            <button type="button" onclick="selectEditCarBody('${b.id}')" data-car-body="${b.id}" class="edit-car-body-btn px-3 py-1.5 rounded-full text-[12px] font-medium shrink-0 transition ${window._editCarDraftBody === b.id ? 'bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] font-semibold shadow-sm' : 'bg-[var(--bg-surface)] text-[var(--text-secondary)]'}">${tx(b.tr, b.en, b.de, b.pl)}</button>
                         `).join('')}
                     </div>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-1.5">
-                    <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">${isEn ? 'Custom Vehicle Name (Optional)' : 'Araca Özel İsim (Opsiyonel)'}</label>
-                    <input type="text" id="edit-car-nickname" maxlength="30" value="${escapeCommunityHtml(car.nickname || '')}" placeholder="${isEn ? 'e.g. Company Car, Daily Driver...' : 'Örn: Şirket Aracı, Kırmızı Egea...'}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-3 py-2 text-sm font-bold">
+                <div class="p-3.5 rounded-2xl bg-[var(--bg-elevated)]/75 space-y-1.5">
+                    <label class="block text-[12.5px] font-medium text-[var(--text-secondary)]">${isEn ? 'Custom Vehicle Name (Optional)' : 'Araca Özel İsim (Opsiyonel)'}</label>
+                    <input type="text" id="edit-car-nickname" maxlength="30" value="${escapeCommunityHtml(car.nickname || '')}" placeholder="${isEn ? 'e.g. Company Car, Daily Driver...' : 'Örn: Şirket Aracı, Kırmızı Egea...'}" class="w-full h-11 tide-input px-3.5 text-[14px] font-medium text-[var(--text-primary)]">
                 </div>
                 ${isPetrolCar ? `
-                <label class="flex items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 cursor-pointer">
+                <label class="flex items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-[var(--tide-peach-soft)] cursor-pointer">
                     <div class="min-w-0">
-                        <p class="text-sm font-extrabold text-amber-600 dark:text-amber-400">${isEn ? 'My car has LPG' : 'Aracımda LPG var'}</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Enable or disable LPG tracking for this vehicle' : 'Bu araçta LPG takibini açıp kapatabilirsiniz'}</p>
+                        <p class="text-[13.5px] font-semibold text-[var(--text-primary)]">${isEn ? 'My car has LPG' : 'Aracımda LPG var'}</p>
+                        <p class="text-[12px] text-[var(--text-secondary)] mt-0.5">${isEn ? 'Enable or disable LPG tracking for this vehicle' : 'Bu araçta LPG takibini açıp kapatabilirsiniz'}</p>
                     </div>
-                    <input type="checkbox" id="edit-car-has-lpg" ${hasLpg ? 'checked' : ''} onchange="toggleEditModalLpgBox(this.checked)" class="w-5 h-5 accent-emerald-500 shrink-0">
+                    <input type="checkbox" id="edit-car-has-lpg" ${hasLpg ? 'checked' : ''} onchange="toggleEditModalLpgBox(this.checked)" class="w-5 h-5 accent-[var(--accent)] shrink-0">
                 </label>` : ''}
             ` + Object.entries(car.specs).filter(([f]) => f !== 'LPG').map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
                 const ev = isEvFuel(fuel);
                 const tankVal = getCarTankCapacity(car, fuel);
-                const unitFull = ev ? 'kWh/100 km' : 'Lt/100km';
+                const unitFull = ev ? 'kWh/100 km' : 'L/100 km';
                 const capLbl = ev ? tx('Batarya:', 'Battery:', 'Akku:', 'Bateria:') : (isEn ? 'Tank:' : 'Depo:');
-                const capUnit = ev ? 'kWh' : 'Lt';
+                const capUnit = ev ? 'kWh' : 'L';
                 return `
-                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
+                <div class="p-3.5 rounded-2xl bg-[var(--bg-elevated)]/75 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <p class="text-xs font-extrabold text-emerald-500">${isEn ? `${fName} Reference Values (${unitFull})` : `${fName} Referans Değerleri (${unitFull})`}</p>
-                        <div class="flex items-center gap-1">
-                            <label class="text-[11px] font-bold text-slate-500">${capLbl}</label>
-                            <input type="number" step="1" min="10" max="200" id="edit-${fuel}-tank" value="${tankVal}" class="w-16 bg-white dark:bg-cockpit-950 rounded-lg px-2 py-1 text-xs font-black text-center">
-                            <span class="text-[11px] font-bold text-slate-400">${capUnit}</span>
+                        <p class="text-[12.5px] font-semibold text-[var(--text-primary)]">${isEn ? `${fName} Reference (${unitFull})` : `${fName} Referansı (${unitFull})`}</p>
+                        <div class="flex items-center gap-1.5">
+                            <label class="text-[11.5px] font-medium text-[var(--text-secondary)]">${capLbl}</label>
+                            <input type="number" step="1" min="10" max="200" id="edit-${fuel}-tank" value="${tankVal}" class="w-16 h-8 tide-input px-2 text-[12.5px] font-semibold text-center tnum">
+                            <span class="text-[11.5px] font-medium text-[var(--text-secondary)]">${capUnit}</span>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                         <div>
-                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</label>
-                            <input type="number" step="0.1" id="edit-${fuel}-city" value="${sp.city}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <label class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">${isEn ? 'City' : 'Şehir İçi'}</label>
+                            <input type="number" step="0.1" id="edit-${fuel}-city" value="${sp.city}" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium tnum">
                         </div>
                         <div>
-                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</label>
-                            <input type="number" step="0.1" id="edit-${fuel}-combined" value="${sp.combined}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <label class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">${isEn ? 'Combined' : 'Karma'}</label>
+                            <input type="number" step="0.1" id="edit-${fuel}-combined" value="${sp.combined}" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium tnum">
                         </div>
                         <div>
-                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</label>
-                            <input type="number" step="0.1" id="edit-${fuel}-highway" value="${sp.highway}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <label class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">${isEn ? 'Highway' : 'Şehir Dışı'}</label>
+                            <input type="number" step="0.1" id="edit-${fuel}-highway" value="${sp.highway}" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium tnum">
                         </div>
                     </div>
                 </div>`;
             }).join('') + (isPetrolCar ? `
-                <div id="edit-lpg-specs-box" class="${hasLpg ? '' : 'hidden'} p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
+                <div id="edit-lpg-specs-box" class="${hasLpg ? '' : 'hidden'} p-3.5 rounded-2xl bg-[var(--bg-elevated)]/75 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <p class="text-xs font-extrabold text-amber-500">${isEn ? 'LPG Reference Values (Lt/100km)' : 'LPG Referans Değerleri (Lt/100km)'}</p>
-                        <div class="flex items-center gap-1">
-                            <label class="text-[11px] font-bold text-slate-500">${isEn ? 'Tank:' : 'Depo:'}</label>
-                            <input type="number" step="1" min="10" max="150" id="edit-LPG-tank" value="${getCarTankCapacity(car, 'LPG')}" class="w-16 bg-white dark:bg-cockpit-950 rounded-lg px-2 py-1 text-xs font-black text-center">
-                            <span class="text-[11px] font-bold text-slate-400">Lt</span>
+                        <p class="text-[12.5px] font-semibold text-[var(--text-primary)]">${isEn ? 'LPG Reference (L/100 km)' : 'LPG Referansı (L/100 km)'}</p>
+                        <div class="flex items-center gap-1.5">
+                            <label class="text-[11.5px] font-medium text-[var(--text-secondary)]">${isEn ? 'Tank:' : 'Depo:'}</label>
+                            <input type="number" step="1" min="10" max="150" id="edit-LPG-tank" value="${getCarTankCapacity(car, 'LPG')}" class="w-16 h-8 tide-input px-2 text-[12.5px] font-semibold text-center tnum">
+                            <span class="text-[11.5px] font-medium text-[var(--text-secondary)]">L</span>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                         <div>
-                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</label>
-                            <input type="number" step="0.1" id="edit-LPG-city" value="${defaultLpg.city}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <label class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">${isEn ? 'City' : 'Şehir İçi'}</label>
+                            <input type="number" step="0.1" id="edit-LPG-city" value="${defaultLpg.city}" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium tnum">
                         </div>
                         <div>
-                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</label>
-                            <input type="number" step="0.1" id="edit-LPG-combined" value="${defaultLpg.combined}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <label class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">${isEn ? 'Combined' : 'Karma'}</label>
+                            <input type="number" step="0.1" id="edit-LPG-combined" value="${defaultLpg.combined}" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium tnum">
                         </div>
                         <div>
-                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</label>
-                            <input type="number" step="0.1" id="edit-LPG-highway" value="${defaultLpg.highway}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <label class="block text-[11.5px] font-medium text-[var(--text-secondary)] mb-1">${isEn ? 'Highway' : 'Şehir Dışı'}</label>
+                            <input type="number" step="0.1" id="edit-LPG-highway" value="${defaultLpg.highway}" class="w-full h-10 tide-input px-2.5 text-[14px] font-medium tnum">
                         </div>
                     </div>
                 </div>
@@ -9504,8 +9508,9 @@
             window._editCarDraftColor = colorId;
             document.querySelectorAll('.edit-car-color-btn').forEach(btn => {
                 const active = btn.getAttribute('data-car-color') === colorId;
-                btn.classList.toggle('border-emerald-500', active);
+                btn.classList.toggle('border-[#F0B87F]', active);
                 btn.classList.toggle('scale-110', active);
+                btn.classList.toggle('shadow-sm', active);
                 btn.classList.toggle('border-slate-300', !active);
             });
             refreshEditCarVisualPreview();
@@ -9515,7 +9520,7 @@
             window._editCarDraftBody = bodyId;
             document.querySelectorAll('.edit-car-body-btn').forEach(btn => {
                 const active = btn.getAttribute('data-car-body') === bodyId;
-                btn.className = `edit-car-body-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 transition ${active ? 'bg-emerald-500 text-slate-950' : 'bg-white dark:bg-cockpit-950 text-slate-500'}`;
+                btn.className = `edit-car-body-btn px-3 py-1.5 rounded-full text-[12px] shrink-0 transition ${active ? 'bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] font-semibold shadow-sm' : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] font-medium'}`;
             });
             refreshEditCarVisualPreview();
         }
@@ -10227,15 +10232,11 @@
 
         function selectFeedbackCategory(cat) {
             selectedFeedbackCategory = ['bug', 'suggestion', 'other'].includes(cat) ? cat : 'bug';
-            const styles = {
-                bug: 'py-2 px-2 rounded-xl text-xs font-extrabold border border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-400 transition',
-                suggestion: 'py-2 px-2 rounded-xl text-xs font-extrabold border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 transition',
-                other: 'py-2 px-2 rounded-xl text-xs font-extrabold border border-sky-500 bg-sky-500/15 text-sky-600 dark:text-sky-400 transition'
-            };
-            const inactive = 'py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-cockpit-950 text-slate-600 dark:text-slate-300 transition';
+            const activeCls = 'py-2 px-2 rounded-full text-[12.5px] font-semibold bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] shadow-sm transition';
+            const inactiveCls = 'py-2 px-2 rounded-full text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition';
             ['bug', 'suggestion', 'other'].forEach((c) => {
                 const btn = document.getElementById(`fb-cat-${c}`);
-                if (btn) btn.className = (c === selectedFeedbackCategory) ? styles[c] : inactive;
+                if (btn) btn.className = (c === selectedFeedbackCategory) ? activeCls : inactiveCls;
             });
         }
 
