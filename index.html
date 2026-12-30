@@ -545,6 +545,16 @@
                             </div>
                         </div>
 
+                        <!-- EV Şarj Tipi (Yalnızca Elektrikli Araçlarda Görünür) -->
+                        <div id="add-charge-type-box" class="hidden space-y-2">
+                            <label id="lbl-add-charge-type" class="block text-[13px] font-medium text-[var(--text-secondary)]">Şarj Tipi</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" id="add-charge-home" onclick="selectChargeType('home')" class="py-2.5 rounded-full text-[13px] font-normal bg-[var(--bg-elevated)] text-[var(--text-secondary)]">Ev</button>
+                                <button type="button" id="add-charge-ac" onclick="selectChargeType('ac')" class="py-2.5 rounded-full text-[13px] font-semibold bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] shadow-sm">AC</button>
+                                <button type="button" id="add-charge-dc" onclick="selectChargeType('dc')" class="py-2.5 rounded-full text-[13px] font-normal bg-[var(--bg-elevated)] text-[var(--text-secondary)]">DC Hızlı</button>
+                            </div>
+                        </div>
+
                         <!-- Litre Fiyatı & Alınan Litre -->
                         <div class="space-y-3">
                             <div class="grid grid-cols-2 gap-3">
@@ -629,6 +639,16 @@
                         <div class="space-y-2">
                             <label id="lbl-dash-fuel" class="block text-[13px] font-medium text-[var(--text-secondary)]">Yakıt Türü</label>
                             <div id="dash-fuel-buttons" class="grid grid-cols-3 gap-2"></div>
+                        </div>
+
+                        <!-- EV Şarj Tipi (Yol Bilgisayarı - Yalnızca Elektrikli Araçlarda) -->
+                        <div id="dash-charge-type-box" class="hidden space-y-2">
+                            <label id="lbl-dash-charge-type" class="block text-[13px] font-medium text-[var(--text-secondary)]">Şarj Tipi</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" id="dash-charge-home" onclick="selectChargeType('home')" class="py-2.5 rounded-full text-[13px] font-normal bg-[var(--bg-elevated)] text-[var(--text-secondary)]">Ev</button>
+                                <button type="button" id="dash-charge-ac" onclick="selectChargeType('ac')" class="py-2.5 rounded-full text-[13px] font-semibold bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] shadow-sm">AC</button>
+                                <button type="button" id="dash-charge-dc" onclick="selectChargeType('dc')" class="py-2.5 rounded-full text-[13px] font-normal bg-[var(--bg-elevated)] text-[var(--text-secondary)]">DC Hızlı</button>
+                            </div>
                         </div>
 
                         <!-- Ortalama & Litre Fiyatı -->
@@ -1023,6 +1043,7 @@
                                 <option id="opt-smart-fuel-dual" value="dual_lpg">Benzin + LPG (Çift Yakıt)</option>
                                 <option id="opt-smart-fuel-petrol" value="Benzin">Sadece Benzin</option>
                                 <option id="opt-smart-fuel-diesel" value="Motorin">Sadece Motorin (Dizel)</option>
+                                <option id="opt-smart-fuel-ev" value="Elektrik">Sadece Elektrik (EV)</option>
                             </select>
                         </div>
                     </div>
@@ -1192,6 +1213,7 @@
                                 <option id="opt-onb-fuel-dual" value="dual_lpg">Benzin + LPG (Çift Yakıt)</option>
                                 <option id="opt-onb-fuel-petrol" value="Benzin">Sadece Benzin</option>
                                 <option id="opt-onb-fuel-diesel" value="Motorin">Sadece Motorin (Dizel)</option>
+                                <option id="opt-onb-fuel-ev" value="Elektrik">Sadece Elektrik (EV)</option>
                             </select>
                         </div>
                     </div>
@@ -1962,13 +1984,18 @@
                     },
                     '5 Serisi': { minYear: 1996, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '520i 150 HP (E39)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.9, combined: 9.1, highway: 6.9 }, LPG: { city: 15.5, combined: 10.9, highway: 8.3 } } }, { name: '520i 170 HP (E39/E60)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 13.0, combined: 9.0, highway: 6.8 }, LPG: { city: 15.6, combined: 10.8, highway: 8.2 } } }, { name: '520i 170 HP (F10/G30)', fuels: ['Benzin'], specs: { Benzin: { city: 8.4, combined: 6.8, highway: 5.8 } } }, { name: '520d 163 HP (E60)', fuels: ['Motorin'], specs: { Motorin: { city: 7.4, combined: 5.6, highway: 4.6 } } }, { name: '520d 177 HP (E60)', fuels: ['Motorin'], specs: { Motorin: { city: 6.7, combined: 5.1, highway: 4.2 } } }, { name: '520d 184 HP (F10)', fuels: ['Motorin'], specs: { Motorin: { city: 6.0, combined: 5.0, highway: 4.4 } } }, { name: '520d 190 HP (F10/G30)', fuels: ['Motorin'], specs: { Motorin: { city: 5.6, combined: 4.8, highway: 4.3 } } }] },
                     'X1': { minYear: 2010, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'sDrive16d 116 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.9, combined: 4.3, highway: 3.9 } } }, { name: 'sDrive18i 136 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.2, combined: 6.0, highway: 5.2 } } }, { name: 'sDrive18i 140 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.5, combined: 6.2, highway: 5.4 } } }] },
-                    'X3': { minYear: 2005, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'xDrive20d 177 HP', fuels: ['Motorin'], specs: { Motorin: { city: 7.8, combined: 6.5, highway: 5.7 } } }, { name: 'xDrive20d 184 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.7, combined: 5.6, highway: 5.0 } } }, { name: 'xDrive20d 190 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.2, combined: 5.4, highway: 4.9 } } }] }
+                    'X3': { minYear: 2005, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'xDrive20d 177 HP', fuels: ['Motorin'], specs: { Motorin: { city: 7.8, combined: 6.5, highway: 5.7 } } }, { name: 'xDrive20d 184 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.7, combined: 5.6, highway: 5.0 } } }, { name: 'xDrive20d 190 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.2, combined: 5.4, highway: 4.9 } } }] },
+                    'i4': { minYear: 2022, maxYear: 2026, bodyType: 'sedan', engines: [{ name: 'eDrive40 (80.7 kWh)', fuels: ['Elektrik'], batteryKwh: 80.7, specs: { Elektrik: { city: 13.8, combined: 16.1, highway: 18.9 } } }] },
+                    'iX1': { minYear: 2023, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'eDrive20 (64.7 kWh)', fuels: ['Elektrik'], batteryKwh: 64.7, specs: { Elektrik: { city: 13.6, combined: 15.8, highway: 18.6 } } }, { name: 'xDrive30 (64.7 kWh)', fuels: ['Elektrik'], batteryKwh: 64.7, specs: { Elektrik: { city: 14.5, combined: 16.9, highway: 19.8 } } }] }
                 }
             },
             'BYD': {
                 bodyType: 'suv',
                 models: {
-                    'Seal U DM-i': { minYear: 2024, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 DM-i Hybrid 218 HP', fuels: ['Benzin'], specs: { Benzin: { city: 5.4, combined: 6.0, highway: 6.4 } } }] }
+                    'Seal U DM-i': { minYear: 2024, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 DM-i Hybrid 218 HP', fuels: ['Benzin'], specs: { Benzin: { city: 5.4, combined: 6.0, highway: 6.4 } } }] },
+                    'Atto 3': { minYear: 2023, maxYear: 2026, bodyType: 'suv', engines: [{ name: '150 kW (60.5 kWh)', fuels: ['Elektrik'], batteryKwh: 60.5, specs: { Elektrik: { city: 13.6, combined: 15.6, highway: 18.4 } } }] },
+                    'Dolphin': { minYear: 2023, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '150 kW (60.4 kWh)', fuels: ['Elektrik'], batteryKwh: 60.4, specs: { Elektrik: { city: 13.1, combined: 15.9, highway: 18.6 } } }] },
+                    'Seal': { minYear: 2024, maxYear: 2026, bodyType: 'sedan', engines: [{ name: 'Design RWD (82.5 kWh)', fuels: ['Elektrik'], batteryKwh: 82.5, specs: { Elektrik: { city: 14.2, combined: 16.6, highway: 19.2 } } }, { name: 'Excellence AWD (82.5 kWh)', fuels: ['Elektrik'], batteryKwh: 82.5, specs: { Elektrik: { city: 15.4, combined: 18.2, highway: 21.0 } } }] }
                 }
             },
             'Chery': {
@@ -2011,7 +2038,8 @@
                     'Duster': { minYear: 2010, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 dCi 110 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.4, combined: 4.8, highway: 4.5 } } }, { name: '1.5 Blue dCi 115 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.1, combined: 4.5, highway: 4.2 } } }, { name: '1.0 TCe ECO-G 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 7.4, combined: 6.3, highway: 5.6 }, LPG: { city: 8.9, combined: 7.6, highway: 6.7 } } }, { name: '1.3 TCe 130 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.5, combined: 6.2, highway: 5.4 } } }, { name: '1.3 TCe 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.8, combined: 6.5, highway: 5.7 } } }] },
                     'Jogger': { minYear: 2022, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.0 TCe ECO-G 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 7.2, combined: 6.1, highway: 5.4 }, LPG: { city: 8.6, combined: 7.4, highway: 6.5 } } }] },
                     'Logan': { minYear: 2005, maxYear: 2020, bodyType: 'sedan', engines: [{ name: '1.5 dCi 75 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.7, combined: 4.0, highway: 3.6 } } }, { name: '1.5 dCi 90 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.5, combined: 3.8, highway: 3.4 } } }, { name: '1.4 MPI 75 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.0, combined: 6.8, highway: 5.4 }, LPG: { city: 10.8, combined: 8.2, highway: 6.5 } } }, { name: '1.6 MPI 87 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.5, combined: 7.1, highway: 5.6 }, LPG: { city: 11.4, combined: 8.5, highway: 6.7 } } }] },
-                    'Sandero': { minYear: 2009, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '1.5 dCi 90 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.5, combined: 3.8, highway: 3.4 } } }, { name: '1.0 TCe ECO-G 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.7, combined: 5.6, highway: 4.9 }, LPG: { city: 8.1, combined: 6.8, highway: 5.9 } } }, { name: '0.9 TCe 90 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.1, combined: 5.1, highway: 4.5 }, LPG: { city: 7.3, combined: 6.1, highway: 5.4 } } }] }
+                    'Sandero': { minYear: 2009, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '1.5 dCi 90 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.5, combined: 3.8, highway: 3.4 } } }, { name: '1.0 TCe ECO-G 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.7, combined: 5.6, highway: 4.9 }, LPG: { city: 8.1, combined: 6.8, highway: 5.9 } } }, { name: '0.9 TCe 90 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.1, combined: 5.1, highway: 4.5 }, LPG: { city: 7.3, combined: 6.1, highway: 5.4 } } }] },
+                    'Spring': { minYear: 2021, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: 'Electric 65 (26.8 kWh)', fuels: ['Elektrik'], batteryKwh: 26.8, specs: { Elektrik: { city: 11.4, combined: 13.5, highway: 16.2 } } }] }
                 }
             },
             'Fiat': {
@@ -2026,7 +2054,8 @@
                     'Punto': { minYear: 2000, maxYear: 2018, bodyType: 'hatchback', engines: [{ name: '1.3 Multijet 75 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.4, combined: 4.4, highway: 3.8 } } }, { name: '1.3 Multijet 95 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.1, combined: 4.2, highway: 3.6 } } }, { name: '1.4 Fire 77 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 7.7, combined: 5.9, highway: 4.9 }, LPG: { city: 9.2, combined: 7.1, highway: 5.9 } } }] },
                     'Tempra': { minYear: 1991, maxYear: 2000, bodyType: 'sedan', engines: [{ name: '1.6 SX 86 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 10.2, combined: 7.8, highway: 6.3 }, LPG: { city: 12.2, combined: 9.4, highway: 7.6 } } }, { name: '2.0 16V 148 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.4, combined: 9.1, highway: 7.1 }, LPG: { city: 14.9, combined: 10.9, highway: 8.5 } } }] },
                     'Tipo': { minYear: 1990, maxYear: 2000, bodyType: 'hatchback', engines: [{ name: '1.4 SX 71 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.4, combined: 7.2, highway: 5.8 }, LPG: { city: 11.3, combined: 8.6, highway: 7.0 } } }, { name: '1.6 SX 86 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 10.1, combined: 7.7, highway: 6.2 }, LPG: { city: 12.1, combined: 9.2, highway: 7.4 } } }] },
-                    'Uno': { minYear: 1994, maxYear: 2001, bodyType: 'hatchback', engines: [{ name: '1.4 ie 70S', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.5, combined: 6.6, highway: 5.4 }, LPG: { city: 10.2, combined: 7.9, highway: 6.5 } } }] }
+                    'Uno': { minYear: 1994, maxYear: 2001, bodyType: 'hatchback', engines: [{ name: '1.4 ie 70S', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.5, combined: 6.6, highway: 5.4 }, LPG: { city: 10.2, combined: 7.9, highway: 6.5 } } }] },
+                    '500e': { minYear: 2021, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '42 kWh (118 HP)', fuels: ['Elektrik'], batteryKwh: 42, specs: { Elektrik: { city: 11.8, combined: 14.0, highway: 16.8 } } }] }
                 }
             },
             'Ford': {
@@ -2045,7 +2074,8 @@
                     },
                     'Kuga': { minYear: 2009, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 EcoBlue 120 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.7, combined: 5.0, highway: 4.6 } } }, { name: '1.5 EcoBoost 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.2, combined: 6.7, highway: 5.8 } } }, { name: '1.5 EcoBoost 182 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.8, combined: 7.2, highway: 6.2 } } }] },
                     'Mondeo': { minYear: 1994, maxYear: 2021, bodyType: 'sedan', engines: [{ name: '1.6 TDCi 115 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.5, combined: 4.6, highway: 4.1 } } }, { name: '1.5 TDCi 120 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.1, combined: 4.3, highway: 3.8 } } }, { name: '2.0 145 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.2, combined: 8.1, highway: 6.3 }, LPG: { city: 13.4, combined: 9.7, highway: 7.6 } } }] },
-                    'Taunus': { minYear: 1985, maxYear: 1994, bodyType: 'classic', engines: [{ name: '1.6 GT 75 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.0, combined: 8.5, highway: 7.0 }, LPG: { city: 13.2, combined: 10.2, highway: 8.4 } } }, { name: '2.0 GTS 105 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.1, combined: 9.3, highway: 7.6 }, LPG: { city: 14.5, combined: 11.2, highway: 9.1 } } }] }
+                    'Taunus': { minYear: 1985, maxYear: 1994, bodyType: 'classic', engines: [{ name: '1.6 GT 75 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.0, combined: 8.5, highway: 7.0 }, LPG: { city: 13.2, combined: 10.2, highway: 8.4 } } }, { name: '2.0 GTS 105 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.1, combined: 9.3, highway: 7.6 }, LPG: { city: 14.5, combined: 11.2, highway: 9.1 } } }] },
+                    'Mustang Mach-E': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'Standard Range (72 kWh)', fuels: ['Elektrik'], batteryKwh: 72, specs: { Elektrik: { city: 14.8, combined: 17.2, highway: 20.4 } } }, { name: 'Extended Range (91 kWh)', fuels: ['Elektrik'], batteryKwh: 91, specs: { Elektrik: { city: 15.2, combined: 17.8, highway: 21.0 } } }] }
                 }
             },
             'Honda': {
@@ -2081,7 +2111,10 @@
                     'i20': { minYear: 2009, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '1.4 MPI 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.0, combined: 6.2, highway: 5.1 }, LPG: { city: 9.6, combined: 7.4, highway: 6.1 } } }, { name: '1.4 CRDi 90 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.9, combined: 4.1, highway: 3.6 } } }, { name: '1.0 T-GDI 100 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.4, combined: 5.4, highway: 4.8 } } }] },
                     'i30': { minYear: 2008, maxYear: 2023, bodyType: 'hatchback', engines: [{ name: '1.6 CRDi 115 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.5, combined: 4.6, highway: 4.1 } } }, { name: '1.6 CRDi 128 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.4, combined: 4.5, highway: 4.0 } } }, { name: '1.6 CRDi 136 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.1, combined: 4.3, highway: 3.8 } } }, { name: '1.6 GDI 135 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.4, combined: 6.4, highway: 5.2 } } }] },
                     'Kona': { minYear: 2018, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.0 T-GDI 120 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.0, combined: 5.9, highway: 5.2 } } }, { name: '1.6 T-GDI 198 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.6, combined: 7.1, highway: 6.2 } } }, { name: '1.6 GDI Hybrid 141 HP', fuels: ['Benzin'], specs: { Benzin: { city: 4.3, combined: 4.7, highway: 5.1 } } }] },
-                    'Tucson': { minYear: 2005, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.6 CRDi 136 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.6, combined: 5.0, highway: 4.6 } } }, { name: '1.6 T-GDI 177 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.4, combined: 7.6, highway: 6.5 } } }, { name: '1.6 T-GDI 180 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.0, combined: 7.3, highway: 6.2 } } }, { name: '1.6 T-GDI Hybrid 215 HP', fuels: ['Benzin'], specs: { Benzin: { city: 5.4, combined: 5.8, highway: 6.2 } } }] }
+                    'Tucson': { minYear: 2005, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.6 CRDi 136 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.6, combined: 5.0, highway: 4.6 } } }, { name: '1.6 T-GDI 177 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.4, combined: 7.6, highway: 6.5 } } }, { name: '1.6 T-GDI 180 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.0, combined: 7.3, highway: 6.2 } } }, { name: '1.6 T-GDI Hybrid 215 HP', fuels: ['Benzin'], specs: { Benzin: { city: 5.4, combined: 5.8, highway: 6.2 } } }] },
+                    'Ioniq 5': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: '58 kWh RWD', fuels: ['Elektrik'], batteryKwh: 58, specs: { Elektrik: { city: 14.0, combined: 16.7, highway: 19.8 } } }, { name: '77.4 kWh RWD', fuels: ['Elektrik'], batteryKwh: 77.4, specs: { Elektrik: { city: 14.6, combined: 17.0, highway: 20.2 } } }] },
+                    'Ioniq 6': { minYear: 2023, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '53 kWh RWD', fuels: ['Elektrik'], batteryKwh: 53, specs: { Elektrik: { city: 11.9, combined: 13.9, highway: 16.4 } } }, { name: '77.4 kWh RWD', fuels: ['Elektrik'], batteryKwh: 77.4, specs: { Elektrik: { city: 12.4, combined: 14.3, highway: 16.9 } } }] },
+                    'Kona Elektrik': { minYear: 2020, maxYear: 2026, bodyType: 'suv', engines: [{ name: '48.4 kWh (156 HP)', fuels: ['Elektrik'], batteryKwh: 48.4, specs: { Elektrik: { city: 12.4, combined: 14.6, highway: 17.5 } } }, { name: '65.4 kWh (218 HP)', fuels: ['Elektrik'], batteryKwh: 65.4, specs: { Elektrik: { city: 12.8, combined: 14.7, highway: 17.8 } } }] }
                 }
             },
             'Jaecoo': {
@@ -2097,7 +2130,9 @@
                     'Picanto': { minYear: 2005, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '1.0 MPI 67 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.2, combined: 5.0, highway: 4.3 }, LPG: { city: 7.4, combined: 6.0, highway: 5.2 } } }, { name: '1.25 MPI 84 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.6, combined: 5.4, highway: 4.7 }, LPG: { city: 7.9, combined: 6.5, highway: 5.6 } } }] },
                     'Rio': { minYear: 2006, maxYear: 2023, bodyType: 'hatchback', engines: [{ name: '1.4 CRDi 90 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.8, combined: 4.1, highway: 3.6 } } }, { name: '1.25 CVVT 84 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 7.2, combined: 5.6, highway: 4.6 }, LPG: { city: 8.6, combined: 6.7, highway: 5.5 } } }, { name: '1.4 CVVT 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 7.7, combined: 6.0, highway: 5.0 }, LPG: { city: 9.2, combined: 7.2, highway: 6.0 } } }] },
                     'Sportage': { minYear: 2005, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.6 CRDi 136 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.5, combined: 4.9, highway: 4.5 } } }, { name: '1.6 GDI 132 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.7, combined: 7.0, highway: 6.0 } } }, { name: '1.6 T-GDI 177 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.2, combined: 7.5, highway: 6.4 } } }] },
-                    'Stonic': { minYear: 2018, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.4 MPI 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.0, combined: 6.4, highway: 5.4 }, LPG: { city: 9.6, combined: 7.7, highway: 6.5 } } }] }
+                    'Stonic': { minYear: 2018, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.4 MPI 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.0, combined: 6.4, highway: 5.4 }, LPG: { city: 9.6, combined: 7.7, highway: 6.5 } } }] },
+                    'EV3': { minYear: 2025, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'Standard (58.3 kWh)', fuels: ['Elektrik'], batteryKwh: 58.3, specs: { Elektrik: { city: 12.9, combined: 14.9, highway: 17.6 } } }, { name: 'Long Range (81.4 kWh)', fuels: ['Elektrik'], batteryKwh: 81.4, specs: { Elektrik: { city: 13.1, combined: 15.2, highway: 18.0 } } }] },
+                    'EV6': { minYear: 2022, maxYear: 2026, bodyType: 'suv', engines: [{ name: '77.4 kWh RWD', fuels: ['Elektrik'], batteryKwh: 77.4, specs: { Elektrik: { city: 14.1, combined: 16.5, highway: 19.4 } } }] }
                 }
             },
             'Lada': {
@@ -2137,7 +2172,9 @@
                         ]
                     },
                     'CLA': { minYear: 2013, maxYear: 2026, bodyType: 'sedan', engines: [{ name: 'CLA 180 d 109 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.6, combined: 4.0, highway: 3.6 } } }, { name: 'CLA 180 d 116 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.8, combined: 4.2, highway: 3.8 } } }, { name: 'CLA 200 156 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.2, combined: 5.7, highway: 4.8 } } }, { name: 'CLA 200 163 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.4, combined: 5.9, highway: 5.0 } } }] },
-                    'E Serisi': { minYear: 1993, maxYear: 2026, bodyType: 'sedan', engines: [{ name: 'E 200 136 HP (W124/W210)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.6, combined: 9.1, highway: 7.0 }, LPG: { city: 15.1, combined: 10.9, highway: 8.4 } } }, { name: 'E 200 Kompressor 163 HP (W210/W211)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.4, combined: 8.9, highway: 6.8 }, LPG: { city: 14.9, combined: 10.7, highway: 8.2 } } }, { name: 'E 200 Kompressor 184 HP (W211)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.0, combined: 8.6, highway: 6.6 }, LPG: { city: 14.4, combined: 10.3, highway: 7.9 } } }, { name: 'E 200 CGI 184 HP (W212)', fuels: ['Benzin'], specs: { Benzin: { city: 9.9, combined: 7.3, highway: 5.8 } } }, { name: 'E 200 d 160 HP (W213)', fuels: ['Motorin'], specs: { Motorin: { city: 5.3, combined: 4.6, highway: 4.1 } } }, { name: 'E 220 CDI 170 HP (W211/W212)', fuels: ['Motorin'], specs: { Motorin: { city: 7.5, combined: 5.8, highway: 4.8 } } }, { name: 'E 220 d 194 HP (W213)', fuels: ['Motorin'], specs: { Motorin: { city: 5.7, combined: 4.9, highway: 4.4 } } }, { name: 'E 180 156 HP (W212/W213)', fuels: ['Benzin'], specs: { Benzin: { city: 8.0, combined: 6.4, highway: 5.4 } } }, { name: 'E 200 197 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.5, combined: 6.9, highway: 5.9 } } }] }
+                    'E Serisi': { minYear: 1993, maxYear: 2026, bodyType: 'sedan', engines: [{ name: 'E 200 136 HP (W124/W210)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.6, combined: 9.1, highway: 7.0 }, LPG: { city: 15.1, combined: 10.9, highway: 8.4 } } }, { name: 'E 200 Kompressor 163 HP (W210/W211)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.4, combined: 8.9, highway: 6.8 }, LPG: { city: 14.9, combined: 10.7, highway: 8.2 } } }, { name: 'E 200 Kompressor 184 HP (W211)', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 12.0, combined: 8.6, highway: 6.6 }, LPG: { city: 14.4, combined: 10.3, highway: 7.9 } } }, { name: 'E 200 CGI 184 HP (W212)', fuels: ['Benzin'], specs: { Benzin: { city: 9.9, combined: 7.3, highway: 5.8 } } }, { name: 'E 200 d 160 HP (W213)', fuels: ['Motorin'], specs: { Motorin: { city: 5.3, combined: 4.6, highway: 4.1 } } }, { name: 'E 220 CDI 170 HP (W211/W212)', fuels: ['Motorin'], specs: { Motorin: { city: 7.5, combined: 5.8, highway: 4.8 } } }, { name: 'E 220 d 194 HP (W213)', fuels: ['Motorin'], specs: { Motorin: { city: 5.7, combined: 4.9, highway: 4.4 } } }, { name: 'E 180 156 HP (W212/W213)', fuels: ['Benzin'], specs: { Benzin: { city: 8.0, combined: 6.4, highway: 5.4 } } }, { name: 'E 200 197 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.5, combined: 6.9, highway: 5.9 } } }] },
+                    'EQA': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'EQA 250+ (70.5 kWh)', fuels: ['Elektrik'], batteryKwh: 70.5, specs: { Elektrik: { city: 13.5, combined: 15.4, highway: 18.4 } } }] },
+                    'EQB': { minYear: 2022, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'EQB 250+ (70.5 kWh)', fuels: ['Elektrik'], batteryKwh: 70.5, specs: { Elektrik: { city: 13.9, combined: 15.8, highway: 18.8 } } }] }
                 }
             },
             'MG': {
@@ -2145,13 +2182,15 @@
                 models: {
                     'HS': { minYear: 2022, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 T-GDI 162 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.3, combined: 7.6, highway: 6.6 } } }, { name: '1.5 T-GDI 170 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.0, combined: 7.4, highway: 6.4 } } }] },
                     'MG3': { minYear: 2024, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '1.5 Hybrid+ 195 HP', fuels: ['Benzin'], specs: { Benzin: { city: 3.9, combined: 4.4, highway: 4.8 } } }] },
-                    'ZS': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 VTi-Tech 106 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.1, combined: 6.6, highway: 5.7 }, LPG: { city: 9.7, combined: 7.9, highway: 6.8 } } }, { name: '1.0 T-GDI 111 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.9, combined: 6.6, highway: 5.8 } } }] }
+                    'ZS': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 VTi-Tech 106 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.1, combined: 6.6, highway: 5.7 }, LPG: { city: 9.7, combined: 7.9, highway: 6.8 } } }, { name: '1.0 T-GDI 111 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.9, combined: 6.6, highway: 5.8 } } }] },
+                    'MG4 Electric': { minYear: 2023, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: 'Comfort (51 kWh)', fuels: ['Elektrik'], batteryKwh: 51, specs: { Elektrik: { city: 13.9, combined: 17.0, highway: 19.8 } } }, { name: 'Luxury (64 kWh)', fuels: ['Elektrik'], batteryKwh: 64, specs: { Elektrik: { city: 13.6, combined: 16.6, highway: 19.4 } } }] }
                 }
             },
             'Mini': {
                 bodyType: 'hatchback',
                 models: {
-                    'Cooper': { minYear: 2002, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '1.5 Cooper 136 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.2, combined: 5.1, highway: 4.4 } } }, { name: '1.5 Cooper D 116 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.3, combined: 3.8, highway: 3.4 } } }] }
+                    'Cooper': { minYear: 2002, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '1.5 Cooper 136 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.2, combined: 5.1, highway: 4.4 } } }, { name: '1.5 Cooper D 116 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.3, combined: 3.8, highway: 3.4 } } }] },
+                    'Cooper Electric': { minYear: 2020, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: 'SE (54.2 kWh)', fuels: ['Elektrik'], batteryKwh: 54.2, specs: { Elektrik: { city: 12.2, combined: 14.4, highway: 17.2 } } }] }
                 }
             },
             'Mitsubishi': {
@@ -2185,7 +2224,9 @@
                     'Grandland': { minYear: 2018, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.2 Turbo 130 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.4, combined: 6.2, highway: 5.5 } } }, { name: '1.5 Dizel 130 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.2, combined: 4.6, highway: 4.2 } } }] },
                     'Insignia': { minYear: 2009, maxYear: 2022, bodyType: 'sedan', engines: [{ name: '1.6 CDTI 136 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.1, combined: 4.3, highway: 3.8 } } }, { name: '1.6 Turbo 170 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.2, combined: 6.8, highway: 5.4 } } }, { name: '1.6 Turbo 180 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.6, combined: 7.2, highway: 5.8 } } }] },
                     'Mokka': { minYear: 2014, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.2 Turbo 130 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.8, combined: 5.7, highway: 5.0 } } }, { name: '1.6 CDTI 136 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.4, combined: 4.6, highway: 4.1 } } }] },
-                    'Vectra': { minYear: 1990, maxYear: 2008, bodyType: 'sedan', engines: [{ name: '1.6 16V 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.6, combined: 7.2, highway: 5.8 }, LPG: { city: 11.5, combined: 8.6, highway: 7.0 } } }, { name: '2.0 16V 136 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.4, combined: 8.2, highway: 6.3 }, LPG: { city: 13.7, combined: 9.8, highway: 7.6 } } }] }
+                    'Vectra': { minYear: 1990, maxYear: 2008, bodyType: 'sedan', engines: [{ name: '1.6 16V 100 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.6, combined: 7.2, highway: 5.8 }, LPG: { city: 11.5, combined: 8.6, highway: 7.0 } } }, { name: '2.0 16V 136 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.4, combined: 8.2, highway: 6.3 }, LPG: { city: 13.7, combined: 9.8, highway: 7.6 } } }] },
+                    'Corsa Elektrik': { minYear: 2020, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '136 HP (50 kWh)', fuels: ['Elektrik'], batteryKwh: 50, specs: { Elektrik: { city: 13.2, combined: 15.8, highway: 18.6 } } }] },
+                    'Mokka Elektrik': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: '156 HP (54 kWh)', fuels: ['Elektrik'], batteryKwh: 54, specs: { Elektrik: { city: 13.4, combined: 15.5, highway: 18.4 } } }] }
                 }
             },
             'Peugeot': {
@@ -2202,7 +2243,9 @@
                     '407': { minYear: 2004, maxYear: 2011, bodyType: 'sedan', engines: [{ name: '1.6 HDi 110 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.8, combined: 5.3, highway: 4.4 } } }, { name: '2.0 HDi 136 HP', fuels: ['Motorin'], specs: { Motorin: { city: 7.7, combined: 6.0, highway: 5.0 } } }, { name: '2.0 HDi 140 HP', fuels: ['Motorin'], specs: { Motorin: { city: 7.4, combined: 5.8, highway: 4.8 } } }] },
                     '408': { minYear: 2023, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '1.2 PureTech 130 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.1, combined: 6.0, highway: 5.3 } } }, { name: '1.2 Hybrid 136 HP', fuels: ['Benzin'], specs: { Benzin: { city: 5.5, combined: 5.1, highway: 4.8 } } }] },
                     '508': { minYear: 2011, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '1.6 e-HDi 115 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.0, combined: 4.3, highway: 3.9 } } }, { name: '1.6 BlueHDi 120 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.7, combined: 4.0, highway: 3.6 } } }, { name: '1.5 BlueHDi 130 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.6, combined: 4.0, highway: 3.6 } } }, { name: '1.6 PureTech 180 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.2, combined: 5.9, highway: 5.1 } } }, { name: '1.6 PureTech 225 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.7, combined: 6.3, highway: 5.5 } } }] },
-                    'Rifter': { minYear: 2019, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 BlueHDi 100 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.0, combined: 4.3, highway: 3.9 } } }, { name: '1.5 BlueHDi 130 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.2, combined: 4.5, highway: 4.1 } } }] }
+                    'Rifter': { minYear: 2019, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 BlueHDi 100 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.0, combined: 4.3, highway: 3.9 } } }, { name: '1.5 BlueHDi 130 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.2, combined: 4.5, highway: 4.1 } } }] },
+                    'e-208': { minYear: 2020, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: '136 HP (50 kWh)', fuels: ['Elektrik'], batteryKwh: 50, specs: { Elektrik: { city: 13.0, combined: 15.5, highway: 18.2 } } }] },
+                    'e-2008': { minYear: 2020, maxYear: 2026, bodyType: 'suv', engines: [{ name: '156 HP (54 kWh)', fuels: ['Elektrik'], batteryKwh: 54, specs: { Elektrik: { city: 13.2, combined: 15.4, highway: 18.3 } } }] }
                 }
             },
             'Renault': {
@@ -2232,7 +2275,9 @@
                     'R19 Europa': { minYear: 1992, maxYear: 2001, bodyType: 'sedan', engines: [{ name: '1.6 Karbüratörlü 80 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.8, combined: 7.5, highway: 6.1 }, LPG: { city: 11.8, combined: 9.0, highway: 7.3 } } }, { name: '1.6 Enjeksiyonlu 90 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.4, combined: 7.1, highway: 5.8 }, LPG: { city: 11.3, combined: 8.5, highway: 7.0 } } }] },
                     'R9 Broadway': { minYear: 1986, maxYear: 2000, bodyType: 'classic', engines: [{ name: '1.4 GTE 72 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.7, combined: 7.6, highway: 6.3 }, LPG: { city: 11.6, combined: 9.1, highway: 7.6 } } }, { name: '1.4 RNi Enjeksiyonlu 80 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.3, combined: 7.2, highway: 5.9 }, LPG: { city: 11.2, combined: 8.6, highway: 7.1 } } }] },
                     'Symbol': { minYear: 2000, maxYear: 2021, bodyType: 'sedan', engines: [{ name: '1.5 dCi 65 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.9, combined: 4.2, highway: 3.8 } } }, { name: '1.5 dCi 75 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.6, combined: 3.9, highway: 3.5 } } }, { name: '1.5 dCi 90 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.5, combined: 3.9, highway: 3.5 } } }, { name: '1.4 8V 75 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 8.2, combined: 6.4, highway: 5.3 }, LPG: { city: 9.8, combined: 7.7, highway: 6.4 } } }, { name: '1.2 16V 75 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 7.4, combined: 5.8, highway: 4.8 }, LPG: { city: 8.9, combined: 7.0, highway: 5.8 } } }, { name: '0.9 TCe 90 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.4, combined: 5.3, highway: 4.6 }, LPG: { city: 7.7, combined: 6.4, highway: 5.5 } } }] },
-                    'Taliant': { minYear: 2021, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '1.0 SCe 65 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.5, combined: 5.4, highway: 4.7 }, LPG: { city: 7.8, combined: 6.5, highway: 5.6 } } }, { name: '1.0 Turbo 90 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.8, combined: 5.7, highway: 5.0 }, LPG: { city: 8.2, combined: 6.8, highway: 6.0 } } }] }
+                    'Taliant': { minYear: 2021, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '1.0 SCe 65 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.5, combined: 5.4, highway: 4.7 }, LPG: { city: 7.8, combined: 6.5, highway: 5.6 } } }, { name: '1.0 Turbo 90 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.8, combined: 5.7, highway: 5.0 }, LPG: { city: 8.2, combined: 6.8, highway: 6.0 } } }] },
+                    'Megane E-Tech': { minYear: 2022, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: 'EV60 220 HP (60 kWh)', fuels: ['Elektrik'], batteryKwh: 60, specs: { Elektrik: { city: 13.2, combined: 15.5, highway: 18.4 } } }] },
+                    'Zoe': { minYear: 2015, maxYear: 2024, bodyType: 'hatchback', engines: [{ name: 'R135 (52 kWh)', fuels: ['Elektrik'], batteryKwh: 52, specs: { Elektrik: { city: 13.8, combined: 17.2, highway: 20.2 } } }] }
                 }
             },
             'Seat': {
@@ -2251,7 +2296,8 @@
                     'Kamiq': { minYear: 2020, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.0 TSI 110 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.3, combined: 5.3, highway: 4.7 } } }, { name: '1.0 TSI 115 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.5, combined: 5.5, highway: 4.9 } } }, { name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.0, combined: 5.8, highway: 5.1 } } }] },
                     'Kodiaq': { minYear: 2017, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.1, combined: 6.8, highway: 6.0 } } }, { name: '2.0 TDI 150 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.1, combined: 5.3, highway: 4.8 } } }, { name: '2.0 TDI 200 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.6, combined: 5.8, highway: 5.3 } } }] },
                     'Octavia': { minYear: 1999, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '1.6 TDI 105 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.7, combined: 4.0, highway: 3.6 } } }, { name: '1.6 TDI 115 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.5, combined: 3.8, highway: 3.4 } } }, { name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.6, combined: 5.4, highway: 4.7 } } }, { name: '1.5 e-TEC Mild Hybrid 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.1, combined: 5.1, highway: 4.5 } } }, { name: '1.6 MPI 102 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 9.6, combined: 7.1, highway: 5.6 }, LPG: { city: 11.5, combined: 8.5, highway: 6.7 } } }] },
-                    'Superb': { minYear: 2003, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '1.6 TDI 120 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.8, combined: 4.1, highway: 3.7 } } }, { name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.8, combined: 5.6, highway: 4.9 } } }] }
+                    'Superb': { minYear: 2003, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '1.6 TDI 120 HP', fuels: ['Motorin'], specs: { Motorin: { city: 4.8, combined: 4.1, highway: 3.7 } } }, { name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.8, combined: 5.6, highway: 4.9 } } }] },
+                    'Enyaq': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: '85 (77 kWh)', fuels: ['Elektrik'], batteryKwh: 77, specs: { Elektrik: { city: 13.8, combined: 16.0, highway: 18.9 } } }] }
                 }
             },
             'Subaru': {
@@ -2269,12 +2315,26 @@
                     'Vitara': { minYear: 1995, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.6 VVT 120 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 6.8, combined: 5.6, highway: 4.9 }, LPG: { city: 8.2, combined: 6.7, highway: 5.9 } } }, { name: '1.4 Boosterjet Hybrid 129 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.2, combined: 5.4, highway: 4.9 } } }] }
                 }
             },
+            'Tesla': {
+                bodyType: 'suv',
+                models: {
+                    'Model 3': { minYear: 2019, maxYear: 2026, bodyType: 'sedan', engines: [{ name: 'RWD (60 kWh)', fuels: ['Elektrik'], batteryKwh: 60, specs: { Elektrik: { city: 11.8, combined: 13.8, highway: 16.4 } } }, { name: 'Long Range AWD (75 kWh)', fuels: ['Elektrik'], batteryKwh: 75, specs: { Elektrik: { city: 12.5, combined: 14.8, highway: 17.4 } } }] },
+                    'Model Y': { minYear: 2020, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'RWD (60 kWh)', fuels: ['Elektrik'], batteryKwh: 60, specs: { Elektrik: { city: 13.2, combined: 15.7, highway: 18.5 } } }, { name: 'Long Range AWD (75 kWh)', fuels: ['Elektrik'], batteryKwh: 75, specs: { Elektrik: { city: 14.0, combined: 16.9, highway: 19.8 } } }, { name: 'Performance AWD (75 kWh)', fuels: ['Elektrik'], batteryKwh: 75, specs: { Elektrik: { city: 14.8, combined: 17.5, highway: 20.6 } } }] }
+                }
+            },
             'Tofaş': {
                 bodyType: 'classic',
                 models: {
                     'Doğan': { minYear: 1985, maxYear: 2002, bodyType: 'classic', engines: [{ name: '1.6 SLX Karbüratörlü 83 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.4, combined: 8.8, highway: 7.2 }, LPG: { city: 13.7, combined: 10.6, highway: 8.6 } } }, { name: '1.6 ie Enjeksiyonlu 83 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 10.9, combined: 8.4, highway: 6.8 }, LPG: { city: 13.1, combined: 10.1, highway: 8.2 } } }] },
                     'Kartal': { minYear: 1985, maxYear: 2002, bodyType: 'classic', engines: [{ name: '1.6 SLX Karbüratörlü 83 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.7, combined: 9.1, highway: 7.4 }, LPG: { city: 14.0, combined: 10.9, highway: 8.9 } } }, { name: '1.6 ie Enjeksiyonlu 83 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.2, combined: 8.7, highway: 7.0 }, LPG: { city: 13.4, combined: 10.4, highway: 8.4 } } }] },
                     'Şahin': { minYear: 1985, maxYear: 2002, bodyType: 'classic', engines: [{ name: '1.4 Karbüratörlü 70 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 10.6, combined: 8.2, highway: 6.7 }, LPG: { city: 12.7, combined: 9.8, highway: 8.0 } } }, { name: '1.6 Karbüratörlü 80 HP', fuels: ['LPG', 'Benzin'], specs: { Benzin: { city: 11.2, combined: 8.7, highway: 7.1 }, LPG: { city: 13.4, combined: 10.4, highway: 8.5 } } }] }
+                }
+            },
+            'Togg': {
+                bodyType: 'suv',
+                models: {
+                    'T10X': { minYear: 2023, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'V1/V2 Standart Menzil (52.4 kWh)', fuels: ['Elektrik'], batteryKwh: 52.4, specs: { Elektrik: { city: 14.5, combined: 16.9, highway: 19.6 } } }, { name: 'V2 Uzun Menzil (88.5 kWh)', fuels: ['Elektrik'], batteryKwh: 88.5, specs: { Elektrik: { city: 15.2, combined: 17.8, highway: 20.8 } } }] },
+                    'T10F': { minYear: 2025, maxYear: 2026, bodyType: 'sedan', engines: [{ name: 'Standart Menzil (52.4 kWh)', fuels: ['Elektrik'], batteryKwh: 52.4, specs: { Elektrik: { city: 13.8, combined: 15.8, highway: 18.2 } } }, { name: 'Uzun Menzil (88.5 kWh)', fuels: ['Elektrik'], batteryKwh: 88.5, specs: { Elektrik: { city: 14.4, combined: 16.5, highway: 19.0 } } }] }
                 }
             },
             'Toyota': {
@@ -2321,7 +2381,9 @@
                     'T-Cross': { minYear: 2020, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.0 TSI 110 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.6, combined: 5.6, highway: 5.0 } } }, { name: '1.0 TSI 115 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.7, combined: 5.7, highway: 5.1 } } }] },
                     'T-Roc': { minYear: 2018, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.3, combined: 6.1, highway: 5.4 } } }] },
                     'Taigo': { minYear: 2022, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.0 TSI 110 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.4, combined: 5.4, highway: 4.8 } } }, { name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 6.9, combined: 5.8, highway: 5.1 } } }] },
-                    'Tiguan': { minYear: 2008, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.8, combined: 6.5, highway: 5.7 } } }, { name: '2.0 TDI 150 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.1, combined: 5.3, highway: 4.8 } } }] }
+                    'Tiguan': { minYear: 2008, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 TSI 150 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.8, combined: 6.5, highway: 5.7 } } }, { name: '2.0 TDI 150 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.1, combined: 5.3, highway: 4.8 } } }] },
+                    'ID.3': { minYear: 2020, maxYear: 2026, bodyType: 'hatchback', engines: [{ name: 'Pro (58 kWh)', fuels: ['Elektrik'], batteryKwh: 58, specs: { Elektrik: { city: 13.0, combined: 15.4, highway: 18.2 } } }] },
+                    'ID.4': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'Pro (77 kWh)', fuels: ['Elektrik'], batteryKwh: 77, specs: { Elektrik: { city: 14.2, combined: 16.8, highway: 19.8 } } }] }
                 }
             },
             'Volvo': {
@@ -2331,7 +2393,9 @@
                     'S90': { minYear: 2017, maxYear: 2026, bodyType: 'sedan', engines: [{ name: '2.0 D4 190 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.4, combined: 4.6, highway: 4.1 } } }, { name: '2.0 D5 235 HP', fuels: ['Motorin'], specs: { Motorin: { city: 5.9, combined: 5.1, highway: 4.6 } } }] },
                     'XC40': { minYear: 2018, maxYear: 2026, bodyType: 'suv', engines: [{ name: '1.5 T3 163 HP', fuels: ['Benzin'], specs: { Benzin: { city: 7.9, combined: 6.6, highway: 5.8 } } }] },
                     'XC60': { minYear: 2009, maxYear: 2026, bodyType: 'suv', engines: [{ name: '2.0 D4 190 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.0, combined: 5.2, highway: 4.7 } } }, { name: '2.0 B4 197 HP', fuels: ['Benzin'], specs: { Benzin: { city: 8.4, combined: 7.0, highway: 6.1 } } }] },
-                    'XC90': { minYear: 2004, maxYear: 2026, bodyType: 'suv', engines: [{ name: '2.0 D5 235 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.6, combined: 5.7, highway: 5.1 } } }, { name: '2.0 B5 250 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.2, combined: 7.7, highway: 6.8 } } }] }
+                    'XC90': { minYear: 2004, maxYear: 2026, bodyType: 'suv', engines: [{ name: '2.0 D5 235 HP', fuels: ['Motorin'], specs: { Motorin: { city: 6.6, combined: 5.7, highway: 5.1 } } }, { name: '2.0 B5 250 HP', fuels: ['Benzin'], specs: { Benzin: { city: 9.2, combined: 7.7, highway: 6.8 } } }] },
+                    'EX30': { minYear: 2024, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'Single Motor (51 kWh)', fuels: ['Elektrik'], batteryKwh: 51, specs: { Elektrik: { city: 14.2, combined: 16.7, highway: 19.5 } } }, { name: 'Extended Range (69 kWh)', fuels: ['Elektrik'], batteryKwh: 69, specs: { Elektrik: { city: 14.5, combined: 17.0, highway: 19.8 } } }] },
+                    'EX40 / XC40 Recharge': { minYear: 2021, maxYear: 2026, bodyType: 'suv', engines: [{ name: 'Single Motor (69 kWh)', fuels: ['Elektrik'], batteryKwh: 69, specs: { Elektrik: { city: 14.8, combined: 17.2, highway: 20.4 } } }] }
                 }
             }
         };
@@ -2375,6 +2439,7 @@
                 consMode: 'l100', consUnit: 'L/100 km', consShort: 'L', consHigherBetter: false,
                 costUnit: '₺/km',
                 defaultPricesPerLiter: { LPG: 46.60, Benzin: 76.85, Motorin: 87.95 },
+                defaultEvPricesPerKwh: { home: 3.10, ac: 8.50, dc: 11.90 },
                 kitCostPlaceholder: 28000,
                 tripPresets: [100, 300, 500, 750]
             },
@@ -2387,6 +2452,7 @@
                 consMode: 'l100', consUnit: 'L/100km', consShort: 'L', consHigherBetter: false,
                 costUnit: '€/km',
                 defaultPricesPerLiter: { LPG: 1.05, Benzin: 1.78, Motorin: 1.68 },
+                defaultEvPricesPerKwh: { home: 0.34, ac: 0.49, dc: 0.65 },
                 kitCostPlaceholder: 1800,
                 tripPresets: [100, 300, 500, 750]
             },
@@ -2399,6 +2465,7 @@
                 consMode: 'mpg_uk', consUnit: 'MPG', consShort: 'MPG', consHigherBetter: true,
                 costUnit: '£/mi',
                 defaultPricesPerLiter: { LPG: 0.95, Benzin: 1.44, Motorin: 1.52 },
+                defaultEvPricesPerKwh: { home: 0.24, ac: 0.55, dc: 0.79 },
                 kitCostPlaceholder: 1600,
                 tripPresets: [50, 150, 300, 500]
             },
@@ -2415,6 +2482,7 @@
                     Benzin: Number((3.45 / L_PER_US_GAL).toFixed(4)),
                     Motorin: Number((3.85 / L_PER_US_GAL).toFixed(4))
                 },
+                defaultEvPricesPerKwh: { home: 0.17, ac: 0.32, dc: 0.48 },
                 kitCostPlaceholder: 2200,
                 tripPresets: [50, 150, 300, 500]
             },
@@ -2427,6 +2495,7 @@
                 consMode: 'l100', consUnit: 'L/100km', consShort: 'L', consHigherBetter: false,
                 costUnit: 'zł/km',
                 defaultPricesPerLiter: { LPG: 3.15, Benzin: 6.25, Motorin: 6.35 },
+                defaultEvPricesPerKwh: { home: 1.15, ac: 1.95, dc: 2.85 },
                 kitCostPlaceholder: 4500,
                 tripPresets: [100, 300, 500, 750]
             }
@@ -2885,16 +2954,62 @@
             return `${fmtMoney(toDisplayCostPerDist(costPerKm), 2)}/${r.distUnit}`;
         }
 
-        function toDisplayPricePerVol(pricePerLiter) {
+        function isEvFuel(fuel) {
+            return fuel === 'Elektrik';
+        }
+
+        function isCarEv(car) {
+            return !!(car && Array.isArray(car.fuels) && car.fuels.length > 0 && car.fuels.every(f => f === 'Elektrik'));
+        }
+
+        function resolveFuelForUnits(fuel) {
+            if (fuel) return fuel;
+            if (typeof state !== 'undefined' && state && state.activeFuel) return state.activeFuel;
+            return 'Benzin';
+        }
+
+        function getConsUnit(fuel) {
+            const r = getRegion();
+            if (isEvFuel(resolveFuelForUnits(fuel))) {
+                return r.distUnit === 'mi' ? 'kWh/100 mi' : 'kWh/100 km';
+            }
+            return r.consUnit;
+        }
+
+        function getConsShort(fuel) {
+            if (isEvFuel(resolveFuelForUnits(fuel))) return 'kWh';
+            return getRegion().consShort;
+        }
+
+        function getVolUnit(fuel) {
+            if (isEvFuel(resolveFuelForUnits(fuel))) return 'kWh';
+            return getRegion().volUnit;
+        }
+
+        function isHigherBetterFuel(fuel) {
+            if (isEvFuel(resolveFuelForUnits(fuel))) return false;
+            return getRegion().consHigherBetter;
+        }
+
+        function chargeTypeLabel(type) {
+            if (type === 'home') return tx('Ev Şarjı', 'Home', 'Zuhause', 'Dom');
+            if (type === 'dc') return tx('DC Hızlı', 'DC Fast', 'DC Schnell', 'DC Szybkie');
+            if (type === 'ac') return tx('AC Şarj', 'AC', 'AC', 'AC');
+            return '';
+        }
+
+        function toDisplayPricePerVol(pricePerLiter, fuel) {
+            if (isEvFuel(resolveFuelForUnits(fuel))) return Number(pricePerLiter) || 0;
             return (Number(pricePerLiter) || 0) * getRegion().volLiters;
         }
 
-        function fromDisplayPricePerVol(pricePerVol) {
+        function fromDisplayPricePerVol(pricePerVol, fuel) {
+            if (isEvFuel(resolveFuelForUnits(fuel))) return Number(pricePerVol) || 0;
             return (Number(pricePerVol) || 0) / getRegion().volLiters;
         }
 
-        function fmtPricePerVol(pricePerLiter) {
-            return fmtMoney(toDisplayPricePerVol(pricePerLiter), 2);
+        function fmtPricePerVol(pricePerLiter, fuel) {
+            return fmtMoney(toDisplayPricePerVol(pricePerLiter, fuel), 2);
         }
 
         function toDisplayDist(km) {
@@ -2910,49 +3025,56 @@
             return `${Math.round(toDisplayDist(km)).toLocaleString(r.locale)} ${r.distUnit}`;
         }
 
-        function toDisplayVol(liters) {
+        function toDisplayVol(liters, fuel) {
+            if (isEvFuel(resolveFuelForUnits(fuel))) return Number(liters) || 0;
             return (Number(liters) || 0) / getRegion().volLiters;
         }
 
-        function fromDisplayVol(val) {
+        function fromDisplayVol(val, fuel) {
+            if (isEvFuel(resolveFuelForUnits(fuel))) return Number(val) || 0;
             return (Number(val) || 0) * getRegion().volLiters;
         }
 
-        function fmtVol(liters, dec = 1) {
-            const r = getRegion();
-            return `${fmtNum(toDisplayVol(liters), dec)} ${r.volUnit}`;
+        function fmtVol(liters, dec = 1, fuel) {
+            return `${fmtNum(toDisplayVol(liters, fuel), dec)} ${getVolUnit(fuel)}`;
         }
 
-        function toDisplayCons(lt100) {
+        function toDisplayCons(lt100, fuel) {
             const v = Number(lt100);
             if (!v || v <= 0) return 0;
-            const mode = getRegion().consMode;
+            const r = getRegion();
+            if (isEvFuel(resolveFuelForUnits(fuel))) {
+                return r.distUnit === 'mi' ? (v * KM_PER_MILE) : v;
+            }
+            const mode = r.consMode;
             if (mode === 'mpg_us') return MPG_US_FACTOR / v;
             if (mode === 'mpg_uk') return MPG_UK_FACTOR / v;
             return v;
         }
 
-        function fromDisplayCons(val) {
+        function fromDisplayCons(val, fuel) {
             const v = Number(val);
             if (!v || v <= 0) return 0;
-            const mode = getRegion().consMode;
+            const r = getRegion();
+            if (isEvFuel(resolveFuelForUnits(fuel))) {
+                return r.distUnit === 'mi' ? (v / KM_PER_MILE) : v;
+            }
+            const mode = r.consMode;
             if (mode === 'mpg_us') return MPG_US_FACTOR / v;
             if (mode === 'mpg_uk') return MPG_UK_FACTOR / v;
             return v;
         }
 
-        function fmtCons(lt100, short = false) {
-            const r = getRegion();
-            return `${fmtNum(toDisplayCons(lt100), 1)} ${short ? r.consShort : r.consUnit}`;
+        function fmtCons(lt100, short = false, fuel) {
+            return `${fmtNum(toDisplayCons(lt100, fuel), 1)} ${short ? getConsShort(fuel) : getConsUnit(fuel)}`;
         }
 
-        function fmtConsDelta(actualLt100, refLt100) {
-            const r = getRegion();
-            const aDisp = toDisplayCons(actualLt100);
-            const rDisp = toDisplayCons(refLt100);
+        function fmtConsDelta(actualLt100, refLt100, fuel) {
+            const aDisp = toDisplayCons(actualLt100, fuel);
+            const rDisp = toDisplayCons(refLt100, fuel);
             const d = aDisp - rDisp;
             const sign = d > 0 ? '+' : '';
-            return `${sign}${fmtNum(d, 1)} ${r.consShort}`;
+            return `${sign}${fmtNum(d, 1)} ${getConsShort(fuel)}`;
         }
 
         function getEcoPraiseTier(betterPct) {
@@ -3069,15 +3191,15 @@
             return `<svg width="${width}" height="${h}" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true"><rect x="2" y="4.5" width="24" height="11.5" rx="5.75" fill="currentColor" fill-opacity="0.14"/><path d="M7.5 4.5v11.5"/><path d="M20.5 4.5v11.5"/><path d="M7.5 16l-1.5 3.2"/><path d="M20.5 16l1.5 3.2"/><path d="M6.8 18.2h14.4"/><circle cx="24" cy="10.8" r="2.2" fill="currentColor" fill-opacity="0.22"/><path d="M26.1 9.6l3.3-1.6"/><path d="M29.4 6.7v2.6"/><path d="M26.2 11.6l3.9 1"/><circle cx="31" cy="12.7" r="1.05"/></svg>`;
         }
 
-        function buildEcoTrendSvg(better, size = 13) {
-            const r = getRegion();
-            const arrowUp = r.consHigherBetter ? better : !better;
+        function buildEcoTrendSvg(better, size = 13, fuel) {
+            const arrowUp = isHigherBetterFuel(fuel) ? better : !better;
             return arrowUp
                 ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`
                 : `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>`;
         }
 
         function getDefaultTankCapacity(fuel) {
+            if (fuel === 'Elektrik') return 64;
             if (fuel === 'LPG') return 40;
             return 50;
         }
@@ -3087,7 +3209,15 @@
             return cap > 0 ? cap : getDefaultTankCapacity(fuel);
         }
 
-        function getDefaultFuelPrice(fuel) {
+        function getDefaultEvPrice(chargeType = 'ac') {
+            const evPrices = getRegion().defaultEvPricesPerKwh || { home: 3.10, ac: 8.50, dc: 11.90 };
+            if (chargeType === 'home') return evPrices.home;
+            if (chargeType === 'dc') return evPrices.dc;
+            return evPrices.ac;
+        }
+
+        function getDefaultFuelPrice(fuel, chargeType) {
+            if (fuel === 'Elektrik') return getDefaultEvPrice(chargeType || window._selectedChargeType || 'ac');
             const prices = getRegion().defaultPricesPerLiter;
             if (fuel === 'LPG') return prices.LPG;
             if (fuel === 'Motorin') return prices.Motorin;
@@ -3872,6 +4002,12 @@
 
         function fuelDisplayName(fuel) {
             const l = state.lang || 'tr';
+            if (fuel === 'Elektrik') {
+                if (l === 'de') return 'Elektro';
+                if (l === 'pl') return 'Elektryczny';
+                if (l === 'en') return 'Electric';
+                return 'Elektrik';
+            }
             if (fuel === 'Benzin') {
                 if (l === 'de') return 'Benzin';
                 if (l === 'pl') return 'Benzyna';
@@ -4177,6 +4313,8 @@
             setTxt('opt-smart-fuel-dual', 'Benzin + LPG (Çift Yakıt)', 'Petrol + LPG (Dual Fuel)');
             setTxt('opt-smart-fuel-petrol', 'Sadece Benzin', 'Petrol Only');
             setTxt('opt-smart-fuel-diesel', 'Sadece Motorin (Dizel)', 'Diesel Only');
+            setTxtDirect('opt-smart-fuel-ev', tx('Sadece Elektrik (EV)', 'Electric Only (EV)', 'Nur Elektro (EV)', 'Tylko elektryczny (EV)'));
+            setTxtDirect('opt-onb-fuel-ev', tx('Sadece Elektrik (EV)', 'Electric Only (EV)', 'Nur Elektro (EV)', 'Tylko elektryczny (EV)'));
             setTxt('btn-smart-fetch-web', 'İnternetten Fabrika Verilerini Otomatik Getir', 'Auto-Fetch Factory Specs from Web');
             setTxt('lbl-smart-city', 'Şehir İçi', 'City');
             setTxt('lbl-smart-combined', 'Karma', 'Combined');
@@ -4533,6 +4671,8 @@
             const isEn = state.lang !== 'tr';
             const r = getRegion();
             const fuel = window._selectedFormFuel || car.fuels[0];
+            const ev = isEvFuel(fuel);
+            const consUnit = getConsUnit(fuel);
             const rawCons = parseFloat(document.getElementById('dash-entry-lt100')?.value);
             const rawPricePerVol = parseFloat(document.getElementById('dash-entry-price')?.value);
             const customDistDisplay = parseFloat(document.getElementById('dash-entry-km')?.value);
@@ -4541,15 +4681,17 @@
             if (isNaN(rawCons) || rawCons <= 0 || isNaN(rawPricePerVol) || rawPricePerVol <= 0) {
                 box.innerHTML = `
                     <div class="text-center py-1 space-y-0.5">
-                        <p class="text-[13px] font-medium text-[var(--text-primary)]">${tx(`Yol bilgisayarındaki ${r.consUnit} ve yakıt fiyatını yaz`, `Enter your trip computer ${r.consUnit} & fuel price`, `Bordcomputer-${r.consUnit} & Kraftstoffpreis eingeben`, `Wpisz ${r.consUnit} z komputera i cenę paliwa`)}</p>
+                        <p class="text-[13px] font-medium text-[var(--text-primary)]">${ev
+                            ? tx(`Yol bilgisayarındaki ${consUnit} ve kWh fiyatını yaz`, `Enter your trip computer ${consUnit} & kWh price`, `Bordcomputer-${consUnit} & kWh-Preis eingeben`, `Wpisz ${consUnit} z komputera i cenę kWh`)
+                            : tx(`Yol bilgisayarındaki ${consUnit} ve yakıt fiyatını yaz`, `Enter your trip computer ${consUnit} & fuel price`, `Bordcomputer-${consUnit} & Kraftstoffpreis eingeben`, `Wpisz ${consUnit} z komputera i cenę paliwa`)}</p>
                         <p class="text-[12px] text-[var(--text-secondary)]">${tx(`${r.distUnit === 'mi' ? 'Mil' : 'Kilometre'} başına maliyet (${r.costUnit}) burada anında hesaplanır`, `Cost per ${r.distUnit} (${r.costUnit}) calculates instantly here`, `Kosten pro ${r.distUnit} (${r.costUnit}) werden sofort berechnet`, `Koszt na ${r.distUnit} (${r.costUnit}) oblicza się od razu`)}</p>
                     </div>
                 `;
                 return;
             }
 
-            const lt100 = fromDisplayCons(rawCons);
-            const pricePerLiter = fromDisplayPricePerVol(rawPricePerVol);
+            const lt100 = fromDisplayCons(rawCons, fuel);
+            const pricePerLiter = fromDisplayPricePerVol(rawPricePerVol, fuel);
             const costPerKm = (lt100 * pricePerLiter) / 100;
             const costPerDist = toDisplayCostPerDist(costPerKm);
             const costPer100Dist = costPerDist * 100;
@@ -4582,7 +4724,9 @@
                     </div>
                 </div>
                 <p class="text-[12px] text-[var(--text-secondary)] pt-1">
-                    ${tx(`Tam depo (${fmtVol(tankCapL, 0)}):`, `Full tank (${fmtVol(tankCapL, 0)}):`, `Voller Tank (${fmtVol(tankCapL, 0)}):`, `Pełny bak (${fmtVol(tankCapL, 0)}):`)} <span class="font-semibold text-[var(--text-primary)] tnum">~${fmtMoney(fullTankCost, 0)}</span> · <span class="font-semibold text-[var(--status-success)] tnum">~${fmtDist(fullTankRangeKm)}</span>
+                    ${ev
+                        ? tx(`Tam şarj (${fmtVol(tankCapL, 0, fuel)}):`, `Full charge (${fmtVol(tankCapL, 0, fuel)}):`, `Volle Ladung (${fmtVol(tankCapL, 0, fuel)}):`, `Pełne ładowanie (${fmtVol(tankCapL, 0, fuel)}):`)
+                        : tx(`Tam depo (${fmtVol(tankCapL, 0, fuel)}):`, `Full tank (${fmtVol(tankCapL, 0, fuel)}):`, `Voller Tank (${fmtVol(tankCapL, 0, fuel)}):`, `Pełny bak (${fmtVol(tankCapL, 0, fuel)}):`)} <span class="font-semibold text-[var(--text-primary)] tnum">~${fmtMoney(fullTankCost, 0)}</span> · <span class="font-semibold text-[var(--status-success)] tnum">~${fmtDist(fullTankRangeKm)}</span>
                 </p>
             `;
         }
@@ -4604,8 +4748,8 @@
 
             if (isNaN(rawCons) || rawCons <= 0 || isNaN(rawPricePerVol) || rawPricePerVol <= 0) return;
 
-            const lt100 = fromDisplayCons(rawCons);
-            const unitPrice = Number(fromDisplayPricePerVol(rawPricePerVol).toFixed(4));
+            const lt100 = fromDisplayCons(rawCons, fuel);
+            const unitPrice = Number(fromDisplayPricePerVol(rawPricePerVol, fuel).toFixed(4));
             const liters = Number(((distanceKm / 100) * lt100).toFixed(2));
             const totalTl = Number((liters * unitPrice).toFixed(2));
 
@@ -4616,7 +4760,7 @@
             const refLt = prevAvg || (spec ? spec.combined : null);
             if (refLt && lt100 <= refLt) window._triggerEcoPraiseSweep = true;
 
-            state.entries.unshift({
+            const newEntry = {
                 id: 'ent_' + Date.now(),
                 carId: car.id,
                 fuel,
@@ -4627,7 +4771,11 @@
                 distanceKm,
                 condition,
                 note
-            });
+            };
+            if (isEvFuel(fuel)) {
+                newEntry.chargeType = window._selectedChargeType || 'ac';
+            }
+            state.entries.unshift(newEntry);
 
             if (!car.fuels.includes(fuel)) car.fuels.push(fuel);
             state.activeFuel = fuel;
@@ -4675,10 +4823,53 @@
             syncAiQuotaStatusFromServer();
         }
 
+        function selectChargeType(type, updatePrice = true) {
+            const valid = ['home', 'ac', 'dc'].includes(type) ? type : 'ac';
+            window._selectedChargeType = valid;
+            const labels = {
+                home: tx('Ev', 'Home', 'Zuhause', 'Dom'),
+                ac: 'AC',
+                dc: tx('DC Hızlı', 'DC Fast', 'DC Schnell', 'DC Szybkie')
+            };
+            ['add-charge-', 'dash-charge-'].forEach(prefix => {
+                ['home', 'ac', 'dc'].forEach(k => {
+                    const btn = document.getElementById(`${prefix}${k}`);
+                    if (!btn) return;
+                    btn.textContent = labels[k];
+                    if (k === valid) {
+                        btn.className = 'py-2.5 rounded-full text-[13px] font-semibold bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] shadow-sm';
+                    } else {
+                        btn.className = 'py-2.5 rounded-full text-[13px] font-normal bg-[var(--bg-elevated)] text-[var(--text-secondary)]';
+                    }
+                });
+            });
+            const lblAdd = document.getElementById('lbl-add-charge-type');
+            const lblDash = document.getElementById('lbl-dash-charge-type');
+            const chargeLbl = tx('Şarj Tipi', 'Charging Type', 'Ladeart', 'Typ ładowania');
+            if (lblAdd) lblAdd.textContent = chargeLbl;
+            if (lblDash) lblDash.textContent = chargeLbl;
+
+            if (isEvFuel(window._selectedFormFuel)) {
+                const suggestedPrice = getDefaultEvPrice(valid);
+                const upInput = document.getElementById('entry-unit-price');
+                if (upInput) {
+                    upInput.placeholder = fmtNum(suggestedPrice, 2);
+                }
+                const dashPrice = document.getElementById('dash-entry-price');
+                if (dashPrice && updatePrice) {
+                    dashPrice.value = suggestedPrice.toFixed(2);
+                    dashPrice.placeholder = fmtNum(suggestedPrice, 2);
+                    if (addEntryMode === 'car_display') recalcCarDisplayPreview();
+                }
+            }
+        }
+
         function selectFormFuel(fuel) {
             const car = getActiveCar();
+            const r = getRegion();
             const fuels = Array.isArray(car.fuels) && car.fuels.length > 0 ? car.fuels : ['Benzin'];
             const targetFuel = fuels.includes(fuel) ? fuel : fuels[0];
+            const ev = isEvFuel(targetFuel);
 
             fuels.forEach(f => {
                 ['form-fuel-', 'dash-fuel-'].forEach(prefix => {
@@ -4692,9 +4883,56 @@
                 });
             });
             window._selectedFormFuel = targetFuel;
+
+            // EV Şarj Tipi kutusu + etiket uyarlaması (ICE/LPG araçlara hiç dokunmaz)
+            const addChargeBox = document.getElementById('add-charge-type-box');
+            const dashChargeBox = document.getElementById('dash-charge-type-box');
+            if (addChargeBox) addChargeBox.classList.toggle('hidden', !ev);
+            if (dashChargeBox) dashChargeBox.classList.toggle('hidden', !ev);
+            const btnAddFetch = document.getElementById('btn-add-fetch-price');
+            const btnDashFetch = document.getElementById('btn-dash-fetch-price');
+            if (btnAddFetch) btnAddFetch.classList.toggle('hidden', ev);
+            if (btnDashFetch) btnDashFetch.classList.toggle('hidden', ev);
+
+            const setTextIf = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+            setTextIf('add-title', ev
+                ? tx('Şarj Ekle', 'Add Charge', 'Laden erfassen', 'Dodaj ładowanie')
+                : tx('Yakıt Ekle', 'Add', 'Tanken', 'Dodaj'));
+            setTextIf('ai-card-title', ev
+                ? tx('Şarj Ekranından Doldur', 'Fill from Charging Receipt', 'Aus Ladebeleg ausfüllen', 'Uzupełnij z ekranu ładowania')
+                : tx('Fiş Fotoğrafından Doldur', 'Fill from Receipt Photo', 'Aus Belegfoto ausfüllen', 'Wypełnij ze zdjęcia paragonu'));
+            setTextIf('ai-card-desc', ev
+                ? tx('Trugo, ZES, Eşarj veya fatura fotoğrafından kWh ve tutarı otomatik okur', 'Reads kWh, unit price & total from charging app screenshots or receipts', 'Liest kWh, Preis & Betrag automatisch aus Lade-Screenshots oder Belegen', 'Odczytuje kWh, cenę i kwotę ze zrzutu aplikacji lub faktury ładowania')
+                : tx('Yakıt türü, miktar ve tutarı fişten otomatik okur', 'Snap or upload a receipt photo to auto-fill fuel, volume & price', 'Liest Kraftstoffart, Menge und Betrag automatisch aus dem Beleg', 'Automatycznie odczytuje rodzaj paliwa, ilość i kwotę z paragonu'));
+            setTextIf('lbl-form-fuel', ev ? tx('Enerji Türü', 'Energy Type', 'Energieart', 'Rodzaj energii') : tx('Yakıt Türü', 'Fuel Type', 'Kraftstoffart', 'Rodzaj paliwa'));
+            setTextIf('lbl-dash-fuel', ev ? tx('Enerji Türü', 'Energy Type', 'Energieart', 'Rodzaj energii') : tx('Yakıt Türü', 'Fuel Type', 'Kraftstoffart', 'Rodzaj paliwa'));
+            setTextIf('lbl-form-unit-price', ev
+                ? tx(`kWh Fiyatı (${r.currency})`, `Price / kWh (${r.currency})`, `Preis / kWh (${r.currency})`, `Cena / kWh (${r.currency})`)
+                : tx(`${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`, `Preis / ${r.volNameDe} (${r.currency})`, `Cena / ${r.volNamePl} (${r.currency})`));
+            setTextIf('lbl-dash-price', ev
+                ? tx(`kWh Fiyatı (${r.currency})`, `Price / kWh (${r.currency})`, `Preis / kWh (${r.currency})`, `Cena / kWh (${r.currency})`)
+                : tx(`${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`, `Preis / ${r.volNameDe} (${r.currency})`, `Cena / ${r.volNamePl} (${r.currency})`));
+            setTextIf('lbl-form-liters', ev
+                ? tx('Alınan Enerji (kWh)', 'Energy Charged (kWh)', 'Geladene Energie (kWh)', 'Naładowana energia (kWh)')
+                : tx(`Alınan ${r.volNameTr} (${r.volUnit})`, `${r.volNameEn}s Filled (${r.volUnit})`, `Getankte ${r.volNameDe} (${r.volUnit})`, `Zatankowano (${r.volUnit})`));
+            setTextIf('lbl-dash-lt100', tx(`Ortalama (${getConsUnit(targetFuel)})`, `Average (${getConsUnit(targetFuel)})`, `Durchschnitt (${getConsUnit(targetFuel)})`, `Średnia (${getConsUnit(targetFuel)})`));
+            setTextIf('lbl-form-note', ev ? tx('Şarj Ağı / Not (Opsiyonel)', 'Charging Network / Note', 'Ladenetz / Notiz', 'Sieć ładowania / Notatka') : tx('İstasyon / Not', 'Station / Note', 'Tankstelle / Notiz', 'Stacja / Notatka'));
+            setTextIf('btn-form-submit-next', ev
+                ? tx('Kaydet ve Yeni Şarj Ekle', 'Save & Add Another Charge', 'Speichern & weiter laden', 'Zapisz i dodaj kolejne')
+                : tx('Kaydet ve Bir Fiş Daha Ekle', 'Save & Add Another Receipt', 'Speichern & nächsten Beleg', 'Zapisz i dodaj kolejny paragon'));
+
+            const litersInp = document.getElementById('entry-liters');
+            if (litersInp) litersInp.placeholder = ev ? '42,50' : '34,50';
+            const noteInp = document.getElementById('entry-note');
+            if (noteInp) noteInp.placeholder = ev
+                ? tx('Örn: Trugo, ZES, Ev', 'e.g. Supercharger, Ionity, Home', 'z. B. Ionity, EnBW, Zuhause', 'np. GreenWay, Orlen, Dom')
+                : tx('Örn: Opet / Shell', 'e.g. Shell / BP', 'z. B. Aral / Shell', 'np. Orlen / Shell');
+
+            if (ev) selectChargeType(window._selectedChargeType || 'ac', false);
+
             const upInput = document.getElementById('entry-unit-price');
             if (upInput) {
-                upInput.placeholder = fmtNum(toDisplayPricePerVol(getDefaultFuelPrice(targetFuel)), 2);
+                upInput.placeholder = fmtNum(toDisplayPricePerVol(getDefaultFuelPrice(targetFuel), targetFuel), 2);
             }
             const dashPrice = document.getElementById('dash-entry-price');
             if (dashPrice) {
@@ -4702,12 +4940,12 @@
                 const latestPLiter = fEntries.length > 0 && Number(fEntries[0].unitPrice) > 0
                     ? Number(fEntries[0].unitPrice)
                     : getDefaultFuelPrice(targetFuel);
-                dashPrice.value = toDisplayPricePerVol(latestPLiter).toFixed(2);
-                dashPrice.placeholder = fmtNum(toDisplayPricePerVol(getDefaultFuelPrice(targetFuel)), 2);
+                dashPrice.value = toDisplayPricePerVol(latestPLiter, targetFuel).toFixed(2);
+                dashPrice.placeholder = fmtNum(toDisplayPricePerVol(getDefaultFuelPrice(targetFuel), targetFuel), 2);
             }
             const dashLt = document.getElementById('dash-entry-lt100');
             const spec = car.specs[targetFuel] || Object.values(car.specs)[0];
-            if (dashLt && spec) dashLt.placeholder = fmtNum(toDisplayCons(spec.combined), 1);
+            if (dashLt && spec) dashLt.placeholder = fmtNum(toDisplayCons(spec.combined, targetFuel), 1);
             if (addEntryMode === 'car_display') recalcCarDisplayPreview();
         }
 
@@ -4947,8 +5185,15 @@
             const isEn = state.lang !== 'tr';
             const r = getRegion();
             const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
+            const ev = isEvFuel(fuel);
             const sub = document.getElementById('trip-modal-sub');
             if (sub) sub.textContent = `${formatCarTitle(car)} • ${fuelDisplayName(fuel)}`;
+            const priceLbl = document.getElementById('trip-lbl-price');
+            if (priceLbl) {
+                priceLbl.textContent = ev
+                    ? tx(`kWh Fiyatı (${r.currency})`, `Price / kWh (${r.currency})`, `Preis / kWh (${r.currency})`, `Cena / kWh (${r.currency})`)
+                    : tx(`${r.volNameTr} Fiyatı (${r.currency})`, `Price / ${r.volNameEn} (${r.currency})`, `Preis / ${r.volNameDe} (${r.currency})`, `Cena / ${r.volNamePl} (${r.currency})`);
+            }
 
             const fuelEntries = getCarEntries(car.id, fuel);
             const priceInput = document.getElementById('trip-price-input');
@@ -4956,7 +5201,7 @@
                 const baseLiterPrice = (fuelEntries.length > 0 && Number(fuelEntries[0].unitPrice) > 0)
                     ? Number(fuelEntries[0].unitPrice)
                     : getDefaultFuelPrice(fuel);
-                priceInput.value = toDisplayPricePerVol(baseLiterPrice).toFixed(2);
+                priceInput.value = toDisplayPricePerVol(baseLiterPrice, fuel).toFixed(2);
             }
             updateTripCalc();
             const m = document.getElementById('trip-calc-modal');
@@ -5021,12 +5266,13 @@
             });
 
             const r = getRegion();
+            const ev = isEvFuel(fuel);
             const rawDistDisplay = Math.max(0, parseFloat(document.getElementById('trip-distance-input')?.value) || 0);
             const isRound = !!document.getElementById('trip-roundtrip-chk')?.checked;
             const totalDistDisplay = isRound ? rawDistDisplay * 2 : rawDistDisplay;
             const totalKm = fromDisplayDist(totalDistDisplay);
             const rawPricePerVol = Math.max(0, parseFloat(document.getElementById('trip-price-input')?.value) || 0);
-            const unitPrice = fromDisplayPricePerVol(rawPricePerVol);
+            const unitPrice = fromDisplayPricePerVol(rawPricePerVol, fuel);
 
             const rateInfo = getTripConsumptionForFuel(car, fuel, tripCalcCond);
             const lt100 = rateInfo.lt100;
@@ -5038,8 +5284,8 @@
             const srcEl = document.getElementById('trip-rate-source');
             if (srcEl) {
                 srcEl.textContent = rateInfo.isReal
-                    ? tx(`Gerçek ortalaman: ${fmtCons(lt100)}`, `Your avg: ${fmtCons(lt100)}`, `Dein Schnitt: ${fmtCons(lt100)}`, `Twoja śr.: ${fmtCons(lt100)}`)
-                    : tx(`Fabrika verisi: ${fmtCons(lt100)}`, `Factory est: ${fmtCons(lt100)}`, `Werksangabe: ${fmtCons(lt100)}`, `Katalog: ${fmtCons(lt100)}`);
+                    ? tx(`Gerçek ortalaman: ${fmtCons(lt100, false, fuel)}`, `Your avg: ${fmtCons(lt100, false, fuel)}`, `Dein Schnitt: ${fmtCons(lt100, false, fuel)}`, `Twoja śr.: ${fmtCons(lt100, false, fuel)}`)
+                    : tx(`Fabrika verisi: ${fmtCons(lt100, false, fuel)}`, `Factory est: ${fmtCons(lt100, false, fuel)}`, `Werksangabe: ${fmtCons(lt100, false, fuel)}`, `Katalog: ${fmtCons(lt100, false, fuel)}`);
             }
 
             let lpgCompareHtml = '';
@@ -5083,8 +5329,8 @@
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${tx('Gerekli Yakıt', 'Fuel Needed', 'Kraftstoffbedarf', 'Potrzebne paliwo')}</p>
-                            <p class="text-sm font-black text-slate-900 dark:text-white">${fmtVol(litersNeeded, 1)}${tanksNeeded >= 1 ? ` <span class="text-[11px] font-bold text-slate-400">(${tanksNeeded.toFixed(1)} ${tx('depo', 'tank', 'Tank', 'baku')})</span>` : ''}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${ev ? tx('Gerekli Enerji', 'Energy Needed', 'Energiebedarf', 'Potrzebna energia') : tx('Gerekli Yakıt', 'Fuel Needed', 'Kraftstoffbedarf', 'Potrzebne paliwo')}</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">${fmtVol(litersNeeded, 1, fuel)}${tanksNeeded >= 1 ? ` <span class="text-[11px] font-bold text-slate-400">(${tanksNeeded.toFixed(1)} ${ev ? tx('şarj', 'charge', 'Ladung', 'ład.') : tx('depo', 'tank', 'Tank', 'baku')})</span>` : ''}</p>
                         </div>
                         <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] py-2 px-2">
                             <p class="text-[11px] font-semibold text-slate-500">${tx(r.distUnit === 'mi' ? 'Mil Maliyeti' : 'KM Maliyeti', r.distUnit === 'mi' ? 'Cost / Mi' : 'Cost / KM', `Kosten / ${r.distUnit}`, `Koszt / ${r.distUnit}`)}</p>
@@ -5093,12 +5339,14 @@
                     </div>
                     <div class="rounded-xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] px-3 py-2 flex items-center justify-between gap-2 text-xs">
                         <div class="min-w-0">
-                            <span class="font-bold text-slate-500">${tx(`1 Tam Depo (${fmtVol(tankCap, 0)}):`, `1 Full Tank (${fmtVol(tankCap, 0)}):`, `1 Volltank (${fmtVol(tankCap, 0)}):`, `1 Pełny bak (${fmtVol(tankCap, 0)}):`)}</span>
+                            <span class="font-bold text-slate-500">${ev
+                                ? tx(`1 Tam Şarj (${fmtVol(tankCap, 0, fuel)}):`, `1 Full Charge (${fmtVol(tankCap, 0, fuel)}):`, `1 Vollladung (${fmtVol(tankCap, 0, fuel)}):`, `1 Pełne ładowanie (${fmtVol(tankCap, 0, fuel)}):`)
+                                : tx(`1 Tam Depo (${fmtVol(tankCap, 0, fuel)}):`, `1 Full Tank (${fmtVol(tankCap, 0, fuel)}):`, `1 Volltank (${fmtVol(tankCap, 0, fuel)}):`, `1 Pełny bak (${fmtVol(tankCap, 0, fuel)}):`)}</span>
                             <strong class="text-slate-900 dark:text-white ml-1 whitespace-nowrap">~${fmtMoney(fullTankCost, 0)}</strong>
                             <span class="text-slate-400 mx-1">•</span>
                             <strong class="text-emerald-600 dark:text-emerald-400 whitespace-nowrap">~${fmtDist(fullTankRange)}</strong>
                         </div>
-                        <button type="button" onclick="closeTripCalcModal(); openEditSpecsModal('${car.id}');" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">${tx('Depo ✎', 'Tank ✎', 'Tank ✎', 'Bak ✎')}</button>
+                        <button type="button" onclick="closeTripCalcModal(); openEditSpecsModal('${car.id}');" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0">${ev ? tx('Batarya ✎', 'Battery ✎', 'Akku ✎', 'Bateria ✎') : tx('Depo ✎', 'Tank ✎', 'Tank ✎', 'Bak ✎')}</button>
                     </div>
                     ${lpgCompareHtml}
                 `;
@@ -5143,8 +5391,24 @@
             }
 
             const fName = fuelDisplayName(state.activeFuel);
+            const isEvActive = isEvFuel(state.activeFuel);
             const badgeEl = document.getElementById('gauge-fuel-badge');
             if (badgeEl) badgeEl.textContent = tx(`${fName} Ortalaması`, `${fName} Average`, `${fName} Schnitt`, `Średnia ${fName}`);
+            const heroUnitEl = document.getElementById('hero-avg-unit');
+            if (heroUnitEl) heroUnitEl.textContent = getConsUnit(state.activeFuel);
+
+            const emptyTitleEl = document.getElementById('empty-title');
+            const emptyDescEl = document.getElementById('empty-desc');
+            const emptyAddBtn = document.getElementById('empty-add-btn');
+            if (emptyTitleEl) emptyTitleEl.textContent = isEvActive
+                ? tx('Henüz Şarj Kaydı Yok', 'No Charge Records Yet', 'Noch keine Ladedaten', 'Brak wpisów ładowania')
+                : tx('Henüz Yakıt Kaydı Yok', 'No Fuel Records Yet', 'Noch keine Tankdaten', 'Brak wpisów paliwa');
+            if (emptyDescEl) emptyDescEl.textContent = isEvActive
+                ? tx('Aracın için ilk şarj kaydını girerek kWh/100 km tüketimini ve kilometre maliyetini anında görebilirsin.', 'Log your first charge to see kWh/100 km consumption and cost per distance instantly.', 'Trage deine erste Ladung ein, um Verbrauch (kWh/100 km) und Kosten sofort zu sehen.', 'Dodaj pierwsze ładowanie, aby od razu zobaczyć zużycie kWh/100 km i koszt.')
+                : tx('Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve km başına maliyetini anında görebilirsin.', 'Log your first refuel to see your average consumption and cost per distance instantly.', 'Trage deine erste Tankfüllung ein, um Verbrauch und Kosten sofort zu sehen.', 'Dodaj pierwsze tankowanie, aby od razu zobaczyć średnie spalanie i koszt.');
+            if (emptyAddBtn) emptyAddBtn.textContent = isEvActive
+                ? tx('+ İlk Şarj Kaydını Ekle', '+ Add First Charge', '+ Erste Ladung erfassen', '+ Dodaj pierwsze ładowanie')
+                : tx('+ İlk Yakıt Fişini Ekle', '+ Add First Refuel', '+ Erste Tankfüllung', '+ Dodaj pierwszy paragon');
 
             const entries = getCarEntries(car.id, state.activeFuel);
             const m = computeMetrics(entries);
@@ -5177,7 +5441,9 @@
                 setHeroGaugeVisual(0, 'var(--tide-ice)');
                 document.getElementById('hero-avg-lt').textContent = '--';
                 const heroStatusEl = document.getElementById('hero-status-text');
-                heroStatusEl.textContent = tx('İlk yakıt kaydı bekleniyor', 'Awaiting first fuel record', 'Warte auf erste Tankfüllung', 'Oczekiwanie na pierwsze tankowanie');
+                heroStatusEl.textContent = isEvActive
+                    ? tx('İlk şarj kaydı bekleniyor', 'Awaiting first charge record', 'Warte auf erste Ladung', 'Oczekiwanie na pierwsze ładowanie')
+                    : tx('İlk yakıt kaydı bekleniyor', 'Awaiting first fuel record', 'Warte auf erste Tankfüllung', 'Oczekiwanie na pierwsze tankowanie');
                 heroStatusEl.style.cssText = '';
                 document.getElementById('hero-cost-km').textContent = r.currencyPos === 'before' ? `${r.currency}--` : `-- ${r.currency}`;
                 document.getElementById('hero-total-km').textContent = `0 ${r.distUnit}`;
@@ -5224,19 +5490,21 @@
                             statusToneColor = 'var(--status-success)';
                             gaugeColor = 'var(--status-success)';
                             gaugeRatio = 0.38;
-                            heroStatusEl.textContent = r.consHigherBetter
-                                ? tx(`Topluluk ortalamasından +${dispCommDiff} ${r.consShort} yüksek`, `${dispCommDiff} ${r.consShort} above community (${dispCommRef})`, `${dispCommDiff} ${r.consShort} über Community`, `${dispCommDiff} ${r.consShort} powyżej społeczności`)
-                                : tx(`Topluluk ortalamasından ${dispCommDiff} ${r.consShort} düşük`, `${dispCommDiff} ${r.consShort} below community (${dispCommRef})`, `${dispCommDiff} ${r.consShort} unter Community`, `${dispCommDiff} ${r.consShort} poniżej społeczności`);
+                            heroStatusEl.textContent = isHigherBetterFuel(state.activeFuel)
+                                ? tx(`Topluluk ortalamasından +${dispCommDiff} ${getConsShort(state.activeFuel)} yüksek`, `${dispCommDiff} ${getConsShort(state.activeFuel)} above community (${dispCommRef})`, `${dispCommDiff} ${getConsShort(state.activeFuel)} über Community`, `${dispCommDiff} ${getConsShort(state.activeFuel)} powyżej społeczności`)
+                                : tx(`Topluluk ortalamasından ${dispCommDiff} ${getConsShort(state.activeFuel)} düşük`, `${dispCommDiff} ${getConsShort(state.activeFuel)} below community (${dispCommRef})`, `${dispCommDiff} ${getConsShort(state.activeFuel)} unter Community`, `${dispCommDiff} ${getConsShort(state.activeFuel)} poniżej społeczności`);
                         } else {
-                            heroStatusEl.textContent = tx(`İlk kayıt alındı · Topluluk: ${dispCommRef}`, `First fill saved · Community: ${dispCommRef}`, `Erste Tankung gespeichert · Community: ${dispCommRef}`, `Pierwszy wpis zapisany · Społeczność: ${dispCommRef}`);
+                            heroStatusEl.textContent = tx(`İlk kayıt alındı · Topluluk: ${dispCommRef}`, `First entry saved · Community: ${dispCommRef}`, `Erster Eintrag gespeichert · Community: ${dispCommRef}`, `Pierwszy wpis zapisany · Społeczność: ${dispCommRef}`);
                         }
                     } else {
-                        heroStatusEl.textContent = tx(
-                            'İlk verin kaydedildi · Yeni dolumlarla kendi ortalaman oluşur',
-                            'First entry saved · Your personal trend forms with new fills',
-                            'Erster Eintrag gespeichert · Dein Trend entsteht mit neuen Daten',
-                            'Pierwszy wpis zapisany · Trend pojawi się po kolejnych tankowaniach'
-                        );
+                        heroStatusEl.textContent = isEvActive
+                            ? tx('İlk şarj kaydedildi · Yeni şarjlarla kendi ortalaman oluşur', 'First charge saved · Your personal trend forms with new charges', 'Erste Ladung gespeichert · Dein Trend entsteht mit neuen Daten', 'Pierwsze ładowanie zapisane · Trend pojawi się po kolejnych')
+                            : tx(
+                                'İlk verin kaydedildi · Yeni dolumlarla kendi ortalaman oluşur',
+                                'First entry saved · Your personal trend forms with new fills',
+                                'Erster Eintrag gespeichert · Dein Trend entsteht mit neuen Daten',
+                                'Pierwszy wpis zapisany · Trend pojawi się po kolejnych tankowaniach'
+                            );
                     }
                 } else {
                     const latest = entries[0];
@@ -5246,29 +5514,37 @@
                     const ownDiffLt = latestLt - prevAvgLt;
                     const ownRel = prevAvgLt > 0 ? (ownDiffLt / prevAvgLt) : 0;
                     const dispOwnDiff = fmtNum(Math.abs(toDisplayCons(latestLt) - toDisplayCons(prevAvgLt)), 1);
+                    const cShort = getConsShort(state.activeFuel);
+                    const higherBetterNow = isHigherBetterFuel(state.activeFuel);
                     gaugeRatio = Math.max(0.18, Math.min(0.90, 0.50 + ownRel * 2.1));
 
                     if (Math.abs(ownDiffLt) < 0.05 || Math.abs(ownRel) <= 0.04) {
                         statusToneColor = 'var(--text-secondary)';
                         gaugeColor = 'var(--tide-peach)';
-                        heroStatusEl.textContent = tx(
-                            'Son dolum kendi ortalamanla dengeli',
-                            'Latest fill is steady with your average',
-                            'Letzte Füllung stabil im eigenen Schnitt',
-                            'Ostatnie tankowanie zgodne ze średnią'
-                        );
+                        heroStatusEl.textContent = isEvActive
+                            ? tx('Son şarj kendi ortalamanla dengeli', 'Latest charge is steady with your average', 'Letzte Ladung stabil im eigenen Schnitt', 'Ostatnie ładowanie zgodne ze średnią')
+                            : tx(
+                                'Son dolum kendi ortalamanla dengeli',
+                                'Latest fill is steady with your average',
+                                'Letzte Füllung stabil im eigenen Schnitt',
+                                'Ostatnie tankowanie zgodne ze średnią'
+                            );
                     } else if (ownDiffLt < 0) {
                         statusToneColor = 'var(--status-success)';
                         gaugeColor = 'var(--status-success)';
-                        heroStatusEl.textContent = r.consHigherBetter
-                            ? tx(`Son dolum kendi ortalamandan +${dispOwnDiff} ${r.consShort} iyi`, `Latest fill +${dispOwnDiff} ${r.consShort} better than avg`, `Letzte Füllung +${dispOwnDiff} ${r.consShort} besser`, `Ostatnie tankowanie +${dispOwnDiff} ${r.consShort} lepiej`)
-                            : tx(`Son dolum kendi ortalamandan ${dispOwnDiff} ${r.consShort} düşük`, `Latest fill ${dispOwnDiff} ${r.consShort} below your avg`, `Letzte Füllung ${dispOwnDiff} ${r.consShort} unter deinem Schnitt`, `Ostatnie tankowanie ${dispOwnDiff} ${r.consShort} poniżej średniej`);
+                        heroStatusEl.textContent = higherBetterNow
+                            ? tx(`Son dolum kendi ortalamandan +${dispOwnDiff} ${cShort} iyi`, `Latest fill +${dispOwnDiff} ${cShort} better than avg`, `Letzte Füllung +${dispOwnDiff} ${cShort} besser`, `Ostatnie tankowanie +${dispOwnDiff} ${cShort} lepiej`)
+                            : (isEvActive
+                                ? tx(`Son şarj kendi ortalamandan ${dispOwnDiff} ${cShort} düşük`, `Latest charge ${dispOwnDiff} ${cShort} below your avg`, `Letzte Ladung ${dispOwnDiff} ${cShort} unter Schnitt`, `Ostatnie ładowanie ${dispOwnDiff} ${cShort} poniżej średniej`)
+                                : tx(`Son dolum kendi ortalamandan ${dispOwnDiff} ${cShort} düşük`, `Latest fill ${dispOwnDiff} ${cShort} below your avg`, `Letzte Füllung ${dispOwnDiff} ${cShort} unter deinem Schnitt`, `Ostatnie tankowanie ${dispOwnDiff} ${cShort} poniżej średniej`));
                     } else {
                         statusToneColor = ownRel >= 0.12 ? 'var(--status-error)' : 'var(--status-warning)';
                         gaugeColor = ownRel >= 0.12 ? 'var(--status-error)' : 'var(--status-warning)';
-                        heroStatusEl.textContent = r.consHigherBetter
-                            ? tx(`Son dolum kendi ortalamandan -${dispOwnDiff} ${r.consShort} düşük`, `Latest fill -${dispOwnDiff} ${r.consShort} below avg`, `Letzte Füllung -${dispOwnDiff} ${r.consShort} darunter`, `Ostatnie tankowanie -${dispOwnDiff} ${r.consShort} poniżej`)
-                            : tx(`Son dolum kendi ortalamandan +${dispOwnDiff} ${r.consShort} yüksek`, `Latest fill +${dispOwnDiff} ${r.consShort} above your avg`, `Letzte Füllung +${dispOwnDiff} ${r.consShort} über deinem Schnitt`, `Ostatnie tankowanie +${dispOwnDiff} ${r.consShort} powyżej średniej`);
+                        heroStatusEl.textContent = higherBetterNow
+                            ? tx(`Son dolum kendi ortalamandan -${dispOwnDiff} ${cShort} düşük`, `Latest fill -${dispOwnDiff} ${cShort} below avg`, `Letzte Füllung -${dispOwnDiff} ${cShort} darunter`, `Ostatnie tankowanie -${dispOwnDiff} ${cShort} poniżej`)
+                            : (isEvActive
+                                ? tx(`Son şarj kendi ortalamandan +${dispOwnDiff} ${cShort} yüksek`, `Latest charge +${dispOwnDiff} ${cShort} above your avg`, `Letzte Ladung +${dispOwnDiff} ${cShort} über Schnitt`, `Ostatnie ładowanie +${dispOwnDiff} ${cShort} powyżej średniej`)
+                                : tx(`Son dolum kendi ortalamandan +${dispOwnDiff} ${cShort} yüksek`, `Latest fill +${dispOwnDiff} ${cShort} above your avg`, `Letzte Füllung +${dispOwnDiff} ${cShort} über deinem Schnitt`, `Ostatnie tankowanie +${dispOwnDiff} ${cShort} powyżej średniej`));
                     }
                 }
                 heroStatusEl.style.color = statusToneColor;
@@ -5325,15 +5601,15 @@
                         <h3 class="dm-section-title">${tx('Tüketim Özeti', 'Consumption Summary', 'Verbrauchsübersicht', 'Podsumowanie spalania')}</h3>
                         <div class="dm-surface divide-y divide-[var(--border-subtle)] px-4">
                             <div class="flex items-center justify-between py-3 text-[14px]">
-                                <span class="text-[var(--text-secondary)]">${tx('En ekonomik dolum', 'Best refuel', 'Sparsamste Füllung', 'Najniższe spalanie')}</span>
+                                <span class="text-[var(--text-secondary)]">${isEvActive ? tx('En ekonomik şarj', 'Best charge', 'Sparsamste Ladung', 'Najniższe zużycie') : tx('En ekonomik dolum', 'Best refuel', 'Sparsamste Füllung', 'Najniższe spalanie')}</span>
                                 <span class="font-medium text-[var(--text-primary)] tnum">${fmtCons(bestLt)}</span>
                             </div>
                             <div class="flex items-center justify-between py-3 text-[14px]">
-                                <span class="text-[var(--text-secondary)]">${r.consHigherBetter ? tx('En düşük dolum', 'Lowest refuel', 'Niedrigste Füllung', 'Najniższy wynik') : tx('En yüksek dolum', 'Highest refuel', 'Höchste Füllung', 'Najwyższe spalanie')}</span>
+                                <span class="text-[var(--text-secondary)]">${isHigherBetterFuel(state.activeFuel) ? tx('En düşük dolum', 'Lowest refuel', 'Niedrigste Füllung', 'Najniższy wynik') : (isEvActive ? tx('En yüksek şarj', 'Highest charge', 'Höchste Ladung', 'Najwyższe zużycie') : tx('En yüksek dolum', 'Highest refuel', 'Höchste Füllung', 'Najwyższe spalanie'))}</span>
                                 <span class="font-medium text-[var(--text-primary)] tnum">${fmtCons(worstLt)}</span>
                             </div>
                             <div class="flex items-center justify-between py-3 text-[14px]">
-                                <span class="text-[var(--text-secondary)]">${tx('Ortalama birim fiyat', 'Average unit price', 'Ø Literpreis', 'Średnia cena')}</span>
+                                <span class="text-[var(--text-secondary)]">${isEvActive ? tx('Ortalama kWh fiyatı', 'Average kWh price', 'Ø kWh-Preis', 'Średnia cena kWh') : tx('Ortalama birim fiyat', 'Average unit price', 'Ø Literpreis', 'Średnia cena')}</span>
                                 <span class="font-medium text-[var(--text-primary)] tnum">${fmtPricePerVol(avgUnitPrice)}</span>
                             </div>
                         </div>
@@ -5364,21 +5640,22 @@
                         </div>
                     `;
                 }
+                const lastChargeBadge = last.chargeType ? ` · ${chargeTypeLabel(last.chargeType)}` : '';
                 cards.push(`
                     <div class="space-y-2.5">
                         <div class="flex items-baseline justify-between">
-                            <h3 class="dm-section-title">${tx('Son Dolum', 'Last Refuel', 'Letzte Tankfüllung', 'Ostatnie tankowanie')}</h3>
+                            <h3 class="dm-section-title">${isEvActive ? tx('Son Şarj', 'Last Charge', 'Letzte Ladung', 'Ostatnie ładowanie') : tx('Son Dolum', 'Last Refuel', 'Letzte Tankfüllung', 'Ostatnie tankowanie')}</h3>
                             <span class="text-[13px] text-[var(--text-secondary)]">${fmtHumanDate(last.date)}</span>
                         </div>
                         <div class="dm-surface p-4 space-y-3">
                             <div class="flex items-center justify-between gap-3">
                                 <div class="min-w-0">
-                                    <p class="text-[15px] font-medium text-[var(--text-primary)] truncate">${last.note ? escapeCommunityHtml(last.note) : fuelDisplayName(last.fuel)}</p>
-                                    <p class="text-[13px] text-[var(--text-secondary)] tnum mt-0.5">${fmtVol(last.liters, 1)} · ${fmtDist(last.distanceKm)}</p>
+                                    <p class="text-[15px] font-medium text-[var(--text-primary)] truncate">${last.note ? escapeCommunityHtml(last.note) : fuelDisplayName(last.fuel)}${lastChargeBadge ? `<span class="text-[12.5px] font-normal text-[var(--text-secondary)]">${lastChargeBadge}</span>` : ''}</p>
+                                    <p class="text-[13px] text-[var(--text-secondary)] tnum mt-0.5">${fmtVol(last.liters, 1, last.fuel)} · ${fmtDist(last.distanceKm)}</p>
                                 </div>
                                 <div class="text-right shrink-0">
                                     <p class="text-[16px] font-semibold text-[var(--text-primary)] tnum">${fmtMoney(last.totalTl, 0)}</p>
-                                    <p class="text-[13px] text-[var(--text-secondary)] tnum mt-0.5">${fmtCons(lLt100)}</p>
+                                    <p class="text-[13px] text-[var(--text-secondary)] tnum mt-0.5">${fmtCons(lLt100, false, last.fuel)}</p>
                                 </div>
                             </div>
                             ${prevLine}
@@ -5422,7 +5699,7 @@
                                 <div class="text-center">
                                     <p class="text-[32px] font-semibold text-[var(--text-primary)] leading-none tnum">${allCarEntries.length}</p>
                                     <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[11.5px] font-medium text-[var(--text-secondary)]">
-                                        ${tx('Kayıtlı Dolum', 'Logged Fills', 'Tankfüllungen', 'Tankowania')}
+                                        ${isCarEv(car) ? tx('Kayıtlı Şarj', 'Logged Charges', 'Ladevorgänge', 'Ładowania') : tx('Kayıtlı Dolum', 'Logged Fills', 'Tankfüllungen', 'Tankowania')}
                                     </span>
                                 </div>
                                 <svg width="22" height="44" viewBox="0 0 22 44" fill="none" class="text-[var(--border-subtle)] scale-x-[-1]" aria-hidden="true">
@@ -5631,12 +5908,36 @@
 
             const cityCount = entries.filter(e => e.condition === 'city').length;
             const hwyCount = entries.filter(e => e.condition === 'highway').length;
+            const isEv = isEvFuel(fuelKey);
+            let evChargeBreakdown = null;
+            if (isEv) {
+                const buckets = { home: { count: 0, kwh: 0, tl: 0 }, ac: { count: 0, kwh: 0, tl: 0 }, dc: { count: 0, kwh: 0, tl: 0 } };
+                sameFuelEntries.forEach(e => {
+                    const ct = ['home', 'ac', 'dc'].includes(e.chargeType) ? e.chargeType : 'ac';
+                    buckets[ct].count += 1;
+                    buckets[ct].kwh += Number(e.liters || 0);
+                    buckets[ct].tl += Number(e.totalTl || 0);
+                });
+                evChargeBreakdown = {};
+                ['home', 'ac', 'dc'].forEach(k => {
+                    if (buckets[k].count > 0) {
+                        evChargeBreakdown[k] = {
+                            count: buckets[k].count,
+                            totalKwh: Number(buckets[k].kwh.toFixed(1)),
+                            avgPricePerKwh: buckets[k].kwh > 0 ? Number((buckets[k].tl / buckets[k].kwh).toFixed(2)) : null
+                        };
+                    }
+                });
+            }
 
             return {
                 vehicle: `${car.year} ${car.brand} ${car.model}`,
                 fuel: fuelDisplayName(fuelKey),
                 fuelKey,
-                consUnit: r.consUnit,
+                isEv,
+                evChargeBreakdown,
+                consUnit: getConsUnit(fuelKey),
+                volUnit: getVolUnit(fuelKey),
                 currency: r.currency,
                 distUnit: r.distUnit,
                 entryCount: entries.length,
@@ -5658,15 +5959,15 @@
                         : 'Treat WLTP factory specs as a neutral lab reference and focus primarily on the driver’s own trend and seasonal/price conditions.'),
                 hasRealCommunity: hasLiveBench,
                 commLt,
-                userAvgDisplay: userAvgLt !== null ? Number(toDisplayCons(userAvgLt).toFixed(1)) : null,
-                factoryCombinedDisplay: Number(toDisplayCons(factoryLt).toFixed(1)),
-                communityAvgDisplay: commLt !== null ? Number(toDisplayCons(commLt).toFixed(1)) : null,
+                userAvgDisplay: userAvgLt !== null ? Number(toDisplayCons(userAvgLt, fuelKey).toFixed(1)) : null,
+                factoryCombinedDisplay: Number(toDisplayCons(factoryLt, fuelKey).toFixed(1)),
+                communityAvgDisplay: commLt !== null ? Number(toDisplayCons(commLt, fuelKey).toFixed(1)) : null,
                 vsFactoryPct,
                 vsCommunityPct,
                 costPerDistDisplay: m.costPerKm !== null ? Number(toDisplayCostPerDist(m.costPerKm).toFixed(2)) : null,
                 recentConsDeltaPct,
                 priceChangePct,
-                latestUnitPriceDisplay: latestUnitPrice !== null ? Number(toDisplayPricePerVol(latestUnitPrice).toFixed(2)) : null,
+                latestUnitPriceDisplay: latestUnitPrice !== null ? Number(toDisplayPricePerVol(latestUnitPrice, fuelKey).toFixed(2)) : null,
                 citySharePct: entries.length ? Math.round((cityCount / entries.length) * 100) : 0,
                 highwaySharePct: entries.length ? Math.round((hwyCount / entries.length) * 100) : 0,
                 totalDistDisplay: Math.round(toDisplayDist(m.totalKm || 0))
@@ -5708,19 +6009,25 @@
                     `Średnia ${ctx.userAvgDisplay} ${ctx.consUnit} (${ctx.costPerDistDisplay} ${ctx.currency}/${ctx.distUnit}). W miesiącu ${ctx.monthLabel} wynik jest ${tone === 'high' ? 'warty uwagi' : 'stabilny'}.`
                 );
 
-            const seasonDetail = ctx.seasonCode === 'winter'
-                ? tx(`${ctx.monthLabel} soğuğunda motor ve kış lastiği tüketimi %6–12 artırır; değerin makul.`, `Cold weather and winter tires in ${ctx.monthLabel} naturally add 6–12% fuel use.`, `Kälte & Winterreifen im ${ctx.monthLabel} erhöhen den Verbrauch um 6–12%.`, `Zima i opony zimowe w miesiącu ${ctx.monthLabel} naturalnie dodają 6–12%.`)
-                : ctx.seasonCode === 'summer'
-                    ? tx(`${ctx.monthLabel} sıcağında klima şehir içinde tüketimi %5–10 artırabilir.`, `Summer A/C in ${ctx.monthLabel} can add 5–10% in city driving.`, `Klimaanlage im ${ctx.monthLabel} kann in der Stadt 5–10% mehr kosten.`, `Klimatyzacja w miesiącu ${ctx.monthLabel} dodaje ok. 5–10% w mieście.`)
-                    : tx(`${ctx.monthLabel} ılıman havası verimli sürüş için ideal.`, `Mild ${ctx.monthLabel} weather is ideal for efficient driving.`, `Mildes ${ctx.monthLabel}-Wetter ist ideal für niedrigen Verbrauch.`, `Umiarkowana pogoda (${ctx.monthLabel}) sprzyja niskiemu spalaniu.`);
+            const seasonDetail = ctx.isEv
+                ? (ctx.seasonCode === 'winter'
+                    ? tx(`${ctx.monthLabel} soğuğunda batarya ve kabin ısıtması EV tüketimini %15–25 artırır; değerin normal.`, `Cold battery & cabin heating in ${ctx.monthLabel} naturally increase EV consumption by 15–25%.`, `Kälte & Kabinenheizung im ${ctx.monthLabel} erhöhen den EV-Verbrauch natürlich um 15–25%.`, `Mróz i ogrzewanie kabiny w miesiącu ${ctx.monthLabel} zwiększają zużycie EV o 15–25%.`)
+                    : ctx.seasonCode === 'summer'
+                        ? tx(`${ctx.monthLabel} sıcağında klima şehir içinde menzili %5–10 etkileyebilir.`, `Summer A/C in ${ctx.monthLabel} can reduce range by 5–10% in city traffic.`, `Klimaanlage im ${ctx.monthLabel} kann die Reichweite um 5–10% senken.`, `Klimatyzacja w miesiącu ${ctx.monthLabel} zmniejsza zasięg o ok. 5–10%.`)
+                        : tx(`${ctx.monthLabel} ılıman havası batarya verimliliği ve maksimum menzil için ideal.`, `Mild ${ctx.monthLabel} temperatures are ideal for EV battery efficiency and range.`, `Mildes ${ctx.monthLabel}-Wetter ist ideal für maximale EV-Reichweite.`, `Umiarkowana pogoda (${ctx.monthLabel}) jest idealna dla wydajności baterii EV.`))
+                : (ctx.seasonCode === 'winter'
+                    ? tx(`${ctx.monthLabel} soğuğunda motor ve kış lastiği tüketimi %6–12 artırır; değerin makul.`, `Cold weather and winter tires in ${ctx.monthLabel} naturally add 6–12% fuel use.`, `Kälte & Winterreifen im ${ctx.monthLabel} erhöhen den Verbrauch um 6–12%.`, `Zima i opony zimowe w miesiącu ${ctx.monthLabel} naturalnie dodają 6–12%.`)
+                    : ctx.seasonCode === 'summer'
+                        ? tx(`${ctx.monthLabel} sıcağında klima şehir içinde tüketimi %5–10 artırabilir.`, `Summer A/C in ${ctx.monthLabel} can add 5–10% in city driving.`, `Klimaanlage im ${ctx.monthLabel} kann in der Stadt 5–10% mehr kosten.`, `Klimatyzacja w miesiącu ${ctx.monthLabel} dodaje ok. 5–10% w mieście.`)
+                        : tx(`${ctx.monthLabel} ılıman havası verimli sürüş için ideal.`, `Mild ${ctx.monthLabel} weather is ideal for efficient driving.`, `Mildes ${ctx.monthLabel}-Wetter ist ideal für niedrigen Verbrauch.`, `Umiarkowana pogoda (${ctx.monthLabel}) sprzyja niskiemu spalaniu.`));
 
             const priceDetail = ctx.priceChangePct === null
-                ? tx(`Son birim fiyat ${ctx.latestUnitPriceDisplay} ${ctx.currency}; 2+ dolumda trend açılır.`, `Latest price ${ctx.latestUnitPriceDisplay} ${ctx.currency}; trend starts at 2+ fills.`, `Letzter Preis: ${ctx.latestUnitPriceDisplay} ${ctx.currency}.`, `Ostatnia cena: ${ctx.latestUnitPriceDisplay} ${ctx.currency}.`)
+                ? tx(`Son birim fiyat ${ctx.latestUnitPriceDisplay} ${ctx.currency}; 2+ kayıtta trend açılır.`, `Latest price ${ctx.latestUnitPriceDisplay} ${ctx.currency}; trend starts at 2+ entries.`, `Letzter Preis: ${ctx.latestUnitPriceDisplay} ${ctx.currency}.`, `Ostatnia cena: ${ctx.latestUnitPriceDisplay} ${ctx.currency}.`)
                 : ctx.priceChangePct > 1.5
                     ? tx(`Birim fiyat +%${ctx.priceChangePct} arttı; bu da ${ctx.distUnit} maliyetini yükseltti.`, `Unit price rose +${ctx.priceChangePct}%, lifting cost per ${ctx.distUnit}.`, `Preis stieg um +${ctx.priceChangePct}% (höhere ${ctx.distUnit}-Kosten).`, `Cena wzrosła o +${ctx.priceChangePct}%, podnosząc koszt za ${ctx.distUnit}.`)
                     : ctx.priceChangePct < -1.5
                         ? tx(`Birim fiyat %${Math.abs(ctx.priceChangePct)} geriledi; ${ctx.distUnit} maliyetin rahatladı.`, `Unit price dropped ${Math.abs(ctx.priceChangePct)}%, easing cost per ${ctx.distUnit}.`, `Preis sank um ${Math.abs(ctx.priceChangePct)}% (günstiger pro ${ctx.distUnit}).`, `Cena spadła o ${Math.abs(ctx.priceChangePct)}%, obniżając koszt za ${ctx.distUnit}.`)
-                        : tx(`Birim fiyat (${ctx.latestUnitPriceDisplay} ${ctx.currency}) kayıtlar boyunca stabil.`, `Fuel price (${ctx.latestUnitPriceDisplay} ${ctx.currency}) stayed steady.`, `Preis (${ctx.latestUnitPriceDisplay} ${ctx.currency}) blieb stabil.`, `Cena (${ctx.latestUnitPriceDisplay} ${ctx.currency}) była stabilna.`);
+                        : tx(`Birim fiyat (${ctx.latestUnitPriceDisplay} ${ctx.currency}) kayıtlar boyunca stabil.`, `Unit price (${ctx.latestUnitPriceDisplay} ${ctx.currency}) stayed steady.`, `Preis (${ctx.latestUnitPriceDisplay} ${ctx.currency}) blieb stabil.`, `Cena (${ctx.latestUnitPriceDisplay} ${ctx.currency}) była stabilna.`);
 
             const benchDetail = ctx.hasRealCommunity && vc !== null
                 ? tx(
@@ -5737,9 +6044,13 @@
                 );
 
             const tips = [
-                ctx.seasonCode === 'winter'
-                    ? tx('Sabah 30–60 sn sonra düşük devirde yola çıkmak soğuk tüketimini azaltır.', 'Drive off gently after 30–60s instead of long idling in winter.', 'Im Winter nach 30–60s sanft losfahren statt lange im Stand zu warten.', 'Zimą ruszaj delikatnie po 30–60s zamiast długiego rozgrzewania.')
-                    : tx('Ayda bir lastik basıncı kontrolü tüketimi %3–5 düşürür.', 'Monthly tire pressure checks easily save 3–5% fuel.', 'Monatlicher Reifendruck-Check spart 3–5% Kraftstoff.', 'Comiesięczna kontrola ciśnienia opon oszczędza 3–5% paliwa.')
+                ctx.isEv
+                    ? (ctx.seasonCode === 'winter'
+                        ? tx('Şarjdayken kabini ön ısıtmak ve evde şarj oranını artırmak kış maliyetini belirgin düşürür.', 'Pre-conditioning the cabin while plugged in and charging more at home cuts winter EV costs.', 'Vorklimatisieren am Kabel und häufigeres Laden zuhause senkt die Winterkosten deutlich.', 'Wstępne nagrzewanie podczas ładowania i ładowanie w domu obniża koszty zimą.')
+                        : tx('Günlük kullanımda bataryayı %20–80 arası tutmak ve Ev/AC şarjı tercih etmek maliyeti düşürür.', 'Keeping daily charge between 20–80% and favoring Home/AC charging lowers cost per km.', 'Tägliches Laden zwischen 20–80% sowie Zuhause-/AC-Laden senkt die Kosten pro km.', 'Utrzymywanie 20–80% baterii i ładowanie w domu/AC znacznie obniża koszt jazdy.'))
+                    : (ctx.seasonCode === 'winter'
+                        ? tx('Sabah 30–60 sn sonra düşük devirde yola çıkmak soğuk tüketimini azaltır.', 'Drive off gently after 30–60s instead of long idling in winter.', 'Im Winter nach 30–60s sanft losfahren statt lange im Stand zu warten.', 'Zimą ruszaj delikatnie po 30–60s zamiast długiego rozgrzewania.')
+                        : tx('Ayda bir lastik basıncı kontrolü tüketimi %3–5 düşürür.', 'Monthly tire pressure checks easily save 3–5% fuel.', 'Monatlicher Reifendruck-Check spart 3–5% Kraftstoff.', 'Comiesięczna kontrola ciśnienia opon oszczędza 3–5% paliwa.'))
             ];
 
             return {
@@ -5972,13 +6283,24 @@
 
             const btnLt = document.getElementById('chart-mode-lt');
             const btnTl = document.getElementById('chart-mode-tl');
+            const activeDetailsFuel = detailsFuelFilter !== 'ALL' && supportedFuels.includes(detailsFuelFilter)
+                ? detailsFuelFilter
+                : (supportedFuels.includes(state.activeFuel) ? state.activeFuel : supportedFuels[0]);
+            const isEvDetails = isEvFuel(activeDetailsFuel);
             if (btnLt && btnTl) {
+                btnLt.textContent = getConsUnit(activeDetailsFuel);
                 btnLt.className = chartMode === 'lt'
                     ? 'px-3 py-1.5 rounded-[9px] text-[12.5px] dm-seg-active'
                     : 'px-3 py-1.5 rounded-[9px] text-[12.5px] dm-seg-idle';
                 btnTl.className = chartMode === 'tl'
                     ? 'px-3 py-1.5 rounded-[9px] text-[12.5px] dm-seg-active'
                     : 'px-3 py-1.5 rounded-[9px] text-[12.5px] dm-seg-idle';
+            }
+            const recHeadEl = document.getElementById('details-records-heading');
+            if (recHeadEl) {
+                recHeadEl.textContent = isEvDetails
+                    ? tx('Şarj Geçmişi', 'Charge History', 'Ladehistorie', 'Historia ładowań')
+                    : tx('Dolum Geçmişi', 'Refuel History', 'Tankhistorie', 'Historia tankowań');
             }
 
             const r = getRegion();
@@ -6019,13 +6341,13 @@
                     `;
                 } else {
                     const isDark = state.theme === 'dark';
-                    const higherBetter = chartMode === 'lt' && r.consHigherBetter;
+                    const higherBetter = chartMode === 'lt' && isHigherBetterFuel(activeDetailsFuel);
                     const recent = entries.slice(0, 8).reverse();
                     const vals = recent.map(e => chartMode === 'lt'
-                        ? toDisplayCons((e.liters / e.distanceKm) * 100)
+                        ? toDisplayCons((e.liters / e.distanceKm) * 100, e.fuel)
                         : toDisplayCostPerDist(e.totalTl / e.distanceKm));
                     const avgVal = (chartMode === 'lt' && m.avgLt !== null)
-                        ? toDisplayCons(m.avgLt)
+                        ? toDisplayCons(m.avgLt, activeDetailsFuel)
                         : ((chartMode === 'tl' && m.costPerKm !== null) ? toDisplayCostPerDist(m.costPerKm) : (vals.reduce((a, b) => a + b, 0) / vals.length));
                     const minVal = Math.min(...vals);
                     const maxVal = Math.max(...vals);
@@ -6366,8 +6688,9 @@
                 const estAvgLt = tankMetrics.avgLt || (tankSpec ? tankSpec.combined : 7.0);
                 const estFullCost = tankLt * latestPrice;
                 const estRangeKm = estAvgLt > 0 ? (tankLt / estAvgLt) * 100 : 0;
+                const isEvTank = isEvFuel(tankFuel);
                 const priceSourceLbl = tankEntries.length > 0
-                    ? tx('Son alış fiyatı', 'Last pump price', 'Letzter Preis', 'Ostatnia cena')
+                    ? (isEvTank ? tx('Son şarj fiyatı', 'Last charge price', 'Letzter kWh-Preis', 'Ostatnia cena kWh') : tx('Son alış fiyatı', 'Last pump price', 'Letzter Preis', 'Ostatnia cena'))
                     : tx('Tahmini fiyat', 'Estimated price', 'Schätzpreis', 'Szac. cena');
 
                 fullTankBox.innerHTML = `
@@ -6375,21 +6698,21 @@
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="w-7 h-7 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
-                                    <i data-lucide="fuel" class="w-3.5 h-3.5 stroke-[2]"></i>
+                                    <i data-lucide="${isEvTank ? 'zap' : 'fuel'}" class="w-3.5 h-3.5 stroke-[2]"></i>
                                 </span>
-                                <h3 class="dm-section-title leading-snug">${tx('Tam Depo & Menzil', 'Full Tank & Range', 'Volltank & Reichweite', 'Pełny bak i zasięg')}</h3>
+                                <h3 class="dm-section-title leading-snug">${isEvTank ? tx('Tam Şarj & Menzil', 'Full Charge & Range', 'Vollladung & Reichweite', 'Pełne ładowanie i zasięg') : tx('Tam Depo & Menzil', 'Full Tank & Range', 'Volltank & Reichweite', 'Pełny bak i zasięg')}</h3>
                                 <button type="button" onclick="openMetricInfo('full_tank')" aria-label="Bilgi" class="w-5 h-5 text-[var(--text-muted)] inline-flex items-center justify-center shrink-0">
                                     <i data-lucide="info" class="w-3.5 h-3.5 stroke-[1.75]"></i>
                                 </button>
                             </div>
                             <button type="button" onclick="openEditSpecsModal('${car.id}')" class="px-3 py-1 rounded-full bg-[var(--bg-elevated)] text-[12px] font-medium text-[var(--text-primary)] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <span class="tnum">${fmtVol(tankLt, 0)}</span>
+                                <span class="tnum">${fmtVol(tankLt, 0, tankFuel)}</span>
                                 <i data-lucide="pencil" class="w-3 h-3 text-[var(--text-secondary)]"></i>
                             </button>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <p class="text-[12px] text-[var(--text-secondary)]">${tx('Tam Depo', 'Full Tank', 'Volltank', 'Pełny bak')}</p>
+                                <p class="text-[12px] text-[var(--text-secondary)]">${isEvTank ? tx('Tam Şarj', 'Full Charge', 'Vollladung', 'Pełne ładowanie') : tx('Tam Depo', 'Full Tank', 'Volltank', 'Pełny bak')}</p>
                                 <p class="text-[26px] font-light tracking-[-0.02em] text-[var(--text-primary)] tnum leading-tight mt-1 whitespace-nowrap">~${fmtMoney(estFullCost, 0)}</p>
                             </div>
                             <div>
@@ -6399,7 +6722,7 @@
                         </div>
                         <div class="px-3.5 py-2 rounded-full bg-[var(--bg-elevated)]/70 flex items-center justify-between text-[12.5px]">
                             <span class="text-[var(--text-secondary)]">${priceSourceLbl} (${fuelDisplayName(tankFuel)})</span>
-                            <span class="font-medium text-[var(--text-primary)] tnum">${fmtPricePerVol(latestPrice)}</span>
+                            <span class="font-medium text-[var(--text-primary)] tnum">${fmtPricePerVol(latestPrice, tankFuel)}</span>
                         </div>
                     </div>
                 `;
@@ -6543,10 +6866,84 @@
                 }
             }
 
-            // LPG Tasarruf Sayacı & Amortisman Hesabı (TIDE Sade Bulut Kartı)
+            // LPG Tasarruf Sayacı & Amortisman Hesabı (veya EV Şarj Tipi Dağılımı Kartı)
             const lpgBox = document.getElementById('details-lpg-savings-container');
             if (lpgBox) {
-                if (!car.fuels.includes('LPG')) {
+                if (isCarEv(car)) {
+                    const evEntries = getCarEntries(car.id, 'Elektrik');
+                    if (evEntries.length === 0) {
+                        lpgBox.innerHTML = `
+                            <div class="dm-surface p-5 space-y-2.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
+                                        <i data-lucide="plug-zap" class="w-4 h-4 stroke-[2]"></i>
+                                    </span>
+                                    <h3 class="dm-section-title">${tx('Şarj Tipine Göre', 'By Charging Type', 'Nach Ladeart', 'Według typu ładowania')}</h3>
+                                </div>
+                                <p class="text-[13px] text-[var(--text-secondary)] leading-relaxed">${tx('Ev, AC ve DC Hızlı şarj kayıtların arttıkça kWh dağılımı ve ortalama kWh maliyetin burada otomatik görünür.', 'As you log Home, AC, and DC Fast charges, your kWh mix and average price per kWh appear here automatically.', 'Sobald du Zuhause-, AC- und DC-Ladungen erfasst, erscheinen hier Anteil und Ø kWh-Preis.', 'Gdy dodasz ładowania Dom, AC i DC, zobaczysz tu udział kWh i średni koszt.')}</p>
+                            </div>
+                        `;
+                    } else {
+                        const chargeDefs = [
+                            { key: 'home', label: tx('Ev Şarjı', 'Home', 'Zuhause', 'Dom'), color: 'var(--status-success)' },
+                            { key: 'ac', label: tx('AC Şarj', 'AC', 'AC', 'AC'), color: 'var(--tide-ice)' },
+                            { key: 'dc', label: tx('DC Hızlı', 'DC Fast', 'DC Schnell', 'DC Szybkie'), color: 'var(--tide-peach)' }
+                        ];
+                        const totalEvKwh = evEntries.reduce((s, e) => s + Number(e.liters || 0), 0);
+                        const stats = chargeDefs.map(def => {
+                            const sub = evEntries.filter(e => (['home', 'ac', 'dc'].includes(e.chargeType) ? e.chargeType : 'ac') === def.key);
+                            if (sub.length === 0) return null;
+                            const kwh = sub.reduce((s, e) => s + Number(e.liters || 0), 0);
+                            const tl = sub.reduce((s, e) => s + Number(e.totalTl || 0), 0);
+                            const avgPrice = kwh > 0 ? tl / kwh : 0;
+                            const sharePct = totalEvKwh > 0 ? Math.round((kwh / totalEvKwh) * 100) : 0;
+                            return { ...def, count: sub.length, kwh, tl, avgPrice, sharePct };
+                        }).filter(Boolean);
+
+                        const homeStat = stats.find(s => s.key === 'home');
+                        const dcStat = stats.find(s => s.key === 'dc');
+                        let insightPill = '';
+                        if (homeStat && dcStat && dcStat.avgPrice > homeStat.avgPrice * 1.15) {
+                            const ratio = (dcStat.avgPrice / Math.max(homeStat.avgPrice, 0.01)).toFixed(1);
+                            insightPill = `
+                                <div class="px-3.5 py-2.5 rounded-2xl bg-[var(--bg-elevated)]/70 text-[12.5px] text-[var(--text-secondary)] leading-snug">
+                                    ${tx(`Ev şarjın DC hızlı şarja göre kWh başına ~${ratio}× daha ekonomik.`, `Home charging is ~${ratio}× cheaper per kWh than DC Fast.`, `Zuhause-Laden ist pro kWh ~${ratio}× günstiger als DC Schnell.`, `Ładowanie w domu jest ~${ratio}× tańsze za kWh niż DC.`)}
+                                </div>
+                            `;
+                        }
+
+                        lpgBox.innerHTML = `
+                            <div class="dm-surface p-5 space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="w-8 h-8 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
+                                            <i data-lucide="plug-zap" class="w-4 h-4 stroke-[2]"></i>
+                                        </span>
+                                        <h3 class="dm-section-title leading-snug">${tx('Şarj Tipine Göre', 'By Charging Type', 'Nach Ladeart', 'Według typu ładowania')}</h3>
+                                    </div>
+                                    <span class="text-[12px] text-[var(--text-secondary)] tnum shrink-0">${fmtVol(totalEvKwh, 0, 'Elektrik')}</span>
+                                </div>
+                                <div class="space-y-3.5">
+                                    ${stats.map(st => `
+                                        <div class="space-y-1.5">
+                                            <div class="flex items-baseline justify-between gap-2 text-[13.5px]">
+                                                <span class="font-medium text-[var(--text-primary)]">${st.label} <span class="text-[12px] font-normal text-[var(--text-muted)]">· ${st.count} · ${fmtPct(st.sharePct)}</span></span>
+                                                <div class="flex items-baseline gap-2 shrink-0 tnum">
+                                                    <span class="font-semibold text-[var(--text-primary)]">${fmtMoney(st.avgPrice, 2)}/kWh</span>
+                                                    <span class="text-[12px] text-[var(--text-secondary)]">${fmtVol(st.kwh, 0, 'Elektrik')}</span>
+                                                </div>
+                                            </div>
+                                            <div class="h-2 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
+                                                <div class="h-full rounded-full transition-all" style="width:${Math.max(12, st.sharePct)}%; background:${st.color};"></div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                ${insightPill}
+                            </div>
+                        `;
+                    }
+                } else if (!car.fuels.includes('LPG')) {
                     lpgBox.innerHTML = '';
                 } else {
                     const lpgEntries = getCarEntries(car.id, 'LPG');
@@ -6791,18 +7188,19 @@
                     listBox.innerHTML = entries.map(e => {
                         const lt100 = (e.liters / e.distanceKm) * 100;
                         const tlKm = e.totalTl / e.distanceKm;
+                        const chargeTag = e.chargeType ? ` · ${chargeTypeLabel(e.chargeType)}` : '';
                         return `
                             <div class="px-4 py-3.5 flex items-center justify-between gap-3">
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-baseline gap-1.5 flex-wrap">
                                         <span class="text-[14.5px] font-medium text-[var(--text-primary)] whitespace-nowrap">${fmtHumanDate(e.date)}</span>
-                                        <span class="text-[12.5px] text-[var(--text-secondary)] whitespace-nowrap">· ${fuelDisplayName(e.fuel)}</span>
+                                        <span class="text-[12.5px] text-[var(--text-secondary)] whitespace-nowrap">· ${fuelDisplayName(e.fuel)}${chargeTag}</span>
                                     </div>
-                                    <p class="text-[12.5px] text-[var(--text-secondary)] mt-0.5 tnum leading-snug">${fmtVol(e.liters, 1)} · ${fmtDist(e.distanceKm)} · ${fmtMoney(e.totalTl, 0)}${e.note ? ` · ${escapeCommunityHtml(e.note)}` : ''}</p>
+                                    <p class="text-[12.5px] text-[var(--text-secondary)] mt-0.5 tnum leading-snug">${fmtVol(e.liters, 1, e.fuel)} · ${fmtDist(e.distanceKm)} · ${fmtMoney(e.totalTl, 0)}${e.note ? ` · ${escapeCommunityHtml(e.note)}` : ''}</p>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <div class="text-right">
-                                        <p class="text-[15px] font-semibold text-[var(--text-primary)] tnum whitespace-nowrap">${fmtCons(lt100, true)}</p>
+                                        <p class="text-[15px] font-semibold text-[var(--text-primary)] tnum whitespace-nowrap">${fmtCons(lt100, true, e.fuel)}</p>
                                         <p class="text-[12px] text-[var(--text-secondary)] tnum whitespace-nowrap">${fmtCostPerDist(tlKm)}</p>
                                     </div>
                                     <button onclick="deleteEntry('${e.id}')" aria-label="${tx('Kaydı Sil', 'Delete Record', 'Eintrag löschen', 'Usuń wpis')}" class="w-9 h-9 rounded-xl text-[var(--text-muted)] hover:text-[var(--status-error)] flex items-center justify-center">
@@ -7473,8 +7871,8 @@
                 const fuelsTxt = (car.fuels || ['Benzin']).map(fuelDisplayName).join(' · ');
                 const specRows = Object.entries(car.specs || {}).map(([f, sp]) => `
                     <div class="flex items-center justify-between py-2.5 text-[13.5px]">
-                        <span class="text-[var(--text-secondary)]">${fuelDisplayName(f)} (${tx('Ş.İçi / Karma / Ş.Dışı', 'City / Comb / Hwy', 'Stadt / Komb / Auto', 'Miasto / Miesz / Trasa')})</span>
-                        <span class="font-medium text-[var(--text-primary)] tnum">${fmtNum(toDisplayCons(sp.city), 1)} / ${fmtNum(toDisplayCons(sp.combined), 1)} / ${fmtNum(toDisplayCons(sp.highway), 1)}</span>
+                        <span class="text-[var(--text-secondary)]">${fuelDisplayName(f)} (${getConsUnit(f)})</span>
+                        <span class="font-medium text-[var(--text-primary)] tnum">${fmtNum(toDisplayCons(sp.city, f), 1)} / ${fmtNum(toDisplayCons(sp.combined, f), 1)} / ${fmtNum(toDisplayCons(sp.highway, f), 1)}</span>
                     </div>
                 `).join('');
                 bodyEl.innerHTML = `
@@ -7550,14 +7948,15 @@
                 } else {
                     histList.innerHTML = activeEntries.map(e => {
                         const lt100 = (e.liters / e.distanceKm) * 100;
+                        const cTag = e.chargeType ? ` · ${chargeTypeLabel(e.chargeType)}` : '';
                         return `
                             <div class="flex items-center justify-between px-4 py-3.5 text-[14px]">
                                 <div class="min-w-0">
-                                    <p class="font-medium text-[var(--text-primary)] truncate">${fmtHumanDate(e.date)} <span class="text-[12.5px] font-normal text-[var(--text-secondary)]">· ${fuelDisplayName(e.fuel)}</span></p>
-                                    <p class="text-[12.5px] text-[var(--text-secondary)] tnum mt-0.5">${fmtDist(e.distanceKm)} · ${fmtVol(e.liters, 1)}</p>
+                                    <p class="font-medium text-[var(--text-primary)] truncate">${fmtHumanDate(e.date)} <span class="text-[12.5px] font-normal text-[var(--text-secondary)]">· ${fuelDisplayName(e.fuel)}${cTag}</span></p>
+                                    <p class="text-[12.5px] text-[var(--text-secondary)] tnum mt-0.5">${fmtDist(e.distanceKm)} · ${fmtVol(e.liters, 1, e.fuel)}</p>
                                 </div>
                                 <div class="text-right shrink-0 ml-3">
-                                    <p class="font-semibold text-[var(--text-primary)] tnum">${fmtNum(toDisplayCons(lt100), 1)} <span class="text-[11px] font-normal text-[var(--text-secondary)]">${getRegion().consUnit}</span></p>
+                                    <p class="font-semibold text-[var(--text-primary)] tnum">${fmtNum(toDisplayCons(lt100, e.fuel), 1)} <span class="text-[11px] font-normal text-[var(--text-secondary)]">${getConsUnit(e.fuel)}</span></p>
                                     <p class="text-[12.5px] text-[var(--text-secondary)] tnum mt-0.5">${fmtMoney(e.totalTl, 0)}</p>
                                 </div>
                             </div>
@@ -7707,9 +8106,11 @@
             const condition = document.getElementById('entry-condition').value;
             const note = document.getElementById('entry-note').value.trim();
 
-            const unitPrice = Number(fromDisplayPricePerVol(rawPricePerVol).toFixed(4));
-            const liters = Number(fromDisplayVol(rawVol).toFixed(2));
+            const unitPrice = Number(fromDisplayPricePerVol(rawPricePerVol, fuel).toFixed(4));
+            const liters = Number(fromDisplayVol(rawVol, fuel).toFixed(2));
             let distValKm = Number(fromDisplayDist(rawDist).toFixed(1));
+            const evEntry = isEvFuel(fuel);
+            const evChargeType = evEntry ? (window._selectedChargeType || 'ac') : undefined;
 
             const prevEntries = getCarEntries(car.id, fuel);
             const prevAvg = computeMetrics(prevEntries).avgLt;
@@ -7723,10 +8124,12 @@
                 if (earlierOdoEntries.length > 0 && distValKm > earlierOdoEntries[0].odometerKm) {
                     const odo = Math.round(distValKm);
                     distValKm = Math.round(odo - earlierOdoEntries[0].odometerKm);
-                    state.entries.unshift({
+                    const rec = {
                         id: 'ent_' + Date.now(), carId: car.id, fuel, date, unitPrice, liters, totalTl,
                         distanceKm: distValKm, odometerKm: odo, condition, note
-                    });
+                    };
+                    if (evChargeType) rec.chargeType = evChargeType;
+                    state.entries.unshift(rec);
                 } else {
                     showToast(isEn
                         ? 'No earlier odometer record for this date — switch to Trip distance for past fills.'
@@ -7735,10 +8138,12 @@
                 }
             } else {
                 distValKm = Math.max(1, Math.round(distValKm));
-                state.entries.unshift({
+                const rec = {
                     id: 'ent_' + Date.now(), carId: car.id, fuel, date, unitPrice, liters, totalTl,
                     distanceKm: distValKm, condition, note
-                });
+                };
+                if (evChargeType) rec.chargeType = evChargeType;
+                state.entries.unshift(rec);
             }
 
             const newLt100 = distValKm > 0 ? (liters / distValKm) * 100 : null;
@@ -7762,10 +8167,14 @@
             syncMyCommunityBenchmark();
             if (stayOnForm) {
                 selectFormFuel(fuel);
-                showToast(isEn ? 'Saved! Ready for your next receipt.' : 'Fiş kaydedildi! Bir sonraki fişi girebilirsin.');
+                showToast(evEntry
+                    ? tx('Şarj kaydedildi! Bir sonraki kaydı girebilirsin.', 'Charge saved! Ready for your next entry.', 'Ladung gespeichert! Bereit für den nächsten Eintrag.', 'Ładowanie zapisane! Możesz dodać kolejne.')
+                    : (isEn ? 'Saved! Ready for your next receipt.' : 'Fiş kaydedildi! Bir sonraki fişi girebilirsin.'));
             } else {
                 switchTab('dashboard');
-                showToast(isEn ? 'Refuel saved & consumption updated!' : 'Yakıt fişi kaydedildi ve tüketim hesaplandı!');
+                showToast(evEntry
+                    ? tx('Şarj kaydedildi ve tüketim hesaplandı!', 'Charge saved & consumption updated!', 'Ladung gespeichert & Verbrauch aktualisiert!', 'Ładowanie zapisane i zużycie zaktualizowane!')
+                    : (isEn ? 'Refuel saved & consumption updated!' : 'Yakıt fişi kaydedildi ve tüketim hesaplandı!'));
             }
         }
 
@@ -8061,8 +8470,12 @@
                 setAddEntryMode('manual');
 
                 const car = getActiveCar();
+                const isScannedEv = d.fuel === 'Elektrik' || d.volumeUnit === 'kWh' || isCarEv(car);
                 if (d.fuel && d.fuel !== 'unknown' && car?.fuels?.includes(d.fuel)) {
                     selectFormFuel(d.fuel);
+                }
+                if (isScannedEv && ['home', 'ac', 'dc'].includes(d.chargeType)) {
+                    selectChargeType(d.chargeType, false);
                 }
 
                 if (d.date) {
@@ -8070,18 +8483,20 @@
                     if (dateEl) dateEl.value = d.date;
                 }
 
-                // Birim dönüşümü (fiş Litre veya Galon olabilir)
+                // Birim dönüşümü (fiş Litre, Galon veya EV için kWh olabilir)
                 let dispVol = Number(d.liters) || 0;
                 let dispUnitPrice = Number(d.unitPrice) || 0;
                 const totalAmt = Number(d.totalAmount) || 0;
 
-                const isGal = r.volUnit === 'gal';
-                if (d.volumeUnit === 'gal' && !isGal) {
-                    dispVol = dispVol * L_PER_US_GAL;
-                    if (dispUnitPrice > 0) dispUnitPrice = dispUnitPrice / L_PER_US_GAL;
-                } else if (d.volumeUnit === 'L' && isGal) {
-                    dispVol = dispVol / L_PER_US_GAL;
-                    if (dispUnitPrice > 0) dispUnitPrice = dispUnitPrice * L_PER_US_GAL;
+                if (!isScannedEv) {
+                    const isGal = r.volUnit === 'gal';
+                    if (d.volumeUnit === 'gal' && !isGal) {
+                        dispVol = dispVol * L_PER_US_GAL;
+                        if (dispUnitPrice > 0) dispUnitPrice = dispUnitPrice / L_PER_US_GAL;
+                    } else if (d.volumeUnit === 'L' && isGal) {
+                        dispVol = dispVol / L_PER_US_GAL;
+                        if (dispUnitPrice > 0) dispUnitPrice = dispUnitPrice * L_PER_US_GAL;
+                    }
                 }
 
                 if (dispVol > 0 && totalAmt > 0 && dispUnitPrice <= 0) {
@@ -8107,7 +8522,7 @@
                 const summaryParts = [];
                 if (d.station) summaryParts.push(d.station);
                 if (d.fuel && d.fuel !== 'unknown') summaryParts.push(fuelDisplayName(d.fuel));
-                if (dispVol > 0) summaryParts.push(`${dispVol.toFixed(2)} ${r.volUnit}`);
+                if (dispVol > 0) summaryParts.push(`${dispVol.toFixed(2)} ${isScannedEv ? 'kWh' : r.volUnit}`);
                 if (totalAmt > 0) summaryParts.push(fmtMoney(totalAmt, 2));
 
                 const summaryStr = summaryParts.length ? ` (${summaryParts.join(' • ')})` : '';
@@ -8221,16 +8636,39 @@
             const fuelSys = document.getElementById(`${prefix}-man-fuel`).value;
             const lpgBox = document.getElementById(`${prefix}-man-lpg-box`);
             const primLabel = document.getElementById(`${prefix}-man-primary-label`);
+            const cityInp = document.getElementById(`${prefix}-man-city`);
+            const combInp = document.getElementById(`${prefix}-man-combined`);
+            const hwyInp = document.getElementById(`${prefix}-man-highway`);
             const isEn = state.lang !== 'tr';
             if (fuelSys === 'dual_lpg') {
                 lpgBox.classList.remove('hidden');
                 primLabel.textContent = isEn ? 'Petrol Factory Consumption (Lt/100km)' : 'Benzin Fabrika Tüketimi (Lt/100km)';
+                if (cityInp) cityInp.placeholder = '8.5';
+                if (combInp) combInp.placeholder = '6.8';
+                if (hwyInp) hwyInp.placeholder = '5.6';
             } else if (fuelSys === 'Motorin') {
                 lpgBox.classList.add('hidden');
                 primLabel.textContent = isEn ? 'Diesel Factory Consumption (Lt/100km)' : 'Motorin Fabrika Tüketimi (Lt/100km)';
+                if (cityInp) cityInp.placeholder = '6.2';
+                if (combInp) combInp.placeholder = '5.1';
+                if (hwyInp) hwyInp.placeholder = '4.4';
+            } else if (fuelSys === 'Elektrik') {
+                lpgBox.classList.add('hidden');
+                primLabel.textContent = tx(
+                    'Elektrik Fabrika Tüketimi (kWh/100 km)',
+                    'Electric Factory Consumption (kWh/100 km)',
+                    'Elektro Werksverbrauch (kWh/100 km)',
+                    'Katalogowe zużycie EV (kWh/100 km)'
+                );
+                if (cityInp) cityInp.placeholder = '13.5';
+                if (combInp) combInp.placeholder = '16.0';
+                if (hwyInp) hwyInp.placeholder = '18.8';
             } else {
                 lpgBox.classList.add('hidden');
                 primLabel.textContent = isEn ? 'Petrol Factory Consumption (Lt/100km)' : 'Benzin Fabrika Tüketimi (Lt/100km)';
+                if (cityInp) cityInp.placeholder = '8.5';
+                if (combInp) combInp.placeholder = '6.8';
+                if (hwyInp) hwyInp.placeholder = '5.6';
             }
         }
 
@@ -8455,24 +8893,33 @@
             const isEn = state.lang !== 'tr';
             preview.innerHTML = Object.entries(resolved.specs).map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
+                const ev = isEvFuel(fuel);
+                const unitFull = ev ? 'kWh/100 km' : 'Lt/100km';
+                const unitShort = ev ? 'kWh' : 'Lt';
+                const batBadge = ev && Number(engine.batteryKwh) > 0
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 dark:bg-cockpit-950/80 text-slate-700 dark:text-slate-200">${tx(`Batarya: ${engine.batteryKwh} kWh`, `Battery: ${engine.batteryKwh} kWh`, `Akku: ${engine.batteryKwh} kWh`, `Bateria: ${engine.batteryKwh} kWh`)}</span>`
+                    : '';
                 return `<div class="space-y-1.5">
-                    <p class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${isEn ? `${fName} Factory Average (Lt/100km)` : `${fName} Fabrika Ortalaması (Lt/100km)`}</p>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <p class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${isEn ? `${fName} Factory Average (${unitFull})` : `${fName} Fabrika Ortalaması (${unitFull})`}</p>
+                        ${batBadge}
+                    </div>
                     <div class="grid grid-cols-3 gap-1.5 text-center">
                         <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
                             <p class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
-                            <p class="text-base font-black text-slate-900 dark:text-white">${sp.city.toFixed(1)} Lt</p>
+                            <p class="text-base font-black text-slate-900 dark:text-white">${sp.city.toFixed(1)} ${unitShort}</p>
                         </div>
                         <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
                             <p class="text-xs font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
-                            <p class="text-base font-black text-amber-500">${sp.combined.toFixed(1)} Lt</p>
+                            <p class="text-base font-black text-amber-500">${sp.combined.toFixed(1)} ${unitShort}</p>
                         </div>
                         <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
                             <p class="text-xs font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
-                            <p class="text-base font-black text-emerald-500">${sp.highway.toFixed(1)} Lt</p>
+                            <p class="text-base font-black text-emerald-500">${sp.highway.toFixed(1)} ${unitShort}</p>
                         </div>
                     </div>
                 </div>`;
-            }).join('') + `<p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-1">${isEn ? '* Average values; may vary by manual/automatic transmission and driving conditions.' : '* Ortalama verilerdir; manuel/otomatik şanzıman ve sürüş koşullarına göre değişiklik gösterebilir.'}</p>`;
+            }).join('') + `<p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-1">${isEn ? '* Average values; may vary by temperature, speed, and driving conditions.' : '* Ortalama verilerdir; hava sıcaklığı, hız ve sürüş koşullarına göre değişiklik gösterebilir.'}</p>`;
         }
 
         function onSmartBrandChange() { const c = document.getElementById('smart-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartBrandChanged('smart'); }
@@ -8514,6 +8961,9 @@
                 fuels: resolved.fuels,
                 specs: resolved.specs
             };
+            if (Number(engine.batteryKwh) > 0 && resolved.fuels.includes('Elektrik')) {
+                newCar.tankCapacity = { Elektrik: Number(engine.batteryKwh) };
+            }
             if (nickEl) nickEl.value = '';
             state.cars.push(newCar);
             state.activeCarId = newCar.id;
@@ -8541,6 +8991,9 @@
                 fuels: resolved.fuels,
                 specs: resolved.specs
             };
+            if (Number(engine.batteryKwh) > 0 && resolved.fuels.includes('Elektrik')) {
+                newCar.tankCapacity = { Elektrik: Number(engine.batteryKwh) };
+            }
             if (nickEl) nickEl.value = '';
             state.cars = [newCar];
             state.activeCarId = newCar.id;
@@ -8667,15 +9120,19 @@
                 </label>` : ''}
             ` + Object.entries(car.specs).filter(([f]) => f !== 'LPG').map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
+                const ev = isEvFuel(fuel);
                 const tankVal = getCarTankCapacity(car, fuel);
+                const unitFull = ev ? 'kWh/100 km' : 'Lt/100km';
+                const capLbl = ev ? tx('Batarya:', 'Battery:', 'Akku:', 'Bateria:') : (isEn ? 'Tank:' : 'Depo:');
+                const capUnit = ev ? 'kWh' : 'Lt';
                 return `
                 <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <p class="text-xs font-extrabold text-emerald-500">${isEn ? `${fName} Reference Values (Lt/100km)` : `${fName} Referans Değerleri (Lt/100km)`}</p>
+                        <p class="text-xs font-extrabold text-emerald-500">${isEn ? `${fName} Reference Values (${unitFull})` : `${fName} Referans Değerleri (${unitFull})`}</p>
                         <div class="flex items-center gap-1">
-                            <label class="text-[11px] font-bold text-slate-500">${isEn ? 'Tank:' : 'Depo:'}</label>
+                            <label class="text-[11px] font-bold text-slate-500">${capLbl}</label>
                             <input type="number" step="1" min="10" max="200" id="edit-${fuel}-tank" value="${tankVal}" class="w-16 bg-white dark:bg-cockpit-950 rounded-lg px-2 py-1 text-xs font-black text-center">
-                            <span class="text-[11px] font-bold text-slate-400">Lt</span>
+                            <span class="text-[11px] font-bold text-slate-400">${capUnit}</span>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
