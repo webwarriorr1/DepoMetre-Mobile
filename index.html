@@ -570,10 +570,13 @@
 
                             <!-- Güncel Fiyat Kısayolu -->
                             <div class="space-y-1.5">
-                                <button type="button" id="btn-add-fetch-price" onclick="fetchLivePumpPriceForAddForm('manual')" class="tide-fetch-pill pressable whitespace-nowrap">
-                                    <i data-lucide="globe" class="w-3.5 h-3.5 stroke-[2.1]"></i>
-                                    <span id="lbl-add-fetch-price">Güncel fiyatı getir</span>
-                                </button>
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <button type="button" id="btn-add-fetch-price" onclick="fetchLivePumpPriceForAddForm('manual')" class="tide-fetch-pill pressable whitespace-nowrap">
+                                        <i data-lucide="globe" class="w-3.5 h-3.5 stroke-[2.1]"></i>
+                                        <span id="lbl-add-fetch-price">Güncel fiyatı getir</span>
+                                    </button>
+                                    <span id="add-fuel-price-quota-pill" class="text-[12px] font-normal text-[var(--text-secondary)] tnum whitespace-nowrap">Bu ay: 5/5</span>
+                                </div>
                                 <p id="add-fetch-price-note" class="hidden text-[11.5px] text-[var(--text-secondary)] leading-snug"></p>
                             </div>
 
@@ -665,10 +668,13 @@
                             </div>
 
                             <div class="space-y-1.5">
-                                <button type="button" id="btn-dash-fetch-price" onclick="fetchLivePumpPriceForAddForm('dash')" class="tide-fetch-pill pressable whitespace-nowrap">
-                                    <i data-lucide="globe" class="w-3.5 h-3.5 stroke-[2.1]"></i>
-                                    <span id="lbl-dash-fetch-price">Güncel fiyatı getir</span>
-                                </button>
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <button type="button" id="btn-dash-fetch-price" onclick="fetchLivePumpPriceForAddForm('dash')" class="tide-fetch-pill pressable whitespace-nowrap">
+                                        <i data-lucide="globe" class="w-3.5 h-3.5 stroke-[2.1]"></i>
+                                        <span id="lbl-dash-fetch-price">Güncel fiyatı getir</span>
+                                    </button>
+                                    <span id="dash-fuel-price-quota-pill" class="text-[12px] font-normal text-[var(--text-secondary)] tnum whitespace-nowrap">Bu ay: 5/5</span>
+                                </div>
                                 <p id="dash-fetch-price-note" class="hidden text-[11.5px] text-[var(--text-secondary)] leading-snug"></p>
                             </div>
 
@@ -4950,11 +4956,13 @@
             const btnDashFetch = document.getElementById('btn-dash-fetch-price');
             if (btnAddFetch) {
                 btnAddFetch.classList.toggle('hidden', ev);
-                if (btnAddFetch.parentElement) btnAddFetch.parentElement.classList.toggle('hidden', ev);
+                const wrap = btnAddFetch.closest('.space-y-1\\.5');
+                if (wrap) wrap.classList.toggle('hidden', ev);
             }
             if (btnDashFetch) {
                 btnDashFetch.classList.toggle('hidden', ev);
-                if (btnDashFetch.parentElement) btnDashFetch.parentElement.classList.toggle('hidden', ev);
+                const wrap = btnDashFetch.closest('.space-y-1\\.5');
+                if (wrap) wrap.classList.toggle('hidden', ev);
             }
 
             const setTextIf = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
@@ -5133,7 +5141,13 @@
                 if (!window.DepoMetreCloud?.fetchLiveFuelPricesAI) throw new Error('unavailable');
                 const apiCountry = r.code === 'EU' ? 'DE' : (r.code || 'TR');
                 const res = await window.DepoMetreCloud.fetchLiveFuelPricesAI({ country: apiCountry });
-                if (!res.ok || !res.data) throw new Error(res.code || res.error || 'failed');
+                if (res.quota) saveFuelPriceQuotaLocal(res.quota);
+                if (!res.ok || !res.data) {
+                    if (res.code === 'RATE_LIMIT') {
+                        saveFuelPriceQuotaLocal({ used: res.used || 5, limit: res.limit || 5, remaining: 0, period: 'month' });
+                    }
+                    throw new Error(res.code || res.error || 'failed');
+                }
 
                 const d = res.data;
                 let lpgDisp = Number(d.lpg) || 0;
@@ -5178,10 +5192,10 @@
                     const errCode = String(err?.message || '');
                     statusEl.textContent = errCode === 'RATE_LIMIT'
                         ? tx(
-                            'Aylık güncel fiyat getirme hakkın (3/ay) doldu (gelecek ay yenilenir). Pompa fiyatını elle girebilirsin.',
-                            'Monthly live price lookup limit (3/month) reached (resets next month). You can enter pump prices manually.',
-                            'Monatslimit für Preisabfragen (3/Monat) erreicht. Bitte Preise manuell eingeben.',
-                            'Osiągnięto miesięczny limit pobrań cen (3/mies.). Wpisz ceny ręcznie.'
+                            'Aylık güncel fiyat getirme hakkın (5/ay) doldu (gelecek ay yenilenir). Pompa fiyatını elle girebilirsin.',
+                            'Monthly live price lookup limit (5/month) reached (resets next month). You can enter pump prices manually.',
+                            'Monatslimit für Preisabfragen (5/Monat) erreicht. Bitte Preise manuell eingeben.',
+                            'Osiągnięto miesięczny limit pobrań cen (5/mies.). Wpisz ceny ręcznie.'
                         )
                         : tx(
                             'Güncel fiyatlar alınamadı, kutulara kendi pompa fiyatını yazabilirsin.',
@@ -7064,9 +7078,10 @@
                                 <div class="space-y-1.5">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="text-[12px] font-medium text-[var(--text-secondary)]">${tx(`Birim Fiyatlar (${r.currency}/${r.volUnit})`, `Unit Prices (${r.currency}/${r.volUnit})`, `Preise (${r.currency}/${r.volUnit})`, `Ceny (${r.currency}/${r.volUnit})`)}</span>
-                                        <button type="button" id="btn-lpg-fetch-prices" onclick="fetchLivePumpPricesForLpg()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--tide-ice-soft)] text-[12px] font-medium text-[var(--text-primary)] shrink-0">
+                                        <button type="button" id="btn-lpg-fetch-prices" onclick="fetchLivePumpPricesForLpg()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--tide-ice-soft)] text-[12px] font-medium text-[var(--text-primary)] shrink-0">
                                             <i data-lucide="globe" class="w-3 h-3 text-[var(--tide-ice)]"></i>
                                             <span>${tx('Güncel Fiyatları Getir', 'Fetch Live Prices', 'Aktuelle Preise laden', 'Pobierz ceny')}</span>
+                                            <span id="lpg-fuel-price-quota-pill" class="text-[11px] text-[var(--text-secondary)] tnum">(${readFuelPriceQuotaLocal().remaining}/${readFuelPriceQuotaLocal().limit})</span>
                                         </button>
                                     </div>
                                     <div class="grid grid-cols-2 gap-2.5">
@@ -8575,7 +8590,14 @@
         function saveReceiptQuotaLocal(quotaObj) {
             if (!quotaObj || typeof quotaObj.limit !== 'number') return;
             try {
+                let prev = {};
+                const raw = localStorage.getItem(AI_QUOTA_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.month === getCurrentUtcMonthKey()) prev = parsed;
+                }
                 const payload = {
+                    ...prev,
                     month: getCurrentUtcMonthKey(),
                     scan_receipt: {
                         used: Number(quotaObj.used) || 0,
@@ -8589,25 +8611,91 @@
             renderReceiptQuotaBadge();
         }
 
-        function renderReceiptQuotaBadge() {
-            const pill = document.getElementById('ai-receipt-quota-pill');
-            if (!pill) return;
-            const q = readReceiptQuotaLocal();
+        function readFuelPriceQuotaLocal() {
+            try {
+                const raw = localStorage.getItem(AI_QUOTA_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.month === getCurrentUtcMonthKey() && parsed.fuel_prices) {
+                        return parsed.fuel_prices;
+                    }
+                }
+            } catch (_) {}
+            return { used: 0, limit: 5, remaining: 5, period: 'month' };
+        }
+
+        function saveFuelPriceQuotaLocal(quotaObj) {
+            if (!quotaObj || typeof quotaObj.limit !== 'number') return;
+            try {
+                let prev = {};
+                const raw = localStorage.getItem(AI_QUOTA_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.month === getCurrentUtcMonthKey()) prev = parsed;
+                }
+                const payload = {
+                    ...prev,
+                    month: getCurrentUtcMonthKey(),
+                    fuel_prices: {
+                        used: Number(quotaObj.used) || 0,
+                        limit: Number(quotaObj.limit) || 5,
+                        remaining: Math.max(0, Number(quotaObj.remaining ?? (quotaObj.limit - (quotaObj.used || 0)))),
+                        period: quotaObj.period || 'month'
+                    }
+                };
+                localStorage.setItem(AI_QUOTA_STORAGE_KEY, JSON.stringify(payload));
+            } catch (_) {}
+            renderFuelPriceQuotaBadges();
+        }
+
+        function renderFuelPriceQuotaBadges() {
+            const q = readFuelPriceQuotaLocal();
             const rem = Math.max(0, Number(q.remaining));
-            const lim = Math.max(1, Number(q.limit) || 3);
-            pill.textContent = tx(
+            const lim = Math.max(1, Number(q.limit) || 5);
+            const label = tx(
                 `Bu ay: ${rem}/${lim}`,
                 `This month: ${rem}/${lim}`,
                 `Monat: ${rem}/${lim}`,
                 `Miesiąc: ${rem}/${lim}`
             );
-            if (rem <= 0) {
-                pill.className = 'text-[12px] font-medium text-[var(--status-error)] tnum whitespace-nowrap';
-            } else if (rem === 1) {
-                pill.className = 'text-[12px] font-medium text-[var(--status-warning)] tnum whitespace-nowrap';
-            } else {
-                pill.className = 'text-[12px] font-normal text-[var(--text-secondary)] tnum whitespace-nowrap';
+            const cls = rem <= 0
+                ? 'text-[12px] font-medium text-[var(--status-error)] tnum whitespace-nowrap'
+                : (rem === 1
+                    ? 'text-[12px] font-medium text-[var(--status-warning)] tnum whitespace-nowrap'
+                    : 'text-[12px] font-normal text-[var(--text-secondary)] tnum whitespace-nowrap');
+            ['add-fuel-price-quota-pill', 'dash-fuel-price-quota-pill'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = label;
+                el.className = cls;
+            });
+            const lpgPill = document.getElementById('lpg-fuel-price-quota-pill');
+            if (lpgPill) {
+                lpgPill.textContent = `(${rem}/${lim})`;
             }
+        }
+
+        function renderReceiptQuotaBadge() {
+            const pill = document.getElementById('ai-receipt-quota-pill');
+            if (pill) {
+                const q = readReceiptQuotaLocal();
+                const rem = Math.max(0, Number(q.remaining));
+                const lim = Math.max(1, Number(q.limit) || 3);
+                pill.textContent = tx(
+                    `Bu ay: ${rem}/${lim}`,
+                    `This month: ${rem}/${lim}`,
+                    `Monat: ${rem}/${lim}`,
+                    `Miesiąc: ${rem}/${lim}`
+                );
+                if (rem <= 0) {
+                    pill.className = 'text-[12px] font-medium text-[var(--status-error)] tnum whitespace-nowrap';
+                } else if (rem === 1) {
+                    pill.className = 'text-[12px] font-medium text-[var(--status-warning)] tnum whitespace-nowrap';
+                } else {
+                    pill.className = 'text-[12px] font-normal text-[var(--text-secondary)] tnum whitespace-nowrap';
+                }
+            }
+            renderFuelPriceQuotaBadges();
         }
 
         let _quotaSyncInFlight = false;
@@ -8618,6 +8706,9 @@
                 const res = await window.DepoMetreCloud.fetchAiQuotaStatus();
                 if (res.ok && res.data?.scan_receipt) {
                     saveReceiptQuotaLocal(res.data.scan_receipt);
+                }
+                if (res.ok && res.data?.fuel_prices) {
+                    saveFuelPriceQuotaLocal(res.data.fuel_prices);
                 }
             } catch (_) {
             } finally {
@@ -8656,7 +8747,13 @@
                 } else {
                     if (!window.DepoMetreCloud?.fetchLiveFuelPricesAI) throw new Error('unavailable');
                     const res = await window.DepoMetreCloud.fetchLiveFuelPricesAI({ country: apiCountry });
-                    if (!res.ok || !res.data) throw new Error(res.code || res.error || 'failed');
+                    if (res.quota) saveFuelPriceQuotaLocal(res.quota);
+                    if (!res.ok || !res.data) {
+                        if (res.code === 'RATE_LIMIT') {
+                            saveFuelPriceQuotaLocal({ used: res.used || 5, limit: res.limit || 5, remaining: 0, period: 'month' });
+                        }
+                        throw new Error(res.code || res.error || 'failed');
+                    }
                     d = res.data;
                     window._liveFuelPricesCache[apiCountry] = { ts: Date.now(), data: d };
                 }
@@ -8702,10 +8799,10 @@
                     noteEl.className = 'text-[11px] font-bold leading-snug -mt-1.5 text-rose-500';
                     noteEl.textContent = errCode === 'RATE_LIMIT'
                         ? tx(
-                            'Aylık fiyat getirme hakkın (3/ay) doldu (gelecek ay yenilenir). Fiyatı elle girebilirsin.',
-                            'Monthly price lookup limit (3/month) reached (resets next month). You can enter the price manually.',
-                            'Monatslimit für Preisabfragen (3/Monat) erreicht. Bitte Preis manuell eingeben.',
-                            'Osiągnięto miesięczny limit pobrań cen (3/mies.). Wpisz cenę ręcznie.'
+                            'Aylık fiyat getirme hakkın (5/ay) doldu (gelecek ay yenilenir). Fiyatı elle girebilirsin.',
+                            'Monthly price lookup limit (5/month) reached (resets next month). You can enter the price manually.',
+                            'Monatslimit für Preisabfragen (5/Monat) erreicht. Bitte Preis manuell eingeben.',
+                            'Osiągnięto miesięczny limit pobrań cen (5/mies.). Wpisz cenę ręcznie.'
                         )
                         : tx(
                             'Güncel fiyat alınamadı, kutuya kendi pompa fiyatını yazabilirsin.',
