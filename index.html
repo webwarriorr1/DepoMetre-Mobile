@@ -7473,17 +7473,20 @@
         }
 
         function isTextBlockedLocally(rawText) {
-            const map = { 'ç':'c','ğ':'g','ı':'i','İ':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u','ä':'a','ë':'e','ï':'i','ß':'s','ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ź':'z','ż':'z','0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s' };
-            const norm = String(rawText || '').toLowerCase()
-                .replace(/[çğıİöşüâîûäëïßąćęłńóśźż013457@$]/g, ch => map[ch] || ch)
+            const raw = String(rawText || '');
+            const map = { 'ç':'c','ğ':'g','ı':'i','İ':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u','ä':'a','ë':'e','ï':'i','ß':'s','ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ź':'z','ż':'z' };
+            const norm = raw.toLowerCase()
+                .replace(/[çğıİöşüâîûäëïßąćęłńóśźż]/g, ch => map[ch] || ch)
                 .replace(/[^a-z0-9]+/g, ' ')
                 .replace(/(.)\1{2,}/g, '$1')
                 .trim();
-            const compact = norm.replace(/\s+/g, '');
-            const hardWordRe = /(^|\s)(amk|aq|amq|mk|oc|o c|orospu|oruspu|siktir|sikim|sikem|sikerim|sikeyim|sikiyim|siktigim|pic|piclik|yarak|yarrak|gotveren|gotunu|ibne|pezevenk|kaltak|kahpe|fahise|gavat|amcik|tasak|tassak|boktan|ananisik|anani|bacini|fuck|fucking|shit|bitch|asshole|cunt|bastard|whore|slut|nigger|faggot|scheisse|arschloch|hurensohn|fotze|kurwa|chuj|jebac|pierdol|skurwysyn)(\s|$)/;
-            const compactRe = /(orospu|siktir|sikeyim|sikerim|pezevenk|gotveren|amcik|yarrak|hurensohn|motherfucker|skurwysyn)/;
-            const spamRe = /(^|\s)(betting|casino|kumar|bahis|slot|freespin|bonanza|deneme bonusu|escort|eskort|telegram kanal|kripto sinyal|forex sinyal)(\s|$)/;
-            return hardWordRe.test(norm) || compactRe.test(compact) || spamRe.test(norm);
+            const leetMap = { '0':'o','1':'i','3':'e','4':'a','5':'s','7':'t' };
+            const compactLeet = norm.replace(/[013457]/g, ch => leetMap[ch] || ch).replace(/\s+/g, '');
+            const hardWordRe = /(^|\s)(amk|aq|amq|orospu|oruspu|siktir|sikim|sikem|sikerim|sikeyim|sikiyim|siktigim|piclik|yarak|yarrak|gotveren|gotunu|ibne|pezevenk|kaltak|kahpe|fahise|gavat|amcik|tasak|tassak|ananisik|anani|bacini|fuck|fucking|shit|bitch|asshole|cunt|bastard|whore|slut|nigger|faggot|scheisse|arschloch|hurensohn|fotze|kurwa|chuj|jebac|pierdol|skurwysyn)(\s|$)/;
+            const trSlurRe = /(^|\s)(o\.?\s*ç\.?|oç)(\s|$)/i;
+            const compactRe = /(orospu|oruspu|siktir|sikeyim|sikerim|pezevenk|gotveren|amcik|yarrak|hurensohn|motherfucker|skurwysyn)/;
+            const spamRe = /(^|\s)(casino|kumar|bahis|freespin|deneme bonusu|escort|eskort|telegram kanal|kripto sinyal|forex sinyal)(\s|$)/;
+            return hardWordRe.test(norm) || trSlurRe.test(raw) || compactRe.test(compactLeet) || spamRe.test(norm);
         }
 
         async function handleAddCommunityPost(event) {
