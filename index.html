@@ -9,9 +9,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="DepoMetre">
     <meta name="application-name" content="DepoMetre">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon.png?v=5">
     <link rel="apple-touch-startup-image" href="splash/apple-splash-1290-2796.png">
     <link rel="apple-touch-startup-image" href="splash/apple-splash-1320-2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
     <link rel="apple-touch-startup-image" href="splash/apple-splash-1206-2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -24,7 +24,7 @@
     <link rel="apple-touch-startup-image" href="splash/apple-splash-1125-2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
     <link rel="apple-touch-startup-image" href="splash/apple-splash-828-1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
     <link rel="apple-touch-startup-image" href="splash/apple-splash-750-1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=4">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=5">
     <link rel="manifest" href="manifest.json">
     <title>DepoMetre — Akaryakıt ve Tüketim Takip</title>
     <script>
@@ -176,21 +176,25 @@
         <div class="splash-emblem-wrap">
             <div class="splash-emblem-halo"></div>
             <div class="splash-emblem">
-                <svg width="46" height="46" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                     <defs>
-                        <linearGradient id="dmBrandGold" x1="7" y1="6" x2="31" y2="30" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#F7D7B2"/>
-                            <stop offset="100%" stop-color="#DEA063"/>
+                        <linearGradient id="dmBrandGold" x1="5" y1="5" x2="32" y2="31" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F9DFC0"/>
+                            <stop offset="100%" stop-color="#DD9C5A"/>
                         </linearGradient>
                     </defs>
-                    <!-- Pompa gövdesi: sabit şampanya-kayısı marka hattı -->
-                    <path d="M8.5 29.5V9.5C8.5 7.84315 9.84315 6.5 11.5 6.5H18.5C20.1569 6.5 21.5 7.84315 21.5 9.5V29.5" fill="#F0B87F" fill-opacity="0.15" stroke="url(#dmBrandGold)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Taban çizgisi -->
-                    <line x1="6" y1="29.5" x2="24" y2="29.5" stroke="url(#dmBrandGold)" stroke-width="2.25" stroke-linecap="round"/>
+                    <!-- Dolgun pompa gövdesi -->
+                    <path d="M7.2 29.8V9.2C7.2 7.1 8.9 5.4 11 5.4H18.4C20.5 5.4 22.2 7.1 22.2 9.2V29.8" fill="#F0B87F" fill-opacity="0.17" stroke="url(#dmBrandGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Güçlü taban çizgisi -->
+                    <line x1="4.8" y1="29.8" x2="24.6" y2="29.8" stroke="url(#dmBrandGold)" stroke-width="2.9" stroke-linecap="round"/>
                     <!-- TIDE buz-mavisi sayaç ekranı -->
-                    <rect x="11.5" y="10" width="7" height="4.8" rx="1.4" fill="#9DB8D4" fill-opacity="0.94"/>
-                    <!-- Akıcı hortum ve tabanca -->
-                    <path d="M21.5 16.5H23.5C24.88 16.5 26 17.62 26 19V24.5C26 25.88 27.12 27 28.5 27C29.88 27 31 25.88 31 24.5V14.2C31 13.3 30.65 12.45 30 11.8L26.5 8.5" stroke="url(#dmBrandGold)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="10.8" y="9.5" width="7.8" height="5.4" rx="1.7" fill="#A5C0DC"/>
+                    <!-- Kesintisiz hortum -->
+                    <path d="M22.2 16.2H24C25.3 16.2 26.3 17.2 26.3 18.5V24.6C26.3 26.2 27.6 27.5 29.2 27.5C30.8 27.5 32.1 26.2 32.1 24.6V17.4" stroke="url(#dmBrandGold)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Net pompa tabancası + tetik + ağız -->
+                    <path d="M29.4 17.5V12.8C29.4 11.9 30.1 11.2 31 11.2H32.1C33 11.2 33.7 11.9 33.7 12.8V16.4C33.7 17.2 33 17.9 32.1 17.9H30.5" fill="url(#dmBrandGold)"/>
+                    <path d="M30.6 11.4L27.5 8.1" stroke="url(#dmBrandGold)" stroke-width="2.55" stroke-linecap="round"/>
+                    <rect x="30.6" y="13.2" width="1.7" height="3.1" rx="0.8" fill="#161D29"/>
                 </svg>
             </div>
         </div>
@@ -1137,10 +1141,13 @@
                 <div class="text-center space-y-1.5 pt-1">
                     <div class="w-14 h-14 rounded-[18px] flex items-center justify-center shadow-md mx-auto" style="background: linear-gradient(145deg, #2C4258 0%, #1C2B3C 58%, #141F2C 100%); border: 1px solid rgba(240, 184, 127, 0.24);">
                         <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                            <path d="M8.5 29.5V9.5C8.5 7.84315 9.84315 6.5 11.5 6.5H18.5C20.1569 6.5 21.5 7.84315 21.5 9.5V29.5" fill="#F0B87F" fill-opacity="0.15" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-                            <line x1="6" y1="29.5" x2="24" y2="29.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round"/>
-                            <rect x="11.5" y="10" width="7" height="4.8" rx="1.4" fill="#9DB8D4" fill-opacity="0.94"/>
-                            <path d="M21.5 16.5H23.5C24.88 16.5 26 17.62 26 19V24.5C26 25.88 27.12 27 28.5 27C29.88 27 31 25.88 31 24.5V14.2C31 13.3 30.65 12.45 30 11.8L26.5 8.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7.2 29.8V9.2C7.2 7.1 8.9 5.4 11 5.4H18.4C20.5 5.4 22.2 7.1 22.2 9.2V29.8" fill="#F0B87F" fill-opacity="0.17" stroke="#F0B87F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="4.8" y1="29.8" x2="24.6" y2="29.8" stroke="#F0B87F" stroke-width="2.9" stroke-linecap="round"/>
+                            <rect x="10.8" y="9.5" width="7.8" height="5.4" rx="1.7" fill="#A5C0DC"/>
+                            <path d="M22.2 16.2H24C25.3 16.2 26.3 17.2 26.3 18.5V24.6C26.3 26.2 27.6 27.5 29.2 27.5C30.8 27.5 32.1 26.2 32.1 24.6V17.4" stroke="#F0B87F" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M29.4 17.5V12.8C29.4 11.9 30.1 11.2 31 11.2H32.1C33 11.2 33.7 11.9 33.7 12.8V16.4C33.7 17.2 33 17.9 32.1 17.9H30.5" fill="#F0B87F"/>
+                            <path d="M30.6 11.4L27.5 8.1" stroke="#F0B87F" stroke-width="2.55" stroke-linecap="round"/>
+                            <rect x="30.6" y="13.2" width="1.7" height="3.1" rx="0.8" fill="#161D29"/>
                         </svg>
                     </div>
                     <h3 id="onb-welcome-title" class="text-[20px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">DepoMetre'ye Hoş Geldin</h3>
@@ -1414,10 +1421,13 @@
                 <div class="text-center space-y-2 pt-0.5">
                     <div class="w-12 h-12 rounded-[16px] flex items-center justify-center shadow-md mx-auto" style="background: linear-gradient(145deg, #2C4258 0%, #1C2B3C 58%, #141F2C 100%); border: 1px solid rgba(240, 184, 127, 0.24);">
                         <svg width="29" height="29" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                            <path d="M8.5 29.5V9.5C8.5 7.84315 9.84315 6.5 11.5 6.5H18.5C20.1569 6.5 21.5 7.84315 21.5 9.5V29.5" fill="#F0B87F" fill-opacity="0.15" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-                            <line x1="6" y1="29.5" x2="24" y2="29.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round"/>
-                            <rect x="11.5" y="10" width="7" height="4.8" rx="1.4" fill="#9DB8D4" fill-opacity="0.94"/>
-                            <path d="M21.5 16.5H23.5C24.88 16.5 26 17.62 26 19V24.5C26 25.88 27.12 27 28.5 27C29.88 27 31 25.88 31 24.5V14.2C31 13.3 30.65 12.45 30 11.8L26.5 8.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7.2 29.8V9.2C7.2 7.1 8.9 5.4 11 5.4H18.4C20.5 5.4 22.2 7.1 22.2 9.2V29.8" fill="#F0B87F" fill-opacity="0.17" stroke="#F0B87F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="4.8" y1="29.8" x2="24.6" y2="29.8" stroke="#F0B87F" stroke-width="2.9" stroke-linecap="round"/>
+                            <rect x="10.8" y="9.5" width="7.8" height="5.4" rx="1.7" fill="#A5C0DC"/>
+                            <path d="M22.2 16.2H24C25.3 16.2 26.3 17.2 26.3 18.5V24.6C26.3 26.2 27.6 27.5 29.2 27.5C30.8 27.5 32.1 26.2 32.1 24.6V17.4" stroke="#F0B87F" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M29.4 17.5V12.8C29.4 11.9 30.1 11.2 31 11.2H32.1C33 11.2 33.7 11.9 33.7 12.8V16.4C33.7 17.2 33 17.9 32.1 17.9H30.5" fill="#F0B87F"/>
+                            <path d="M30.6 11.4L27.5 8.1" stroke="#F0B87F" stroke-width="2.55" stroke-linecap="round"/>
+                            <rect x="30.6" y="13.2" width="1.7" height="3.1" rx="0.8" fill="#161D29"/>
                         </svg>
                     </div>
                     <div class="space-y-0.5 px-6">
@@ -1890,10 +1900,13 @@
             <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1C2028] rounded-[28px] w-full max-w-[360px] p-6 space-y-5 shadow-2xl modal-panel-anim text-center">
                 <div class="w-14 h-14 rounded-[18px] flex items-center justify-center shadow-md mx-auto" style="background: linear-gradient(145deg, #2C4258 0%, #1C2B3C 58%, #141F2C 100%); border: 1px solid rgba(240, 184, 127, 0.24);">
                     <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                        <path d="M8.5 29.5V9.5C8.5 7.84315 9.84315 6.5 11.5 6.5H18.5C20.1569 6.5 21.5 7.84315 21.5 9.5V29.5" fill="#F0B87F" fill-opacity="0.15" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-                        <line x1="6" y1="29.5" x2="24" y2="29.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round"/>
-                        <rect x="11.5" y="10" width="7" height="4.8" rx="1.4" fill="#9DB8D4" fill-opacity="0.94"/>
-                        <path d="M21.5 16.5H23.5C24.88 16.5 26 17.62 26 19V24.5C26 25.88 27.12 27 28.5 27C29.88 27 31 25.88 31 24.5V14.2C31 13.3 30.65 12.45 30 11.8L26.5 8.5" stroke="#F0B87F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.2 29.8V9.2C7.2 7.1 8.9 5.4 11 5.4H18.4C20.5 5.4 22.2 7.1 22.2 9.2V29.8" fill="#F0B87F" fill-opacity="0.17" stroke="#F0B87F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="4.8" y1="29.8" x2="24.6" y2="29.8" stroke="#F0B87F" stroke-width="2.9" stroke-linecap="round"/>
+                        <rect x="10.8" y="9.5" width="7.8" height="5.4" rx="1.7" fill="#A5C0DC"/>
+                        <path d="M22.2 16.2H24C25.3 16.2 26.3 17.2 26.3 18.5V24.6C26.3 26.2 27.6 27.5 29.2 27.5C30.8 27.5 32.1 26.2 32.1 24.6V17.4" stroke="#F0B87F" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M29.4 17.5V12.8C29.4 11.9 30.1 11.2 31 11.2H32.1C33 11.2 33.7 11.9 33.7 12.8V16.4C33.7 17.2 33 17.9 32.1 17.9H30.5" fill="#F0B87F"/>
+                        <path d="M30.6 11.4L27.5 8.1" stroke="#F0B87F" stroke-width="2.55" stroke-linecap="round"/>
+                        <rect x="30.6" y="13.2" width="1.7" height="3.1" rx="0.8" fill="#161D29"/>
                     </svg>
                 </div>
                 <div class="space-y-1.5">
