@@ -5,66 +5,133 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DepoMetre — Gizlilik Politikası ve Kullanım Koşulları</title>
     <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #EEF3F7;
+            --surface: #FFFFFF;
+            --elevated: #F4F7FA;
+            --text: #161A22;
+            --muted: #5F6878;
+            --border: rgba(22, 26, 34, 0.08);
+            --accent: #C97D38;
+            --btn-bg: #1E222A;
+            --btn-text: #FFFFFF;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #101216;
+                --surface: #1A1E26;
+                --elevated: #232833;
+                --text: #F2F4F8;
+                --muted: #9BA4B5;
+                --border: rgba(255, 255, 255, 0.08);
+                --accent: #F0B87F;
+                --btn-bg: #F0B87F;
+                --btn-text: #16191F;
+            }
+        }
+        * { box-sizing: border-box; }
         body {
             margin: 0;
-            padding: 24px 16px 48px;
-            background: #121417;
-            color: #E2E8F0;
+            padding: 28px 16px 56px;
+            background: var(--bg);
+            color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
             line-height: 1.65;
         }
         .wrap {
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto;
-            background: #1A1D22;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 24px;
-            padding: 28px 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 30px 24px;
+            box-shadow: 0 20px 44px -20px rgba(18, 28, 42, 0.16);
         }
-        h1 { margin: 0 0 6px; font-size: 24px; color: #FFFFFF; }
-        h2 { margin: 24px 0 8px; font-size: 16px; color: #34D399; }
-        p, li { font-size: 14px; color: #CBD5E1; }
-        ul { padding-left: 20px; }
-        .meta { font-size: 12px; color: #94A3B8; margin-bottom: 18px; }
+        h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
+        h2 { margin: 24px 0 8px; font-size: 16px; color: var(--accent); letter-spacing: -0.01em; }
+        p, li { font-size: 14px; color: var(--muted); }
+        strong { color: var(--text); }
+        ul { padding-left: 20px; margin: 8px 0; }
+        li { margin-bottom: 6px; }
+        .meta { font-size: 12.5px; color: var(--muted); margin: 0 0 18px; }
+        .callout {
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin: 14px 0;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+        a.inline { color: var(--accent); text-decoration: underline; }
         .back {
             display: inline-block;
             margin-top: 22px;
-            padding: 10px 16px;
-            border-radius: 12px;
-            background: #267D62;
-            color: #FFFFFF;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
             text-decoration: none;
-            font-weight: 700;
-            font-size: 13px;
+            font-weight: 600;
+            font-size: 13.5px;
         }
-        hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 28px 0; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
     </style>
 </head>
 <body>
     <div class="wrap">
-        <h1>DepoMetre — Gizlilik Politikası</h1>
-        <p class="meta">Son güncelleme: Aralık 2026 • DepoMetre Akaryakıt &amp; Tüketim Takip Uygulaması</p>
+        <h1>DepoMetre — Gizlilik Politikası ve Kullanım Koşulları</h1>
+        <p class="meta">Son güncelleme: Aralık 2026 • DepoMetre Akaryakıt, Elektrikli Araç (EV) &amp; Tüketim Takip Uygulaması</p>
 
-        <h2>1. Hangi Verileri Saklarız?</h2>
+        <div class="callout">
+            <strong>Kısa Özet:</strong> DepoMetre verilerinizi satmaz, üçüncü taraf reklam takipçileriyle paylaşmaz ve misafir modunda tüm verilerinizi yalnızca kendi cihazınızda tutar. Hesap açarsanız dilediğiniz an tek dokunuşla hesabınızı ve tüm verilerinizi kalıcı olarak silebilirsiniz.
+        </div>
+
+        <h2>1. Toplanan Veriler ve Saklama Yöntemi (KVKK &amp; GDPR)</h2>
         <ul>
-            <li><strong>Misafir Kullanım:</strong> Hesap oluşturmadan kullandığınızda araç bilgileriniz, yakıt dolum kayıtlarınız ve hatırlatıcılarınız yalnızca kendi cihazınızın yerel belleğinde (<code>localStorage</code>) saklanır.</li>
-            <li><strong>Bulut Yedekleme (İsteğe Bağlı):</strong> E-posta ve şifre ile hesap açtığınızda verileriniz, cihaz değişikliği veya silinme durumunda kaybolmaması için Supabase altyapısında yalnızca size özel erişim kurallarıyla (Row-Level Security) saklanır.</li>
-            <li><strong>Topluluk Katkısı (İsteğe Bağlı):</strong> Anonim veri katkısını açarsanız yalnızca araç modeli, yakıt türü ve ortalama tüketim değeriniz kimliğiniz gizlenerek topluluk ortalamasına eklenir. E-posta adresiniz asla diğer kullanıcılarla paylaşılmaz.</li>
+            <li><strong>Misafir Kullanım (Hesapsız):</strong> Hesap oluşturmadan kullandığınızda araç bilgileriniz, yakıt/şarj kayıtlarınız, bakım hatırlatıcılarınız ve tercihleriniz yalnızca cihazınızın yerel belleğinde (<code>localStorage</code>) saklanır; sunucularımıza gönderilmez.</li>
+            <li><strong>İsteğe Bağlı Bulut Yedekleme:</strong> E-posta ve şifre ile hesap açtığınızda verileriniz, cihaz değişikliği veya silinme durumunda kaybolmaması için <strong>Supabase</strong> bulut altyapısında yalnızca size özel erişim kurallarıyla (Row-Level Security — RLS) saklanır. Şifreniz tek yönlü kriptografik özet (hash) ile korunur, e-posta adresiniz asla diğer kullanıcılarla paylaşılmaz.</li>
+            <li><strong>İsteğe Bağlı Topluluk Katkısı:</strong> Anonim katkıyı açarsanız yalnızca araç modeli, yakıt/enerji türü ve ortalama tüketim değeriniz kimliğiniz gizlenerek topluluk ortalamasına eklenir. İstediğiniz zaman tek tıkla kapatabilir ve katkınızı silebilirsiniz.</li>
+            <li><strong>Geri Bildirim ve Şikayetler:</strong> Hata bildirimi veya topluluk içeriği şikayeti gönderdiğinizde, yalnızca inceleme amacıyla gönderdiğiniz mesaj ve temel teknik sürüm bilgisi saklanır.</li>
         </ul>
 
-        <h2>2. Verilerinizi Nasıl Kullanırız?</h2>
-        <p>Verileriniz yalnızca yakıt tüketiminizi, harcama trendlerinizi, LPG tasarrufunuzu ve bakım hatırlatıcılarınızı size göstermek için kullanılır. Verileriniz üçüncü taraf reklam ağlarına satılmaz veya paylaşılmaz.</p>
+        <h2>2. Yapay Zeka (Google Gemini API) ve Kamera / Galeri İzinleri</h2>
+        <ul>
+            <li><strong>AI Fiş / Şarj Ekranı Tarama:</strong> Kamera veya galeri izni yalnızca siz "Tara" butonuna bastığınızda kullanılır. Seçtiğiniz akaryakıt fişi veya EV şarj ekran görüntüsü, litre/kWh, birim fiyat ve tutarı otomatik okumak için şifreli bağlantı üzerinden geçici olarak <strong>Google Gemini API</strong> servisine iletilir. Görsel DepoMetre sunucularında saklanmaz ve model eğitimi için depolanmaz.</li>
+            <li><strong>AI Tüketim Yorumu ve Fabrika Verisi:</strong> Tüketim analizi veya manuel araç için fabrika verisi istediğinizde yalnızca araç modeli, yakıt/enerji türü, mevsim ve özet istatistik değerleri geçici olarak işlenir (e-posta, plaka veya kimlik bilginiz gönderilmez).</li>
+            <li><strong>Kullanım Kotaları:</strong> Adil kullanım ve hizmet sürekliliği için AI istekleri anonim cihaz/kullanıcı kimliği üzerinden aylık veya günlük limitlerle korunur.</li>
+        </ul>
 
-        <h2>3. Hesap ve Veri Silme Hakkı</h2>
-        <p>DepoMetre içinde <strong>Garajım → Bulut Yedekleme → Hesabı Sil</strong> adımlarını izleyerek hesabınızı ve buluttaki tüm verilerinizi (yedekler, topluluk notları, oylar ve anonim ortalamalar dahil) istediğiniz an tek dokunuşla kalıcı olarak silebilirsiniz.</p>
+        <h2>3. Topluluk Kuralları ve İçerik Moderasyonu</h2>
+        <ul>
+            <li>Sürücü Deneyimleri bölümünde saygılı, gerçek ve diğer sürücülere faydalı paylaşımlar esastır. Hakaret, nefret söylemi, spam, reklam, kişisel veri paylaşımı veya yanıltıcı içerik kesinlikle yasaktır.</li>
+            <li>Herhangi bir paylaşımı doğrudan gönderinin altındaki <strong>Bildir / Engelle</strong> butonundan anında şikayet edebilir, gizleyebilir veya ilgili yazarı kendi akışınızdan kalıcı olarak engelleyebilirsiniz. Bildirilen içerikler incelenerek kurallara aykırı olanlar kaldırılır.</li>
+        </ul>
 
-        <h2>4. Kullanım Koşulları</h2>
-        <p>Uygulamadaki fabrika verileri, menzil tahminleri ve LPG amortisman hesapları bilgilendirme amaçlı ortalamalardır; araç donanımı, sürüş tarzı ve pompa fiyatlarına göre değişiklik gösterebilir.</p>
+        <h2>4. Hesap ve Veri Silme Hakkı (Uygulama İçi ve Web/E-posta)</h2>
+        <ul>
+            <li><strong>Uygulama İçinden Anında Silme:</strong> DepoMetre içinde <strong>Garajım → Ayarlar ve Hesap → Hesabı Sil</strong> adımlarını izleyerek hesabınızı ve buluttaki tüm verilerinizi (yedekler, topluluk paylaşımları, oylar ve anonim ortalamalar dahil) tek dokunuşla kalıcı olarak silebilirsiniz.</li>
+            <li><strong>Uygulamayı Sildiyseniz (Web / E-posta Talebi):</strong> Hesabınıza artık cihazdan erişemiyorsanız, kayıtlı e-posta adresinizden <a class="inline" href="mailto:destek@depometre.app?subject=DepoMetre%20Hesap%20Silme%20Talebi">destek@depometre.app</a> adresine <em>"DepoMetre Hesap Silme Talebi"</em> konu başlığıyla e-posta göndererek tüm hesap ve bulut verilerinizin en geç 7 iş günü içinde kalıcı olarak silinmesini talep edebilirsiniz.</li>
+        </ul>
+
+        <h2>5. Kullanım Koşulları ve Marka Sorumluluk Reddi</h2>
+        <ul>
+            <li>Uygulamada sunulan fabrika tüketim verileri (WLTP/NEDC), tahmini menzil, yakıt/elektrik maliyeti, LPG tasarruf/amortisman hesapları ve yapay zeka yorumları yalnızca <strong>bilgilendirme amaçlı ortalamalardır</strong>; araç donanımı, lastik, hava sıcaklığı, sürüş tarzı ve güncel istasyon/tarife fiyatlarına göre farklılık gösterebilir.</li>
+            <li><strong>Ticari Marka Bildirimi:</strong> Uygulama içerisinde araç kataloğu veya istasyon/şarj ağı sınıflandırması amacıyla yer alan tüm otomobil markaları, model adları ve akaryakıt/şarj ağı isimleri (ör. Fiat, BMW, Tesla, Togg, Opet, Shell, Trugo, ZES vb.) ilgili hak sahiplerinin tescilli markalarıdır. Bu isimler yalnızca bilgilendirme ve sınıflandırma amacıyla kullanılmakta olup DepoMetre'nin bu markalarla herhangi bir resmi ortaklığı, sponsorluğu veya ticari bağı bulunmamaktadır.</li>
+        </ul>
+
+        <h2>6. İletişim ve Veri Sorumlusu</h2>
+        <p>Gizlilik haklarınız (6698 sayılı KVKK ve GDPR kapsamında bilgi talep etme, düzeltme, silme), teknik destek veya içerik bildirimleri için bize ulaşabilirsiniz: <a class="inline" href="mailto:destek@depometre.app">destek@depometre.app</a></p>
 
         <hr>
 
-        <h1>Privacy Policy (English Summary)</h1>
-        <p>DepoMetre stores your vehicles, fuel logs, and reminders locally on your device in Guest Mode. If you optionally create an account for Cloud Backup, your data is stored securely via Supabase with per-user Row-Level Security. Your email is never shared publicly. You can permanently delete your account and all cloud data anytime directly inside the app via <strong>Garage → Cloud Backup → Delete Account</strong>.</p>
+        <h1>Privacy Policy &amp; Terms (English Summary)</h1>
+        <p><strong>1. Local &amp; Cloud Data:</strong> In Guest Mode, all vehicles, fuel/EV charge logs, and reminders stay strictly on your device (<code>localStorage</code>). If you optionally create an account, your data is synced privately via Supabase with strict per-user Row-Level Security (RLS). Your email is never shared publicly and we do not sell your data.</p>
+        <p><strong>2. AI &amp; Camera/Photo Processing:</strong> Camera and gallery access are used only when you tap Scan. Receipt or EV charging screenshots and anonymized summary metrics are sent temporarily over HTTPS to Google Gemini API solely to extract values or generate insights; receipt photos are not stored on our servers.</p>
+        <p><strong>3. Community Moderation:</strong> You can report abusive/spam posts or block authors directly on any community post; reported items are hidden immediately and reviewed.</p>
+        <p><strong>4. Account &amp; Data Deletion:</strong> Delete your account and all cloud data anytime inside the app via <strong>Garage → Settings &amp; Account → Delete Account</strong>, or request deletion by emailing <a class="inline" href="mailto:destek@depometre.app?subject=DepoMetre%20Account%20Deletion%20Request">destek@depometre.app</a> from your registered email address (processed within 7 business days).</p>
+        <p><strong>5. Trademarks &amp; Estimates:</strong> All consumption specs, range estimates, and AI insights are informational. All vehicle brand, fuel station, and EV network names belong to their respective owners and are used purely for reference with no official affiliation.</p>
 
         <a class="back" href="./">← DepoMetre’ye Dön</a>
     </div>

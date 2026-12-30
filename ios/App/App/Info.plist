@@ -44,11 +44,11 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>DepoMetre, akaryakıt fişinizin fotoğrafını çekerek litre, birim fiyat ve tutarı otomatik doldurmak için kameranıza erişir.</string>
+	<string>DepoMetre, akaryakıt fişi veya elektrikli araç şarj faturanızın fotoğrafını çekerek miktar, birim fiyat ve tutarı otomatik doldurmak için kameranıza erişir.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>DepoMetre, galerinizdeki akaryakıt fişi fotoğraflarını okuyabilmek için fotoğraf arşivinize erişir.</string>
+	<string>DepoMetre, galerinizdeki akaryakıt fişi veya şarj uygulaması ekran görüntülerini okuyabilmek için fotoğraf arşivinize erişir.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>DepoMetre, çekilen akaryakıt fişi fotoğraflarını kaydetmek için izin ister.</string>
+	<string>DepoMetre, yıllık özet veya fiş görsellerini kaydetmek için fotoğraf arşivinize erişim ister.</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 </dict>

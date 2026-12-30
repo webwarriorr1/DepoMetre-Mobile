@@ -818,6 +818,7 @@
                             </select>
                             <button type="submit" id="comm-post-btn" class="h-9 px-5 rounded-full bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] text-[13px] font-semibold shrink-0">Paylaş</button>
                         </div>
+                        <p id="comm-rules-note" class="text-[11.5px] text-[var(--text-muted)] leading-snug">Saygılı ve faydalı sürüş deneyimleri paylaşın. Uygunsuz içerikler bildirilebilir veya gizlenebilir.</p>
                     </form>
 
                     <!-- Sosyal Akış Listesi -->
@@ -1689,6 +1690,58 @@
                 <div class="grid grid-cols-2 gap-2 pt-1">
                     <a id="privacy-full-link" href="privacy.html" target="_blank" rel="noopener" class="py-3 rounded-2xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 font-extrabold text-xs text-center">Tam Sayfada Aç</a>
                     <button type="button" id="privacy-close-btn" onclick="closePrivacyModal()" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs">Anladım</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 14B: TOPLULUK İÇERİĞİNİ BİLDİR / ENGELLE ==================== -->
+        <div id="community-report-modal" onclick="closeCommunityReportModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[74] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--status-error)] flex items-center justify-center shrink-0">
+                            <i data-lucide="flag" class="w-4 h-4 stroke-[2]"></i>
+                        </div>
+                        <h3 id="comm-report-title" class="text-[16px] font-semibold text-[var(--text-primary)] leading-snug">İçeriği Bildir veya Gizle</h3>
+                    </div>
+                    <button type="button" onclick="closeCommunityReportModal()" aria-label="Kapat" class="w-8 h-8 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p id="comm-report-excerpt" class="text-[12.5px] text-[var(--text-secondary)] bg-[var(--bg-elevated)]/75 rounded-2xl px-3.5 py-2.5 line-clamp-2"></p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="comm-rep-spam" onclick="selectCommunityReportReason('spam')" class="py-2.5 px-3 rounded-2xl text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)]">Spam / Reklam</button>
+                    <button type="button" id="comm-rep-abuse" onclick="selectCommunityReportReason('abuse')" class="py-2.5 px-3 rounded-2xl text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)]">Hakaret / Uygunsuz</button>
+                    <button type="button" id="comm-rep-misleading" onclick="selectCommunityReportReason('misleading')" class="py-2.5 px-3 rounded-2xl text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)]">Yanıltıcı Bilgi</button>
+                    <button type="button" id="comm-rep-other" onclick="selectCommunityReportReason('other')" class="py-2.5 px-3 rounded-2xl text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)]">Diğer</button>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <button type="button" id="comm-report-submit-btn" onclick="submitCommunityReport()" class="w-full dm-btn-primary rounded-full text-[14px]">Şikayet Et ve Gizle</button>
+                    <button type="button" id="comm-report-block-btn" onclick="blockCommunityAuthorFromModal()" class="w-full min-h-[42px] px-4 tide-btn-secondary text-[13px] pressable">Bu Kullanıcının Tüm Paylaşımlarını Gizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL 14C: AI FİŞ TARAMA İLK KULLANIM ONAYI ==================== -->
+        <div id="ai-consent-modal" onclick="closeAiConsentModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[74] hidden items-center justify-center p-4 modal-backdrop-anim">
+            <div onclick="event.stopPropagation()" class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl modal-panel-anim">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-full tide-ai-badge-icon flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-4 h-4 stroke-[2]"></i>
+                        </div>
+                        <h3 id="ai-consent-title" class="text-[16px] font-semibold text-[var(--text-primary)] leading-snug">AI Fiş Tarama İzni</h3>
+                    </div>
+                    <button type="button" onclick="closeAiConsentModal()" aria-label="Kapat" class="w-8 h-8 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p id="ai-consent-desc" class="text-[13.5px] text-[var(--text-secondary)] leading-relaxed">
+                    Seçtiğin fiş veya şarj ekranı fotoğrafı, yalnızca tutar ve miktar bilgilerini otomatik okumak için şifreli bağlantı üzerinden geçici olarak yapay zeka servisine (Google Gemini) iletilir. Görsel sunucularımızda saklanmaz.
+                </p>
+                <div class="space-y-2 pt-1">
+                    <button type="button" id="ai-consent-accept-btn" onclick="acceptAiReceiptConsent()" class="w-full dm-btn-primary rounded-full text-[14.5px]">Anladım, Devam Et</button>
+                    <button type="button" id="ai-consent-cancel-btn" onclick="closeAiConsentModal()" class="w-full min-h-[42px] px-4 tide-btn-secondary text-[13px] pressable">Vazgeç</button>
                 </div>
             </div>
         </div>
@@ -7690,8 +7743,22 @@
             }));
 
             const localUserPosts = Array.isArray(state.communityPosts) ? state.communityPosts : [];
-            const allPosts = [...livePostsNormalized, ...localUserPosts, ...getCuratedCommunityNotes(car, fuel, spec, isEn)];
+            const hiddenPostSet = new Set(Array.isArray(state.hiddenCommunityPostIds) ? state.hiddenCommunityPostIds : []);
+            const blockedAuthorSet = new Set(Array.isArray(state.blockedCommunityAuthors) ? state.blockedCommunityAuthors : []);
+            const allPosts = [...livePostsNormalized, ...localUserPosts, ...getCuratedCommunityNotes(car, fuel, spec, isEn)]
+                .filter(p => !hiddenPostSet.has(String(p.id)) && (!p.author || p.isMine || !blockedAuthorSet.has(String(p.author).toLowerCase())));
             const visiblePosts = communityTagFilter === 'ALL' ? allPosts : allPosts.filter(p => p.tag === communityTagFilter);
+            window._renderedCommunityPostsMap = Object.fromEntries(visiblePosts.map(p => [String(p.id), p]));
+
+            const rulesNoteEl = document.getElementById('comm-rules-note');
+            if (rulesNoteEl) {
+                rulesNoteEl.textContent = tx(
+                    'Saygılı ve faydalı sürüş deneyimleri paylaşın. Uygunsuz içerikler bildirilebilir veya gizlenebilir.',
+                    'Share respectful, helpful driving tips. Inappropriate posts can be reported or hidden anytime.',
+                    'Teile respektvolle, hilfreiche Tipps. Unangemessene Beiträge können jederzeit gemeldet werden.',
+                    'Dziel się pomocnymi wskazówkami. Nieodpowiednie treści można zgłosić lub ukryć.'
+                );
+            }
 
             const countEl = document.getElementById('comm-feed-count');
             if (countEl) countEl.textContent = isEn ? `${visiblePosts.length} notes` : `${visiblePosts.length} paylaşım`;
@@ -7705,6 +7772,7 @@
                         const tagMeta = getCommunityTagMeta(p.tag, isEn);
                         const liked = p.isLive ? liveCommunity.likedIds.has(p.id) : !!(state.communityLikes && state.communityLikes[p.id]);
                         const likeCount = p.isLive ? p.liveLikes : ((p.baseLikes || 0) + (liked ? 1 : 0));
+                        const safePid = String(p.id).replace(/'/g, '');
                         return `
                             <article class="p-4 space-y-2">
                                 <div class="flex items-start justify-between gap-2">
@@ -7716,13 +7784,15 @@
                                 </div>
                                 <p class="text-[14px] leading-relaxed text-[var(--text-primary)]/90">${escapeCommunityHtml(p.text)}</p>
                                 <div class="flex items-center justify-between pt-1">
-                                    <button type="button" onclick="toggleCommunityLike('${p.id}')" class="inline-flex items-center gap-1.5 text-[13px] font-medium py-1 ${
+                                    <button type="button" onclick="toggleCommunityLike('${safePid}')" class="inline-flex items-center gap-1.5 text-[13px] font-medium py-1 ${
                                         liked ? 'text-[var(--accent)]' : 'text-[var(--text-secondary)]'
                                     }">
                                         <i data-lucide="thumbs-up" class="w-3.5 h-3.5 stroke-[1.75]"></i>
                                         <span class="tnum">${tx('Faydalı', 'Helpful', 'Hilfreich', 'Pomocne')} · ${likeCount}</span>
                                     </button>
-                                    ${p.isMine ? `<button type="button" onclick="deleteCommunityPost('${p.id}')" class="text-[13px] font-medium text-[var(--status-error)] py-1">${tx('Sil', 'Delete', 'Löschen', 'Usuń')}</button>` : ''}
+                                    ${p.isMine
+                                        ? `<button type="button" onclick="deleteCommunityPost('${safePid}')" class="text-[13px] font-medium text-[var(--status-error)] py-1">${tx('Sil', 'Delete', 'Löschen', 'Usuń')}</button>`
+                                        : `<button type="button" onclick="openCommunityReportModal('${safePid}')" class="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--status-error)] py-1"><i data-lucide="flag" class="w-3 h-3 stroke-[1.9]"></i><span>${tx('Bildir', 'Report', 'Melden', 'Zgłoś')}</span></button>`}
                                 </div>
                             </article>
                         `;
@@ -8214,8 +8284,142 @@
             }
         }
 
+        let _pendingReportPost = null;
+        let _selectedReportReason = 'spam';
+
+        function selectCommunityReportReason(reason) {
+            _selectedReportReason = ['spam', 'abuse', 'misleading', 'other'].includes(reason) ? reason : 'spam';
+            const labels = {
+                spam: tx('Spam / Reklam', 'Spam / Ads', 'Spam / Werbung', 'Spam / Reklama'),
+                abuse: tx('Hakaret / Uygunsuz', 'Abuse / Inappropriate', 'Beleidigung / Unpassend', 'Obraźliwe treści'),
+                misleading: tx('Yanıltıcı Bilgi', 'Misleading Info', 'Irreführend', 'Błędne informacje'),
+                other: tx('Diğer', 'Other', 'Sonstiges', 'Inne')
+            };
+            ['spam', 'abuse', 'misleading', 'other'].forEach(k => {
+                const btn = document.getElementById(`comm-rep-${k}`);
+                if (!btn) return;
+                btn.textContent = labels[k];
+                btn.className = k === _selectedReportReason
+                    ? 'py-2.5 px-3 rounded-2xl text-[12.5px] font-semibold bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] shadow-sm'
+                    : 'py-2.5 px-3 rounded-2xl text-[12.5px] font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)]';
+            });
+        }
+
+        function openCommunityReportModal(postId) {
+            const post = window._renderedCommunityPostsMap && window._renderedCommunityPostsMap[String(postId)];
+            if (!post) return;
+            _pendingReportPost = post;
+            const titleEl = document.getElementById('comm-report-title');
+            if (titleEl) titleEl.textContent = tx('İçeriği Bildir veya Gizle', 'Report or Hide Post', 'Beitrag melden oder ausblenden', 'Zgłoś lub ukryj wpis');
+            const exEl = document.getElementById('comm-report-excerpt');
+            if (exEl) exEl.textContent = `${post.author}: "${post.text}"`;
+            const subBtn = document.getElementById('comm-report-submit-btn');
+            if (subBtn) subBtn.textContent = tx('Şikayet Et ve Gizle', 'Report & Hide', 'Melden & Ausblenden', 'Zgłoś i ukryj');
+            const blkBtn = document.getElementById('comm-report-block-btn');
+            if (blkBtn) blkBtn.textContent = tx('Bu Kullanıcının Paylaşımlarını Gizle', 'Block Author & Hide Posts', 'Nutzer blockieren', 'Zablokuj autora');
+            selectCommunityReportReason('spam');
+            const m = document.getElementById('community-report-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closeCommunityReportModal() {
+            _pendingReportPost = null;
+            const m = document.getElementById('community-report-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        async function submitCommunityReport() {
+            const post = _pendingReportPost;
+            if (!post) { closeCommunityReportModal(); return; }
+            const reason = _selectedReportReason || 'other';
+            if (!Array.isArray(state.hiddenCommunityPostIds)) state.hiddenCommunityPostIds = [];
+            if (!state.hiddenCommunityPostIds.includes(String(post.id))) {
+                state.hiddenCommunityPostIds.push(String(post.id));
+            }
+            saveState();
+            closeCommunityReportModal();
+            renderCommunity();
+            if (window.DepoMetreCloud?.reportCommunityPost) {
+                window.DepoMetreCloud.reportCommunityPost({
+                    postId: String(post.id),
+                    reportedAuthor: String(post.author || ''),
+                    postExcerpt: String(post.text || ''),
+                    reason
+                }).catch(() => {});
+            }
+            showToast(tx(
+                'Bildirimin alındı ve paylaşım akışından gizlendi.',
+                'Report submitted and post hidden from your feed.',
+                'Meldung gesendet und Beitrag ausgeblendet.',
+                'Zgłoszenie wysłane, a wpis został ukryty.'
+            ));
+        }
+
+        function blockCommunityAuthorFromModal() {
+            const post = _pendingReportPost;
+            if (!post) { closeCommunityReportModal(); return; }
+            if (!Array.isArray(state.hiddenCommunityPostIds)) state.hiddenCommunityPostIds = [];
+            if (!Array.isArray(state.blockedCommunityAuthors)) state.blockedCommunityAuthors = [];
+            if (!state.hiddenCommunityPostIds.includes(String(post.id))) {
+                state.hiddenCommunityPostIds.push(String(post.id));
+            }
+            const authorKey = String(post.author || '').trim().toLowerCase();
+            if (authorKey && !state.blockedCommunityAuthors.includes(authorKey)) {
+                state.blockedCommunityAuthors.push(authorKey);
+            }
+            saveState();
+            closeCommunityReportModal();
+            renderCommunity();
+            showToast(tx(
+                'Bu kullanıcının paylaşımları artık sana gösterilmeyecek.',
+                'Posts from this user are now hidden from your feed.',
+                'Beiträge dieses Nutzers werden nicht mehr angezeigt.',
+                'Wpisy tego użytkownika zostały ukryte.'
+            ));
+        }
+
+        function openAiConsentModal() {
+            const titleEl = document.getElementById('ai-consent-title');
+            const descEl = document.getElementById('ai-consent-desc');
+            const accBtn = document.getElementById('ai-consent-accept-btn');
+            const canBtn = document.getElementById('ai-consent-cancel-btn');
+            if (titleEl) titleEl.textContent = tx('AI Fiş Tarama İzni', 'AI Receipt Scan Permission', 'KI-Belegscan Hinweis', 'Zgoda na skanowanie AI');
+            if (descEl) descEl.textContent = tx(
+                'Seçtiğin fiş veya şarj ekranı fotoğrafı, yalnızca tutar ve miktar bilgilerini otomatik okumak için şifreli bağlantı üzerinden geçici olarak yapay zeka servisine (Google Gemini) iletilir. Görsel sunucularımızda saklanmaz.',
+                'Your selected receipt or EV charging screenshot is sent temporarily over an encrypted connection to our AI service (Google Gemini) solely to extract quantity and price values. Images are never stored on our servers.',
+                'Dein gewähltes Beleg- oder Ladefoto wird nur zur automatischen Auslesung vorübergehend verschlüsselt an Google Gemini gesendet und nicht auf unseren Servern gespeichert.',
+                'Wybrane zdjęcie paragonu lub ekranu ładowania jest tymczasowo szyfrowane i przesyłane do Google Gemini wyłącznie w celu odczytu danych; obrazy nie są przechowywane.'
+            );
+            if (accBtn) accBtn.textContent = tx('Anladım, Devam Et', 'I Understand, Continue', 'Verstanden, weiter', 'Rozumiem, kontynuuj');
+            if (canBtn) canBtn.textContent = tx('Vazgeç', 'Cancel', 'Abbrechen', 'Anuluj');
+            const m = document.getElementById('ai-consent-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            lucide.createIcons();
+        }
+
+        function closeAiConsentModal() {
+            const m = document.getElementById('ai-consent-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function acceptAiReceiptConsent() {
+            state.aiReceiptConsentAccepted = true;
+            saveState();
+            closeAiConsentModal();
+            const input = document.getElementById('receipt-file-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
         function triggerAiReceiptScan() {
             if (window._aiReceiptScanning) return;
+            if (!state.aiReceiptConsentAccepted) {
+                openAiConsentModal();
+                return;
+            }
             const input = document.getElementById('receipt-file-input');
             if (!input) return;
             input.value = '';
@@ -9911,22 +10115,42 @@
         }
 
         function openPrivacyModal() {
-            const isEn = state.lang !== 'tr';
             const bodyEl = document.getElementById('privacy-modal-body');
             if (bodyEl) {
-                bodyEl.innerHTML = isEn
-                    ? `
-                        <p><strong>1. Guest Mode (Local Storage):</strong> Without signing in, your vehicles, fuel logs, and reminders remain strictly on your device.</p>
-                        <p><strong>2. Optional Cloud Backup:</strong> If you sign in with email and password, your data is backed up privately via Supabase with strict per-user Row-Level Security. Your email is never shown to other users.</p>
-                        <p><strong>3. Optional Community Sharing:</strong> When enabled, only your vehicle model, fuel type, and average consumption are shared anonymously.</p>
-                        <p><strong>4. Permanent Account Deletion:</strong> You can delete your account and all cloud data anytime from <em>Garage → Cloud Backup → Delete Account</em>.</p>
+                bodyEl.innerHTML = tx(
                     `
-                    : `
-                        <p><strong>1. Misafir Kullanım:</strong> Hesap açmadığında araçların, yakıt kayıtların ve hatırlatıcıların yalnızca kendi telefonunun belleğinde saklanır.</p>
-                        <p><strong>2. İsteğe Bağlı Bulut Yedekleme:</strong> E-posta ve şifre ile giriş yaptığında verilerin Supabase altyapısında yalnızca sana özel güvenlik kurallarıyla (RLS) yedeklenir. E-posta adresin hiçbir kullanıcıyla paylaşılmaz.</p>
-                        <p><strong>3. İsteğe Bağlı Topluluk Katkısı:</strong> Anonim katkıyı açtığında yalnızca araç modelin, yakıt türün ve ortalama tüketimin kimliğin gizli olarak topluluk ortalamasına eklenir.</p>
-                        <p><strong>4. Hesabı Kalıcı Silme Hakkı:</strong> Dilediğin an <em>Garajım → Bulut Yedekleme → Hesabı Sil</em> üzerinden hesabını ve buluttaki tüm verilerini tek dokunuşla kalıcı olarak silebilirsin.</p>
-                    `;
+                        <p><strong>1. Misafir Kullanım:</strong> Hesap açmadığında araçların, yakıt/şarj kayıtların ve hatırlatıcıların yalnızca kendi cihazının belleğinde saklanır.</p>
+                        <p><strong>2. İsteğe Bağlı Bulut Yedekleme:</strong> E-posta ve şifre ile giriş yaptığında verilerin Supabase altyapısında yalnızca sana özel güvenlik kurallarıyla (RLS) saklanır. E-posta adresin asla diğer kullanıcılarla paylaşılmaz.</p>
+                        <p><strong>3. Yapay Zeka (Google Gemini) İşleme:</strong> Fiş/şarj ekranı tarama ve AI yorumu kullandığında yalnızca ilgili görsel veya özet tüketim metrikleri işlem anında şifreli bağlantı ile geçici olarak işlenir; görseller sunucularımızda saklanmaz.</p>
+                        <p><strong>4. Topluluk ve Moderasyon:</strong> Anonim katkıyı dilediğin an açıp kapatabilir, uygunsuz paylaşımları doğrudan gönderi altından bildirip gizleyebilirsin.</p>
+                        <p><strong>5. Hesabı Kalıcı Silme Hakkı:</strong> Dilediğin an <em>Garajım → Ayarlar ve Hesap → Hesabı Sil</em> üzerinden veya <em>destek@depometre.app</em> adresine yazarak hesabını ve tüm bulut verilerini kalıcı olarak silebilirsin.</p>
+                        <p><strong>6. Marka Bildirimi:</strong> Katalogdaki araç ve istasyon/şarj ağı isimleri yalnızca bilgilendirme ve sınıflandırma amaçlıdır; ilgili markalarla resmi bağ bulunmamaktadır.</p>
+                    `,
+                    `
+                        <p><strong>1. Guest Mode:</strong> Without signing in, your vehicles, fuel/EV logs, and reminders remain strictly on your device.</p>
+                        <p><strong>2. Optional Cloud Backup:</strong> When signed in with email and password, your data is stored privately via Supabase with per-user Row-Level Security. Your email is never shared publicly.</p>
+                        <p><strong>3. AI Processing (Google Gemini):</strong> Receipt/EV screenshots and anonymized stats are sent temporarily over HTTPS solely for extraction or analysis; receipt photos are never stored on our servers.</p>
+                        <p><strong>4. Community &amp; Moderation:</strong> Anonymous contribution is optional, and you can report or block any inappropriate community post directly in the feed.</p>
+                        <p><strong>5. Permanent Deletion:</strong> Delete your account and all cloud data anytime via <em>Garage → Settings &amp; Account → Delete Account</em> or by emailing <em>destek@depometre.app</em>.</p>
+                        <p><strong>6. Trademark Notice:</strong> Vehicle brand, fuel station, and EV network names are used solely for reference with no official affiliation.</p>
+                    `,
+                    `
+                        <p><strong>1. Gastmodus:</strong> Ohne Anmeldung bleiben alle Fahrzeuge, Tank-/Ladedaten und Erinnerungen ausschließlich lokal auf deinem Gerät.</p>
+                        <p><strong>2. Optionale Cloud-Sicherung:</strong> Bei Anmeldung werden deine Daten privat über Supabase mit Row-Level Security gespeichert. Deine E-Mail wird niemals öffentlich geteilt.</p>
+                        <p><strong>3. KI-Verarbeitung (Google Gemini):</strong> Beleg-/Ladefotos und anonymisierte Kennzahlen werden nur zur Auslesung/Analyse temporär verschlüsselt übertragen und nicht gespeichert.</p>
+                        <p><strong>4. Community &amp; Moderation:</strong> Unangemessene Beiträge können direkt im Feed gemeldet oder ausgeblendet werden.</p>
+                        <p><strong>5. Kontolöschung:</strong> Konto und alle Cloud-Daten lassen sich jederzeit unter <em>Garage → Einstellungen &amp; Konto → Konto löschen</em> oder per E-Mail an <em>destek@depometre.app</em> dauerhaft entfernen.</p>
+                        <p><strong>6. Markenhinweis:</strong> Alle Fahrzeug- und Markenbezeichnungen dienen nur der Zuordnung ohne offizielle Partnerschaft.</p>
+                    `,
+                    `
+                        <p><strong>1. Tryb gościa:</strong> Bez logowania Twoje pojazdy, wpisy paliwa/EV i przypomnienia pozostają wyłącznie na Twoim urządzeniu.</p>
+                        <p><strong>2. Opcjonalna kopia w chmurze:</strong> Po zalogowaniu dane są przechowywane prywatnie w Supabase z zabezpieczeniem RLS. Twój e-mail nigdy nie jest udostępniany publicznie.</p>
+                        <p><strong>3. Przetwarzanie AI (Google Gemini):</strong> Zdjęcia paragonów/ładowania i zanonimizowane statystyki są przesyłane tymczasowo po HTTPS wyłącznie do odczytu; obrazy nie są przechowywane.</p>
+                        <p><strong>4. Społeczność i moderacja:</strong> Nieodpowiednie wpisy możesz od razu zgłosić lub ukryć w zakładce Społeczność.</p>
+                        <p><strong>5. Usuwanie konta:</strong> Konto i dane usuniesz trwale w <em>Garaż → Ustawienia i konto → Usuń konto</em> lub pisząc na <em>destek@depometre.app</em>.</p>
+                        <p><strong>6. Znaki towarowe:</strong> Nazwy marek aut i stacji służą wyłącznie celom informacyjnym bez oficjalnego powiązania.</p>
+                    `
+                );
             }
             const m = document.getElementById('privacy-modal');
             if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }

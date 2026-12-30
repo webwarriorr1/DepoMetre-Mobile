@@ -3,11 +3,11 @@
   "appName": "DepoMetre",
   "webDir": "dist",
   "android": {
-    "backgroundColor": "#121417",
+    "backgroundColor": "#101216",
     "allowMixedContent": false
   },
   "ios": {
-    "backgroundColor": "#121417",
+    "backgroundColor": "#101216",
     "contentInset": "never",
     "preferredContentMode": "mobile"
   },
@@ -15,7 +15,7 @@
     "SplashScreen": {
       "launchShowDuration": 1400,
       "launchAutoHide": true,
-      "backgroundColor": "#121417",
+      "backgroundColor": "#101216",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false,
       "splashFullScreen": true,
@@ -24,7 +24,7 @@
     "StatusBar": {
       "overlaysWebView": false,
       "style": "DARK",
-      "backgroundColor": "#121417"
+      "backgroundColor": "#101216"
     }
   }
 }

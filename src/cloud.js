@@ -566,7 +566,29 @@ async function fetchAiQuotaStatus() {
     return await callDepoAiFunction({ action: 'quota_status' }, 10000);
 }
 
-async function submitUserFeedback({ category = 'bug', message = '', contact = '', appVersion = 'v83', lang = 'tr' } = {}) {
+async function reportCommunityPost({ postId, reportedAuthor = '', postExcerpt = '', reason = 'other' } = {}) {
+    try {
+        const cleanPostId = String(postId || '').trim().slice(0, 120);
+        if (!cleanPostId) return { ok: false, error: 'missing_post_id' };
+        const allowedReasons = ['spam', 'abuse', 'misleading', 'other'];
+        const safeReason = allowedReasons.includes(reason) ? reason : 'other';
+        const { error } = await supabase
+            .from('community_reports')
+            .insert({
+                post_id: cleanPostId,
+                reported_author: String(reportedAuthor || '').trim().slice(0, 80) || null,
+                post_excerpt: String(postExcerpt || '').trim().slice(0, 240) || null,
+                reason: safeReason,
+                reporter_id: currentUser?.id || null
+            });
+        if (error) throw error;
+        return { ok: true };
+    } catch (err) {
+        return { ok: false, error: err?.message || 'report_failed' };
+    }
+}
+
+async function submitUserFeedback({ category = 'bug', message = '', contact = '', appVersion = 'v98', lang = 'tr' } = {}) {
     try {
         const allowed = ['bug', 'suggestion', 'other'];
         const safeCategory = allowed.includes(category) ? category : 'other';
@@ -616,6 +638,7 @@ window.DepoMetreCloud = {
     toggleCommunityPostLike,
     fetchCommunityPoll,
     castCommunityPollVote,
+    reportCommunityPost,
     fetchCarSpecsAI,
     fetchLiveFuelPricesAI,
     scanReceiptAI,
