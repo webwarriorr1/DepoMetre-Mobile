@@ -7472,6 +7472,20 @@
             refreshLiveCommunityData();
         }
 
+        function isTextBlockedLocally(rawText) {
+            const map = { 'ç':'c','ğ':'g','ı':'i','İ':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u','ä':'a','ë':'e','ï':'i','ß':'s','ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ź':'z','ż':'z','0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s' };
+            const norm = String(rawText || '').toLowerCase()
+                .replace(/[çğıİöşüâîûäëïßąćęłńóśźż013457@$]/g, ch => map[ch] || ch)
+                .replace(/[^a-z0-9]+/g, ' ')
+                .replace(/(.)\1{2,}/g, '$1')
+                .trim();
+            const compact = norm.replace(/\s+/g, '');
+            const hardWordRe = /(^|\s)(amk|aq|amq|mk|oc|o c|orospu|oruspu|siktir|sikim|sikem|sikerim|sikeyim|sikiyim|siktigim|pic|piclik|yarak|yarrak|gotveren|gotunu|ibne|pezevenk|kaltak|kahpe|fahise|gavat|amcik|tasak|tassak|boktan|ananisik|anani|bacini|fuck|fucking|shit|bitch|asshole|cunt|bastard|whore|slut|nigger|faggot|scheisse|arschloch|hurensohn|fotze|kurwa|chuj|jebac|pierdol|skurwysyn)(\s|$)/;
+            const compactRe = /(orospu|siktir|sikeyim|sikerim|pezevenk|gotveren|amcik|yarrak|hurensohn|motherfucker|skurwysyn)/;
+            const spamRe = /(^|\s)(betting|casino|kumar|bahis|slot|freespin|bonanza|deneme bonusu|escort|eskort|telegram kanal|kripto sinyal|forex sinyal)(\s|$)/;
+            return hardWordRe.test(norm) || compactRe.test(compact) || spamRe.test(norm);
+        }
+
         async function handleAddCommunityPost(event) {
             event.preventDefault();
             const input = document.getElementById('comm-post-input');
@@ -7480,6 +7494,15 @@
             const isEn = state.lang !== 'tr';
             if (text.length < 4) {
                 showToast(isEn ? 'Write at least 4 characters to share.' : 'Paylaşmak için en az 4 karakter yaz.');
+                return;
+            }
+            if (isTextBlockedLocally(text)) {
+                showToast(tx(
+                    'Paylaşımın topluluk kurallarına uygun olmayan ifadeler içerdiği için yayınlanmadı.',
+                    'Your post was blocked because it contains prohibited language.',
+                    'Dein Beitrag wurde wegen unzulässiger Inhalte nicht veröffentlicht.',
+                    'Twój wpis został zablokowany z powodu niedozwolonych treści.'
+                ));
                 return;
             }
 
@@ -7497,11 +7520,42 @@
                     body: text,
                     isEn
                 });
+                if (!res.ok) {
+                    if (res.code === 'MODERATION_BLOCKED') {
+                        showToast(tx(
+                            'Paylaşımın topluluk kurallarına uygun olmayan ifadeler içerdiği için yayınlanmadı.',
+                            'Your post was blocked because it contains prohibited language.',
+                            'Dein Beitrag wurde wegen unzulässiger Inhalte nicht veröffentlicht.',
+                            'Twój wpis został zablokowany z powodu niedozwolonych treści.'
+                        ));
+                        return;
+                    }
+                    if (res.code === 'MODERATION_RATE_LIMIT') {
+                        showToast(tx(
+                            'Çok sık paylaşım yaptın, lütfen birkaç dakika bekleyip tekrar dene.',
+                            'You are posting too quickly. Please wait a couple of minutes.',
+                            'Du postest zu schnell. Bitte warte ein paar Minuten.',
+                            'Publikujesz zbyt często. Poczekaj kilka minut.'
+                        ));
+                        return;
+                    }
+                    showToast(res.error || tx('Paylaşım gönderilemedi.', 'Could not publish post.', 'Beitrag konnte nicht gesendet werden.', 'Nie udało się wysłać wpisu.'));
+                    return;
+                }
                 if (res.ok && res.post) {
                     if (input) input.value = '';
                     liveCommunity.posts.unshift(res.post);
                     renderCommunity();
-                    showToast(isEn ? 'Shared live with DepoMetre community!' : 'Notun canlı olarak tüm toplulukla paylaşıldı!');
+                    if (res.post.moderation_status === 'pending') {
+                        showToast(tx(
+                            'Paylaşımın yönetici onayına alındı. Onaylandığında toplulukta görünecek.',
+                            'Your post is pending review and will appear once approved.',
+                            'Dein Beitrag wird geprüft und nach Freigabe veröffentlicht.',
+                            'Twój wpis oczekuje na akceptację moderatora.'
+                        ));
+                    } else {
+                        showToast(isEn ? 'Shared live with DepoMetre community!' : 'Notun canlı olarak tüm toplulukla paylaşıldı!');
+                    }
                     return;
                 }
             }
@@ -7738,6 +7792,7 @@
                 text: p.body || '',
                 date: p.created_at ? String(p.created_at).slice(0, 10) : '',
                 isMine: !!(currentUid && p.user_id === currentUid),
+                isPending: p.moderation_status === 'pending',
                 isLive: true,
                 liveLikes: Number(p.likes_count || 0)
             }));
@@ -7777,7 +7832,10 @@
                             <article class="p-4 space-y-2">
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="min-w-0 flex-1">
-                                        <p class="text-[14.5px] font-medium text-[var(--text-primary)] leading-snug">${escapeCommunityHtml(p.author)}</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <p class="text-[14.5px] font-medium text-[var(--text-primary)] leading-snug">${escapeCommunityHtml(p.author)}</p>
+                                            ${p.isPending ? `<span class="px-2 py-0.5 rounded-full bg-[var(--tide-peach-soft)] text-[11px] font-semibold text-[#9E6524] dark:text-[#DFBD88]">${tx('Onay bekliyor', 'Pending review', 'Wird geprüft', 'Oczekuje')}</span>` : ''}
+                                        </div>
                                         <p class="text-[12.5px] text-[var(--text-secondary)] leading-snug mt-0.5">${escapeCommunityHtml(p.vehicle)}${p.date ? ` · <span class="whitespace-nowrap">${fmtHumanDate(p.date)}</span>` : ''}</p>
                                     </div>
                                     <span class="text-[12px] text-[var(--text-muted)] shrink-0 mt-0.5">${tagMeta.label}</span>

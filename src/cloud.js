@@ -360,7 +360,7 @@ async function fetchCommunityPosts(limit = 40) {
     try {
         const { data, error } = await supabase
             .from('community_posts')
-            .select('id, user_id, author_label, vehicle_key, vehicle_label, tag, body, likes_count, created_at')
+            .select('id, user_id, author_label, vehicle_key, vehicle_label, tag, body, likes_count, moderation_status, created_at')
             .order('created_at', { ascending: false })
             .limit(limit);
         if (error) throw error;
@@ -394,11 +394,21 @@ async function createCommunityPost({ vehicleKey, vehicleLabel, tag, body, isEn =
                 tag,
                 body: body.trim().slice(0, 220)
             })
-            .select('id, user_id, author_label, vehicle_key, vehicle_label, tag, body, likes_count, created_at')
+            .select('id, user_id, author_label, vehicle_key, vehicle_label, tag, body, likes_count, moderation_status, created_at')
             .single();
         if (error) throw error;
         return { ok: true, post: data };
     } catch (err) {
+        const rawMsg = String(err?.message || '');
+        if (rawMsg.includes('MODERATION_BLOCKED')) {
+            return { ok: false, code: 'MODERATION_BLOCKED', error: rawMsg };
+        }
+        if (rawMsg.includes('MODERATION_RATE_LIMIT')) {
+            return { ok: false, code: 'MODERATION_RATE_LIMIT', error: rawMsg };
+        }
+        if (rawMsg.includes('MODERATION_TOO_SHORT')) {
+            return { ok: false, code: 'MODERATION_TOO_SHORT', error: rawMsg };
+        }
         return { ok: false, error: translateAuthError(err, isEn) };
     }
 }
