@@ -4891,8 +4891,14 @@
             if (dashChargeBox) dashChargeBox.classList.toggle('hidden', !ev);
             const btnAddFetch = document.getElementById('btn-add-fetch-price');
             const btnDashFetch = document.getElementById('btn-dash-fetch-price');
-            if (btnAddFetch) btnAddFetch.classList.toggle('hidden', ev);
-            if (btnDashFetch) btnDashFetch.classList.toggle('hidden', ev);
+            if (btnAddFetch) {
+                btnAddFetch.classList.toggle('hidden', ev);
+                if (btnAddFetch.parentElement) btnAddFetch.parentElement.classList.toggle('hidden', ev);
+            }
+            if (btnDashFetch) {
+                btnDashFetch.classList.toggle('hidden', ev);
+                if (btnDashFetch.parentElement) btnDashFetch.parentElement.classList.toggle('hidden', ev);
+            }
 
             const setTextIf = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
             setTextIf('add-title', ev
@@ -5631,11 +5637,15 @@
                     const deltaStr = fmtConsDelta(lLt100, pLt100);
                     const toneClr = Math.abs(diffPrevLt) < 0.05 ? 'var(--text-secondary)' : (isDown ? 'var(--status-success)' : 'var(--status-error)');
                     const pctLabel = Math.abs(diffPrevLt) < 0.05
-                        ? tx('Önceki dolumla aynı', 'Same as previous fill', 'Wie letzte Füllung', 'Tak samo jak poprzednio')
+                        ? (isEvActive
+                            ? tx('Önceki şarjla aynı', 'Same as previous charge', 'Wie letzte Ladung', 'Tak samo jak poprzednio')
+                            : tx('Önceki dolumla aynı', 'Same as previous fill', 'Wie letzte Füllung', 'Tak samo jak poprzednio'))
                         : `${deltaStr} (${isDown ? tx(`%${pctPrev.toFixed(0)} az`, `${pctPrev.toFixed(0)}% less`, `${pctPrev.toFixed(0)}% weniger`, `${pctPrev.toFixed(0)}% mniej`) : tx(`%${pctPrev.toFixed(0)} fazla`, `${pctPrev.toFixed(0)}% more`, `${pctPrev.toFixed(0)}% mehr`, `${pctPrev.toFixed(0)}% więcej`)})`;
                     prevLine = `
                         <div class="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)] text-[13px]">
-                            <span class="text-[var(--text-secondary)]">${tx('Önceki doluma göre', 'vs Previous fill', 'Zur letzten Füllung', 'Do poprz. tankowania')}</span>
+                            <span class="text-[var(--text-secondary)]">${isEvActive
+                                ? tx('Önceki şarja göre', 'vs Previous charge', 'Zur letzten Ladung', 'Do poprz. ładowania')
+                                : tx('Önceki doluma göre', 'vs Previous fill', 'Zur letzten Füllung', 'Do poprz. tankowania')}</span>
                             <span class="font-medium tnum" style="color:${toneClr}">${pctLabel}</span>
                         </div>
                     `;
@@ -6302,6 +6312,12 @@
                     ? tx('Şarj Geçmişi', 'Charge History', 'Ladehistorie', 'Historia ładowań')
                     : tx('Dolum Geçmişi', 'Refuel History', 'Tankhistorie', 'Historia tankowań');
             }
+            const detSubEl = document.getElementById('details-subtitle');
+            if (detSubEl) {
+                detSubEl.textContent = isEvDetails
+                    ? tx('Tüketim trendi ve şarj geçmişi', 'Consumption trend and charge history', 'Verbrauchstrend und Ladehistorie', 'Trend zużycia i historia ładowań')
+                    : tx('Tüketim trendi ve dolum geçmişi', 'Refuel chart and all records', 'Verbrauchstrend und Tankhistorie', 'Wykres spalania i wszystkie wpisy');
+            }
 
             const r = getRegion();
             const entries = filterEntriesByTimeframe(getCarEntries(car.id, detailsFuelFilter));
@@ -6520,10 +6536,16 @@
                         const toneClr = isSame ? 'var(--text-primary)' : (isBetter ? 'var(--status-success)' : 'var(--status-error)');
                         const rowIcon = isSame ? 'minus' : (isBetter ? 'trending-down' : 'trending-up');
                         const subText = isSame
-                            ? tx('Önceki dolumla aynı seviyede', 'Same as previous fill', 'Wie letzte Füllung', 'Tak samo jak poprzednio')
+                            ? (isEvDetails
+                                ? tx('Önceki şarjla aynı seviyede', 'Same as previous charge', 'Wie letzte Ladung', 'Tak samo jak poprzednio')
+                                : tx('Önceki dolumla aynı seviyede', 'Same as previous fill', 'Wie letzte Füllung', 'Tak samo jak poprzednio'))
                             : (isBetter
-                                ? tx(`Önceki doluma göre %${pctDiff.toFixed(0)} daha az`, `${pctDiff.toFixed(0)}% less than previous fill`, `${pctDiff.toFixed(0)}% weniger als zuletzt`, `${pctDiff.toFixed(0)}% mniej niż poprzednio`)
-                                : tx(`Önceki doluma göre %${pctDiff.toFixed(0)} daha fazla`, `${pctDiff.toFixed(0)}% more than previous fill`, `${pctDiff.toFixed(0)}% mehr als zuletzt`, `${pctDiff.toFixed(0)}% więcej niż poprzednio`));
+                                ? (isEvDetails
+                                    ? tx(`Önceki şarja göre %${pctDiff.toFixed(0)} daha az`, `${pctDiff.toFixed(0)}% less than previous charge`, `${pctDiff.toFixed(0)}% weniger als zuletzt`, `${pctDiff.toFixed(0)}% mniej niż poprzednio`)
+                                    : tx(`Önceki doluma göre %${pctDiff.toFixed(0)} daha az`, `${pctDiff.toFixed(0)}% less than previous fill`, `${pctDiff.toFixed(0)}% weniger als zuletzt`, `${pctDiff.toFixed(0)}% mniej niż poprzednio`))
+                                : (isEvDetails
+                                    ? tx(`Önceki şarja göre %${pctDiff.toFixed(0)} daha fazla`, `${pctDiff.toFixed(0)}% more than previous charge`, `${pctDiff.toFixed(0)}% mehr als zuletzt`, `${pctDiff.toFixed(0)}% więcej niż poprzednio`)
+                                    : tx(`Önceki doluma göre %${pctDiff.toFixed(0)} daha fazla`, `${pctDiff.toFixed(0)}% more than previous fill`, `${pctDiff.toFixed(0)}% mehr als zuletzt`, `${pctDiff.toFixed(0)}% więcej niż poprzednio`)));
                         prevRowHtml = `
                             <div class="py-3 first:pt-0 flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
@@ -6531,7 +6553,9 @@
                                         <i data-lucide="${rowIcon}" class="w-4 h-4 stroke-[2]"></i>
                                     </span>
                                     <div class="min-w-0">
-                                        <p class="text-[14px] font-medium text-[var(--text-primary)] leading-snug">${tx('Önceki Doluma Göre', 'vs Previous Fill', 'Zur letzten Füllung', 'Do poprz. tankowania')}</p>
+                                        <p class="text-[14px] font-medium text-[var(--text-primary)] leading-snug">${isEvDetails
+                                            ? tx('Önceki Şarja Göre', 'vs Previous Charge', 'Zur letzten Ladung', 'Do poprz. ładowania')
+                                            : tx('Önceki Doluma Göre', 'vs Previous Fill', 'Zur letzten Füllung', 'Do poprz. tankowania')}</p>
                                         <p class="text-[12px] text-[var(--text-secondary)] mt-0.5">${subText}</p>
                                     </div>
                                 </div>
@@ -6546,8 +6570,12 @@
                                         <i data-lucide="minus" class="w-4 h-4 stroke-[2]"></i>
                                     </span>
                                     <div class="min-w-0">
-                                        <p class="text-[14px] font-medium text-[var(--text-primary)] leading-snug">${tx('Önceki Doluma Göre', 'vs Previous Fill', 'Zur letzten Füllung', 'Do poprz. tankowania')}</p>
-                                        <p class="text-[12px] text-[var(--text-muted)] mt-0.5">${tx('2. dolum eklendiğinde açılır', 'Unlocks on 2nd fill', 'Ab 2. Tankfüllung', 'Od 2. tankowania')}</p>
+                                        <p class="text-[14px] font-medium text-[var(--text-primary)] leading-snug">${isEvDetails
+                                            ? tx('Önceki Şarja Göre', 'vs Previous Charge', 'Zur letzten Ladung', 'Do poprz. ładowania')
+                                            : tx('Önceki Doluma Göre', 'vs Previous Fill', 'Zur letzten Füllung', 'Do poprz. tankowania')}</p>
+                                        <p class="text-[12px] text-[var(--text-muted)] mt-0.5">${isEvDetails
+                                            ? tx('2. şarj eklendiğinde açılır', 'Unlocks on 2nd charge', 'Ab 2. Ladung', 'Od 2. ładowania')
+                                            : tx('2. dolum eklendiğinde açılır', 'Unlocks on 2nd fill', 'Ab 2. Tankfüllung', 'Od 2. tankowania')}</p>
                                     </div>
                                 </div>
                                 <span class="text-[20px] font-light text-[var(--text-muted)] tnum shrink-0">--</span>
@@ -6746,7 +6774,9 @@
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-[15px] font-semibold text-[var(--text-primary)] leading-snug">${tx(`Aracımın Yılı (${latestYear})`, `${latestYear} Year in Review`, `Jahresrückblick ${latestYear}`, `Podsumowanie roku ${latestYear}`)}</p>
-                                    <p class="text-[12.5px] text-[var(--text-secondary)] leading-snug mt-0.5">${tx(`${latestYearCount} dolum · Topluluk kıyaslaması ve yıllık karne`, `${latestYearCount} fills · Community comparison & recap`, `${latestYearCount} Tankungen · Community-Vergleich`, `${latestYearCount} tankowań · Podsumowanie roczne`)}</p>
+                                    <p class="text-[12.5px] text-[var(--text-secondary)] leading-snug mt-0.5">${isCarEv(car)
+                                        ? tx(`${latestYearCount} şarj · Topluluk kıyaslaması ve yıllık karne`, `${latestYearCount} charges · Community comparison & recap`, `${latestYearCount} Ladungen · Community-Vergleich`, `${latestYearCount} ładowań · Podsumowanie roczne`)
+                                        : tx(`${latestYearCount} dolum · Topluluk kıyaslaması ve yıllık karne`, `${latestYearCount} fills · Community comparison & recap`, `${latestYearCount} Tankungen · Community-Vergleich`, `${latestYearCount} tankowań · Podsumowanie roczne`)}</p>
                                 </div>
                             </div>
                             <span class="px-3.5 py-1.5 rounded-full bg-[var(--tide-peach-soft)] text-[#9E6524] dark:text-[#DFBD88] text-[12.5px] font-semibold whitespace-nowrap shrink-0">${tx('Aç', 'Open', 'Öffnen', 'Otwórz')}</span>
@@ -6830,7 +6860,7 @@
                                                 ${isLatest ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--tide-peach-soft)] text-[var(--text-primary)]">${tx('Son Ay', 'Latest', 'Aktuell', 'Ostatni')}</span>` : ''}
                                             </div>
                                             <p class="text-[12.5px] text-[var(--text-secondary)] mt-0.5 tnum">
-                                                ${mo.count} ${tx('dolum', 'fills', 'Tank.', 'tank.')} · ${fmtDist(mo.totalKm)} · ${fmtVol(mo.totalLt, 1)}
+                                                ${mo.count} ${isEvDetails ? tx('şarj', 'charges', 'Lad.', 'ład.') : tx('dolum', 'fills', 'Tank.', 'tank.')} · ${fmtDist(mo.totalKm)} · ${fmtVol(mo.totalLt, 1, activeDetailsFuel)}
                                             </p>
                                         </div>
                                         <div class="text-right shrink-0">
@@ -6904,10 +6934,10 @@
                         const dcStat = stats.find(s => s.key === 'dc');
                         let insightPill = '';
                         if (homeStat && dcStat && dcStat.avgPrice > homeStat.avgPrice * 1.15) {
-                            const ratio = (dcStat.avgPrice / Math.max(homeStat.avgPrice, 0.01)).toFixed(1);
+                            const ratioStr = fmtNum(dcStat.avgPrice / Math.max(homeStat.avgPrice, 0.01), 1);
                             insightPill = `
                                 <div class="px-3.5 py-2.5 rounded-2xl bg-[var(--bg-elevated)]/70 text-[12.5px] text-[var(--text-secondary)] leading-snug">
-                                    ${tx(`Ev şarjın DC hızlı şarja göre kWh başına ~${ratio}× daha ekonomik.`, `Home charging is ~${ratio}× cheaper per kWh than DC Fast.`, `Zuhause-Laden ist pro kWh ~${ratio}× günstiger als DC Schnell.`, `Ładowanie w domu jest ~${ratio}× tańsze za kWh niż DC.`)}
+                                    ${tx(`Ev şarjın DC hızlı şarja göre kWh başına ~${ratioStr}× daha ekonomik.`, `Home charging is ~${ratioStr}× cheaper per kWh than DC Fast.`, `Zuhause-Laden ist pro kWh ~${ratioStr}× günstiger als DC Schnell.`, `Ładowanie w domu jest ~${ratioStr}× tańsze za kWh niż DC.`)}
                                 </div>
                             `;
                         }
@@ -7200,7 +7230,7 @@
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <div class="text-right">
-                                        <p class="text-[15px] font-semibold text-[var(--text-primary)] tnum whitespace-nowrap">${fmtCons(lt100, true, e.fuel)}</p>
+                                        <p class="text-[15px] font-semibold text-[var(--text-primary)] tnum whitespace-nowrap">${isEvFuel(e.fuel) ? fmtCons(lt100, false, e.fuel) : fmtCons(lt100, true, e.fuel)}</p>
                                         <p class="text-[12px] text-[var(--text-secondary)] tnum whitespace-nowrap">${fmtCostPerDist(tlKm)}</p>
                                     </div>
                                     <button onclick="deleteEntry('${e.id}')" aria-label="${tx('Kaydı Sil', 'Delete Record', 'Eintrag löschen', 'Usuń wpis')}" class="w-9 h-9 rounded-xl text-[var(--text-muted)] hover:text-[var(--status-error)] flex items-center justify-center">
@@ -7971,6 +8001,12 @@
             state.activeCarId = carId;
             const car = getActiveCar();
             state.activeFuel = car.fuels[0];
+            ['dash-entry-lt100', 'dash-entry-km', 'dash-entry-note', 'entry-unit-price', 'entry-liters', 'entry-distance', 'entry-note'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            const totalInp = document.getElementById('entry-total-tl');
+            if (totalInp) totalInp.value = '0';
             saveState();
             renderAll();
             triggerCarSilhouetteGlide();

@@ -288,6 +288,9 @@ body {
     color: #1E3A5F;
     border: 1px solid rgba(126, 168, 212, 0.38);
 }
+.tide-fetch-pill.hidden {
+    display: none !important;
+}
 .tide-fetch-pill:hover {
     background-color: rgba(126, 168, 212, 0.28);
 }
@@ -296,7 +299,10 @@ body {
     color: #D2E3F7;
     border-color: rgba(157, 184, 212, 0.32);
 }
-.dark .tide-fetch-pill:hover {
+.dark .tide-fetch-pill.hidden {
+    display: none !important;
+}
+.tide-fetch-pill:hover {
     background-color: rgba(157, 184, 212, 0.24);
 }
 
@@ -834,6 +840,9 @@ body.briefing-active .tab-panel-anim {
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
 }
+.dark .modal-backdrop-anim {
+    background-color: rgba(8, 11, 16, 0.78) !important;
+}
 
 .modal-panel-anim {
     background-color: var(--bg-surface) !important;
@@ -843,8 +852,9 @@ body.briefing-active .tab-panel-anim {
 }
 
 .dark .modal-panel-anim {
-    border: 1px solid rgba(255, 255, 255, 0.06) !important;
-    box-shadow: 0 28px 60px -14px rgba(0, 0, 0, 0.72) !important;
+    background-color: #1A1E26 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 28px 60px -14px rgba(0, 0, 0, 0.78) !important;
 }
 
 /* Bottom-anchored sheets keep square bottom on mobile */
