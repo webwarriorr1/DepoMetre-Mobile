@@ -31,20 +31,21 @@
         (function() {
             try {
                 var raw = localStorage.getItem('depometre_v4_clean_state');
-                if (raw) {
-                    var st = JSON.parse(raw);
-                    if (st && st.theme === 'dark') {
-                        document.documentElement.classList.add('dark');
-                        var mt = document.getElementById('meta-theme-color');
-                        if (mt) mt.setAttribute('content', '#222C37');
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                        var mt2 = document.getElementById('meta-theme-color');
-                        if (mt2) mt2.setAttribute('content', '#D8E3EC');
-                    }
-                    if (st && (st.lang === 'en' || st.lang === 'de' || st.lang === 'pl')) {
-                        document.documentElement.setAttribute('data-boot-lang', st.lang);
-                    }
+                var st = raw ? JSON.parse(raw) : null;
+                var savedTheme = (st && (st.theme === 'dark' || st.theme === 'light' || st.theme === 'system')) ? st.theme : 'system';
+                var sysDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                var bootDark = savedTheme === 'dark' || (savedTheme === 'system' && sysDark);
+                if (bootDark) {
+                    document.documentElement.classList.add('dark');
+                    var mt = document.getElementById('meta-theme-color');
+                    if (mt) mt.setAttribute('content', '#222C37');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    var mt2 = document.getElementById('meta-theme-color');
+                    if (mt2) mt2.setAttribute('content', '#D8E3EC');
+                }
+                if (st && (st.lang === 'en' || st.lang === 'de' || st.lang === 'pl')) {
+                    document.documentElement.setAttribute('data-boot-lang', st.lang);
                 }
             } catch (e) {}
             setTimeout(function() {
@@ -1835,13 +1836,17 @@
                         </span>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--text-muted)] stroke-[1.75]"></i>
                     </button>
-                    <button type="button" onclick="toggleTheme()" class="w-full px-4 min-h-[48px] flex items-center justify-between gap-3 text-left">
-                        <span class="inline-flex items-center gap-3 text-[14.5px] font-normal text-[var(--text-primary)]">
+                    <div class="w-full px-4 py-3 flex items-center justify-between gap-3">
+                        <span class="inline-flex items-center gap-3 text-[14.5px] font-normal text-[var(--text-primary)] shrink-0">
                             <i data-lucide="contrast" class="w-[18px] h-[18px] text-[var(--tide-ice)] stroke-[1.8]"></i>
-                            <span id="settings-theme-label">Görünüm (Koyu / Açık)</span>
+                            <span id="settings-theme-label">Görünüm</span>
                         </span>
-                        <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--text-muted)] stroke-[1.75]"></i>
-                    </button>
+                        <div class="dm-segmented inline-grid grid-cols-3 gap-0.5 p-0.5 text-[12px]" role="group" aria-label="Tema seçimi">
+                            <button type="button" id="theme-opt-system" onclick="setThemeMode('system')" class="px-2.5 py-1.5 rounded-full transition whitespace-nowrap">Sistem</button>
+                            <button type="button" id="theme-opt-light" onclick="setThemeMode('light')" class="px-2.5 py-1.5 rounded-full transition whitespace-nowrap">Açık</button>
+                            <button type="button" id="theme-opt-dark" onclick="setThemeMode('dark')" class="px-2.5 py-1.5 rounded-full transition whitespace-nowrap">Koyu</button>
+                        </div>
+                    </div>
                     <button type="button" onclick="closeSettingsModal(); startAppBriefing(true);" class="w-full px-4 min-h-[48px] flex items-center justify-between gap-3 text-left">
                         <span class="inline-flex items-center gap-3 text-[14.5px] font-normal text-[var(--text-primary)]">
                             <i data-lucide="compass" class="w-[18px] h-[18px] text-[var(--tide-ice)] stroke-[1.8]"></i>
@@ -2768,7 +2773,7 @@
             'Settings': 'Einstellungen',
             'Settings & Account': 'Einstellungen & Konto',
             'Language & Unit Preferences': 'Sprache & Einheiten',
-            'Appearance (Dark / Light)': 'Darstellung (Dunkel / Hell)',
+            'Appearance': 'Darstellung',
             'Calculate Trip Cost': 'Fahrtkosten berechnen',
             'Weekly': 'Woche',
             'Monthly': 'Monat',
@@ -2953,7 +2958,7 @@
             'Settings': 'Ustawienia',
             'Settings & Account': 'Ustawienia i konto',
             'Language & Unit Preferences': 'Język i jednostki',
-            'Appearance (Dark / Light)': 'Wygląd (Ciemny / Jasny)',
+            'Appearance': 'Wygląd',
             'Calculate Trip Cost': 'Oblicz koszt trasy',
             'Weekly': 'Tydzień',
             'Monthly': 'Miesiąc',
@@ -3440,7 +3445,7 @@
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
                         const migrated = {
-                            theme: parsed.theme || 'light',
+                            theme: (parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'system') ? parsed.theme : 'system',
                             lang: parsed.lang || 'tr',
                             region: (parsed.region && REGION_PRESETS[parsed.region]) ? parsed.region : (parsed.lang === 'en' ? 'US' : 'TR'),
                             regionManual: !!parsed.regionManual,
@@ -3471,7 +3476,7 @@
                 } catch (e) {}
             }
             return {
-                theme: 'light',
+                theme: 'system',
                 lang: 'tr',
                 region: 'TR',
                 regionManual: false,
@@ -4023,30 +4028,61 @@
             modal.classList.remove('flex');
         }
 
+        function getEffectiveTheme() {
+            if (state.theme === 'dark') return 'dark';
+            if (state.theme === 'light') return 'light';
+            return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+
+        function isDarkThemeActive() {
+            return getEffectiveTheme() === 'dark';
+        }
+
+        function updateThemeSelectorUI() {
+            const mode = (state.theme === 'dark' || state.theme === 'light') ? state.theme : 'system';
+            const labels = {
+                system: tx('Sistem', 'Auto', 'System', 'Auto'),
+                light: tx('Açık', 'Light', 'Hell', 'Jasny'),
+                dark: tx('Koyu', 'Dark', 'Dunkel', 'Ciemny')
+            };
+            ['system', 'light', 'dark'].forEach(m => {
+                const btn = document.getElementById('theme-opt-' + m);
+                if (!btn) return;
+                btn.textContent = labels[m];
+                btn.classList.toggle('dm-seg-active', mode === m);
+                btn.classList.toggle('dm-seg-idle', mode !== m);
+            });
+        }
+
         function applyTheme() {
             const html = document.documentElement;
             const icon = document.getElementById('theme-icon');
             const metaTheme = document.getElementById('meta-theme-color');
             const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-            if (state.theme === 'dark') {
+            const mode = (state.theme === 'dark' || state.theme === 'light') ? state.theme : 'system';
+            const effective = getEffectiveTheme();
+            if (effective === 'dark') {
                 html.classList.add('dark');
-                if (icon) icon.setAttribute('data-lucide', 'sun');
                 if (metaTheme) metaTheme.setAttribute('content', '#222C37');
                 if (appleStatus) appleStatus.setAttribute('content', 'black');
             } else {
                 html.classList.remove('dark');
-                if (icon) icon.setAttribute('data-lucide', 'moon');
                 if (metaTheme) metaTheme.setAttribute('content', '#D8E3EC');
                 if (appleStatus) appleStatus.setAttribute('content', 'default');
             }
+            if (icon) {
+                icon.setAttribute('data-lucide', mode === 'system' ? 'contrast' : (mode === 'dark' ? 'moon' : 'sun'));
+            }
+            updateThemeSelectorUI();
             lucide.createIcons();
             if (window.DepoMetreNative && typeof window.DepoMetreNative.syncStatusBar === 'function') {
-                window.DepoMetreNative.syncStatusBar(state.theme);
+                window.DepoMetreNative.syncStatusBar(effective);
             }
         }
 
-        function toggleTheme() {
-            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        function setThemeMode(mode, showFeedback = false) {
+            const valid = (mode === 'dark' || mode === 'light' || mode === 'system') ? mode : 'system';
+            state.theme = valid;
             saveState();
             applyTheme();
             renderAll();
@@ -4056,7 +4092,35 @@
                 void icon.offsetWidth;
                 icon.classList.add('theme-icon-spin');
             }
+            if (showFeedback) {
+                const msg = valid === 'system'
+                    ? tx('Tema: Sistem (Otomatik)', 'Theme: System (Auto)', 'Design: System (Auto)', 'Motyw: Systemowy (Auto)')
+                    : (valid === 'dark'
+                        ? tx('Tema: Koyu Mod', 'Theme: Dark Mode', 'Design: Dunkelmodus', 'Motyw: Ciemny')
+                        : tx('Tema: Açık Mod', 'Theme: Light Mode', 'Design: Hellmodus', 'Motyw: Jasny'));
+                showToast(msg);
+            }
         }
+
+        function toggleTheme() {
+            const order = ['system', 'light', 'dark'];
+            const cur = (state.theme === 'dark' || state.theme === 'light') ? state.theme : 'system';
+            const next = order[(order.indexOf(cur) + 1) % order.length];
+            setThemeMode(next, true);
+        }
+
+        (function initSystemThemeListener() {
+            if (!window.matchMedia) return;
+            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+            const onSysChange = () => {
+                if (state && (state.theme === 'system' || !state.theme)) {
+                    applyTheme();
+                    if (typeof renderAll === 'function') renderAll();
+                }
+            };
+            if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSysChange);
+            else if (typeof mq.addListener === 'function') mq.addListener(onSysChange);
+        })();
 
         function flashAiFilledFields(ids) {
             (ids || []).forEach(id => {
@@ -4152,7 +4216,8 @@
             setTxt('settings-modal-title', 'Ayarlar', 'Settings');
             setTxt('garage-settings-row-title', 'Ayarlar ve Hesap', 'Settings & Account');
             setTxt('settings-region-label', 'Dil ve Birim Tercihleri', 'Language & Unit Preferences');
-            setTxt('settings-theme-label', 'Görünüm (Koyu / Açık)', 'Appearance (Dark / Light)');
+            setTxt('settings-theme-label', 'Görünüm', 'Appearance');
+            updateThemeSelectorUI();
             setTxt('time-filter-week', 'Haftalık', 'Weekly');
             setTxt('time-filter-month', 'Aylık', 'Monthly');
             setTxt('time-filter-year', 'Yıllık', 'Yearly');
@@ -4476,7 +4541,7 @@
         let _carSvgUid = 0;
 
         function getCarSilhouetteSVG(bodyType, paintId = 'silver') {
-            const isDark = state.theme === 'dark';
+            const isDark = isDarkThemeActive();
             const uid = (++_carSvgUid);
             const gBody = `tcb_${uid}`;
             const gGlass = `tcg_${uid}`;
@@ -5035,7 +5100,7 @@
 
         function getPositiveGreenStyle(betterPct) {
             const p = Math.max(0, Number(betterPct) || 0);
-            const isDark = state.theme === 'dark';
+            const isDark = isDarkThemeActive();
             if (p >= 18) {
                 return isDark
                     ? 'color:#2CFF9B; text-shadow:0 0 12px rgba(44,255,155,0.28);'
@@ -6440,7 +6505,7 @@
                         </div>
                     `;
                 } else {
-                    const isDark = state.theme === 'dark';
+                    const isDark = isDarkThemeActive();
                     const higherBetter = chartMode === 'lt' && isHigherBetterFuel(activeDetailsFuel);
                     const recent = entries.slice(0, 8).reverse();
                     const vals = recent.map(e => chartMode === 'lt'
