@@ -1915,14 +1915,14 @@
                     </svg>
                 </div>
                 <div class="space-y-1.5">
-                    <h3 id="briefing-invite-title" class="text-[19px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">DepoMetre’yi Hızlıca Tanı</h3>
-                    <p id="briefing-invite-desc" class="text-[13.5px] text-[var(--text-secondary)] leading-relaxed">
-                        8 kısa adımda temel özellikleri ekranlar üzerinde gör.
+                    <h3 id="briefing-invite-title" class="text-[20px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">DepoMetre’yi Hızlıca Tanı</h3>
+                    <p id="briefing-invite-desc" class="text-[14.5px] text-[var(--text-secondary)] leading-relaxed">
+                        6 kısa adımda temel özellikleri ekranlar üzerinde gör.
                     </p>
                 </div>
                 <div class="space-y-2">
-                    <button type="button" id="briefing-invite-start-btn" onclick="startAppBriefing(false)" class="w-full dm-btn-primary rounded-full text-[14.5px]">
-                        Turu Başlat · 8 Adım
+                    <button type="button" id="briefing-invite-start-btn" onclick="startAppBriefing(false)" class="w-full dm-btn-primary rounded-full text-[15px]">
+                        Turu Başlat · 6 Adım
                     </button>
                     <button type="button" id="briefing-invite-skip-btn" onclick="skipAppBriefing()" class="w-full py-2.5 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium text-[13.5px]">
                         Şimdi Değil
@@ -1931,31 +1931,33 @@
             </div>
         </div>
 
-        <!-- ==================== OVERLAY: ADIM ADIM İNTERAKTİF BRİFİNG KARTI (TIDE GLASS SHEET) ==================== -->
-        <div id="briefing-tour-backdrop" class="fixed inset-0 bg-[#0F1722]/34 backdrop-blur-[1.5px] z-[44] hidden pointer-events-auto" onclick="skipAppBriefing()"></div>
-        <div id="briefing-tour-card" class="fixed left-1/2 -translate-x-1/2 bottom-4 w-[calc(100%-28px)] max-w-[420px] z-[60] hidden" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-            <div class="bg-white/95 dark:bg-[#1C212A]/95 backdrop-blur-xl rounded-[26px] border border-white/80 dark:border-white/[0.08] p-5 shadow-[0_24px_56px_-14px_rgba(16,28,44,0.34)] space-y-3.5 modal-panel-anim">
+        <!-- ==================== OVERLAY: ADIM ADIM SPOTLIGHT BRİFİNG KARTI ==================== -->
+        <div id="briefing-tour-backdrop" class="fixed inset-0 z-[53] hidden pointer-events-auto" onclick="skipAppBriefing()"></div>
+        <div id="briefing-spotlight-ring" class="hidden" aria-hidden="true"></div>
+        <div id="briefing-tour-card" class="fixed left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[420px] z-[60] hidden">
+            <div class="relative bg-white dark:bg-[#1C212A] rounded-[26px] border border-slate-200/80 dark:border-white/[0.12] p-5 shadow-[0_26px_64px_-12px_rgba(8,14,26,0.52)] space-y-3.5 modal-panel-anim">
+                <div id="briefing-card-arrow" class="briefing-arrow briefing-arrow-top hidden" aria-hidden="true"></div>
                 <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span id="briefing-step-icon" class="w-8 h-8 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
-                            <i data-lucide="compass" class="w-4 h-4 stroke-[2]"></i>
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span id="briefing-step-icon" class="w-10 h-10 rounded-2xl bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0">
+                            <i data-lucide="compass" class="w-5 h-5 stroke-[2]"></i>
                         </span>
                         <div class="min-w-0">
-                            <p id="briefing-step-badge" class="text-[11px] font-medium text-[var(--text-secondary)] tnum leading-none">1 / 8</p>
-                            <h4 id="briefing-step-title" class="text-[15.5px] font-semibold tracking-[-0.015em] text-[var(--text-primary)] leading-snug mt-0.5"></h4>
+                            <span id="briefing-step-badge" class="inline-block text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F0B87F]/20 text-[#9A5B1F] dark:text-[#F5CDA3] tnum leading-tight">Adım 1 / 6</span>
+                            <h4 id="briefing-step-title" class="text-[19px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] leading-tight mt-1"></h4>
                         </div>
                     </div>
-                    <button type="button" id="briefing-skip-inline" onclick="skipAppBriefing()" aria-label="Kapat" class="w-8 h-8 rounded-full bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center shrink-0 pressable">
-                        <i data-lucide="x" class="w-4 h-4 stroke-[2]"></i>
+                    <button type="button" id="briefing-skip-inline" onclick="skipAppBriefing()" aria-label="Kapat" class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center shrink-0 pressable">
+                        <i data-lucide="x" class="w-4 h-4 stroke-[2.2]"></i>
                     </button>
                 </div>
-                <p id="briefing-step-desc" class="text-[13.5px] text-[var(--text-secondary)] leading-relaxed"></p>
+                <p id="briefing-step-desc" class="text-[15px] text-[var(--text-primary)]/85 leading-[1.55]"></p>
                 <div id="briefing-step-pills" class="hidden"></div>
-                <div class="flex items-center justify-between gap-3 pt-1">
+                <div class="flex items-center justify-between gap-3 pt-1.5">
                     <div id="briefing-dots" class="flex items-center gap-1.5"></div>
                     <div class="flex items-center gap-2">
-                        <button type="button" id="briefing-prev-btn" onclick="prevBriefingStep()" class="px-3.5 py-2 rounded-full bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[13px] font-medium pressable">Geri</button>
-                        <button type="button" id="briefing-next-btn" onclick="nextBriefingStep()" class="px-4.5 px-4 py-2 rounded-full bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] text-[13px] font-semibold pressable">İleri</button>
+                        <button type="button" id="briefing-prev-btn" onclick="prevBriefingStep()" class="h-11 px-4 rounded-full bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[14.5px] font-medium pressable">Geri</button>
+                        <button type="button" id="briefing-next-btn" onclick="nextBriefingStep()" class="h-11 px-5 rounded-full bg-[#1E222A] dark:bg-[#F0B87F] text-white dark:text-[#16191F] text-[14.5px] font-semibold pressable">İleri</button>
                     </div>
                 </div>
             </div>
@@ -4290,9 +4292,9 @@
             const biTitle = document.getElementById('briefing-invite-title');
             if (biTitle) biTitle.textContent = tx('DepoMetre’yi Hızlıca Tanı', 'Quick Tour of DepoMetre', 'DepoMetre kurz kennenlernen', 'Poznaj DepoMetre w minutę');
             const biDesc = document.getElementById('briefing-invite-desc');
-            if (biDesc) biDesc.textContent = tx('8 kısa adımda temel özellikleri ekranlar üzerinde gör.', 'See key features right on the screens in 8 quick steps.', 'Entdecke alle Kernfunktionen in 8 kurzen Schritten direkt auf dem Screen.', 'Zobacz główne funkcje w 8 krótkich krokach prosto na ekranach.');
+            if (biDesc) biDesc.textContent = tx('6 kısa adımda temel özellikleri ekranlar üzerinde gör.', 'See key features right on the screens in 6 quick steps.', 'Entdecke alle Kernfunktionen in 6 kurzen Schritten direkt auf dem Screen.', 'Zobacz główne funkcje w 6 krótkich krokach prosto na ekranach.');
             const biStart = document.getElementById('briefing-invite-start-btn');
-            if (biStart) biStart.textContent = tx('Turu Başlat · 8 Adım', 'Start Tour · 8 Steps', 'Tour starten · 8 Schritte', 'Rozpocznij · 8 kroków');
+            if (biStart) biStart.textContent = tx('Turu Başlat · 6 Adım', 'Start Tour · 6 Steps', 'Tour starten · 6 Schritte', 'Rozpocznij · 6 kroków');
             const biSkip = document.getElementById('briefing-invite-skip-btn');
             if (biSkip) biSkip.textContent = tx('Şimdi Değil', 'Not Now', 'Später', 'Nie teraz');
             setTxt('filter-ALL', 'Tümü', 'All');
@@ -11577,83 +11579,62 @@
             renderCloudAccountCard();
         }
 
-        // ==================== İSTEĞE BAĞLI ADIM ADIM UYGULAMA BRİFİNGİ (TIDE 8 ADIM) ====================
+        // ==================== İSTEĞE BAĞLI ADIM ADIM SPOTLIGHT UYGULAMA TURU (6 ADIM) ====================
         let briefingActive = false;
         let briefingStepIdx = 0;
         let briefingCurrentTargetEl = null;
+        let briefingRepositionTimer = null;
 
         function getBriefingSteps() {
             return [
                 {
                     tab: 'dashboard',
-                    targetId: null,
-                    icon: 'compass',
-                    title: tx('DepoMetre Nedir?', 'What is DepoMetre?', 'Was ist DepoMetre?', 'Czym jest DepoMetre?'),
-                    desc: tx(
-                        'Aracının gerçek yakıt tüketimini (L/100 km) ve km maliyetini net rakamlarla gösteren, fabrika verisi ve toplulukla kıyaslayan kişisel takip uygulamasıdır.',
-                        'Your personal fuel tracker that shows real consumption and cost per km, comparing your results with factory specs and the community.',
-                        'Dein persönlicher Kraftstoff-Tracker für realen Verbrauch, km-Kosten sowie Werks- und Community-Vergleiche.',
-                        'Twój osobisty dziennik paliwowy pokazujący realne spalanie, koszt kilometra oraz porównanie z katalogiem i społecznością.'
-                    )
-                },
-                {
-                    tab: 'dashboard',
                     targetId: 'hero-gauge-card',
+                    fallbackTargetId: 'empty-state',
                     icon: 'gauge',
                     title: tx('Canlı Tüketim Kadranı', 'Live Consumption Gauge', 'Live-Verbrauchsanzeige', 'Wskaźnik spalania'),
                     desc: tx(
-                        'Ortalamanı ve sürüş durumunu tek bakışta gör. Çift yakıtlı araçlarda LPG ve Benzin arasında buradan anında geçiş yapabilirsin.',
-                        'See your average and efficiency at a glance. On dual-fuel cars, switch between LPG and Petrol right here.',
-                        'Sieh deinen Schnitt auf einen Blick und wechsle bei Dual-Fuel-Autos direkt zwischen LPG und Benzin.',
-                        'Sprawdź średnią jednym spojrzeniem i przełączaj LPG z benzyną w autach dwupaliwowych.'
+                        'Gerçek ortalamanı tek bakışta gör. Çift yakıtlı araçlarda LPG ve Benzin arasında buradan anında geçiş yap.',
+                        'See your real average at a glance. On dual-fuel cars, switch between LPG and Petrol right here.',
+                        'Sieh deinen realen Schnitt auf einen Blick und wechsle direkt zwischen LPG und Benzin.',
+                        'Sprawdź realną średnią jednym spojrzeniem i przełączaj LPG z benzyną w jednym miejscu.'
                     )
                 },
                 {
                     tab: 'dashboard',
                     targetId: 'dashboard-quick-actions',
                     icon: 'route',
-                    title: tx('Yol Hesapla & Özelleştir', 'Trip Calc & Customize', 'Fahrtkosten & Anpassen', 'Trasa i personalizacja'),
+                    title: tx('Yol Hesapla & Özelleştir', 'Trip Cost & Customize', 'Fahrtkosten & Anpassen', 'Trasa i personalizacja'),
                     desc: tx(
-                        'Yola çıkmadan yakıt tutarını hesapla; yanındaki ayar ikonuyla Özet ekranında görmek istediğin kartları seç.',
-                        'Estimate fuel cost before any trip, or use the sliders icon next to it to choose which Summary cards appear.',
-                        'Berechne Fahrtkosten vorab oder wähle über das Regler-Symbol deine gewünschten Karten auf der Übersicht.',
-                        'Policz koszt trasy przed wyjazdem lub wybierz widoczne karty ekranu głównego ikoną ustawień.'
+                        'Yola çıkmadan yakıt tutarını hesapla; yanındaki ayar ikonuyla Özet ekranındaki kartları dilediğin gibi seç.',
+                        'Estimate trip fuel cost before driving, or tap the sliders icon to choose which Summary cards appear.',
+                        'Berechne Fahrtkosten vorab oder wähle über das Regler-Symbol deine bevorzugten Karten.',
+                        'Policz koszt trasy przed wyjazdem lub wybierz widoczne karty ekranu głównego.'
                     )
                 },
                 {
                     tab: 'add',
                     targetId: 'ai-receipt-card',
                     icon: 'camera',
-                    title: tx('Fiş Tara veya Hızlı Gir', 'Scan Receipt or Log Fast', 'Beleg scannen oder eingeben', 'Skanuj paragon lub wpisz'),
+                    title: tx('AI Fiş Tara veya Hızlı Gir', 'AI Receipt Scan & Quick Log', 'KI-Belegscan & Eingabe', 'Skan paragonu AI'),
                     desc: tx(
-                        'Fişin fotoğrafını çek, yapay zeka değerleri doldursun. Fişin yoksa hemen alttan Yol Bilgisayarı moduna geçip tek ortalamayla kayıt ekleyebilirsin.',
-                        'Snap your receipt so AI fills the numbers, or switch to Trip Computer below to log directly from your dashboard average.',
-                        'Fotografiere den Beleg für automatisches Ausfüllen oder wechsle unten zum Bordcomputer-Modus.',
-                        'Zrób zdjęcie paragonu, a AI wypełni pola — lub przełącz poniżej na tryb Komputera pokładowego.'
+                        'Fişin fotoğrafını çek, yapay zeka değerleri doldursun. Dilersen hemen alttan güncel yakıt fiyatını tek tıkla getir.',
+                        'Snap your receipt so AI fills the numbers, or fetch live pump prices with one tap right below.',
+                        'Fotografiere den Beleg für automatisches Ausfüllen oder lade aktuelle Preise direkt darunter.',
+                        'Zrób zdjęcie paragonu, a AI wypełni pola — poniżej pobierzesz też aktualną cenę paliwa.'
                     )
                 },
                 {
                     tab: 'details',
                     targetId: 'details-trend-card',
+                    fallbackTargetId: 'details-ai-section',
                     icon: 'bar-chart-3',
-                    title: tx('Tüketim Trendi', 'Consumption Trend', 'Verbrauchstrend', 'Trend spalania'),
+                    title: tx('Tüketim Trendi & AI Yorumu', 'Trend Chart & AI Insights', 'Verbrauchstrend & KI-Analyse', 'Trend spalania i AI'),
                     desc: tx(
-                        'Her dolumun gidişatını kendi ortalaman, fabrika verisi ve topluluk çizgileriyle tek grafikte kıyasla.',
-                        'Track every refuel alongside your average, factory spec, and community reference lines in one clean chart.',
-                        'Vergleiche jede Tankfüllung direkt mit deinem Schnitt, Werksangaben und der Community in einem Diagramm.',
-                        'Porównuj każde tankowanie ze swoją średnią, katalogiem i społecznością na jednym wykresie.'
-                    )
-                },
-                {
-                    tab: 'details',
-                    targetId: 'details-ai-section',
-                    icon: 'sparkles',
-                    title: tx('AI Yorumu', 'AI Analysis', 'KI-Analyse', 'Analiza AI'),
-                    desc: tx(
-                        'Tüketimini mevsim koşulları, fiyat değişimleri ve topluluk ortalamasıyla birlikte değerlendiren kısa, pratik özetler al.',
-                        'Get concise insights combining your consumption, season, fuel prices, and community averages.',
-                        'Erhalte kurze, praktische Auswertungen mit Saison-, Preis- und Community-Bezug.',
-                        'Otrzymuj krótkie podsumowania uwzględniające porę roku, ceny paliw i średnią społeczności.'
+                        'Dolum gidişatını fabrika verisi ve topluluk çizgisiyle kıyasla; hemen altında aylık harcamanı ve AI yorumunu gör.',
+                        'Compare every refuel with factory and community lines, with monthly spend and AI insights right below.',
+                        'Vergleiche jede Tankfüllung mit Werks- und Community-Werten – inklusive Monatskosten und KI-Analyse.',
+                        'Porównuj tankowania z katalogiem i społecznością, a poniżej zobacz wydatki i analizę AI.'
                     )
                 },
                 {
@@ -11663,33 +11644,117 @@
                     icon: 'users',
                     title: tx('Topluluk Kıyaslaması', 'Community Comparison', 'Community-Vergleich', 'Porównanie w Społeczności'),
                     desc: tx(
-                        'Aynı aracı kullanan sürücülerle anonim olarak kıyaslan, istasyon anketine oy ver ve gerçek sürücü notlarını incele.',
-                        'Compare anonymously with owners of the same car, vote in station polls, and read real driver notes.',
-                        'Vergleiche dich anonym mit Fahrern desselben Modells, stimme ab und lies echte Erfahrungsberichte.',
-                        'Porównuj się anonimowo z kierowcami tego samego auta, głosuj w ankiecie i czytaj opinie.'
+                        'Aynı aracı kullanan gerçek sürücülerle tüketimini kıyasla, istasyon anketine katıl ve sürücü notlarını oku.',
+                        'Compare with real owners of the same car, vote in station polls, and browse driver experiences.',
+                        'Vergleiche dich mit Fahrern desselben Modells, stimme ab und lies echte Fahrer-Notizen.',
+                        'Porównuj się z właścicielami tego samego auta, głosuj w ankiecie i czytaj opinie.'
                     )
                 },
                 {
                     tab: 'garage',
                     targetId: 'garage-reminders-card',
+                    fallbackTargetId: 'garage-cars-list',
                     icon: 'car',
                     title: tx('Garajım & Hatırlatıcılar', 'Garage & Reminders', 'Garage & Termine', 'Garaż i przypomnienia'),
                     desc: tx(
-                        'Birden fazla araç yönet, muayene/bakım hatırlatıcıları kur ve Ayarlar’dan bulut yedeklemeyle verilerini güvende tut.',
-                        'Manage multiple cars, set inspection/service reminders, and keep everything safe with cloud backup in Settings.',
-                        'Verwalte mehrere Autos, erstelle TÜV-Erinnerungen und sichere deine Daten per Cloud-Backup in den Einstellungen.',
-                        'Zarządzaj wieloma autami, ustaw przypomnienia o przeglądzie i korzystaj z kopii w chmurze w Ustawieniach.'
+                        'Birden fazla araç ekle, muayene/bakım hatırlatıcısı kur ve Ayarlar’dan bulut yedeklemeyi aç.',
+                        'Manage multiple vehicles, set service reminders, and enable cloud backup in Settings.',
+                        'Verwalte mehrere Autos, erstelle TÜV-Erinnerungen und aktiviere Cloud-Backup in den Einstellungen.',
+                        'Zarządzaj wieloma autami, ustaw przypomnienia i włącz kopię w chmurze w Ustawieniach.'
                     )
                 }
             ];
         }
 
         function clearBriefingSpotlight() {
-            if (briefingCurrentTargetEl) {
-                briefingCurrentTargetEl.classList.remove('briefing-spotlight-target', 'briefing-spotlight-ai');
-                briefingCurrentTargetEl = null;
+            briefingCurrentTargetEl = null;
+            if (briefingRepositionTimer) {
+                clearTimeout(briefingRepositionTimer);
+                briefingRepositionTimer = null;
             }
+            const ring = document.getElementById('briefing-spotlight-ring');
+            if (ring) ring.classList.add('hidden');
         }
+
+        function positionBriefingOverlay() {
+            if (!briefingActive) return;
+            const ring = document.getElementById('briefing-spotlight-ring');
+            const bd = document.getElementById('briefing-tour-backdrop');
+            const card = document.getElementById('briefing-tour-card');
+            const arrow = document.getElementById('briefing-card-arrow');
+            if (!card) return;
+
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const cardRect = card.getBoundingClientRect();
+            const cardH = Math.max(175, cardRect.height || 215);
+            const target = briefingCurrentTargetEl;
+
+            if (target && target.offsetParent !== null) {
+                const r = target.getBoundingClientRect();
+                if (r.width > 10 && r.height > 10) {
+                    const pad = 7;
+                    const rx = Math.max(6, r.left - pad);
+                    const ry = Math.max(6, r.top - pad);
+                    const rw = Math.min(vw - rx - 6, r.width + pad * 2);
+                    const rh = Math.min(vh - ry - 6, r.height + pad * 2);
+
+                    if (ring) {
+                        ring.style.left = `${rx}px`;
+                        ring.style.top = `${ry}px`;
+                        ring.style.width = `${rw}px`;
+                        ring.style.height = `${rh}px`;
+                        ring.classList.remove('hidden');
+                    }
+                    if (bd) bd.style.backgroundColor = 'transparent';
+
+                    const spaceBelow = vh - (ry + rh) - 20;
+                    const spaceAbove = ry - 20;
+                    let cardTop;
+                    let arrowPos = 'none';
+
+                    if (spaceBelow >= cardH + 14) {
+                        cardTop = ry + rh + 16;
+                        arrowPos = 'top';
+                    } else if (spaceAbove >= cardH + 14) {
+                        cardTop = ry - cardH - 16;
+                        arrowPos = 'bottom';
+                    } else {
+                        // Very tall target: float cleanly in comfortable lower-middle zone
+                        cardTop = Math.max(16, vh - cardH - 86);
+                        arrowPos = 'top';
+                    }
+
+                    cardTop = Math.max(16, Math.min(vh - cardH - 20, cardTop));
+                    card.style.top = `${Math.round(cardTop)}px`;
+                    card.style.bottom = 'auto';
+
+                    if (arrow) {
+                        if (arrowPos === 'none') {
+                            arrow.classList.add('hidden');
+                        } else {
+                            arrow.classList.remove('hidden', 'briefing-arrow-top', 'briefing-arrow-bottom');
+                            arrow.classList.add(arrowPos === 'top' ? 'briefing-arrow-top' : 'briefing-arrow-bottom');
+                            const cardLeft = (vw - cardRect.width) / 2;
+                            const targetCx = rx + rw / 2;
+                            const arrowX = Math.max(28, Math.min((cardRect.width || 360) - 42, targetCx - cardLeft - 7));
+                            arrow.style.left = `${Math.round(arrowX)}px`;
+                        }
+                    }
+                    return;
+                }
+            }
+
+            // No visible target fallback: centered spotlight modal
+            if (ring) ring.classList.add('hidden');
+            if (bd) bd.style.backgroundColor = 'rgba(8, 12, 20, 0.76)';
+            if (arrow) arrow.classList.add('hidden');
+            card.style.top = `${Math.max(24, Math.round((vh - cardH) / 2))}px`;
+            card.style.bottom = 'auto';
+        }
+
+        window.addEventListener('scroll', () => { if (briefingActive) positionBriefingOverlay(); }, { passive: true });
+        window.addEventListener('resize', () => { if (briefingActive) positionBriefingOverlay(); }, { passive: true });
 
         function openBriefingInviteIfNeeded() {
             if (state.briefingSeen || state.isDemoPreview || !state.onboarded) return;
@@ -11750,7 +11815,7 @@
             if (card) card.classList.remove('hidden');
 
             const badgeEl = document.getElementById('briefing-step-badge');
-            if (badgeEl) badgeEl.textContent = `${briefingStepIdx + 1} / ${steps.length}`;
+            if (badgeEl) badgeEl.textContent = `${tx('Adım', 'Step', 'Schritt', 'Krok')} ${briefingStepIdx + 1} / ${steps.length}`;
             const titleEl = document.getElementById('briefing-step-title');
             if (titleEl) titleEl.textContent = step.title;
             const descEl = document.getElementById('briefing-step-desc');
@@ -11758,11 +11823,11 @@
 
             const iconWrap = document.getElementById('briefing-step-icon');
             if (iconWrap) {
-                const isAi = step.icon === 'sparkles';
+                const isAi = step.icon === 'sparkles' || step.icon === 'camera';
                 iconWrap.className = isAi
-                    ? 'w-8 h-8 rounded-full tide-ai-badge-icon flex items-center justify-center shrink-0'
-                    : 'w-8 h-8 rounded-full bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0';
-                iconWrap.innerHTML = `<i data-lucide="${step.icon || 'compass'}" class="w-4 h-4 stroke-[2]"></i>`;
+                    ? 'w-10 h-10 rounded-2xl tide-ai-badge-icon flex items-center justify-center shrink-0'
+                    : 'w-10 h-10 rounded-2xl bg-[var(--tide-ice-soft)] text-[var(--tide-ice)] flex items-center justify-center shrink-0';
+                iconWrap.innerHTML = `<i data-lucide="${step.icon || 'compass'}" class="w-5 h-5 stroke-[2]"></i>`;
             }
 
             const prevBtn = document.getElementById('briefing-prev-btn');
@@ -11781,26 +11846,32 @@
             const dotsEl = document.getElementById('briefing-dots');
             if (dotsEl) {
                 dotsEl.innerHTML = steps.map((_, idx) =>
-                    `<span class="h-1.5 rounded-full transition-all duration-200 ${idx === briefingStepIdx ? 'w-5 bg-[var(--tide-peach)]' : 'w-1.5 bg-[var(--border-subtle)]'}"></span>`
+                    `<span class="h-2 rounded-full transition-all duration-200 ${idx === briefingStepIdx ? 'w-6 bg-[#F0B87F]' : 'w-2 bg-[var(--border-subtle)]'}"></span>`
                 ).join('');
             }
             lucide.createIcons();
 
             requestAnimationFrame(() => {
                 let target = step.targetId ? document.getElementById(step.targetId) : null;
-                if (target && target.classList.contains('hidden') && step.fallbackTargetId) {
+                if ((!target || target.offsetParent === null || target.classList.contains('hidden')) && step.fallbackTargetId) {
                     target = document.getElementById(step.fallbackTargetId);
                 }
                 if (target && step.useParentBtn) target = target.closest('button') || target;
-                if (target && !target.classList.contains('hidden')) {
+
+                if (target && target.offsetParent !== null && !target.classList.contains('hidden')) {
                     briefingCurrentTargetEl = target;
-                    target.classList.add('briefing-spotlight-target');
-                    if (step.targetId === 'ai-receipt-card' || step.targetId === 'details-ai-section') {
-                        target.classList.add('briefing-spotlight-ai');
-                    }
-                    try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+                    const rect = target.getBoundingClientRect();
+                    const targetTopDoc = window.scrollY + rect.top;
+                    const desiredY = Math.max(0, targetTopDoc - 86);
+                    try { window.scrollTo({ top: desiredY, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, desiredY); }
+                    positionBriefingOverlay();
+                    briefingRepositionTimer = setTimeout(() => {
+                        positionBriefingOverlay();
+                        setTimeout(positionBriefingOverlay, 240);
+                    }, 180);
                 } else {
                     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+                    positionBriefingOverlay();
                 }
             });
         }

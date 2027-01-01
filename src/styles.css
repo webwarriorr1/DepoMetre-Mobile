@@ -792,31 +792,67 @@ button:active, .pressable:active {
 }
 
 body.briefing-active main {
-    padding-bottom: 280px !important;
+    padding-bottom: 300px !important;
 }
 body.briefing-active .tab-panel-anim {
     animation: none !important;
 }
 
-.briefing-spotlight-target {
-    position: relative !important;
-    z-index: 46 !important;
-    border-radius: 22px;
-    outline: 2.5px solid var(--tide-peach);
-    outline-offset: 6px;
-    box-shadow: 0 18px 42px -12px rgba(20, 32, 48, 0.34);
-    scroll-margin-top: 72px;
-    transition: box-shadow 0.22s var(--ease-out);
+#briefing-spotlight-ring {
+    position: fixed;
+    z-index: 54;
+    pointer-events: none;
+    border-radius: 24px;
+    border: 2.5px solid #F0B87F;
+    box-shadow:
+        0 0 0 9999px rgba(8, 12, 20, 0.76),
+        0 0 0 6px rgba(240, 184, 127, 0.24);
+    transition:
+        top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
 }
-.dark .briefing-spotlight-target {
-    box-shadow: 0 20px 46px -10px rgba(0, 0, 0, 0.72);
+
+.dark #briefing-spotlight-ring {
+    box-shadow:
+        0 0 0 9999px rgba(4, 6, 11, 0.84),
+        0 0 0 6px rgba(240, 184, 127, 0.28);
 }
-.briefing-spotlight-target.briefing-spotlight-ai {
-    outline: none;
-    box-shadow: 0 22px 48px -10px rgba(20, 32, 48, 0.42);
+
+#briefing-tour-card {
+    transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.dark .briefing-spotlight-target.briefing-spotlight-ai {
-    box-shadow: 0 22px 50px -8px rgba(0, 0, 0, 0.80);
+
+.briefing-arrow {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #FFFFFF;
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+.dark .briefing-arrow {
+    background: #1C212A;
+}
+.briefing-arrow-top {
+    top: -7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.9);
+    border-left: 1px solid rgba(255, 255, 255, 0.9);
+}
+.dark .briefing-arrow-top {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+.briefing-arrow-bottom {
+    bottom: -7px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+}
+.dark .briefing-arrow-bottom {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .sheet-handle {
